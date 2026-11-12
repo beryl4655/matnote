@@ -76,7 +76,7 @@ export default function DojosPage() {
         )}
         {location.position && <p className="text-xs text-muted-foreground">내 위치는 거리 계산에만 쓰고, 저장하거나 어디에도 보내지 않습니다.</p>}
       </div>
-      <p className="mb-2 text-sm text-muted-foreground">{dojos.length}곳 · 현재 서울 지역만 등록되어 있습니다</p>
+      <p className="mb-2 text-sm text-muted-foreground">{dojos.length}곳 · 현재 서울·경기·인천 지역이 등록되어 있습니다</p>
       <div className="space-y-2 pb-4">
         {dojos.map((d) => <DojoCard key={d.id} dojo={d} from={location.position} />)}
         {dojos.length === 0 && <p className="py-8 text-center text-sm text-muted-foreground">조건에 맞는 도장이 없습니다.</p>}
