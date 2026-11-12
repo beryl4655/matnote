@@ -9,13 +9,19 @@ const NAV_ITEMS = [
   { href: "/records/", label: "기록" },
   { href: "/record/", label: "+ 작성" },
   { href: "/insights/", label: "인사이트" },
+  { href: "/dojos/", label: "도장" },
   { href: "/settings/", label: "설정" },
 ];
 
+const trimSlash = (path: string) => path.replace(/\/$/, "");
+
 export function BottomNav() {
-  const pathname = usePathname();
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href.replace(/\/$/, ""));
+  const pathname = trimSlash(usePathname());
+  // "/record"가 "/records"까지 켜지지 않도록 경로 단위로 비교한다.
+  const isActive = (href: string) => {
+    const base = trimSlash(href);
+    return base === "" ? pathname === "" : pathname === base || pathname.startsWith(`${base}/`);
+  };
 
   return (
     <nav className="fixed inset-x-0 bottom-0 border-t bg-background pb-[env(safe-area-inset-bottom)]">

@@ -1,0 +1,62 @@
+"use client";
+
+import { Suspense } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { DOJOS, type Dojo, mapLinks } from "@/lib/dojos";
+import { PageShell } from "@/components/PageShell";
+import { TagList } from "@/components/dojos/DojoCard";
+import { Button } from "@/components/ui/button";
+
+function InfoRow({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="flex gap-3 border-b py-3 text-sm last:border-0">
+      <dt className="w-16 shrink-0 text-muted-foreground">{label}</dt>
+      <dd className="min-w-0 break-words">{children}</dd>
+    </div>
+  );
+}
+
+const externalLink = { target: "_blank", rel: "noopener noreferrer" } as const;
+
+function DojoDetail({ dojo }: { dojo: Dojo }) {
+  const maps = mapLinks(dojo);
+  return (
+    <PageShell title={dojo.name}>
+      {dojo.isSample && <p className="mb-4 rounded-md bg-amber-50 p-3 text-sm text-amber-900">화면 확인용 예시 도장입니다. 실제로 존재하지 않습니다.</p>}
+      <TagList tags={dojo.tags} />
+      <dl className="my-4">
+        <InfoRow label="주소">{dojo.address}</InfoRow>
+        {dojo.affiliation && <InfoRow label="계열">{dojo.affiliation}</InfoRow>}
+        {dojo.hours && <InfoRow label="수업 시간">{dojo.hours}</InfoRow>}
+        {dojo.phone && <InfoRow label="전화"><a className="underline" href={`tel:${dojo.phone}`}>{dojo.phone}</a></InfoRow>}
+        {dojo.instagram && <InfoRow label="인스타"><a className="underline" href={`https://www.instagram.com/${dojo.instagram}/`} {...externalLink}>@{dojo.instagram}</a></InfoRow>}
+      </dl>
+      <div className="grid grid-cols-2 gap-2">
+        <Button asChild variant="outline"><a href={maps.naver} {...externalLink}>네이버 지도</a></Button>
+        <Button asChild variant="outline"><a href={maps.kakao} {...externalLink}>카카오맵</a></Button>
+      </div>
+      <p className="mt-2 text-xs text-muted-foreground">지도 버튼을 누르면 지도 앱으로 넘어갑니다. 매트노트는 그 전까지 지도 회사와 아무것도 주고받지 않습니다.</p>
+      <p className="mt-6 text-xs text-muted-foreground">정보 최종 확인일 {dojo.verifiedAt} · 방문 전 도장에 수업 시간을 확인하세요.</p>
+      <Button asChild variant="ghost" className="mt-4 w-full"><Link href="/dojos/">← 목록으로</Link></Button>
+    </PageShell>
+  );
+}
+
+function DojoDetailByQuery() {
+  const id = useSearchParams().get("id");
+  const dojo = DOJOS.find((d) => d.id === id);
+  if (!dojo) {
+    return (
+      <PageShell title="도장 정보">
+        <p className="mb-4 text-muted-foreground">도장 정보를 찾을 수 없습니다.</p>
+        <Button asChild variant="outline"><Link href="/dojos/">목록으로</Link></Button>
+      </PageShell>
+    );
+  }
+  return <DojoDetail dojo={dojo} />;
+}
+
+export default function DojoDetailPage() {
+  return <Suspense><DojoDetailByQuery /></Suspense>;
+}
