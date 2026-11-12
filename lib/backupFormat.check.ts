@@ -1,0 +1,38 @@
+// 실행: npm test. 실패 시 예외로 종료한다.
+import assert from "node:assert/strict";
+import { isBackupDue, parseBackup } from "./backupFormat.ts";
+
+const valid = {
+  app: "matnote",
+  version: 1,
+  exportedAt: "2026-11-12T03:00:00.000Z",
+  data: {
+    settings: [{ id: 1, belt: "blue", stripes: 2 }],
+    sessions: [{ id: 1, date: "2026-11-12", type: "class", durationMin: 60, techniqueIds: [2], note: "메모" }],
+    techniques: [{ id: 2, nameKo: "암바", position: "가드", isCustom: false }],
+    sparringEvents: [{ id: 1, sessionId: 1, date: "2026-11-12", roundNo: 1, partnerBelt: "white", result: "tapped", techniqueId: 2 }],
+  },
+};
+
+const parsed = parseBackup(JSON.stringify(valid));
+assert.equal(parsed.data.sessions.length, 1);
+
+// 스키마에 없는 필드(예: 상대 이름)는 버려진다.
+const withExtra = structuredClone(valid) as typeof valid & { data: { sparringEvents: Record<string, unknown>[] } };
+withExtra.data.sparringEvents[0].partnerName = "홍길동";
+assert.equal("partnerName" in parseBackup(JSON.stringify(withExtra)).data.sparringEvents[0], false);
+
+assert.throws(() => parseBackup("not json"), /JSON 파일이 아닙니다/);
+assert.throws(() => parseBackup(JSON.stringify({ ...valid, app: "other" })), /백업 파일이 아니/);
+assert.throws(() => parseBackup(JSON.stringify({ ...valid, version: 2 })), /백업 파일이 아니/);
+const badBelt = structuredClone(valid);
+badBelt.data.settings[0].belt = "red";
+assert.throws(() => parseBackup(JSON.stringify(badBelt)), /백업 파일이 아니/);
+
+const now = new Date("2026-11-12T03:00:00.000Z");
+assert.equal(isBackupDue(undefined, now, false), false);
+assert.equal(isBackupDue(undefined, now, true), true);
+assert.equal(isBackupDue("2026-11-01T03:00:00.000Z", now, true), false); // 11일
+assert.equal(isBackupDue("2026-10-29T03:00:00.000Z", now, true), true); // 14일
+
+console.log("backupFormat: all checks passed");

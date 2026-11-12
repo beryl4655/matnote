@@ -1,9 +1,8 @@
 import Dexie, { type EntityTable } from "dexie";
 import { DEFAULT_TECHNIQUES } from "@/lib/techniques";
+import { BELTS, SESSION_TYPES, SPARRING_RESULTS } from "@/lib/constants";
 
-export const BELTS = ["white", "blue", "purple", "brown", "black"] as const;
-export const SESSION_TYPES = ["class", "open_mat", "drill"] as const;
-export const SPARRING_RESULTS = ["tapped", "got_tapped"] as const;
+export { BELTS, SESSION_TYPES, SPARRING_RESULTS };
 
 export type Belt = (typeof BELTS)[number];
 export type SessionType = (typeof SESSION_TYPES)[number];
