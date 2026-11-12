@@ -1,0 +1,10 @@
+{
+  "name": "매트노트",
+  "short_name": "매트노트",
+  "description": "나 혼자 쓰는 주짓수 수련 일지",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#171717",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
