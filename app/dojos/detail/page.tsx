@@ -29,6 +29,7 @@ function DojoDetail({ dojo }: { dojo: Dojo }) {
         <InfoRow label="주소">{dojo.address}</InfoRow>
         {dojo.affiliation && <InfoRow label="계열">{dojo.affiliation}</InfoRow>}
         {dojo.hours && <InfoRow label="수업 시간">{dojo.hours}</InfoRow>}
+        {dojo.fee && <InfoRow label="수강료">{dojo.fee}</InfoRow>}
         {dojo.phone && <InfoRow label="전화"><a className="underline" href={`tel:${dojo.phone}`}>{dojo.phone}</a></InfoRow>}
         {dojo.instagram && <InfoRow label="인스타"><a className="underline" href={`https://www.instagram.com/${dojo.instagram}/`} {...externalLink}>@{dojo.instagram}</a></InfoRow>}
       </dl>
@@ -37,7 +38,9 @@ function DojoDetail({ dojo }: { dojo: Dojo }) {
         <Button asChild variant="outline"><a href={maps.kakao} {...externalLink}>카카오맵</a></Button>
       </div>
       <p className="mt-2 text-xs text-muted-foreground">지도 버튼을 누르면 지도 앱으로 넘어갑니다. 매트노트는 그 전까지 지도 회사와 아무것도 주고받지 않습니다.</p>
-      <p className="mt-6 text-xs text-muted-foreground">정보 최종 확인일 {dojo.verifiedAt} · 방문 전 도장에 수업 시간을 확인하세요.</p>
+      <p className="mt-6 text-xs text-muted-foreground">
+        정보 최종 확인일 {dojo.verifiedAt} · 표시되지 않은 항목은 아직 확인하지 못한 것입니다. 방문 전 도장에 수업 시간과 수강료를 확인하세요.
+      </p>
       <Button asChild variant="ghost" className="mt-4 w-full"><Link href="/dojos/">← 목록으로</Link></Button>
     </PageShell>
   );
