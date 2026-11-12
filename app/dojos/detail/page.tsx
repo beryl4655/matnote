@@ -3,7 +3,8 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { DOJOS, type Dojo, mapLinks } from "@/lib/dojos";
+import { type Dojo, mapLinks } from "@/lib/dojos";
+import { DOJOS } from "@/lib/dojoData";
 import { PageShell } from "@/components/PageShell";
 import { TagList } from "@/components/dojos/DojoCard";
 import { Button } from "@/components/ui/button";
@@ -23,14 +24,15 @@ function DojoDetail({ dojo }: { dojo: Dojo }) {
   const maps = mapLinks(dojo);
   return (
     <PageShell title={dojo.name}>
-      {dojo.isSample && <p className="mb-4 rounded-md bg-amber-50 p-3 text-sm text-amber-900">화면 확인용 예시 도장입니다. 실제로 존재하지 않습니다.</p>}
+      <p className="mb-3 text-sm text-muted-foreground">{dojo.region} {dojo.district}</p>
       <TagList tags={dojo.tags} />
       <dl className="my-4">
-        <InfoRow label="주소">{dojo.address}</InfoRow>
+        <InfoRow label="주소">{dojo.address ?? "확인 필요"}</InfoRow>
         {dojo.affiliation && <InfoRow label="계열">{dojo.affiliation}</InfoRow>}
         {dojo.hours && <InfoRow label="수업 시간">{dojo.hours}</InfoRow>}
         {dojo.fee && <InfoRow label="수강료">{dojo.fee}</InfoRow>}
         {dojo.phone && <InfoRow label="전화"><a className="underline" href={`tel:${dojo.phone}`}>{dojo.phone}</a></InfoRow>}
+        {dojo.website && <InfoRow label="홈페이지"><a className="underline" href={dojo.website} {...externalLink}>바로가기</a></InfoRow>}
         {dojo.instagram && <InfoRow label="인스타"><a className="underline" href={`https://www.instagram.com/${dojo.instagram}/`} {...externalLink}>@{dojo.instagram}</a></InfoRow>}
       </dl>
       <div className="grid grid-cols-2 gap-2">

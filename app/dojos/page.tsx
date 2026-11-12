@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { DOJOS, DOJO_TAGS, type DojoTag, filterDojos, regionsOf, sortDojos } from "@/lib/dojos";
+import { DOJO_TAGS, type DojoTag, areasOf, filterDojos, sortDojos } from "@/lib/dojos";
+import { DOJOS } from "@/lib/dojoData";
 import { PageShell } from "@/components/PageShell";
 import { DojoCard } from "@/components/dojos/DojoCard";
 import { useMyPosition } from "@/components/dojos/useMyPosition";
@@ -10,8 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
-const REGIONS = regionsOf(DOJOS);
-const HAS_SAMPLES = DOJOS.some((d) => d.isSample);
+const AREAS = areasOf(DOJOS);
 
 function TagToggles({ selected, onToggle }: { selected: DojoTag[]; onToggle: (t: DojoTag) => void }) {
   return (
@@ -31,6 +31,20 @@ function TagToggles({ selected, onToggle }: { selected: DojoTag[]; onToggle: (t:
   );
 }
 
+function AreaSelect({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  return (
+    <select aria-label="지역" className={SELECT_CLASS} value={value} onChange={(e) => onChange(e.target.value)}>
+      <option value="">전체 지역</option>
+      {AREAS.map(({ region, districts }) => (
+        <optgroup key={region} label={region}>
+          <option value={region}>{region} 전체</option>
+          {districts.map((d) => <option key={d} value={`${region} ${d}`}>{d}</option>)}
+        </optgroup>
+      ))}
+    </select>
+  );
+}
+
 function NearbyButton({ location }: { location: ReturnType<typeof useMyPosition> }) {
   if (location.position) return <Button variant="outline" size="sm" onClick={location.clear}>가까운 순 해제</Button>;
   return (
@@ -42,24 +56,18 @@ function NearbyButton({ location }: { location: ReturnType<typeof useMyPosition>
 
 export default function DojosPage() {
   const [query, setQuery] = useState("");
-  const [region, setRegion] = useState("");
+  const [area, setArea] = useState("");
   const [tags, setTags] = useState<DojoTag[]>([]);
   const location = useMyPosition();
   const toggleTag = (t: DojoTag) => setTags((prev) => (prev.includes(t) ? prev.filter((x) => x !== t) : [...prev, t]));
-  const dojos = sortDojos(filterDojos(DOJOS, { query, region, tags }), location.position);
+  const dojos = sortDojos(filterDojos(DOJOS, { query, area, tags }), location.position);
 
   return (
     <PageShell title="도장 찾기">
-      {HAS_SAMPLES && (
-        <p className="mb-4 rounded-md bg-amber-50 p-3 text-sm text-amber-900">지금 보이는 도장은 화면 확인용 예시입니다. 실제 도장 정보는 곧 채워집니다.</p>
-      )}
       <div className="mb-4 space-y-3">
         <Input type="search" placeholder="도장 이름·지역·계열 검색" value={query} onChange={(e) => setQuery(e.target.value)} />
         <div className="flex gap-2">
-          <select aria-label="지역" className={SELECT_CLASS} value={region} onChange={(e) => setRegion(e.target.value)}>
-            <option value="">전체 지역</option>
-            {REGIONS.map((r) => <option key={r} value={r}>{r}</option>)}
-          </select>
+          <AreaSelect value={area} onChange={setArea} />
           <NearbyButton location={location} />
         </div>
         <TagToggles selected={tags} onToggle={toggleTag} />
@@ -68,7 +76,7 @@ export default function DojosPage() {
         )}
         {location.position && <p className="text-xs text-muted-foreground">내 위치는 거리 계산에만 쓰고, 저장하거나 어디에도 보내지 않습니다.</p>}
       </div>
-      <p className="mb-2 text-sm text-muted-foreground">{dojos.length}곳</p>
+      <p className="mb-2 text-sm text-muted-foreground">{dojos.length}곳 · 현재 서울 지역만 등록되어 있습니다</p>
       <div className="space-y-2 pb-4">
         {dojos.map((d) => <DojoCard key={d.id} dojo={d} from={location.position} />)}
         {dojos.length === 0 && <p className="py-8 text-center text-sm text-muted-foreground">조건에 맞는 도장이 없습니다.</p>}

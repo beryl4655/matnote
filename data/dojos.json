@@ -1,0 +1,1643 @@
+[
+ {
+  "id": "seoul-001",
+  "name": "그레이시 주짓수 강남",
+  "region": "서울",
+  "district": "강남구",
+  "address": "서울특별시 강남구 봉은사로 108 (역삼동)",
+  "lat": 37.504534,
+  "lng": 127.025594,
+  "affiliation": "그레이시 주짓수 공식 인증 센터",
+  "hours": "10:30~21:30 (14:00~18:00 휴게)",
+  "fee": "월 8회 200,000원~ / 12회 220,000원~ / 무제한 240,000원~",
+  "phone": "070-4138-0502",
+  "website": "https://www.graciegangnam.com/about",
+  "tags": [
+   "일일 체험",
+   "주차",
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%8B%9C-%EC%A3%BC%EC%A7%93%EC%88%98-%EA%B0%95%EB%82%A8-h8snmrg8rmai/"
+  ]
+ },
+ {
+  "id": "seoul-002",
+  "name": "주짓수월드 도곡",
+  "region": "서울",
+  "district": "강남구",
+  "address": "서울특별시 강남구 논현로28길 48 (도곡동)",
+  "lat": 37.484332,
+  "lng": 127.045709,
+  "affiliation": "존프랭클 팀",
+  "hours": "18:30~22:30, 일요일 휴무",
+  "fee": "1개월 무제한 180,000원~ / 주3회 170,000원~ / 주2회 160,000원~ / 일일수련 30,000원~(도복 렌탈 포함)",
+  "instagram": "jiujitsuworld_dogok",
+  "tags": [
+   "일일 체험",
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EC%A3%BC%EC%A7%93%EC%88%98%EC%9B%94%EB%93%9C-%EB%8F%84%EA%B3%A1-ut17c7cez6mk/"
+  ]
+ },
+ {
+  "id": "seoul-003",
+  "name": "강남주짓수파크 오피셜짐",
+  "region": "서울",
+  "district": "강남구",
+  "address": "서울특별시 강남구 선릉로8길 6 (개포동)",
+  "lat": 37.482759,
+  "lng": 127.061388,
+  "affiliation": "대한주짓수회 공인체육관",
+  "hours": "13:00~21:30, 평일 오전부, 주말 여성 전용 클래스",
+  "fee": "별도 문의",
+  "instagram": "jiujitsupark_gangnam",
+  "tags": [
+   "일일 체험",
+   "키즈",
+   "여성반",
+   "주차",
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EA%B0%95%EB%82%A8%EC%A3%BC%EC%A7%93%EC%88%98%ED%8C%8C%ED%81%AC%EC%98%A4%ED%94%BC%EC%85%9C%EC%A7%90-g7atrubz4tci/"
+  ]
+ },
+ {
+  "id": "seoul-004",
+  "name": "개포주짓수",
+  "region": "서울",
+  "district": "강남구",
+  "address": "서울특별시 강남구 개포로82길 9-15 (개포동) 4층",
+  "lat": 37.488977,
+  "lng": 127.068254,
+  "hours": "초등부 17:30~18:30, 성인부 21:00~23:00, 그 외 개인레슨 (운영 12:00~23:00), 공휴일 오픈매트",
+  "fee": "1회 무료 체험",
+  "instagram": "howdyho_o",
+  "tags": [
+   "키즈",
+   "오픈매트",
+   "일일 체험",
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EA%B0%9C%ED%8F%AC%EC%A3%BC%EC%A7%93%EC%88%98-dfx5136vh7rj/",
+   "https://www.daangn.com/kr/business-post/%EA%B0%9C%ED%8F%AC%EC%A3%BC%EC%A7%93%EC%88%98-%EC%B2%B4%EC%9C%A1%EA%B4%80-%EC%86%8C%EA%B0%9C-4g4gnixy34fb/",
+   "https://bjj.space/gyms/south-korea/seoul/gaepo-bjj"
+  ]
+ },
+ {
+  "id": "seoul-005",
+  "name": "강남주짓수스쿨 키즈전문",
+  "region": "서울",
+  "district": "강남구",
+  "hours": "매일 12:00~22:00, 토요일 09:00~15:00 특별 수업",
+  "fee": "주1~2회 / 주3~6회 170,000원~",
+  "phone": "02-572-3325",
+  "website": "http://www.hapkilove.co.kr",
+  "tags": [
+   "키즈",
+   "일일 체험",
+   "주차",
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/business-profiles/%EA%B0%95%EB%82%A8%EC%A3%BC%EC%A7%93%EC%88%98%EC%8A%A4%EC%BF%A8-%ED%82%A4%EC%A6%88%EC%A0%84%EB%AC%B8-%EB%8F%99%EB%84%A4%EC%97%85%EC%B2%B4-%EA%B0%95%EB%82%A8%EC%A3%BC%EC%A7%93%EC%88%98%EC%8A%A4%EC%BF%A8-%ED%82%A4%EC%A6%88%EC%A0%84%EB%AC%B8-9cf940ec490141e79c0ddce2d4313ecd"
+  ]
+ },
+ {
+  "id": "seoul-006",
+  "name": "코리안좀비MMA",
+  "region": "서울",
+  "district": "강남구",
+  "address": "서울특별시 강남구 역삼로 123 (역삼동)",
+  "lat": 37.494154,
+  "lng": 127.033009,
+  "hours": "10:00~23:00",
+  "fee": "MMA 1:1 레슨 3만원(당근 게시글), PT 13회 1,000,000원",
+  "tags": [
+   "주차",
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EC%BD%94%EB%A6%AC%EC%95%88%EC%A2%80%EB%B9%84mma-ersgc9eudzkt/",
+   "https://www.daangn.com/kr/business-post/%EC%97%AD%EC%82%BC%EB%8F%99-%EC%A7%80%ED%95%98-1%EC%B8%B5-mma-1-1-%EB%A0%88%EC%8A%A8-3%EB%A7%8C%EC%9B%90-vhwx8eh2247n/"
+  ]
+ },
+ {
+  "id": "seoul-007",
+  "name": "크리드 파이트 아카데미 (와이어주짓수 서초강남도장)",
+  "region": "서울",
+  "district": "서초구",
+  "address": "서울특별시 서초구 서운로11길 3, 202호 (서초동)",
+  "lat": 37.487824,
+  "lng": 127.028287,
+  "affiliation": "와이어주짓수",
+  "hours": "16:00~22:00",
+  "phone": "02-588-5764",
+  "website": "https://m.blog.naver.com/ninjacreed",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%ED%81%AC%EB%A6%AC%EB%93%9C-%ED%8C%8C%EC%9D%B4%ED%8A%B8-%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8-53q33z4xmxzf/"
+  ]
+ },
+ {
+  "id": "seoul-008",
+  "name": "KIED 트레이닝 센터",
+  "region": "서울",
+  "district": "서초구",
+  "address": "서울특별시 서초구 강남대로101길 44 (잠원동, 잠원그린빌)",
+  "lat": 37.517712,
+  "lng": 127.017605,
+  "hours": "평일 18:00~22:00, 주말·공휴일 휴관(개인PT 제외)",
+  "fee": "230,000원~",
+  "website": "https://m.place.naver.com/place/1456030998/home",
+  "tags": [
+   "키즈"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/kied-%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%8B%9D-%EC%84%BC%ED%84%B0-bgfr61utwapu/"
+  ]
+ },
+ {
+  "id": "seoul-009",
+  "name": "어반주짓수 방배",
+  "region": "서울",
+  "district": "서초구",
+  "address": "서울특별시 서초구 효령로31길 54 (방배동)",
+  "lat": 37.483568,
+  "lng": 126.995556,
+  "hours": "12:00~22:00",
+  "fee": "단골 혜택: 1개월 무제한+도복+기초 PT 2회 360,000원 (검색 결과 요약 기준)",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/1114568/",
+   "https://www.daangn.com/kr/pois/f9sfB5tjhgc8/"
+  ]
+ },
+ {
+  "id": "seoul-010",
+  "name": "무브먼트 주짓수 (BJJ Movement)",
+  "region": "서울",
+  "district": "서초구",
+  "address": "서울특별시 서초구 강남대로43길 23 (서초동)",
+  "lat": 37.487304,
+  "lng": 127.031046,
+  "tags": [
+   "일일 체험"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/?in=%EC%84%9C%EC%B4%884%EB%8F%99-366&search=%EC%A3%BC%EC%A7%93%EC%88%98",
+   "https://www.daangn.com/kr/community/%EA%B7%BC%EC%B2%98-%EC%A3%BC%EC%A7%93%EC%88%98-%EC%B2%B4%EC%9C%A1%EA%B4%80-%EC%9E%88%EB%82%98%EC%9A%94-%EC%A3%BC%EC%A7%93%EC%88%98-%EB%84%88%EB%AC%B4-%EB%B0%B0%EC%9A%B0%EA%B3%A0-o6dwhdstrduz/"
+  ]
+ },
+ {
+  "id": "seoul-011",
+  "name": "송파 와이어주짓수",
+  "region": "서울",
+  "district": "송파구",
+  "address": "서울특별시 송파구 성내천로 124 (거여동)",
+  "lat": 37.499066,
+  "lng": 127.14203,
+  "hours": "17:00~23:00, 월·수·금 11:00 오전반",
+  "fee": "1개월 160,000원~ / 3개월 450,000원~",
+  "instagram": "songpa_wire",
+  "website": "https://m.blog.naver.com/jispower88",
+  "tags": [
+   "일일 체험",
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EC%86%A1%ED%8C%8C-%EC%99%80%EC%9D%B4%EC%96%B4%EC%A3%BC%EC%A7%93%EC%88%98-4oda9zrd1tsh/"
+  ]
+ },
+ {
+  "id": "seoul-012",
+  "name": "최정규종합격투기 주짓수",
+  "region": "서울",
+  "district": "송파구",
+  "address": "서울특별시 송파구 백제고분로 468-1 (방이동)",
+  "lat": 37.512215,
+  "lng": 127.113758,
+  "hours": "14:00~24:00 / 성인부 14·16·18·20·22시, 키즈부 16·17·18시",
+  "fee": "1개월 210,000원~(입관비 40,000원) / 3개월 520,000원~ / 키즈 3개월 주2회 360,000원~",
+  "tags": [
+   "키즈",
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EC%B5%9C%EC%A0%95%EA%B7%9C%EC%A2%85%ED%95%A9%EA%B2%A9%ED%88%AC%EA%B8%B0-%EC%A3%BC%EC%A7%93%EC%88%98-5hw8dk3wpich/"
+  ]
+ },
+ {
+  "id": "seoul-013",
+  "name": "위아더유도&주짓수 송파점",
+  "region": "서울",
+  "district": "송파구",
+  "address": "서울특별시 송파구 백제고분로40길 30 (석촌동) 지층",
+  "lat": 37.502116,
+  "lng": 127.107453,
+  "affiliation": "위아더유도",
+  "hours": "평일 15:00~22:50 5부제(15:00/17:00/19:00/20:30/21:50), 토 10:30~12:00·14:00~15:30",
+  "fee": "월 주1회 11만원~ / 주2회 15만원~ / 주3회 17만원~ / 주5회 20만원~, 입관비 2만원",
+  "instagram": "wearethejudo_official",
+  "tags": [
+   "일일 체험",
+   "주차",
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EC%9C%84%EC%95%84%EB%8D%94%EC%9C%A0%EB%8F%84-%EC%A3%BC%EC%A7%93%EC%88%98-%EC%86%A1%ED%8C%8C%EC%A0%90-jcn4ff5syn4o/"
+  ]
+ },
+ {
+  "id": "seoul-014",
+  "name": "BXG거여주짓수",
+  "region": "서울",
+  "district": "송파구",
+  "address": "서울특별시 송파구 양산로 12 (거여동)",
+  "lat": 37.489911,
+  "lng": 127.14359,
+  "hours": "14:00~22:00",
+  "fee": "주2회 120,000원~ / 주3회 140,000원~ / 주5회 160,000원~ / 3개월 330,000원~",
+  "phone": "02-431-4310",
+  "website": "https://m.blog.naver.com/htj6436/222215074146",
+  "tags": [
+   "일일 체험"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/bxg%EA%B1%B0%EC%97%AC%EC%A3%BC%EC%A7%93%EC%88%98-10147962/"
+  ]
+ },
+ {
+  "id": "seoul-015",
+  "name": "큐브MMA",
+  "region": "서울",
+  "district": "송파구",
+  "address": "서울특별시 송파구 석촌호수로12길 53",
+  "lat": 37.508201,
+  "lng": 127.080515,
+  "hours": "매일 10:00~22:00, 공휴일 휴무",
+  "fee": "별도 문의",
+  "website": "http://cubemma.modoo.at",
+  "tags": [
+   "노기"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://daangn.com/kr/local-profile/1071687/",
+   "https://discoverdiscomfort.com/?p=15634"
+  ]
+ },
+ {
+  "id": "seoul-016",
+  "name": "최원준GYM 주짓수킥복싱MMA",
+  "region": "서울",
+  "district": "강북구",
+  "address": "서울특별시 강북구 도봉로82길 39 (번동)",
+  "lat": 37.635062,
+  "lng": 127.025595,
+  "hours": "평일 17:30~22:00, 주말 휴무",
+  "fee": "1개월 150,000원 / 3개월 400,000원 / 6개월 800,000원 / 12개월 1,500,000원 (입관비 면제)",
+  "phone": "02-991-1121",
+  "instagram": "cwjgym",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EC%B5%9C%EC%9B%90%EC%A4%80gym%EC%A3%BC%EC%A7%93%EC%88%98%ED%82%A5%EB%B3%B5%EC%8B%B1mma-xstqhcmberke/"
+  ]
+ },
+ {
+  "id": "seoul-017",
+  "name": "수유코어존플랭크주짓수",
+  "region": "서울",
+  "district": "강북구",
+  "hours": "18:00~22:00",
+  "tags": [
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/fqpcw361hvpp/"
+  ]
+ },
+ {
+  "id": "seoul-018",
+  "name": "팀레드주짓수&MMA",
+  "region": "서울",
+  "district": "광진구",
+  "address": "서울특별시 광진구 자양로 151",
+  "lat": 37.541339,
+  "lng": 127.083453,
+  "phone": "0507-1406-0957",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%ED%8C%80%EB%A0%88%EB%93%9C%EC%A3%BC%EC%A7%93%EC%88%98-mma-k5wctohsabvx/"
+  ]
+ },
+ {
+  "id": "seoul-019",
+  "name": "스톤콜드짐",
+  "region": "서울",
+  "district": "광진구",
+  "address": "서울특별시 광진구 용마산로 174 (에스케이아파트, 중곡동)",
+  "lat": 37.568577,
+  "lng": 127.086397,
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EC%8A%A4%ED%86%A4%EC%BD%9C%EB%93%9C%EC%A7%90-e43sgw27yz9q/"
+  ]
+ },
+ {
+  "id": "seoul-020",
+  "name": "상계주짓수 파라에스트라",
+  "region": "서울",
+  "district": "노원구",
+  "address": "서울특별시 노원구 한글비석로23길 2 (상계동)",
+  "lat": 37.660713,
+  "lng": 127.07122,
+  "affiliation": "대한체육회 가맹 체육관 (관장 대한주짓수회 공인 4단)",
+  "hours": "10:00~23:00 (키즈 16:30·17:30 정원제, 성인 오전반 있음)",
+  "fee": "성인·키즈 1개월 150,000원~ / 3개월 420,000원~ / 6개월 780,000원~ (3·6개월 도복 증정)",
+  "website": "https://booking.naver.com/booking/6/bizes/919910",
+  "tags": [
+   "키즈",
+   "일일 체험",
+   "주차"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EC%83%81%EA%B3%84%EC%A3%BC%EC%A7%93%EC%88%98-%ED%8C%8C%EB%9D%BC%EC%97%90%EC%8A%A4%ED%8A%B8%EB%9D%BC-t8z2dbehjmze/"
+  ]
+ },
+ {
+  "id": "seoul-021",
+  "name": "THE BLACK GYM",
+  "region": "서울",
+  "district": "노원구",
+  "address": "서울특별시 노원구 동일로195길 8 (공릉동)",
+  "lat": 37.627489,
+  "lng": 127.071521,
+  "hours": "11:00~23:00",
+  "website": "https://blog.naver.com/the_black_gym",
+  "tags": [
+   "키즈",
+   "노기",
+   "일일 체험",
+   "주차",
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/the-black-gym-ukvqgb1ibt2d/"
+  ]
+ },
+ {
+  "id": "seoul-022",
+  "name": "크랭크짐 주짓수&킥복싱",
+  "region": "서울",
+  "district": "노원구",
+  "address": "서울특별시 노원구 노원로1나길 3 (공릉동)",
+  "lat": 37.621114,
+  "lng": 127.082944,
+  "hours": "11:00~22:00, 주말·공휴일 휴무",
+  "phone": "0504-4097-6151",
+  "website": "https://m.blog.naver.com/crankgym",
+  "tags": [
+   "키즈"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%ED%81%AC%EB%9E%AD%ED%81%AC%EC%A7%90-%EC%A3%BC%EC%A7%93%EC%88%98-%ED%82%A5%EB%B3%B5%EC%8B%B1-9aefgt2psvf3/"
+  ]
+ },
+ {
+  "id": "seoul-023",
+  "name": "모아이짐 노원점 (2호점)",
+  "region": "서울",
+  "district": "노원구",
+  "address": "서울특별시 노원구 상계로3길 32 (상계동)",
+  "lat": 37.657622,
+  "lng": 127.062662,
+  "affiliation": "모아이짐",
+  "hours": "11:00~23:00, 주말 휴무 (별도 공지 시 제외)",
+  "fee": "별도 문의",
+  "phone": "0504-0545-8001",
+  "website": "https://m.blog.naver.com/rlaalsdn0543",
+  "tags": [
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EB%AA%A8%EC%95%84%EC%9D%B4%EC%A7%90-%EB%85%B8%EC%9B%90%EC%A0%90-2%ED%98%B8%EC%A0%90-x3mm9b2z2mtw/"
+  ]
+ },
+ {
+  "id": "seoul-024",
+  "name": "코스모스주짓수",
+  "region": "서울",
+  "district": "노원구",
+  "address": "서울특별시 노원구 동일로242길 51 (상계동)",
+  "lat": 37.675015,
+  "lng": 127.058229,
+  "affiliation": "국제주짓수연맹 공인도장 (페이지 표기)",
+  "hours": "09:30~23:00",
+  "phone": "0504-2546-8932",
+  "instagram": "cosmos_jiujitsu",
+  "tags": [
+   "일일 체험",
+   "주차",
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://town.daangn.com/stores/129435",
+   "https://daangn.com/kr/local-profile/2150124/"
+  ]
+ },
+ {
+  "id": "seoul-025",
+  "name": "쌍문주짓수",
+  "region": "서울",
+  "district": "도봉구",
+  "address": "서울특별시 도봉구 해등로 198",
+  "lat": 37.658355,
+  "lng": 127.034911,
+  "affiliation": "대한주짓수회 가맹도장",
+  "hours": "11:30~23:00, 토·일·공휴일 휴무",
+  "phone": "0504-3041-1897",
+  "website": "https://blog.naver.com/ssangmun9087",
+  "tags": [
+   "일일 체험",
+   "주차"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EC%8C%8D%EB%AC%B8%EC%A3%BC%EC%A7%93%EC%88%98-o8t5sb2w4gwv/"
+  ]
+ },
+ {
+  "id": "seoul-026",
+  "name": "MMASTORY 복싱과주짓수",
+  "region": "서울",
+  "district": "도봉구",
+  "address": "서울특별시 도봉구 노해로63가길 42 (창동)",
+  "lat": 37.654446,
+  "lng": 127.045394,
+  "hours": "10:00~23:30 (13:00~15:00 휴게), 일요일 휴무",
+  "fee": "주짓수 140,000원~, 복싱 140,000원~",
+  "phone": "0504-2536-8529",
+  "website": "https://m.blog.naver.com/boxing_jiujitsu",
+  "tags": [
+   "키즈",
+   "일일 체험",
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/mmastory-%EB%B3%B5%EC%8B%B1%EA%B3%BC%EC%A3%BC%EC%A7%93%EC%88%98-82ve48z83hex/"
+  ]
+ },
+ {
+  "id": "seoul-027",
+  "name": "안암주짓수 (저스트 주짓수 안암점)",
+  "region": "서울",
+  "district": "동대문구",
+  "address": "서울특별시 동대문구 정릉천동로 158 (제기동)",
+  "lat": 37.586217,
+  "lng": 127.037061,
+  "affiliation": "저스트 주짓수",
+  "hours": "11:00~22:00 (13:00~16:00 휴게)",
+  "fee": "1개월 15만원 + 가입비 1만원 + 도복 5만원 / 3개월 42만원 / 6개월 72만원",
+  "phone": "0504-0665-3605",
+  "website": "https://m.blog.naver.com/just_jiujitsu_anam",
+  "tags": [
+   "일일 체험",
+   "주차",
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EC%95%88%EC%95%94%EC%A3%BC%EC%A7%93%EC%88%98-agdvnzgaox6h/",
+   "https://www.daangn.com/kr/group-post/mf2vdey8amc2/"
+  ]
+ },
+ {
+  "id": "seoul-028",
+  "name": "팀훅 복싱 & 주짓수",
+  "region": "서울",
+  "district": "동대문구",
+  "address": "서울특별시 동대문구 사가정로 97 (전농동)",
+  "lat": 37.576647,
+  "lng": 127.055988,
+  "hours": "평일 10:00~23:00, 토 13:00~18:00, 일 휴무",
+  "fee": "1개월 130,000원~ / 3개월 330,000원~ / 6개월 540,000원~ / 12개월 840,000원~",
+  "phone": "02-2242-5255",
+  "tags": [
+   "키즈",
+   "일일 체험",
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%ED%8C%80%ED%9B%85-%EB%B3%B5%EC%8B%B1-%EC%A3%BC%EC%A7%93%EC%88%98-1405850/"
+  ]
+ },
+ {
+  "id": "seoul-029",
+  "name": "테크네 주짓수 왕십리 본관",
+  "region": "서울",
+  "district": "성동구",
+  "address": "서울특별시 성동구 마조로1가길 14 (행당동)",
+  "lat": 37.560299,
+  "lng": 127.040082,
+  "affiliation": "테크네 주짓수 (대한주짓수회 공인 인증 체육관)",
+  "hours": "12:00~22:30 (요일별 상이)",
+  "fee": "성인 주짓수 110,000원~ (주1·2·3회/무제한, 1·3개월권), 키즈 그래플링 주1회 월 100,000원~ / 주2회 140,000원",
+  "phone": "0504-4098-8381",
+  "website": "https://m.blog.naver.com/drillest",
+  "tags": [
+   "키즈",
+   "일일 체험",
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%ED%85%8C%ED%81%AC%EB%84%A4-%EC%A3%BC%EC%A7%93%EC%88%98-%EC%99%95%EC%8B%AD%EB%A6%AC-%EB%B3%B8%EA%B4%80-yfwrjakdmg8v/"
+  ]
+ },
+ {
+  "id": "seoul-030",
+  "name": "금호와이어주짓수",
+  "region": "서울",
+  "district": "성동구",
+  "address": "서울특별시 성동구 독서당로 290-1 (금호동4가)",
+  "lat": 37.547824,
+  "lng": 127.021404,
+  "affiliation": "와이어주짓수",
+  "hours": "17:00~22:00",
+  "fee": "여름특강 주짓수 체험 프로그램 60,000원~ (정규 월회비는 확인 안 됨)",
+  "phone": "02-6326-5128",
+  "website": "https://blog.naver.com/intergons",
+  "tags": [
+   "키즈",
+   "여성반",
+   "일일 체험"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/1165628/",
+   "https://www.daangn.com/kr/business-post/%EC%A3%BC%EC%A7%93%EB%96%BC%EB%9D%BC-%EC%A0%84%EC%9A%A9-womens-bjj-class-64faab703d4ed872ca1716ed/"
+  ]
+ },
+ {
+  "id": "seoul-031",
+  "name": "러쉬클랜 주짓수 왕십리점",
+  "region": "서울",
+  "district": "성동구",
+  "address": "서울특별시 성동구 왕십리로 363 (하왕십리동)",
+  "lat": 37.563981,
+  "lng": 127.029688,
+  "affiliation": "러쉬클랜 (충무로점과 함께 이용 가능)",
+  "hours": "16:00~22:00",
+  "fee": "주3회 1개월 150,000원 / 3개월 427,500원, 주5회 1개월 170,000원 / 3개월 484,500원 / 6개월 867,000원 / 12개월 1,428,000원",
+  "phone": "070-7763-8829",
+  "instagram": "rushclan_wsn",
+  "tags": [
+   "키즈",
+   "일일 체험"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EB%9F%AC%EC%89%AC%ED%81%B4%EB%9E%9C-%EC%A3%BC%EC%A7%93%EC%88%98-%EC%99%95%EC%8B%AD%EB%A6%AC%EC%A0%90-w7dfndukr2ov/"
+  ]
+ },
+ {
+  "id": "seoul-032",
+  "name": "옥수주짓수",
+  "region": "서울",
+  "district": "성동구",
+  "address": "서울특별시 성동구 한림말3길 10 4층",
+  "lat": 37.542067,
+  "lng": 127.016319,
+  "hours": "체험 수업 기준 평일 키즈 16시·17시, 저녁 20시~22시",
+  "website": "https://blog.naver.com/vj0113",
+  "tags": [
+   "키즈",
+   "일일 체험"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/business-post/%EC%98%A5%EC%88%98-%EC%A3%BC%EC%A7%93%EC%88%98-%EC%A3%BC%EC%A7%93%EC%88%98%EB%A5%BC-%EB%B0%B0%EC%9B%8C%EC%95%BC-%ED%95%98%EB%8A%94-%EB%8B%A4%EC%84%AF%EA%B0%80%EC%A7%80-%EC%9D%B4%EC%9C%A0-5kr8kahqp8tx/",
+   "https://www.daangn.com/kr/local-profile/%EC%98%A5%EC%88%98%EC%A3%BC%EC%A7%93%EC%88%98-u57b32sik69s/"
+  ]
+ },
+ {
+  "id": "seoul-033",
+  "name": "종암주짓수",
+  "region": "서울",
+  "district": "성북구",
+  "address": "서울특별시 성북구 종암로 107 (종암동)",
+  "lat": 37.59969,
+  "lng": 127.033897,
+  "hours": "11:00~22:00",
+  "fee": "성인 1개월 150,000원~ / 3개월 420,000원~, 키즈 1개월 130,000원~ / 3개월 380,000원~ (3개월 등록 시 도복 증정)",
+  "phone": "0507-1371-5914",
+  "website": "https://litt.ly/just_jiujitsu_jongam",
+  "tags": [
+   "키즈",
+   "일일 체험",
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://daangn.com/kr/local-profile/%EC%A2%85%EC%95%94%EC%A3%BC%EC%A7%93%EC%88%98-5zez2ant36rd/",
+   "https://www.daangn.com/kr/local-profile/%EC%A2%85%EC%95%94%EC%A3%BC%EC%A7%93%EC%88%98-13733584/"
+  ]
+ },
+ {
+  "id": "seoul-034",
+  "name": "미키최 주짓수 고대안암",
+  "region": "서울",
+  "district": "성북구",
+  "address": "서울특별시 성북구 안암로 83 (안암동5가)",
+  "lat": 37.583554,
+  "lng": 127.030056,
+  "fee": "1:1 프라이빗 10회 100,000원 (페이지 표기)",
+  "phone": "0507-1333-1696",
+  "website": "https://m.blog.naver.com/thegreatest11/224425651424",
+  "tags": [
+   "키즈",
+   "여성반"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EB%AF%B8%ED%82%A4%EC%B5%9C-%EC%A3%BC%EC%A7%93%EC%88%98-%EA%B3%A0%EB%8C%80%EC%95%88%EC%95%94-1gm3tz4ohofw/"
+  ]
+ },
+ {
+  "id": "seoul-035",
+  "name": "딥앤하이스포츠",
+  "region": "서울",
+  "district": "중랑구",
+  "address": "서울특별시 중랑구 망우로 190 (상봉동)",
+  "lat": 37.593092,
+  "lng": 127.073846,
+  "hours": "17:00~22:00",
+  "fee": "별도 문의 (방문 상담)",
+  "phone": "02-435-0706",
+  "instagram": "deepnhigh_sports",
+  "tags": [
+   "일일 체험",
+   "주차",
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EB%94%A5%EC%95%A4%ED%95%98%EC%9D%B4%EC%8A%A4%ED%8F%AC%EC%B8%A0-edovmx6rjtzu/"
+  ]
+ },
+ {
+  "id": "seoul-036",
+  "name": "마곡쿠도주짓수",
+  "region": "서울",
+  "district": "강서구",
+  "address": "서울특별시 강서구 마곡중앙2로 5",
+  "lat": 37.558478,
+  "lng": 126.827454,
+  "affiliation": "대도숙 쿠도",
+  "hours": "17:00~23:00",
+  "phone": "02-2663-2972",
+  "instagram": "magok_kudojiujitsu",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EB%A7%88%EA%B3%A1%EC%BF%A0%EB%8F%84%EC%A3%BC%EC%A7%93%EC%88%98-1789344/"
+  ]
+ },
+ {
+  "id": "seoul-037",
+  "name": "마곡 그랩 주짓수",
+  "region": "서울",
+  "district": "강서구",
+  "address": "서울 강서구 양천로30길 123-9 상가동 3층",
+  "lat": 37.568756,
+  "lng": 126.823405,
+  "instagram": "bonjiujitsu_magok",
+  "website": "https://magokbon.wordpress.com/",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://jjak.or.kr/app/map/?mb_user_region=%EC%84%9C%EC%9A%B8&sc_field=mb_bizname&sc_word=&page=5",
+   "https://magokbon.wordpress.com/",
+   "https://www.facebook.com/bonjiujitsumagok/"
+  ]
+ },
+ {
+  "id": "seoul-038",
+  "name": "마곡와이어주짓수",
+  "region": "서울",
+  "district": "강서구",
+  "address": "서울 강서구 마곡중앙6로 66 319호",
+  "lat": 37.559915,
+  "lng": 126.834361,
+  "affiliation": "와이어주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://jjak.or.kr/app/map/?mb_user_region=%EC%84%9C%EC%9A%B8&sc_field=mb_bizname&sc_word=&page=4"
+  ]
+ },
+ {
+  "id": "seoul-039",
+  "name": "발산주짓수 JWGA",
+  "region": "서울",
+  "district": "강서구",
+  "address": "서울 강서구 공항대로42길 63 동남빌딩 (지하)",
+  "lat": 37.555179,
+  "lng": 126.842743,
+  "affiliation": "JWGA",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://jjak.or.kr/app/map/?mb_user_region=%EC%84%9C%EC%9A%B8&sc_field=mb_bizname&sc_word=&page=3"
+  ]
+ },
+ {
+  "id": "seoul-040",
+  "name": "본주짓수 신림",
+  "region": "서울",
+  "district": "관악구",
+  "address": "서울특별시 관악구 남부순환로 1635",
+  "lat": 37.484834,
+  "lng": 126.93233,
+  "affiliation": "본주짓수",
+  "hours": "18:00~22:00 운영, 운영시간 중 방문 상담",
+  "fee": "주짓수 체험 30,000원~",
+  "phone": "0507-1421-5885",
+  "instagram": "bon_jiujitsu_sillim",
+  "tags": [
+   "샤워실",
+   "일일 체험"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EB%B3%B8%EC%A3%BC%EC%A7%93%EC%88%98-%EC%8B%A0%EB%A6%BC-%EB%8F%99%EB%84%A4%EC%97%85%EC%B2%B4-%EB%B3%B8%EC%A3%BC%EC%A7%93%EC%88%98-%EC%8B%A0%EB%A6%BC-10318129/",
+   "https://www.instagram.com/bon_jiujitsu_sillim/"
+  ]
+ },
+ {
+  "id": "seoul-041",
+  "name": "서울대입구 주짓수",
+  "region": "서울",
+  "district": "관악구",
+  "address": "관악로 153",
+  "lat": 37.479016,
+  "lng": 126.95204,
+  "hours": "11:30~22:00 (휴게 13:00~18:30)",
+  "phone": "0504-0661-2154",
+  "tags": [
+   "샤워실",
+   "일일 체험"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EC%84%9C%EC%9A%B8%EB%8C%80%EC%9E%85%EA%B5%AC-%EC%A3%BC%EC%A7%93%EC%88%98-hmjv4axb32ht/"
+  ]
+ },
+ {
+  "id": "seoul-042",
+  "name": "신림주짓수 시세로코스타",
+  "region": "서울",
+  "district": "관악구",
+  "address": "서울 관악구 신림로 141 아산빌딩 B03호",
+  "lat": 37.471592,
+  "lng": 126.933442,
+  "affiliation": "시세로코스타 (Team Luta)",
+  "phone": "02-878-5001",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://jjak.or.kr/app/map/?mb_user_region=%EC%84%9C%EC%9A%B8&sc_field=mb_bizname&sc_word=&page=5",
+   "https://www.114.co.kr/search/detail?comp_id=613491&comp_tp_cd=INT&upjong_cd=892130",
+   "https://bjj.space/gyms/south-korea/seoul",
+   "https://www.facebook.com/teamluta/"
+  ]
+ },
+ {
+  "id": "seoul-043",
+  "name": "MW유도&주짓수멀티짐 (엠더블유JJ 유도 멀티짐 서래 주짓수)",
+  "region": "서울",
+  "district": "관악구",
+  "address": "서울특별시 관악구 양녕로 13 3층",
+  "lat": 37.483282,
+  "lng": 126.946278,
+  "hours": "09:00~23:00, 일요일 휴무",
+  "fee": "성인 1개월 무제한 190,000원~ / 학생 1개월 무제한 180,000원~ (도복 별도), 성인 3개월 무제한 530,000원~",
+  "phone": "0507-1370-1093",
+  "instagram": "judo_jiujitsu_mw",
+  "tags": [
+   "주차",
+   "샤워실",
+   "일일 체험"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/mw%EC%9C%A0%EB%8F%84-%EC%A3%BC%EC%A7%93%EC%88%98%EB%A9%80%ED%8B%B0%EC%A7%90-aaoy5dmekybp/",
+   "https://jjak.or.kr/app/map/?mb_user_region=%EC%84%9C%EC%9A%B8&sc_field=mb_bizname&sc_word="
+  ]
+ },
+ {
+  "id": "seoul-044",
+  "name": "낙성대 주짓수",
+  "region": "서울",
+  "district": "관악구",
+  "address": "서울특별시 관악구 봉천로 600-1",
+  "lat": 37.476043,
+  "lng": 126.963788,
+  "hours": "09:00~20:00",
+  "website": "https://blog.naver.com/nakseongdae_jiujitsu",
+  "tags": [
+   "주차",
+   "샤워실",
+   "일일 체험"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EB%82%99%EC%84%B1%EB%8C%80-%EC%A3%BC%EC%A7%93%EC%88%98-3vwpb2vr9u8e/"
+  ]
+ },
+ {
+  "id": "seoul-045",
+  "name": "복싱&주짓수 마이티짐",
+  "region": "서울",
+  "district": "관악구",
+  "address": "봉천로 516",
+  "lat": 37.479789,
+  "lng": 126.955538,
+  "hours": "17:00~23:00, 주짓수 월·수·금 (복싱 화·목)",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EB%B3%B5%EC%8B%B1-%EC%A3%BC%EC%A7%93%EC%88%98-%EB%A7%88%EC%9D%B4%ED%8B%B0%EC%A7%90-%EB%8F%99%EB%84%A4%EC%97%85%EC%B2%B4-%EB%B3%B5%EC%8B%B1-%EC%A3%BC%EC%A7%93%EC%88%98-%EB%A7%88%EC%9D%B4%ED%8B%B0%EC%A7%90-414yduz3qxiv/"
+  ]
+ },
+ {
+  "id": "seoul-046",
+  "name": "관악 주짓수 (존프랭클 주짓수)",
+  "region": "서울",
+  "district": "관악구",
+  "address": "서울 관악구 보라매로 14 지층 체육관",
+  "lat": 37.490678,
+  "lng": 126.927616,
+  "affiliation": "존프랭클 주짓수",
+  "website": "https://blog.naver.com/rymer96",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://jjak.or.kr/app/map/?mb_user_region=%EC%84%9C%EC%9A%B8&sc_field=mb_bizname&sc_word=&page=3"
+  ]
+ },
+ {
+  "id": "seoul-047",
+  "name": "어반주짓수 신림",
+  "region": "서울",
+  "district": "관악구",
+  "address": "서울 관악구 난우길 4 3층",
+  "lat": 37.473412,
+  "lng": 126.91901,
+  "affiliation": "어반주짓수",
+  "website": "https://blog.naver.com/nangokbjj",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://jjak.or.kr/app/map/?mb_user_region=%EC%84%9C%EC%9A%B8&sc_field=mb_bizname&sc_word=&page=3"
+  ]
+ },
+ {
+  "id": "seoul-048",
+  "name": "리스펙트주짓수 봉천",
+  "region": "서울",
+  "district": "관악구",
+  "address": "서울 관악구 봉천로 355 2층",
+  "lat": 37.484483,
+  "lng": 126.939795,
+  "affiliation": "그레이시 얼리전스 코리아 (리스펙트 주짓수)",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://jjak.or.kr/app/map/?mb_user_region=%EC%84%9C%EC%9A%B8&sc_field=mb_bizname&sc_word=&page=2"
+  ]
+ },
+ {
+  "id": "seoul-049",
+  "name": "리스펙트기무라주짓수 (리스펙트 주짓수)",
+  "region": "서울",
+  "district": "구로구",
+  "address": "서울 구로구 개봉로 124 2층",
+  "lat": 37.496767,
+  "lng": 126.856748,
+  "affiliation": "그레이시 얼리전스 (리스펙트 주짓수)",
+  "website": "https://blog.naver.com/kimurabjj",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://jjak.or.kr/app/map/?mb_user_region=%EC%84%9C%EC%9A%B8&sc_field=mb_bizname&sc_word=&page=2"
+  ]
+ },
+ {
+  "id": "seoul-050",
+  "name": "리스펙트 시흥 (리스펙트 주짓수)",
+  "region": "서울",
+  "district": "금천구",
+  "address": "서울 금천구 탑골로 5 그레이스 빌딩 3층",
+  "lat": 37.451101,
+  "lng": 126.910076,
+  "affiliation": "그레이시 얼리전스 (리스펙트 주짓수)",
+  "website": "http://blog.naver.com/siheungbjj",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://jjak.or.kr/app/map/?mb_user_region=%EC%84%9C%EC%9A%B8&sc_field=mb_bizname&sc_word=&page=2"
+  ]
+ },
+ {
+  "id": "seoul-051",
+  "name": "노량진 주짓수락&유도",
+  "region": "서울",
+  "district": "동작구",
+  "address": "서울특별시 동작구 장승배기로30길 6-5 2층",
+  "lat": 37.512638,
+  "lng": 126.941249,
+  "website": "https://m.blog.naver.com/bjjlocknoryangjin",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EB%85%B8%EB%9F%89%EC%A7%84-%EC%A3%BC%EC%A7%93%EC%88%98%EB%9D%BD-%EC%9C%A0%EB%8F%84-e6tz941qdxk3/",
+   "https://jjak.or.kr/app/map/?mb_user_region=%EC%84%9C%EC%9A%B8&sc_field=mb_bizname&sc_word=&page=2"
+  ]
+ },
+ {
+  "id": "seoul-052",
+  "name": "서래주짓수",
+  "region": "서울",
+  "district": "동작구",
+  "address": "서울 동작구 동작대로 141 (사당동) 5층 501",
+  "lat": 37.489238,
+  "lng": 126.982053,
+  "website": "https://blog.naver.com/jiujitsulab",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://jjak.or.kr/app/map/?mb_user_region=%EC%84%9C%EC%9A%B8&sc_field=mb_bizname&sc_word=&page=4",
+   "https://bjj.space/gyms/south-korea/seoul"
+  ]
+ },
+ {
+  "id": "seoul-053",
+  "name": "사당주짓수",
+  "region": "서울",
+  "district": "동작구",
+  "address": "서울 동작구 사당로16길 15 3층",
+  "lat": 37.482791,
+  "lng": 126.9736,
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://jjak.or.kr/app/map/?mb_user_region=%EC%84%9C%EC%9A%B8&sc_field=mb_bizname&sc_word=&page=4"
+  ]
+ },
+ {
+  "id": "seoul-054",
+  "name": "마크 주짓수 (존프랭클)",
+  "region": "서울",
+  "district": "동작구",
+  "address": "서울 동작구 상도로 366 3층",
+  "lat": 37.495954,
+  "lng": 126.953529,
+  "affiliation": "존프랭클 주짓수",
+  "website": "https://blog.naver.com/mak_jiujitsu",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://jjak.or.kr/app/map/?mb_user_region=%EC%84%9C%EC%9A%B8&sc_field=mb_bizname&sc_word=&page=2"
+  ]
+ },
+ {
+  "id": "seoul-055",
+  "name": "존프랭클 노량진주짓수",
+  "region": "서울",
+  "district": "동작구",
+  "address": "서울특별시 동작구 만양로18길 21",
+  "lat": 37.513113,
+  "lng": 126.945569,
+  "affiliation": "존프랭클 주짓수",
+  "hours": "오전 11:00~12:00, 저녁1부 19:00~20:30, 저녁2부 20:30~22:00",
+  "fee": "1개월 무제한 180,000원~, 1개월 주3일 150,000원~ (도복비 10만원 별도)",
+  "phone": "0507-1305-2556",
+  "tags": [
+   "일일 체험"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EC%A1%B4%ED%94%84%EB%9E%AD%ED%81%B4-%EB%85%B8%EB%9F%89%EC%A7%84%EC%A3%BC%EC%A7%93%EC%88%98-n469qjg7oshx/"
+  ]
+ },
+ {
+  "id": "seoul-056",
+  "name": "존프랭클 신정 라텔 주짓수",
+  "region": "서울",
+  "district": "양천구",
+  "address": "서울특별시 양천구 오목로 151",
+  "lat": 37.524906,
+  "lng": 126.854133,
+  "affiliation": "존프랭클 주짓수 / 라텔",
+  "hours": "16:00~22:00 운영, 성인 18:15·19:30·20:45 시작, 키즈(초4 이상) 17:00~18:00",
+  "tags": [
+   "키즈",
+   "일일 체험",
+   "주차",
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://daangn.com/kr/local-profile/1132803/"
+  ]
+ },
+ {
+  "id": "seoul-057",
+  "name": "라텔옐로우주짓수아카데미 (존프랭클 주짓수 라텔, 목동)",
+  "region": "서울",
+  "district": "양천구",
+  "address": "서울 양천구 목동 404-97 3층",
+  "lat": 37.522554,
+  "lng": 126.877309,
+  "affiliation": "존프랭클 주짓수 / 라텔",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://jjak.or.kr/app/map/?mb_user_region=%EC%84%9C%EC%9A%B8&sc_field=mb_bizname&sc_word=&page=2",
+   "https://bjj.space/gyms/south-korea/seoul"
+  ]
+ },
+ {
+  "id": "seoul-058",
+  "name": "BxG신월 라온 주짓수 (존프랭클)",
+  "region": "서울",
+  "district": "양천구",
+  "address": "서울 양천구 오목로 38 3층",
+  "lat": 37.521761,
+  "lng": 126.841726,
+  "affiliation": "존프랭클 주짓수 (BxG)",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://jjak.or.kr/app/map/?mb_user_region=%EC%84%9C%EC%9A%B8&sc_field=mb_bizname&sc_word=&page=2"
+  ]
+ },
+ {
+  "id": "seoul-059",
+  "name": "주짓수 플러스",
+  "region": "서울",
+  "district": "양천구",
+  "address": "서울 양천구 중앙로 253 남도빌딩 지하1층",
+  "lat": 37.518943,
+  "lng": 126.853122,
+  "phone": "02-2603-2223",
+  "tags": [
+   "키즈"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://jjak.or.kr/app/map/?mb_user_region=%EC%84%9C%EC%9A%B8&sc_field=mb_bizname&sc_word=&page=5",
+   "https://town.daangn.com/stores/5558628"
+  ]
+ },
+ {
+  "id": "seoul-060",
+  "name": "아트MMA주짓수",
+  "region": "서울",
+  "district": "양천구",
+  "address": "서울특별시 양천구 공항대로 636",
+  "lat": 37.546618,
+  "lng": 126.875358,
+  "hours": "11:00~23:00 (휴게 15:00~17:00), 일요일 휴무",
+  "instagram": "art_jiujitsu_gangseo",
+  "tags": [
+   "주차",
+   "샤워실",
+   "일일 체험"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EC%95%84%ED%8A%B8mma%EC%A3%BC%EC%A7%93%EC%88%98-goex279unopr/",
+   "https://bjj.space/gyms/south-korea/seoul"
+  ]
+ },
+ {
+  "id": "seoul-061",
+  "name": "본주짓수 문래",
+  "region": "서울",
+  "district": "영등포구",
+  "address": "서울특별시 영등포구 문래북로 52",
+  "lat": 37.520713,
+  "lng": 126.890836,
+  "affiliation": "본주짓수",
+  "hours": "월~목 1부 18:30~20:00, 2부 20:15~21:30 / 금 19:00~21:00",
+  "fee": "1개월 8회 130,000원, 12회(+3회) 150,000원, 무제한 170,000원",
+  "phone": "02-2678-3690",
+  "tags": [
+   "키즈",
+   "샤워실",
+   "일일 체험"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EB%B3%B8%EC%A3%BC%EC%A7%93%EC%88%98%EB%AC%B8%EB%9E%98-n6qgwoni71wd/",
+   "https://www.besttimes.co.kr/8815"
+  ]
+ },
+ {
+  "id": "seoul-062",
+  "name": "영등포구청 주짓수 (존프랭클)",
+  "region": "서울",
+  "district": "영등포구",
+  "address": "서울 영등포구 국회대로 553 (경인빌딩 3층)",
+  "lat": 37.528565,
+  "lng": 126.896112,
+  "affiliation": "존프랭클 주짓수",
+  "website": "http://blog.naver.com/ra_jiujitsu",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://jjak.or.kr/app/map/?mb_user_region=%EC%84%9C%EC%9A%B8&sc_field=mb_bizname&sc_word=&page=2",
+   "https://bjj.space/gyms/south-korea/seoul"
+  ]
+ },
+ {
+  "id": "seoul-063",
+  "name": "크로스주짓수",
+  "region": "서울",
+  "district": "영등포구",
+  "address": "서울특별시 영등포구 시흥대로 667-1 2층",
+  "lat": 37.491452,
+  "lng": 126.908024,
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "http://carmap.co.kr/web/mplus/gage/view.php?bid=18093755&SCODE=P02A99&sigun=6110000&gugun=3180000"
+  ]
+ },
+ {
+  "id": "seoul-064",
+  "name": "망원 와이어주짓수",
+  "region": "서울",
+  "district": "마포구",
+  "address": "서울특별시 마포구 월드컵로 95 (망원동)",
+  "lat": 37.557161,
+  "lng": 126.908756,
+  "affiliation": "와이어주짓수",
+  "hours": "영업 11:00~23:00",
+  "phone": "0504-0551-8401",
+  "instagram": "mangwon_wire",
+  "website": "https://m.blog.naver.com/jispower88",
+  "tags": [
+   "일일 체험",
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EB%A7%9D%EC%9B%90-%EC%99%80%EC%9D%B4%EC%96%B4%EC%A3%BC%EC%A7%93%EC%88%98-wyequ4b1om6h/",
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=%EC%84%9C%EC%9A%B8&page=4",
+   "https://imginn.com/p/BzQc6tKnEdl/"
+  ]
+ },
+ {
+  "id": "seoul-065",
+  "name": "존프랭클주짓수 격투창고 HQ (홍대)",
+  "region": "서울",
+  "district": "마포구",
+  "address": "마포구 양화로6길62 세미텍빌딩 지하1층",
+  "lat": 37.548534,
+  "lng": 126.917566,
+  "affiliation": "존프랭클주짓수",
+  "phone": "02-6406-9755",
+  "instagram": "gtcgbjj_hq",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.jfbjj.com/academy-1-1",
+   "https://imginn.com/p/BxzyO-mnyYR/",
+   "https://www.threads.com/@gtcgbjj_dmc/post/DBEJxtZyZbG"
+  ]
+ },
+ {
+  "id": "seoul-066",
+  "name": "존프랭클주짓수 격투창고 (상암)",
+  "region": "서울",
+  "district": "마포구",
+  "address": "서울시 마포구 상암동 2-279 4층",
+  "lat": 37.578983,
+  "lng": 126.895121,
+  "affiliation": "존프랭클주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.jfbjj.com/academy-1-1",
+   "https://www.threads.com/@gtcgbjj_dmc/post/DBEJxtZyZbG"
+  ]
+ },
+ {
+  "id": "seoul-067",
+  "name": "존프랭클주짓수 격투창고 (마포)",
+  "region": "서울",
+  "district": "마포구",
+  "address": "서울시 마포구 도화동 340",
+  "lat": 37.540061,
+  "lng": 126.948749,
+  "affiliation": "존프랭클주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ },
+ {
+  "id": "seoul-068",
+  "name": "어반주짓수 공덕",
+  "region": "서울",
+  "district": "마포구",
+  "address": "서울 마포구 마포대로10길 16 3층",
+  "lat": 37.547008,
+  "lng": 126.954551,
+  "affiliation": "어반주짓수",
+  "instagram": "urban_jiujitsu",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=%EC%84%9C%EC%9A%B8&page=5",
+   "https://imginn.com/p/Ca1ivKdJ4PB/"
+  ]
+ },
+ {
+  "id": "seoul-069",
+  "name": "태극합기도 JWGA (용인대 태극합기도 주짓수)",
+  "region": "서울",
+  "district": "마포구",
+  "address": "서울 마포구 대흥동 575",
+  "lat": 37.5434,
+  "lng": 126.943279,
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=%EC%84%9C%EC%9A%B8&page=2"
+  ]
+ },
+ {
+  "id": "seoul-070",
+  "name": "신촌주짓수 (존프랭클주짓수 신촌아카데미)",
+  "region": "서울",
+  "district": "서대문구",
+  "address": "서울특별시 서대문구 신촌로 57-1 (창천동) 3층",
+  "lat": 37.556823,
+  "lng": 126.933073,
+  "affiliation": "존프랭클주짓수",
+  "hours": "매일 10:30~23:00 운영, 주말 수업 토·일 13:00",
+  "fee": "월 170,000원~ (주짓수·여성 호신술), 3개월 매일반 450,000원(도복 포함), 입관비 30,000원",
+  "phone": "02-706-5232",
+  "website": "https://m.blog.naver.com/chang5232",
+  "tags": [
+   "일일 체험",
+   "여성반"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EC%8B%A0%EC%B4%8C%EC%A3%BC%EC%A7%93%EC%88%98-iguhzznv2758/",
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=%EC%84%9C%EC%9A%B8&page=3",
+   "https://www.jfbjj.com/academy-1-1",
+   "https://www.bjjglobetrotters.com/sinchon-john-frankl-jiu-jitsu-sinchon-seoul-korea/"
+  ]
+ },
+ {
+  "id": "seoul-071",
+  "name": "인네이트 서대문",
+  "region": "서울",
+  "district": "서대문구",
+  "address": "서울특별시 서대문구 세무서길 27 (홍제동)",
+  "lat": 37.589308,
+  "lng": 126.945417,
+  "affiliation": "인네이트 주짓수",
+  "hours": "영업 15:30~23:00",
+  "instagram": "innate_seodaemun",
+  "tags": [
+   "일일 체험",
+   "주차",
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EC%9D%B8%EB%84%A4%EC%9D%B4%ED%8A%B8-%EC%84%9C%EB%8C%80%EB%AC%B8-atmmzv4gb8s8/"
+  ]
+ },
+ {
+  "id": "seoul-072",
+  "name": "존프랭클주짓수 익스트림컴뱃 (홍제)",
+  "region": "서울",
+  "district": "서대문구",
+  "address": "서울특별시 서대문구 통일로 456 3층",
+  "lat": 37.589334,
+  "lng": 126.943848,
+  "affiliation": "존프랭클주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ },
+ {
+  "id": "seoul-073",
+  "name": "가재울 주짓수 트리니티",
+  "region": "서울",
+  "district": "서대문구",
+  "address": "서울 서대문구 모래내로15길 42 2층",
+  "lat": 37.573711,
+  "lng": 126.919847,
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=%EC%84%9C%EC%9A%B8&page=2"
+  ]
+ },
+ {
+  "id": "seoul-074",
+  "name": "데프짐 와이어주짓수",
+  "region": "서울",
+  "district": "서대문구",
+  "address": "서울 서대문구 응암로 66 지하1층",
+  "lat": 37.578842,
+  "lng": 126.9108,
+  "affiliation": "와이어주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=%EC%84%9C%EC%9A%B8&page=4"
+  ]
+ },
+ {
+  "id": "seoul-075",
+  "name": "존프랭클주짓수 한남아카데미",
+  "region": "서울",
+  "district": "용산구",
+  "address": "서울시 용산구 대사관로67 지하1층",
+  "lat": 37.533423,
+  "lng": 127.005645,
+  "affiliation": "존프랭클주짓수",
+  "phone": "02-790-3072",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ },
+ {
+  "id": "seoul-076",
+  "name": "FIVE ROUNDS (파이브 라운즈)",
+  "region": "서울",
+  "district": "용산구",
+  "address": "서울특별시 용산구 한남대로21길 14 (한남동)",
+  "lat": 37.534327,
+  "lng": 127.00621,
+  "hours": "09:00~22:00 (일요일 휴무). 낮에는 1:1·2:1 레슨, 저녁에는 단체 수업",
+  "fee": "격투기 그룹 수업 230,000원~, 격투+피지컬 올인원 260,000원~",
+  "phone": "0504-0552-6815",
+  "instagram": "fiverounds_official",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/five-rounds-qnxh27u83pg7/"
+  ]
+ },
+ {
+  "id": "seoul-077",
+  "name": "Body & Seoul Martial Arts and Fitness Center",
+  "region": "서울",
+  "district": "용산구",
+  "address": "Itaewon-dong 225-1 #201, Yongsan-gu",
+  "phone": "02-749-2485",
+  "website": "https://seoulmartialarts.com/",
+  "tags": [
+   "노기",
+   "키즈"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://seoulmartialarts.com/",
+   "https://bjjasia.com/gym/body-seoul-martial-arts-and-fitness-center/"
+  ]
+ },
+ {
+  "id": "seoul-078",
+  "name": "EP주짓수",
+  "region": "서울",
+  "district": "은평구",
+  "address": "서울특별시 은평구 갈현로 297(갈현동)",
+  "lat": 37.623361,
+  "lng": 126.916815,
+  "affiliation": "Kriskim 네트워크",
+  "hours": "영업 10:00~22:30, 주말 휴무",
+  "fee": "월 150,000원~(주 무제한), 일일권 30,000원~",
+  "phone": "0507-1383-4471",
+  "website": "https://linktr.ee/epbjjkor",
+  "tags": [
+   "키즈",
+   "일일 체험"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://daangn.com/kr/local-profile/ep%EC%A3%BC%EC%A7%93%EC%88%98-gf2t56esazdj/",
+   "https://www.daangn.com/kr/business-posts/ep%EC%A3%BC%EC%A7%93%EC%88%98-%EC%97%B0%EC%8B%A0%EB%82%B4%EC%97%AD-%EC%9D%B8%EA%B7%BC-%EC%A3%BC%EC%A7%93%EC%88%98-%EC%B2%B4%EC%9C%A1%EA%B4%80-%EB%93%9C%EB%94%94%EC%96%B4-1%EC%A3%BC%EB%85%84-63cbdcefed53802d794e9fab/"
+  ]
+ },
+ {
+  "id": "seoul-079",
+  "name": "GB LUTADOR 주짓수 (그레이시바하 루타도르)",
+  "region": "서울",
+  "district": "은평구",
+  "address": "서울특별시 은평구 가좌로 327 (신사동) 2층",
+  "lat": 37.596304,
+  "lng": 126.908832,
+  "affiliation": "그레이시바하",
+  "hours": "10:30~00:30 (13:00~19:00 휴식)",
+  "fee": "성인 월 160,000원 / 3개월 430,000원, 여성·학생 월 150,000원, 10회권 200,000원, 일일 25,000원(도복 대여 포함)",
+  "website": "https://m.blog.naver.com/team_kmk",
+  "tags": [
+   "일일 체험"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EC%8B%A0%EC%82%AC%EB%8F%99%EC%A3%BC%EC%A7%93%EC%88%98-kmkgym-rvo3kphm8fsq/",
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=%EC%84%9C%EC%9A%B8"
+  ]
+ },
+ {
+  "id": "seoul-080",
+  "name": "베어주짓수",
+  "region": "서울",
+  "district": "은평구",
+  "address": "서울특별시 은평구 연서로 35 (역촌동)",
+  "lat": 37.602266,
+  "lng": 126.915562,
+  "fee": "1개월 130,000원~",
+  "tags": [
+   "일일 체험"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EB%B2%A0%EC%96%B4%EC%A3%BC%EC%A7%93%EC%88%98-4b1cq1i8dpdn/"
+  ]
+ },
+ {
+  "id": "seoul-081",
+  "name": "녹번투혼정심관",
+  "region": "서울",
+  "district": "은평구",
+  "address": "서울특별시 은평구 은평로 205-5 (녹번동) 2층",
+  "lat": 37.601591,
+  "lng": 126.931146,
+  "hours": "주짓수/MMA 일반반 평일 19:00~20:00",
+  "phone": "02-359-7788",
+  "instagram": "nokbeon.toohon",
+  "tags": [
+   "키즈"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EB%85%B9%EB%B2%88%ED%88%AC%ED%98%BC%EC%A0%95%EC%8B%AC%EA%B4%80-%EB%B3%B5%EC%8B%B1%ED%82%A5%EB%B3%B5%EC%8B%B1mma%EC%A3%BC%EC%A7%93%EC%88%98-pjm4v1a1v1i3/"
+  ]
+ },
+ {
+  "id": "seoul-082",
+  "name": "존프랭클주짓수 녹번아카데미",
+  "region": "서울",
+  "district": "은평구",
+  "address": "서울 은평구 은평로 208 B1층",
+  "lat": 37.601065,
+  "lng": 126.93075,
+  "affiliation": "존프랭클주짓수",
+  "website": "https://pf.kakao.com/_SSBJxj",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.jfbjj.com/academy-1-1",
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=%EC%84%9C%EC%9A%B8",
+   "https://pf.kakao.com/_SSBJxj"
+  ]
+ },
+ {
+  "id": "seoul-083",
+  "name": "존프랭클주짓수 구파발아카데미",
+  "region": "서울",
+  "district": "은평구",
+  "address": "은평구 진관3로 22 이로운프라자 1001호",
+  "lat": 37.638944,
+  "lng": 126.919177,
+  "affiliation": "존프랭클주짓수",
+  "phone": "02-385-1230",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ },
+ {
+  "id": "seoul-084",
+  "name": "어반주짓수 혜화",
+  "region": "서울",
+  "district": "종로구",
+  "address": "서울 종로구 창경궁로 242-1 2층",
+  "lat": 37.583115,
+  "lng": 126.999195,
+  "affiliation": "어반주짓수",
+  "instagram": "hyehwa_urban_jiujitsu",
+  "website": "https://www.facebook.com/people/%EC%96%B4%EB%B0%98%EC%A3%BC%EC%A7%93%EC%88%98-%ED%98%9C%ED%99%94/100060867998012/",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=%EC%84%9C%EC%9A%B8&page=5",
+   "https://www.facebook.com/people/%EC%96%B4%EB%B0%98%EC%A3%BC%EC%A7%93%EC%88%98-%ED%98%9C%ED%99%94/100060867998012/"
+  ]
+ },
+ {
+  "id": "seoul-085",
+  "name": "서대문주짓수 (존프랭클주짓수 서대문 아카데미)",
+  "region": "서울",
+  "district": "중구",
+  "address": "서울특별시 중구 새문안로 30 (충정로1가) 5층",
+  "lat": 37.567824,
+  "lng": 126.969106,
+  "affiliation": "존프랭클주짓수",
+  "hours": "오전 월·수·금 07:00~08:00, 점심 화·목 12:00~12:50, 저녁 월~목 17:50/20:30, 월~금 19:00~20:00, 토 13:00~14:30, 일 휴관",
+  "fee": "주3회 월 130,000원~, 무제한 월 150,000원~ (3·6개월 할인)",
+  "phone": "070-4706-2411",
+  "instagram": "sdmbjj",
+  "website": "https://litt.ly/sdmbjj",
+  "tags": [
+   "일일 체험"
+  ],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EC%84%9C%EB%8C%80%EB%AC%B8%EC%A3%BC%EC%A7%93%EC%88%98-yojzg487ci8c/",
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=%EC%84%9C%EC%9A%B8&page=4",
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ },
+ {
+  "id": "seoul-086",
+  "name": "존프랭클주짓수 남산 아카데미",
+  "region": "서울",
+  "district": "중구",
+  "address": "서울 중구 퇴계로 18길 34 B1",
+  "lat": 37.559486,
+  "lng": 126.984926,
+  "affiliation": "존프랭클주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.jfbjj.com/academy-1-1",
+   "https://v.daum.net/v/20251103093421004"
+  ]
+ },
+ {
+  "id": "seoul-087",
+  "name": "존프랭클주짓수 약수아카데미",
+  "region": "서울",
+  "district": "중구",
+  "address": "서울시 중구 다산로 134 덕영빌딩 5층",
+  "lat": 37.555684,
+  "lng": 127.01142,
+  "affiliation": "존프랭클주짓수",
+  "phone": "02-2231-6269",
+  "tags": [],
+  "verifiedAt": "2026-11-12",
+  "sources": [
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ }
+]
