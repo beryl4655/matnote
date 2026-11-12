@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node lib/insights.check.ts && node lib/backupFormat.check.ts && node lib/techniques.check.ts"
+    "test": "node lib/insights.check.ts && node lib/backupFormat.check.ts && node lib/techniques.check.ts",
+    "postbuild": "node scripts/precache.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.6",

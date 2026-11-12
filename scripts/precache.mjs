@@ -1,0 +1,32 @@
+// npm run build 직후(postbuild) 실행: out/ 전체 파일 목록과 내용 해시를 out/sw.js에 넣는다.
+// 내용이 바뀌면 해시가 바뀌어 캐시 이름이 달라지므로, 배포할 때마다 옛 캐시가 자동으로 정리된다.
+import { createHash } from "node:crypto";
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { join, relative, sep } from "node:path";
+
+const OUT_DIR = "out";
+const SW_PATH = join(OUT_DIR, "sw.js");
+const HASH_LENGTH = 12;
+
+const files = readdirSync(OUT_DIR, { recursive: true, withFileTypes: true })
+  .filter((entry) => entry.isFile())
+  .map((entry) => join(entry.parentPath, entry.name))
+  .filter((path) => path !== SW_PATH)
+  .sort();
+
+// out/record/index.html → /record/ (trailingSlash 설정과 같은 주소로 캐시해야 화면 이동 요청과 맞는다)
+const toUrl = (path) => `/${relative(OUT_DIR, path).split(sep).join("/")}`.replace(/(^|\/)index\.html$/, "$1");
+
+const hash = createHash("sha256");
+files.forEach((path) => hash.update(path).update(readFileSync(path)));
+const buildId = hash.digest("hex").slice(0, HASH_LENGTH);
+const urls = files.map(toUrl);
+
+const source = readFileSync(SW_PATH, "utf8");
+const replaced = source
+  .replace(/^const BUILD_ID = .*;$/m, `const BUILD_ID = "${buildId}";`)
+  .replace(/^const PRECACHE = .*;$/m, `const PRECACHE = ${JSON.stringify(urls)};`);
+if (replaced === source || !replaced.includes(buildId)) throw new Error("out/sw.js에서 교체할 BUILD_ID·PRECACHE 줄을 찾지 못했습니다.");
+
+writeFileSync(SW_PATH, replaced);
+console.log(`precache: ${urls.length}개 파일, BUILD_ID ${buildId}`);

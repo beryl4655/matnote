@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   description: "나 혼자 쓰는 주짓수 수련 일지",
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "매트노트" },
-  icons: { icon: "/icon.svg", apple: "/icon.svg" },
+  icons: { icon: "/icon.svg", apple: "/apple-touch-icon.png" },
 };
 
 export const viewport: Viewport = {

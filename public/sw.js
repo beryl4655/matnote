@@ -1,8 +1,10 @@
 // 도장 안 신호 불량 대비 오프라인 캐시. 같은 출처 요청만 다루며 외부로는 아무것도 보내지 않는다.
-// ponytail: 네트워크 우선 + 방문한 파일만 캐시. 미방문 화면의 오프라인 진입까지 필요하면 빌드 산출물 전체 프리캐시로 교체.
-const CACHE = "matnote-v2";
-const PRECACHE = ["/", "/record/", "/records/", "/insights/", "/settings/"];
+// 아래 두 줄은 빌드 후 scripts/precache.mjs가 실제 산출물 목록과 내용 해시로 교체한다.
+const BUILD_ID = "dev";
+const PRECACHE = ["/"];
+const CACHE = `matnote-${BUILD_ID}`;
 
+// 설치 시 모든 화면·JS·CSS를 미리 받아, 한 번도 열지 않은 화면도 오프라인에서 열리게 한다.
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)));
   self.skipWaiting();
@@ -17,6 +19,15 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+// 오프라인일 때: Next가 붙이는 ?_rsc= 쿼리를 무시하고 찾는다. 화면 이동만 홈으로 대체하고,
+// JS·CSS 요청에 HTML을 돌려주지 않는다 (돌려주면 "Unexpected token '<'" 오류가 난다).
+async function fromCache(request) {
+  const cached = await caches.match(request, { ignoreSearch: true });
+  if (cached) return cached;
+  if (request.mode === "navigate") return caches.match("/");
+  return Response.error();
+}
+
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
@@ -26,10 +37,12 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     networkRequest
       .then((response) => {
-        const copy = response.clone();
-        caches.open(CACHE).then((cache) => cache.put(request, copy));
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE).then((cache) => cache.put(request, copy));
+        }
         return response;
       })
-      .catch(() => caches.match(request).then((cached) => cached || caches.match("/"))),
+      .catch(() => fromCache(request)),
   );
 });
