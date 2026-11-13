@@ -20,6 +20,8 @@ function InfoRow({ label, children }: { label: string; children: React.ReactNode
 }
 
 const externalLink = { target: "_blank", rel: "noopener noreferrer" } as const;
+// 글자 링크도 손가락으로 누르기 쉽게 높이 40px (줄 높이는 음수 여백으로 유지).
+const ROW_LINK = "-my-2.5 inline-flex min-h-10 items-center underline";
 
 function DojoDetail({ dojo }: { dojo: Dojo }) {
   const maps = mapLinks(dojo);
@@ -35,9 +37,9 @@ function DojoDetail({ dojo }: { dojo: Dojo }) {
         {dojo.affiliation && <InfoRow label="계열">{dojo.affiliation}</InfoRow>}
         {dojo.hours && <InfoRow label="수업 시간">{dojo.hours}</InfoRow>}
         {dojo.fee && <InfoRow label="수강료">{dojo.fee}</InfoRow>}
-        {dojo.phone && <InfoRow label="전화"><a className="underline" href={`tel:${dojo.phone}`}>{dojo.phone}</a></InfoRow>}
-        {dojo.website && <InfoRow label="홈페이지"><a className="underline" href={dojo.website} {...externalLink}>바로가기</a></InfoRow>}
-        {dojo.instagram && <InfoRow label="인스타"><a className="underline" href={`https://www.instagram.com/${dojo.instagram}/`} {...externalLink}>@{dojo.instagram}</a></InfoRow>}
+        {dojo.phone && <InfoRow label="전화"><a className={ROW_LINK} href={`tel:${dojo.phone}`}>{dojo.phone}</a></InfoRow>}
+        {dojo.website && <InfoRow label="홈페이지"><a className={ROW_LINK} href={dojo.website} {...externalLink}>바로가기</a></InfoRow>}
+        {dojo.instagram && <InfoRow label="인스타"><a className={ROW_LINK} href={`https://www.instagram.com/${dojo.instagram}/`} {...externalLink}>@{dojo.instagram}</a></InfoRow>}
       </dl>
       <div className="grid grid-cols-2 gap-2">
         <Button asChild variant="outline"><a href={maps.naver} {...externalLink}>네이버 지도</a></Button>

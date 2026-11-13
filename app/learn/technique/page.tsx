@@ -53,7 +53,7 @@ function RelatedLinks({ names }: { names: string[] }) {
   return (
     <div className="flex flex-wrap gap-2">
       {names.map((n) => guideByName(TECHNIQUE_GUIDES, n)
-        ? <Link key={n} href={techniqueHref(n)} className="rounded-full border px-3 py-2 text-sm underline-offset-2 hover:underline">{n} →</Link>
+        ? <Link key={n} href={techniqueHref(n)} className="flex min-h-10 items-center rounded-full border px-3 text-sm underline-offset-2 hover:underline">{n} →</Link>
         : <span key={n} className="rounded-full border px-3 py-2 text-sm text-muted-foreground">{n}</span>)}
     </div>
   );

@@ -1,0 +1,7 @@
+# Cloudflare Pages 응답 헤더. 다른 사이트가 매트노트를 틀(iframe) 안에 넣지 못하게 하고, 쓰지 않는 기기 권한은 막는다(위치는 "내 주변 도장"에 필요해서 허용).
+/*
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), payment=(), usb=()
+
+/manifest.webmanifest
+  Content-Type: application/manifest+json

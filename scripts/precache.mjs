@@ -14,6 +14,8 @@ const files = readdirSync(OUT_DIR, { recursive: true, withFileTypes: true })
   .filter((path) => path !== SW_PATH)
   // 기술 그림 207장(약 7MB)은 설치 때 한꺼번에 받지 않고, 그 기술을 열 때 받아 서비스워커가 저장한다.
   .filter((path) => !relative(OUT_DIR, path).startsWith(`techniques${sep}`))
+  // _headers는 Cloudflare 설정 파일이라 주소로 받을 수 없다. 넣으면 설치(addAll)가 통째로 실패한다.
+  .filter((path) => relative(OUT_DIR, path) !== "_headers")
   .sort();
 
 // out/record/index.html → /record/ (trailingSlash 설정과 같은 주소로 캐시해야 화면 이동 요청과 맞는다)

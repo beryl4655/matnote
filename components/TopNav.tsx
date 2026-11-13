@@ -66,7 +66,7 @@ export function TopNav() {
         <button type="button" aria-label="메뉴 열기" aria-expanded={open} onClick={() => setOpen(true)} className="flex size-12 items-center justify-center rounded-full text-2xl hover:bg-muted">
           ☰
         </button>
-        <Link href="/" className="text-base font-bold">매트노트</Link>
+        <Link href="/" className="flex min-h-10 items-center px-2 text-base font-bold">매트노트</Link>
         <Link href="/record/" className="flex h-10 items-center rounded-full bg-foreground px-4 text-sm font-semibold text-background">
           + 작성
         </Link>
