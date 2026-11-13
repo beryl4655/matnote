@@ -7,7 +7,7 @@ import { type TechniqueGuide, guideByName } from "@/lib/techniqueGuide";
 import { TECHNIQUE_GUIDES } from "@/lib/techniqueGuideData";
 import { techniqueHref } from "@/lib/techniqueIndex";
 import { PageShell } from "@/components/PageShell";
-import { PositionDiagram } from "@/components/learn/PositionDiagram";
+import { PositionCard } from "@/components/learn/PositionCard";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -72,7 +72,7 @@ function GuideView({ guide }: { guide: TechniqueGuide }) {
       <p className="-mt-3 mb-3 text-sm text-muted-foreground">{guide.nameEn}</p>
       <Badges guide={guide} />
       <p className="mb-4 leading-relaxed">{guide.summary}</p>
-      <PositionDiagram position={guide.startPosition} />
+      <PositionCard position={guide.startPosition} />
       <Section title="순서대로 따라 하기"><Steps steps={guide.steps} /></Section>
       <Section title="핵심 포인트"><Bullets items={guide.keyPoints} /></Section>
       <Section title="자주 하는 실수"><Bullets items={guide.mistakes} /></Section>
