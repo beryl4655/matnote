@@ -6826,5 +6826,7044 @@
   "sources": [
    "https://www.daangn.com/kr/local-profile/%EC%98%81%EC%A2%85%EC%A3%BC%EC%A7%93%EC%88%98-t74c7u36vdio/"
   ]
+ },
+ {
+  "id": "busan-001",
+  "name": "주짓수랜드 존프랭클",
+  "region": "부산",
+  "district": "부산진구",
+  "address": "부산 부산진구 서면로 51 지하1층",
+  "lat": 35.155413,
+  "lng": 129.057564,
+  "affiliation": "존프랭클주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산",
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ },
+ {
+  "id": "busan-002",
+  "name": "또지코리아주짓수 연지점",
+  "region": "부산",
+  "district": "부산진구",
+  "address": "부산 부산진구 새싹로 184 4층",
+  "lat": 35.172508,
+  "lng": 129.049856,
+  "affiliation": "또지코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산"
+  ]
+ },
+ {
+  "id": "busan-003",
+  "name": "마이브라질리언주짓수팀",
+  "region": "부산",
+  "district": "강서구",
+  "address": "부산 강서구 명지국제2로28번길 3 동건프라자 2층 206호",
+  "lat": 35.094059,
+  "lng": 128.907619,
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산",
+   "https://bjj.space/gyms/south-korea/busan/my-brazilian-jiu-jitsu-team"
+  ]
+ },
+ {
+  "id": "busan-004",
+  "name": "모이라트레이닝센터 (MYBJJ)",
+  "region": "부산",
+  "district": "동래구",
+  "address": "부산 동래구 사직북로 5 5층",
+  "lat": 35.196312,
+  "lng": 129.060655,
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산"
+  ]
+ },
+ {
+  "id": "busan-005",
+  "name": "팀팍스코리아 골든라이온",
+  "region": "부산",
+  "district": "기장군",
+  "address": "부산 기장군 정관읍 정관중앙로 58 삼융프라자 4층 402호",
+  "lat": 35.321955,
+  "lng": 129.179744,
+  "affiliation": "팀팍스 / 골든라이온",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산",
+   "https://bjj.space/gyms/south-korea/busan/team-pax-jiu-jitsu-jeonggwan"
+  ]
+ },
+ {
+  "id": "busan-006",
+  "name": "SYM피트니스, 주짓수",
+  "region": "부산",
+  "district": "수영구",
+  "address": "부산 수영구 수영로 672 동광빌딩 지하 1층",
+  "lat": 35.165502,
+  "lng": 129.115031,
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산",
+   "https://bjj.space/gyms/south-korea/busan/sym-jiu-jitsu"
+  ]
+ },
+ {
+  "id": "busan-007",
+  "name": "기장일광주짓수아카데미",
+  "region": "부산",
+  "district": "기장군",
+  "address": "부산 기장군 일광읍 해빛1로 74 일광골드타워 7층 701호",
+  "lat": 35.260322,
+  "lng": 129.222806,
+  "affiliation": "동천백산",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산",
+   "https://bjj.space/gyms/south-korea/busan/gijang-ilgwang-jiu-jitsu-academy"
+  ]
+ },
+ {
+  "id": "busan-008",
+  "name": "주짓수 또지코리아 일광",
+  "region": "부산",
+  "district": "기장군",
+  "address": "부산 기장군 일광면 삼성리 781-2 4층",
+  "lat": 35.266826,
+  "lng": 129.223117,
+  "affiliation": "또지코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산",
+   "https://bjj.space/gyms/south-korea/busan/tozi-korea-jiu-jitsu-ilgwang"
+  ]
+ },
+ {
+  "id": "busan-009",
+  "name": "디케이주짓수",
+  "region": "부산",
+  "district": "북구",
+  "address": "부산 북구 효열로 226 원상빌딩 4층",
+  "lat": 35.263922,
+  "lng": 129.019932,
+  "phone": "051-362-3799",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산"
+  ]
+ },
+ {
+  "id": "busan-010",
+  "name": "레츠롤주짓수",
+  "region": "부산",
+  "district": "연제구",
+  "address": "부산 연제구 과정로 95 2층",
+  "lat": 35.179954,
+  "lng": 129.106896,
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산",
+   "https://bjj.space/gyms/south-korea/busan/let-s-roll-jiu-jitsu"
+  ]
+ },
+ {
+  "id": "busan-011",
+  "name": "또지코리아 주짓수 구남점",
+  "region": "부산",
+  "district": "북구",
+  "address": "부산 북구 백양대로 1024 4층",
+  "lat": 35.197038,
+  "lng": 128.99535,
+  "affiliation": "또지코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산",
+   "https://bjj.space/gyms/south-korea/busan/gunam-mugil-hapkido-jiu-jitsu"
+  ]
+ },
+ {
+  "id": "busan-012",
+  "name": "또지코리아 주짓수 다대점",
+  "region": "부산",
+  "district": "사하구",
+  "address": "부산 사하구 윤공단로 116 2층",
+  "lat": 35.060923,
+  "lng": 128.971972,
+  "affiliation": "또지코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산"
+  ]
+ },
+ {
+  "id": "busan-013",
+  "name": "또지코리아 주짓수 개금점",
+  "region": "부산",
+  "district": "부산진구",
+  "address": "부산 부산진구 엄광로 34 4층",
+  "lat": 35.148079,
+  "lng": 129.019818,
+  "affiliation": "또지코리아",
+  "phone": "051-895-6616",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산",
+   "https://bjj.space/gyms/south-korea/busan/gaegeum-jiu-jitsu-practical-hapkido"
+  ]
+ },
+ {
+  "id": "busan-014",
+  "name": "합기도/주짓수(JM) 존플랭크",
+  "region": "부산",
+  "district": "부산진구",
+  "address": "부산 부산진구 백양산로54번길 9 6층",
+  "lat": 35.174176,
+  "lng": 129.031331,
+  "phone": "051-808-0525",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산"
+  ]
+ },
+ {
+  "id": "busan-015",
+  "name": "주짓수랩",
+  "region": "부산",
+  "district": "금정구",
+  "address": "부산 금정구 금정로 71 5층",
+  "lat": 35.230982,
+  "lng": 129.08627,
+  "affiliation": "주짓수랩",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산",
+   "https://bjj.space/gyms/south-korea/busan/jiu-jitsu-lab"
+  ]
+ },
+ {
+  "id": "busan-016",
+  "name": "서브미션멀티짐 더원주짓수",
+  "region": "부산",
+  "district": "북구",
+  "address": "부산 북구 화명대로 44 지하1층",
+  "lat": 35.234357,
+  "lng": 129.012988,
+  "affiliation": "더원주짓수",
+  "phone": "051-362-3356",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산&page=2",
+   "https://bjj.space/gyms/south-korea/busan/submission-multigym-hwamyeong"
+  ]
+ },
+ {
+  "id": "busan-017",
+  "name": "사상주짓수 더원팀",
+  "region": "부산",
+  "district": "사상구",
+  "address": "부산광역시 사상구 운산로 27",
+  "lat": 35.169052,
+  "lng": 128.979849,
+  "affiliation": "더원주짓수",
+  "hours": "매일 09:00-22:30 (당근 표기)",
+  "fee": "성인 주3회 이상 170,000원, 주2회 150,000원, 입관비 20,000원, 일일체험 30,000원",
+  "phone": "0507-1394-7005",
+  "tags": [
+   "키즈",
+   "일일 체험",
+   "주차"
+  ],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산&page=2",
+   "https://daangn.com/kr/local-profile/%EC%82%AC%EC%83%81%EC%A3%BC%EC%A7%93%EC%88%98-y18qyk3o8heh/"
+  ]
+ },
+ {
+  "id": "busan-018",
+  "name": "제로 포인트 골든 라이온",
+  "region": "부산",
+  "district": "부산진구",
+  "address": "부산 부산진구 중앙대로 891 3층",
+  "lat": 35.170202,
+  "lng": 129.06867,
+  "affiliation": "골든라이온",
+  "phone": "051-988-1114",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산&page=2"
+  ]
+ },
+ {
+  "id": "busan-019",
+  "name": "부산스파르타짐(또지코리아주짓수 당감)",
+  "region": "부산",
+  "district": "부산진구",
+  "address": "부산 부산진구 동평로 98 3층",
+  "lat": 35.165438,
+  "lng": 129.040169,
+  "affiliation": "또지코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산&page=2"
+  ]
+ },
+ {
+  "id": "busan-020",
+  "name": "동천백산 해운대본관",
+  "region": "부산",
+  "district": "해운대구",
+  "address": "부산 해운대구 좌동로 107-18 2층",
+  "lat": 35.173855,
+  "lng": 129.17653,
+  "affiliation": "동천백산",
+  "phone": "051-703-9836",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산&page=2"
+  ]
+ },
+ {
+  "id": "busan-021",
+  "name": "화승합기도/주짓수",
+  "region": "부산",
+  "district": "부산진구",
+  "address": "부산 부산진구 당감서로 84 (아시아드빌딩상가) 아시아나타운 502호",
+  "lat": 35.167747,
+  "lng": 129.037135,
+  "affiliation": "동천백산",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산&page=2",
+   "https://bjj.space/gyms/south-korea/busan/hwaseung-hapkido-jiu-jitsu"
+  ]
+ },
+ {
+  "id": "busan-022",
+  "name": "플레어주짓수",
+  "region": "부산",
+  "district": "해운대구",
+  "address": "부산 해운대구 해운대로76번길 48-6 2층",
+  "lat": 35.190156,
+  "lng": 129.11774,
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산&page=2"
+  ]
+ },
+ {
+  "id": "busan-023",
+  "name": "협성주짓수",
+  "region": "부산",
+  "district": "수영구",
+  "address": "부산 수영구 수영로741번길 38 협성르네상스아파트상가 2층",
+  "lat": 35.169689,
+  "lng": 129.121083,
+  "affiliation": "동천백산",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산&page=2"
+  ]
+ },
+ {
+  "id": "busan-024",
+  "name": "명지주짓수 엠케이(MK)예승관",
+  "region": "부산",
+  "district": "강서구",
+  "address": "부산 강서구 명지국제8로 235 명지코아 803호",
+  "lat": 35.098521,
+  "lng": 128.918604,
+  "affiliation": "동천백산유술회",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산&page=2"
+  ]
+ },
+ {
+  "id": "busan-025",
+  "name": "더원 주짓수 엄궁",
+  "region": "부산",
+  "district": "사상구",
+  "address": "부산 사상구 엄궁로 95 1층",
+  "lat": 35.124702,
+  "lng": 128.975262,
+  "affiliation": "더원주짓수",
+  "phone": "051-314-7586",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산&page=2",
+   "https://bjj.space/gyms/south-korea/busan/the-one-jiu-jitsu-eomgung"
+  ]
+ },
+ {
+  "id": "busan-026",
+  "name": "더원주짓수 장림",
+  "region": "부산",
+  "district": "사하구",
+  "address": "부산 사하구 두송로26번길 36 2층",
+  "lat": 35.077414,
+  "lng": 128.979425,
+  "affiliation": "더원주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산&page=2"
+  ]
+ },
+ {
+  "id": "busan-027",
+  "name": "또지코리아 주짓수 본점",
+  "region": "부산",
+  "district": "남구",
+  "address": "부산 남구 동명로 132 4층",
+  "lat": 35.119613,
+  "lng": 129.111351,
+  "affiliation": "또지코리아",
+  "phone": "051-902-6654",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산&page=2",
+   "https://bjj.space/gyms/south-korea/busan/park-jun-young-jiu-jitsu"
+  ]
+ },
+ {
+  "id": "busan-028",
+  "name": "토곡주짓수아카데미",
+  "region": "부산",
+  "district": "연제구",
+  "address": "부산 연제구 과정로 193 4층",
+  "lat": 35.187638,
+  "lng": 129.10606,
+  "affiliation": "동천백산",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산&page=2",
+   "https://bjj.space/gyms/south-korea/busan/togok-jiu-jitsu-academy"
+  ]
+ },
+ {
+  "id": "busan-029",
+  "name": "또지코리아 만덕점 주짓수",
+  "region": "부산",
+  "district": "북구",
+  "address": "부산 북구 덕천로281번길 24 3층",
+  "lat": 35.210802,
+  "lng": 129.03501,
+  "affiliation": "또지코리아",
+  "phone": "051-338-5922",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산&page=2"
+  ]
+ },
+ {
+  "id": "busan-030",
+  "name": "JY히어로짐",
+  "region": "부산",
+  "district": "강서구",
+  "address": "부산 강서구 과학산단로334번길 7 3층 302호",
+  "lat": 35.149498,
+  "lng": 128.83264,
+  "affiliation": "JY멀티짐",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산&page=2"
+  ]
+ },
+ {
+  "id": "busan-031",
+  "name": "조슈아체육관 동천백산 사하",
+  "region": "부산",
+  "district": "사하구",
+  "address": "부산 사하구 낙동대로 528 3층",
+  "lat": 35.111251,
+  "lng": 128.965473,
+  "affiliation": "동천백산",
+  "phone": "070-7867-9249",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=부산&page=3",
+   "https://bjj.space/gyms/south-korea/busan/joshua-gym-jiu-jitsu"
+  ]
+ },
+ {
+  "id": "busan-032",
+  "name": "팀매드 반여",
+  "region": "부산",
+  "district": "해운대구",
+  "address": "부산광역시 해운대구 선수촌로 96",
+  "lat": 35.202247,
+  "lng": 129.119543,
+  "affiliation": "팀매드",
+  "hours": "10:30-23:00 (휴게 12:00-17:00, 당근 표기)",
+  "instagram": "teammad_banyeo",
+  "tags": [
+   "주차",
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://daangn.com/kr/local-profile/%ED%8C%80%EB%A7%A4%EB%93%9C-j6hy63rhj6ih/"
+  ]
+ },
+ {
+  "id": "busan-033",
+  "name": "팀스톤",
+  "region": "부산",
+  "district": "사하구",
+  "address": "부산광역시 사하구 다대로 255",
+  "lat": 35.079664,
+  "lng": 128.977674,
+  "hours": "평일 16:30-23:00, 토·일 휴무",
+  "fee": "월 150,000원~, 현금 3개월 420,000원",
+  "phone": "0504-2539-2783",
+  "website": "https://blog.naver.com/honest21",
+  "tags": [
+   "키즈"
+  ],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://daangn.com/kr/local-profile/%ED%8C%80%EC%8A%A4%ED%86%A4-noxr7931j9d2/"
+  ]
+ },
+ {
+  "id": "busan-034",
+  "name": "부자유도관",
+  "region": "부산",
+  "district": "서구",
+  "address": "부산광역시 서구 구덕로148번길 30",
+  "lat": 35.097993,
+  "lng": 129.022409,
+  "hours": "11:00-23:00, 일요일 휴무",
+  "fee": "유도/주짓수 150,000원~",
+  "phone": "0504-0531-6893",
+  "website": "https://m.blog.naver.com/sengwan",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://daangn.com/kr/local-profile/%EB%B6%80%EC%9E%90%EC%9C%A0%EB%8F%84%EA%B4%80-9oh3kcjjk7ym/"
+  ]
+ },
+ {
+  "id": "busan-035",
+  "name": "Team Hyun Jiu-Jitsu",
+  "region": "부산",
+  "district": "수영구",
+  "address": "3F, 16 Geumnyeon-ro 7beon-gil, Suyeong-gu, Busan",
+  "affiliation": "존프랭클주짓수",
+  "instagram": "challenger_team_bjj",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://www.jfbjj.com/academy-1-1",
+   "https://bjj.space/gyms/south-korea/busan/team-hyun-jiu-jitsu"
+  ]
+ },
+ {
+  "id": "busan-036",
+  "name": "B-Side Jiu-Jitsu",
+  "region": "부산",
+  "district": "동래구",
+  "address": "2F, 67 Yeogo-ro, Dongnae-gu, Busan",
+  "phone": "0507-1368-6213",
+  "instagram": "bside_bjj",
+  "website": "https://blog.naver.com/bsidebjj",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://bjj.space/gyms/south-korea/busan/b-side-jiu-jitsu"
+  ]
+ },
+ {
+  "id": "busan-037",
+  "name": "Busan Jiu-Jitsu Academy",
+  "region": "부산",
+  "district": "동래구",
+  "address": "3F, 25 Geumgang-ro, Dongnae-gu, Busan",
+  "phone": "0507-1457-3740",
+  "website": "https://litt.ly/busanjujitsuacademy",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://bjj.space/gyms/south-korea/busan/busan-jiu-jitsu-academy"
+  ]
+ },
+ {
+  "id": "busan-038",
+  "name": "Fun Two Jiu-Jitsu",
+  "region": "부산",
+  "district": "수영구",
+  "address": "4F Seongam Bldg, 709 Suyeong-ro, Suyeong-gu, Busan",
+  "phone": "0507-1342-7742",
+  "instagram": "jayhe_coach",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://bjj.space/gyms/south-korea/busan/fun-two-jiu-jitsu"
+  ]
+ },
+ {
+  "id": "busan-039",
+  "name": "Jiu-Jitsu Lab Namcheon",
+  "region": "부산",
+  "district": "수영구",
+  "address": "7F Star Building, 38 Gwangnam-ro, Suyeong-gu, Busan",
+  "affiliation": "주짓수랩",
+  "phone": "0503-7153-0597",
+  "instagram": "namcheon_lab",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://bjj.space/gyms/south-korea/busan/jiu-jitsu-lab-namcheon"
+  ]
+ },
+ {
+  "id": "busan-040",
+  "name": "Team Mad Kyungsung Univ",
+  "region": "부산",
+  "district": "남구",
+  "address": "8F Sky Tower, 13 Yongso-ro 13beon-gil, Nam-gu, Busan",
+  "affiliation": "팀매드",
+  "phone": "0507-1442-2034",
+  "instagram": "teammad_univx",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://bjj.space/gyms/south-korea/busan/team-mad-kyungsung-univ"
+  ]
+ },
+ {
+  "id": "busan-041",
+  "name": "Pulse Jiu-Jitsu MMA",
+  "region": "부산",
+  "district": "해운대구",
+  "address": "3F, 8 Daecheon-ro 106beon-gil, Haeundae-gu, Busan",
+  "phone": "0507-1370-3505",
+  "instagram": "pulse._bjj_mma",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://bjj.space/gyms/south-korea/busan/pulse-jiu-jitsu-mma"
+  ]
+ },
+ {
+  "id": "busan-042",
+  "name": "Carpe Diem BJJ Seomyeon",
+  "region": "부산",
+  "district": "부산진구",
+  "address": "Level 3, 19, Jeonpo-daero 176beon-gil, Busanjin-gu, Busan",
+  "affiliation": "Carpe Diem",
+  "tags": [
+   "노기"
+  ],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://bjj.space/gyms/south-korea/busan/carpe-diem-bjj-seomyeon"
+  ]
+ },
+ {
+  "id": "daegu-001",
+  "name": "챌린지짐 주짓수 침산",
+  "region": "대구",
+  "district": "북구",
+  "address": "대구 북구 옥산로17길 45 1층",
+  "lat": 35.888425,
+  "lng": 128.585898,
+  "affiliation": "존프랭클",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구"
+  ]
+ },
+ {
+  "id": "daegu-002",
+  "name": "또지코리아주짓수 성서점",
+  "region": "대구",
+  "district": "달서구",
+  "address": "대구 달서구 성서로 420 5층",
+  "lat": 35.855005,
+  "lng": 128.507781,
+  "affiliation": "또지코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구"
+  ]
+ },
+ {
+  "id": "daegu-003",
+  "name": "제이오비 주짓수 다사",
+  "region": "대구",
+  "district": "달성군",
+  "address": "대구 달성군 다사읍 달구벌대로 877 4층 401호",
+  "lat": 35.858086,
+  "lng": 128.46539,
+  "affiliation": "존프랭클 주짓수 / JOB",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구"
+  ]
+ },
+ {
+  "id": "daegu-004",
+  "name": "솔리드 주짓수",
+  "region": "대구",
+  "district": "달성군",
+  "address": "대구 달성군 다사읍 달구벌대로 863 3층 303호",
+  "lat": 35.858951,
+  "lng": 128.464438,
+  "affiliation": "루카스 레프리 브라질리언 주짓수 한국지부",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구"
+  ]
+ },
+ {
+  "id": "daegu-005",
+  "name": "킹덤주짓수 침산",
+  "region": "대구",
+  "district": "북구",
+  "address": "대구 북구 침산로 158 102동 상가2층",
+  "lat": 35.890343,
+  "lng": 128.590899,
+  "affiliation": "킹덤주짓수",
+  "phone": "053-241-5170",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구"
+  ]
+ },
+ {
+  "id": "daegu-006",
+  "name": "어썸MMA멀티짐 젤로주짓수 청호관",
+  "region": "대구",
+  "district": "중구",
+  "address": "대구 중구 태평로 50 상가도 2층",
+  "lat": 35.877026,
+  "lng": 128.582564,
+  "affiliation": "젤로주짓수",
+  "phone": "053-781-3001",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구"
+  ]
+ },
+ {
+  "id": "daegu-007",
+  "name": "몬스터짐",
+  "region": "대구",
+  "district": "달성군",
+  "address": "대구 달성군 구지면 과학마을로 58 5층",
+  "lat": 35.655623,
+  "lng": 128.419631,
+  "affiliation": "팀JS",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구"
+  ]
+ },
+ {
+  "id": "daegu-008",
+  "name": "팀 유덕관",
+  "region": "대구",
+  "district": "수성구",
+  "address": "대구 수성구 달구벌대로467길 13 2층",
+  "lat": 35.860143,
+  "lng": 128.618067,
+  "affiliation": "TEAM J.S",
+  "phone": "053-746-0506",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구"
+  ]
+ },
+ {
+  "id": "daegu-009",
+  "name": "쎈짐 (유가)",
+  "region": "대구",
+  "district": "달성군",
+  "address": "대구 달성군 유가읍 테크노공원로 77 애플타워 401호",
+  "lat": 35.69196,
+  "lng": 128.461499,
+  "affiliation": "마차도 주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구"
+  ]
+ },
+ {
+  "id": "daegu-010",
+  "name": "벤짐",
+  "region": "대구",
+  "district": "북구",
+  "address": "대구 북구 침산로 164 지하 1층",
+  "lat": 35.89086,
+  "lng": 128.590583,
+  "affiliation": "젤로주짓수 (Zelo Barbosa)",
+  "phone": "053-265-9200",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구",
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구&page=2"
+  ]
+ },
+ {
+  "id": "daegu-011",
+  "name": "무성관",
+  "region": "대구",
+  "district": "수성구",
+  "address": "대구 수성구 청수로24길 39 3층",
+  "lat": 35.838105,
+  "lng": 128.621345,
+  "affiliation": "팀JS",
+  "phone": "053-761-8850",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구"
+  ]
+ },
+ {
+  "id": "daegu-012",
+  "name": "대구 청라 MMA 주짓수 킥복싱",
+  "region": "대구",
+  "district": "중구",
+  "address": "대구 중구 달구벌대로 1965 2층",
+  "lat": 35.864216,
+  "lng": 128.579171,
+  "affiliation": "파라에스트라",
+  "phone": "053-955-7038",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구"
+  ]
+ },
+ {
+  "id": "daegu-013",
+  "name": "챌린지짐 남구지부",
+  "region": "대구",
+  "district": "남구",
+  "address": "대구 남구 봉덕동 632-1 3층",
+  "lat": 35.844592,
+  "lng": 128.598024,
+  "affiliation": "존프랭클",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구",
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ },
+ {
+  "id": "daegu-014",
+  "name": "존프랭클 챌린지짐 테크노폴리스",
+  "region": "대구",
+  "district": "달성군",
+  "address": "대구 달성군 유가읍 테크노중앙대로 254 807~808호",
+  "lat": 35.69312,
+  "lng": 128.458238,
+  "affiliation": "존프랭클 주짓수",
+  "phone": "053-614-5112",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구",
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ },
+ {
+  "id": "daegu-015",
+  "name": "JOB유도·주짓수 용산",
+  "region": "대구",
+  "district": "달서구",
+  "address": "대구 달서구 용산동 930-2 2층(202호)",
+  "lat": 35.858499,
+  "lng": 128.529886,
+  "affiliation": "존프랭클 / JOB",
+  "phone": "053-586-1222",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구",
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ },
+ {
+  "id": "daegu-016",
+  "name": "가람주짓수",
+  "region": "대구",
+  "district": "달성군",
+  "address": "대구 달성군 다사읍 대실역남로2길 20 2층",
+  "lat": 35.851828,
+  "lng": 128.467229,
+  "affiliation": "파라에스트라",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구&page=2"
+  ]
+ },
+ {
+  "id": "daegu-017",
+  "name": "대구 주짓수 파라에스트라 (신서)",
+  "region": "대구",
+  "district": "동구",
+  "address": "대구 동구 신서동 535-3 3층",
+  "lat": 35.867457,
+  "lng": 128.725497,
+  "affiliation": "파라에스트라",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구&page=2"
+  ]
+ },
+ {
+  "id": "daegu-018",
+  "name": "대구이종격투기주짓수아카데미",
+  "region": "대구",
+  "district": "달서구",
+  "address": "대구 달서구 죽전동 270-8 4층",
+  "lat": 35.850172,
+  "lng": 128.534492,
+  "affiliation": "히간 마차도 주짓수 코리아",
+  "phone": "053-653-1999",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구&page=2"
+  ]
+ },
+ {
+  "id": "daegu-019",
+  "name": "센트럴짐 도원점",
+  "region": "대구",
+  "district": "달서구",
+  "address": "대구 달서구 도원로 24 대방골든프라자 2층 201호",
+  "lat": 35.807583,
+  "lng": 128.535459,
+  "affiliation": "루카스 레프리 코리아",
+  "phone": "053-637-5333",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구&page=2"
+  ]
+ },
+ {
+  "id": "daegu-020",
+  "name": "인버티드 주짓수",
+  "region": "대구",
+  "district": "동구",
+  "address": "대구 동구 신서로22길 26 라온빌 1층",
+  "lat": 35.877276,
+  "lng": 128.727097,
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구&page=2"
+  ]
+ },
+ {
+  "id": "daegu-021",
+  "name": "루카스레프리주짓수",
+  "region": "대구",
+  "district": "달서구",
+  "address": "대구 달서구 조암남로32길 20-4 2층 201호",
+  "lat": 35.818165,
+  "lng": 128.516673,
+  "affiliation": "루카스 레프리 주짓수 한국지부",
+  "phone": "053-636-1606",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구&page=2"
+  ]
+ },
+ {
+  "id": "daegu-022",
+  "name": "파라에스트라 대구",
+  "region": "대구",
+  "district": "달서구",
+  "address": "대구 달서구 신당동 1721-16 4층 (이디야커피 건물 4층)",
+  "lat": 35.855853,
+  "lng": 128.493134,
+  "affiliation": "파라에스트라",
+  "phone": "053-586-3450",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구&page=2"
+  ]
+ },
+ {
+  "id": "daegu-023",
+  "name": "킹덤 성당못주짓수",
+  "region": "대구",
+  "district": "달서구",
+  "address": "대구 달서구 송현동 57-3 2층",
+  "lat": 35.836824,
+  "lng": 128.552506,
+  "affiliation": "킹덤주짓수",
+  "phone": "053-623-0900",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구&page=2"
+  ]
+ },
+ {
+  "id": "daegu-024",
+  "name": "챌린지짐 이시아지부",
+  "region": "대구",
+  "district": "동구",
+  "address": "대구 동구 팔공로51길 17 4층 401호",
+  "lat": 35.92286,
+  "lng": 128.639011,
+  "affiliation": "존프랭클 주짓수",
+  "phone": "053-981-7480",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구&page=2",
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ },
+ {
+  "id": "daegu-025",
+  "name": "컴뱃주짓수",
+  "region": "대구",
+  "district": "북구",
+  "address": "대구 북구 학정로 430 지하1층",
+  "lat": 35.943,
+  "lng": 128.564055,
+  "affiliation": "얼라이언스 / 루카스 레프리",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구&page=2"
+  ]
+ },
+ {
+  "id": "daegu-026",
+  "name": "팀긱MMA",
+  "region": "대구",
+  "district": "달서구",
+  "address": "대구 달서구 감삼동 106-1 지하",
+  "lat": 35.853856,
+  "lng": 128.547878,
+  "affiliation": "이마나리 주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구&page=2"
+  ]
+ },
+ {
+  "id": "daegu-027",
+  "name": "파토스주짓수",
+  "region": "대구",
+  "district": "수성구",
+  "address": "대구 수성구 달구벌대로 2599 302동 111호",
+  "lat": 35.859495,
+  "lng": 128.64706,
+  "affiliation": "파토스 주짓수 코리아",
+  "phone": "053-743-0999",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구&page=2"
+  ]
+ },
+ {
+  "id": "daegu-028",
+  "name": "유니브 오브 주짓수 만촌",
+  "region": "대구",
+  "district": "동구",
+  "address": "대구 동구 효신로 22 1층",
+  "lat": 35.873985,
+  "lng": 128.634746,
+  "phone": "053-742-5653",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구&page=2"
+  ]
+ },
+ {
+  "id": "daegu-029",
+  "name": "킹덤주짓수 복현",
+  "region": "대구",
+  "district": "북구",
+  "address": "대구 북구 동북로 288 6층",
+  "lat": 35.892489,
+  "lng": 128.621266,
+  "affiliation": "킹덤주짓수",
+  "phone": "053-956-1777",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구&page=2"
+  ]
+ },
+ {
+  "id": "daegu-030",
+  "name": "신암주짓수",
+  "region": "대구",
+  "district": "동구",
+  "address": "대구 동구 아양로 28 4층",
+  "lat": 35.881459,
+  "lng": 128.617166,
+  "affiliation": "킹덤주짓수",
+  "phone": "053-213-2217",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구&page=3"
+  ]
+ },
+ {
+  "id": "daegu-031",
+  "name": "GOAT JIUJITSU",
+  "region": "대구",
+  "district": "달서구",
+  "address": "대구 달서구 달구벌대로 1826 4층",
+  "lat": 35.859795,
+  "lng": 128.564544,
+  "phone": "053-653-5272",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구&page=3"
+  ]
+ },
+ {
+  "id": "daegu-032",
+  "name": "킹덤주짓수 수성",
+  "region": "대구",
+  "district": "수성구",
+  "address": "대구 수성구 수성로 214 백천빌딩 4층",
+  "lat": 35.844529,
+  "lng": 128.612975,
+  "affiliation": "킹덤주짓수",
+  "phone": "053-741-1231",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구&page=3"
+  ]
+ },
+ {
+  "id": "daegu-033",
+  "name": "JOB주짓수 월성",
+  "region": "대구",
+  "district": "달서구",
+  "address": "대구 달서구 조암로 14 휴플러스 301호",
+  "lat": 35.825972,
+  "lng": 128.528197,
+  "affiliation": "존프랭클 / JOB",
+  "phone": "053-212-9793",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구&page=3",
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ },
+ {
+  "id": "daegu-034",
+  "name": "킹덤 방촌주짓수",
+  "region": "대구",
+  "district": "동구",
+  "address": "대구 동구 동촌로 251 3층",
+  "lat": 35.880773,
+  "lng": 128.667509,
+  "affiliation": "킹덤주짓수",
+  "phone": "053-984-4555",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구&page=3"
+  ]
+ },
+ {
+  "id": "daegu-035",
+  "name": "팀사나이",
+  "region": "대구",
+  "district": "수성구",
+  "address": "대구 수성구 달구벌대로637길 21 지하상가 1층",
+  "lat": 35.841913,
+  "lng": 128.705974,
+  "phone": "053-793-0722",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구&page=3"
+  ]
+ },
+ {
+  "id": "daegu-036",
+  "name": "킹덤주짓수 월배",
+  "region": "대구",
+  "district": "달서구",
+  "address": "대구 달서구 월배로 77 4층",
+  "lat": 35.814099,
+  "lng": 128.522838,
+  "affiliation": "킹덤주짓수",
+  "phone": "053-639-3995",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구&page=3",
+   "https://www.imaeil.com/page/view/2025113009554430647"
+  ]
+ },
+ {
+  "id": "daegu-037",
+  "name": "킹덤주짓수 상인",
+  "region": "대구",
+  "district": "달서구",
+  "address": "대구 달서구 월배로 222 4층",
+  "lat": 35.818642,
+  "lng": 128.537767,
+  "affiliation": "킹덤주짓수",
+  "phone": "053-269-3995",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구&page=3"
+  ]
+ },
+ {
+  "id": "daegu-038",
+  "name": "챌린지짐 (산격)",
+  "region": "대구",
+  "district": "북구",
+  "address": "대구 북구 산격로 60-2 4층",
+  "lat": 35.895952,
+  "lng": 128.605405,
+  "affiliation": "존프랭클 주짓수",
+  "phone": "053-944-7885",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구&page=3"
+  ]
+ },
+ {
+  "id": "daegu-039",
+  "name": "동성로주짓수",
+  "region": "대구",
+  "district": "중구",
+  "address": "대구 중구 중앙대로 392-1 4층",
+  "lat": 35.868105,
+  "lng": 128.593851,
+  "affiliation": "킹덤주짓수",
+  "phone": "053-254-6558",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구&page=3",
+   "https://www.imaeil.com/page/view/2026092110134400575"
+  ]
+ },
+ {
+  "id": "daegu-040",
+  "name": "챌린지짐 서구지부 (두류)",
+  "region": "대구",
+  "district": "서구",
+  "address": "대구 서구 서대구로 40 3층",
+  "lat": 35.861526,
+  "lng": 128.556868,
+  "affiliation": "존프랭클 주짓수",
+  "phone": "053-566-9488",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대구&page=3",
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ },
+ {
+  "id": "daegu-041",
+  "name": "킹덤 지산주짓수",
+  "region": "대구",
+  "district": "수성구",
+  "address": "대구광역시 수성구 지범로23길 38 (지산동)",
+  "lat": 35.822877,
+  "lng": 128.638019,
+  "affiliation": "킹덤주짓수",
+  "hours": "매일 10:00~23:00 (요일 구분 없음)",
+  "fee": "1개월 주3회 13만원~ / 주5회 14만원~, 3개월 주3회 36만원~ / 주5회 38만원~",
+  "phone": "0507-1355-7210",
+  "tags": [
+   "일일 체험",
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://daangn.com/kr/local-profile/%ED%82%B9%EB%8D%A4-%EC%A7%80%EC%82%B0%EC%A3%BC%EC%A7%93%EC%88%98-dsp1y96u29ba/"
+  ]
+ },
+ {
+  "id": "daegu-042",
+  "name": "킹덤만촌주짓수",
+  "region": "대구",
+  "district": "수성구",
+  "address": "대구광역시 수성구 화랑로 40 (만촌동)",
+  "lat": 35.869644,
+  "lng": 128.632711,
+  "affiliation": "킹덤주짓수",
+  "hours": "18:00~23:00 (요일 구분 없음)",
+  "fee": "1개월 14만원~, 3개월 37만원~",
+  "phone": "053-754-1002",
+  "tags": [
+   "키즈",
+   "여성반",
+   "일일 체험",
+   "주차",
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://daangn.com/kr/local-profile/%ED%82%B9%EB%8D%A4%EB%A7%8C%EC%B4%8C%EC%A3%BC%EC%A7%93%EC%88%98-o77dbm5we5bi/"
+  ]
+ },
+ {
+  "id": "daegu-043",
+  "name": "비아격투핏",
+  "region": "대구",
+  "district": "수성구",
+  "address": "대구광역시 수성구 청호로 449 (범어동)",
+  "lat": 35.856563,
+  "lng": 128.641565,
+  "hours": "06:00~20:00",
+  "fee": "1:1 레슨 1개월(주1회, 5회) 40만원~, 신규 원데이클래스 5만원~",
+  "tags": [
+   "일일 체험",
+   "주차",
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://daangn.com/kr/local-profile/%EB%B9%84%EC%95%84%EA%B2%A9%ED%88%AC%ED%95%8F-bavtyyyoi9is/"
+  ]
+ },
+ {
+  "id": "gyeongbuk-001",
+  "name": "맥스무브주짓수",
+  "region": "경북",
+  "district": "안동시",
+  "address": "경북 안동시 경동로 311 2층",
+  "lat": 36.572868,
+  "lng": 128.695226,
+  "affiliation": "트라이스톤",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북"
+  ]
+ },
+ {
+  "id": "gyeongbuk-002",
+  "name": "문성주짓수",
+  "region": "경북",
+  "district": "구미시",
+  "address": "경북 구미시 고아읍 들성로 235 2층",
+  "lat": 36.160839,
+  "lng": 128.346177,
+  "phone": "054-607-5749",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북"
+  ]
+ },
+ {
+  "id": "gyeongbuk-003",
+  "name": "효자주짓수",
+  "region": "경북",
+  "district": "포항시",
+  "address": "경상북도 포항시 남구 효성로82번길 6-2 (효자동)",
+  "lat": 36.005632,
+  "lng": 129.342391,
+  "affiliation": "존프랭클 JOB",
+  "hours": "17:00~22:00",
+  "instagram": "hyoja_jiujitsu",
+  "tags": [
+   "키즈",
+   "일일 체험"
+  ],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북",
+   "https://www.daangn.com/kr/local-profile/%ED%9A%A8%EC%9E%90%EC%A3%BC%EC%A7%93%EC%88%98-4s3w1grn61st/"
+  ]
+ },
+ {
+  "id": "gyeongbuk-004",
+  "name": "킹덤주짓수 송정",
+  "region": "경북",
+  "district": "구미시",
+  "address": "경북 구미시 백산로 65 2층",
+  "lat": 36.121342,
+  "lng": 128.341106,
+  "affiliation": "킹덤주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북"
+  ]
+ },
+ {
+  "id": "gyeongbuk-005",
+  "name": "포항무술학교",
+  "region": "경북",
+  "district": "포항시",
+  "address": "경북 포항시 남구 오천읍 중원로 71-32 부영사랑으로5차 상가동 2층 201호",
+  "lat": 35.974249,
+  "lng": 129.399555,
+  "affiliation": "팀크러쉬",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북"
+  ]
+ },
+ {
+  "id": "gyeongbuk-006",
+  "name": "저스티스짐",
+  "region": "경북",
+  "district": "경산시",
+  "address": "경북 경산시 경청로219길 4-1 4층",
+  "lat": 35.803548,
+  "lng": 128.737717,
+  "affiliation": "마차도 주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북"
+  ]
+ },
+ {
+  "id": "gyeongbuk-007",
+  "name": "쎈짐 하양",
+  "region": "경북",
+  "district": "경산시",
+  "address": "경북 경산시 하양읍 하양로 50 3층",
+  "lat": 35.909914,
+  "lng": 128.814926,
+  "affiliation": "마차도 주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북"
+  ]
+ },
+ {
+  "id": "gyeongbuk-008",
+  "name": "블랙리스트 주짓수 아카데미",
+  "region": "경북",
+  "district": "경산시",
+  "address": "경북 경산시 중산동 632 7층 706/707호",
+  "lat": 35.830141,
+  "lng": 128.719908,
+  "affiliation": "루카스 레프리 코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북"
+  ]
+ },
+ {
+  "id": "gyeongbuk-009",
+  "name": "주짓수스타일",
+  "region": "경북",
+  "district": "구미시",
+  "address": "경북 구미시 산호대로25길 24 신광상가 2층",
+  "lat": 36.139121,
+  "lng": 128.416437,
+  "affiliation": "팀JS",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북"
+  ]
+ },
+ {
+  "id": "gyeongbuk-010",
+  "name": "에이스주짓수",
+  "region": "경북",
+  "district": "구미시",
+  "address": "경북 구미시 신비로 121-8 2층",
+  "lat": 36.121846,
+  "lng": 128.37511,
+  "affiliation": "본사이 코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북"
+  ]
+ },
+ {
+  "id": "gyeongbuk-011",
+  "name": "성우무에타이 주짓수 킥복싱",
+  "region": "경북",
+  "district": "구미시",
+  "address": "경북 구미시 산동읍 신당1로4길 20 7층",
+  "lat": 36.155815,
+  "lng": 128.43048,
+  "affiliation": "팀JS",
+  "phone": "054-473-1541",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북"
+  ]
+ },
+ {
+  "id": "gyeongbuk-012",
+  "name": "임페라토르 IMPERATOR",
+  "region": "경북",
+  "district": "상주시",
+  "address": "경북 상주시 삼백로 74",
+  "lat": 36.418142,
+  "lng": 128.151596,
+  "phone": "054-531-0607",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북"
+  ]
+ },
+ {
+  "id": "gyeongbuk-013",
+  "name": "주짓수코어 오천",
+  "region": "경북",
+  "district": "포항시",
+  "address": "경북 포항시 남구 오천읍 냉천로 302 2층",
+  "lat": 35.967914,
+  "lng": 129.409587,
+  "affiliation": "주짓수코어",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북"
+  ]
+ },
+ {
+  "id": "gyeongbuk-014",
+  "name": "팀혼종합격투기 버닝주짓수",
+  "region": "경북",
+  "district": "칠곡군",
+  "address": "경북 칠곡군 북삼읍 금오대로 265-1 세림빌딩 3층",
+  "lat": 36.069705,
+  "lng": 128.346449,
+  "affiliation": "팀혼종합격투기",
+  "phone": "054-975-1211",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북"
+  ]
+ },
+ {
+  "id": "gyeongbuk-015",
+  "name": "팀혼 존프랭클 주짓수",
+  "region": "경북",
+  "district": "구미시",
+  "address": "경북 구미시 인동중앙로3길 29 405호",
+  "lat": 36.108534,
+  "lng": 128.418517,
+  "affiliation": "존프랭클 주짓수 / 팀혼종합격투기",
+  "phone": "054-471-9989",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북",
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ },
+ {
+  "id": "gyeongbuk-016",
+  "name": "존프랭클 도청주짓수",
+  "region": "경북",
+  "district": "예천군",
+  "address": "경북 예천군 호명면 새움3로 14 6층",
+  "lat": 36.575923,
+  "lng": 128.488457,
+  "affiliation": "존프랭클 주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북&page=2",
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ },
+ {
+  "id": "gyeongbuk-017",
+  "name": "버닝주짓수",
+  "region": "경북",
+  "district": "구미시",
+  "address": "경북 구미시 상사서로10길 21 6층",
+  "lat": 36.091863,
+  "lng": 128.357759,
+  "affiliation": "오버리미트 코리아",
+  "phone": "054-465-2528",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북&page=2"
+  ]
+ },
+ {
+  "id": "gyeongbuk-018",
+  "name": "스피릿주짓수",
+  "region": "경북",
+  "district": "김천시",
+  "address": "경북 김천시 김천로 83 4층",
+  "lat": 36.125023,
+  "lng": 128.111992,
+  "affiliation": "젤로주짓수",
+  "phone": "054-437-1118",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북&page=2"
+  ]
+ },
+ {
+  "id": "gyeongbuk-019",
+  "name": "판테라주짓수",
+  "region": "경북",
+  "district": "김천시",
+  "address": "경북 김천시 혁신6로 22 4층 401호",
+  "lat": 36.123871,
+  "lng": 128.183548,
+  "affiliation": "오버리미트 인터내셔널",
+  "phone": "054-432-6831",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북&page=2"
+  ]
+ },
+ {
+  "id": "gyeongbuk-020",
+  "name": "주짓수박스 (용두산)",
+  "region": "경북",
+  "district": "포항시",
+  "address": "경북 포항시 북구 용두산길 5-8 1층",
+  "lat": 36.064441,
+  "lng": 129.38222,
+  "affiliation": "골든라이온",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북&page=2"
+  ]
+ },
+ {
+  "id": "gyeongbuk-021",
+  "name": "킹덤주짓수 구미봉곡",
+  "region": "경북",
+  "district": "구미시",
+  "address": "경상북도 구미시 봉곡북로 74 (봉곡동) 세종빌딩 3층",
+  "lat": 36.153959,
+  "lng": 128.312127,
+  "affiliation": "킹덤주짓수",
+  "hours": "16:00~23:50, 토·일 휴관",
+  "fee": "첫달 15만원, 재등록 14만원, 3개월 46만원(도복·쿨티·가방 포함)",
+  "phone": "054-443-9977",
+  "instagram": "kingdom_bonggok",
+  "tags": [
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북&page=2",
+   "https://www.daangn.com/kr/local-profile/%ED%82%B9%EB%8D%A4%EC%A3%BC%EC%A7%93%EC%88%98-noxjvtejxbpt/"
+  ]
+ },
+ {
+  "id": "gyeongbuk-022",
+  "name": "BCM 쎈짐 포항지부",
+  "region": "경북",
+  "district": "포항시",
+  "address": "경북 포항시 남구 오천읍 남원로 83 부영사랑으로 제2상가동 제2층",
+  "lat": 35.969278,
+  "lng": 129.401798,
+  "affiliation": "마차도 주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북&page=2"
+  ]
+ },
+ {
+  "id": "gyeongbuk-023",
+  "name": "주짓수박스 이동(시청)",
+  "region": "경북",
+  "district": "포항시",
+  "address": "경북 포항시 남구 대이로 64 2층",
+  "lat": 36.020978,
+  "lng": 129.340833,
+  "affiliation": "골든라이온",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북&page=2"
+  ]
+ },
+ {
+  "id": "gyeongbuk-024",
+  "name": "챌린지짐 경산",
+  "region": "경북",
+  "district": "경산시",
+  "address": "경북 경산시 대학로 318 201호",
+  "lat": 35.838326,
+  "lng": 128.756315,
+  "affiliation": "존프랭클 주짓수",
+  "phone": "053-818-4264",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북&page=2",
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ },
+ {
+  "id": "gyeongbuk-025",
+  "name": "포항 주짓수코어",
+  "region": "경북",
+  "district": "포항시",
+  "address": "경북 포항시 남구 상공로 184 긱스빌딩 303호",
+  "lat": 36.021737,
+  "lng": 129.3659,
+  "affiliation": "루카스 레프리",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북&page=2"
+  ]
+ },
+ {
+  "id": "gyeongbuk-026",
+  "name": "킹덤주짓수 경주",
+  "region": "경북",
+  "district": "경주시",
+  "address": "경상북도 경주시 용황로7길 9 엠프라자 4층",
+  "lat": 35.883905,
+  "lng": 129.225594,
+  "affiliation": "킹덤주짓수",
+  "hours": "15:00~21:30",
+  "phone": "054-775-7007",
+  "instagram": "kingdom_yg",
+  "tags": [
+   "키즈",
+   "일일 체험",
+   "주차",
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북&page=2",
+   "https://daangn.com/kr/local-profile/%ED%82%B9%EB%8D%A4%EC%A3%BC%EC%A7%93%EC%88%98-jfibic7inifo/"
+  ]
+ },
+ {
+  "id": "gyeongbuk-027",
+  "name": "킹덤 경산",
+  "region": "경북",
+  "district": "경산시",
+  "address": "경북 경산시 장산로 257 2층",
+  "lat": 35.817653,
+  "lng": 128.752737,
+  "affiliation": "킹덤주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북&page=2"
+  ]
+ },
+ {
+  "id": "gyeongbuk-028",
+  "name": "모던주짓수",
+  "region": "경북",
+  "district": "안동시",
+  "address": "경북 안동시 광명로 159 2층",
+  "lat": 36.56211,
+  "lng": 128.700696,
+  "affiliation": "존프랭클 주짓수",
+  "phone": "054-856-9737",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북&page=2",
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ },
+ {
+  "id": "gyeongbuk-029",
+  "name": "쎈짐 형곡지부",
+  "region": "경북",
+  "district": "구미시",
+  "address": "경북 구미시 형곡동 278-7 4층",
+  "lat": 36.106866,
+  "lng": 128.335805,
+  "affiliation": "마차도 주짓수",
+  "phone": "054-457-0011",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북&page=2"
+  ]
+ },
+ {
+  "id": "gyeongbuk-030",
+  "name": "쎈짐 구미지부",
+  "region": "경북",
+  "district": "구미시",
+  "address": "경북 구미시 산동읍 신당1로 24 5층",
+  "lat": 36.154368,
+  "lng": 128.432531,
+  "affiliation": "마차도 주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북&page=2"
+  ]
+ },
+ {
+  "id": "gyeongbuk-031",
+  "name": "킹덤주짓수 구미산동 (산주짓수)",
+  "region": "경북",
+  "district": "구미시",
+  "address": "경북 구미시 산동읍 신당1로2길 13 바젤메디프라자 1차 506·507호",
+  "lat": 36.155282,
+  "lng": 128.431718,
+  "affiliation": "킹덤주짓수",
+  "hours": "수업시간 키즈부 4:30·5:30·7시, 일반부 2:30·8시·9시",
+  "phone": "054-471-3747",
+  "tags": [
+   "키즈"
+  ],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북&page=3",
+   "https://daangn.com/kr/local-profile/%ED%82%B9%EB%8D%A4%EC%A3%BC%EC%A7%93%EC%88%98-76hry2595hq5/"
+  ]
+ },
+ {
+  "id": "gyeongbuk-032",
+  "name": "팀아트주짓수",
+  "region": "경북",
+  "district": "포항시",
+  "address": "경북 포항시 북구 새천년대로1076번길 24 6층",
+  "lat": 36.06406,
+  "lng": 129.374204,
+  "affiliation": "런주짓수 / LEKE BJJ KOREA",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북&page=3"
+  ]
+ },
+ {
+  "id": "gyeongbuk-033",
+  "name": "블랙리스트MMA",
+  "region": "경북",
+  "district": "경산시",
+  "address": "경북 경산시 대동 137-1 2층",
+  "lat": 35.83713,
+  "lng": 128.751462,
+  "affiliation": "또지코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북&page=3"
+  ]
+ },
+ {
+  "id": "gyeongbuk-034",
+  "name": "또지코리아 주짓수 왜관점",
+  "region": "경북",
+  "district": "칠곡군",
+  "address": "경북 칠곡군 왜관읍 평장1길 6 4층",
+  "lat": 35.98715,
+  "lng": 128.40137,
+  "affiliation": "또지코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경북&page=3"
+  ]
+ },
+ {
+  "id": "gwangju-001",
+  "name": "아란체육관",
+  "region": "광주",
+  "district": "북구",
+  "address": "광주 북구 용두마을2길 16 상가동 2층 201호",
+  "lat": 35.219037,
+  "lng": 126.875172,
+  "affiliation": "팀 오딧세이",
+  "phone": "062-524-0010",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주"
+  ]
+ },
+ {
+  "id": "gwangju-002",
+  "name": "첨단월계주짓수",
+  "region": "광주",
+  "district": "광산구",
+  "address": "광주 광산구 임방울대로826번길 80 4층",
+  "lat": 35.213868,
+  "lng": 126.848433,
+  "affiliation": "팀 오딧세이, JWGA",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주"
+  ]
+ },
+ {
+  "id": "gwangju-003",
+  "name": "소촌멋짐주짓수",
+  "region": "광주",
+  "district": "광산구",
+  "address": "광주 광산구 어등대로653번길 33 3층",
+  "lat": 35.146453,
+  "lng": 126.791535,
+  "affiliation": "팀 오딧세이",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주"
+  ]
+ },
+ {
+  "id": "gwangju-004",
+  "name": "삼각 MG 주짓수",
+  "region": "광주",
+  "district": "북구",
+  "address": "광주 북구 설죽로370번길 28 4층",
+  "lat": 35.193296,
+  "lng": 126.90162,
+  "affiliation": "팀 오딧세이",
+  "phone": "062-573-3006",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주"
+  ]
+ },
+ {
+  "id": "gwangju-005",
+  "name": "아이언스쿼드주짓수",
+  "region": "광주",
+  "district": "광산구",
+  "address": "광주 광산구 사암로216번길 38-6 5층 501호",
+  "lat": 35.163038,
+  "lng": 126.810265,
+  "affiliation": "소미션스주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주"
+  ]
+ },
+ {
+  "id": "gwangju-006",
+  "name": "백운최강GB하울링주짓수",
+  "region": "광주",
+  "district": "남구",
+  "address": "광주 남구 백운동 461-1 제상가동 제3층 제1호",
+  "lat": 35.138757,
+  "lng": 126.906882,
+  "affiliation": "그레이시바하 순천",
+  "phone": "062-652-7733",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주"
+  ]
+ },
+ {
+  "id": "gwangju-007",
+  "name": "Y GYM (와이짐)",
+  "region": "광주",
+  "district": "광산구",
+  "address": "광주 광산구 수완동 1088 501호",
+  "lat": 35.191663,
+  "lng": 126.824844,
+  "affiliation": "GB순천",
+  "phone": "062-955-7008",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주"
+  ]
+ },
+ {
+  "id": "gwangju-008",
+  "name": "하울링주짓수(금호)",
+  "region": "광주",
+  "district": "서구",
+  "address": "광주 서구 화개중앙로 57 3층",
+  "lat": 35.124773,
+  "lng": 126.855686,
+  "affiliation": "그레이시바하",
+  "phone": "062-654-3553",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주"
+  ]
+ },
+ {
+  "id": "gwangju-009",
+  "name": "하울링 주짓수(수완)",
+  "region": "광주",
+  "district": "광산구",
+  "address": "광주 광산구 장덕동 1667 4층",
+  "lat": 35.190158,
+  "lng": 126.817605,
+  "affiliation": "GRACIEBARRA SUNCHEON",
+  "phone": "062-959-5637",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주"
+  ]
+ },
+ {
+  "id": "gwangju-010",
+  "name": "하울링주짓수(상무)",
+  "region": "광주",
+  "district": "서구",
+  "address": "광주 서구 상무공원로 35 상무 우미 상가동 2층 205호",
+  "lat": 35.147778,
+  "lng": 126.842268,
+  "affiliation": "GRACIEBARRA SUNCHEON",
+  "phone": "062-383-1503",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주"
+  ]
+ },
+ {
+  "id": "gwangju-011",
+  "name": "하울링주짓수",
+  "region": "광주",
+  "district": "광산구",
+  "address": "광주 광산구 사암로340번길 31 2층",
+  "lat": 35.175246,
+  "lng": 126.810643,
+  "affiliation": "GRACIEBARRA",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주"
+  ]
+ },
+ {
+  "id": "gwangju-012",
+  "name": "아우라주짓수 광주금호",
+  "region": "광주",
+  "district": "서구",
+  "address": "광주 서구 화개1로 59 5층",
+  "lat": 35.129177,
+  "lng": 126.85478,
+  "affiliation": "아우라주짓수",
+  "phone": "062-417-0123",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주"
+  ]
+ },
+ {
+  "id": "gwangju-013",
+  "name": "야무짐체육관",
+  "region": "광주",
+  "district": "서구",
+  "address": "광주 서구 상무대로1081번길 28 행복하우스 2층",
+  "lat": 35.155221,
+  "lng": 126.880265,
+  "affiliation": "팀 오딧세이",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주"
+  ]
+ },
+ {
+  "id": "gwangju-014",
+  "name": "스틸가드짐",
+  "region": "광주",
+  "district": "광산구",
+  "address": "광주 광산구 풍영로 93 4층",
+  "lat": 35.180394,
+  "lng": 126.811313,
+  "affiliation": "동천백산유술회",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주"
+  ]
+ },
+ {
+  "id": "gwangju-015",
+  "name": "아워맷 주짓수 첨단",
+  "region": "광주",
+  "district": "광산구",
+  "address": "광주 광산구 첨단중앙로181번길 16 벽산산가2층",
+  "lat": 35.221919,
+  "lng": 126.838819,
+  "affiliation": "아워맷 주짓수 아카데미",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주&page=2"
+  ]
+ },
+ {
+  "id": "gwangju-016",
+  "name": "아우라주짓수 광주진월",
+  "region": "광주",
+  "district": "남구",
+  "address": "광주 남구 광복마을길 9 3층",
+  "lat": 35.118601,
+  "lng": 126.898044,
+  "affiliation": "아우라주짓수",
+  "phone": "062-447-0123",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주&page=2"
+  ]
+ },
+ {
+  "id": "gwangju-017",
+  "name": "킹덤주짓수 상무지부",
+  "region": "광주",
+  "district": "서구",
+  "address": "광주 서구 상무공원로 92 B1층",
+  "lat": 35.152254,
+  "lng": 126.84319,
+  "affiliation": "킹덤주짓수",
+  "phone": "062-383-1735",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주&page=2"
+  ]
+ },
+ {
+  "id": "gwangju-018",
+  "name": "킹덤주짓수 염주",
+  "region": "광주",
+  "district": "서구",
+  "address": "광주 서구 염화로45번길 17 상가 2층 이너스 스포츠센터",
+  "lat": 35.138713,
+  "lng": 126.869535,
+  "affiliation": "킹덤주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주&page=2"
+  ]
+ },
+ {
+  "id": "gwangju-019",
+  "name": "첨단멋짐주짓수",
+  "region": "광주",
+  "district": "북구",
+  "address": "광주 북구 첨단연신로91번길 44 대성빌딩2층 202호",
+  "lat": 35.206557,
+  "lng": 126.85949,
+  "affiliation": "카오웅주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주&page=2"
+  ]
+ },
+ {
+  "id": "gwangju-020",
+  "name": "호남와이어 주짓수",
+  "region": "광주",
+  "district": "광산구",
+  "address": "광주 광산구 동곡로 735 4층 402호",
+  "lat": 35.147204,
+  "lng": 126.777748,
+  "affiliation": "와이어 주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주&page=2"
+  ]
+ },
+ {
+  "id": "gwangju-021",
+  "name": "스파르탄짐",
+  "region": "광주",
+  "district": "광산구",
+  "address": "광주 광산구 수등로258번길 3-9 3층",
+  "lat": 35.184824,
+  "lng": 126.838064,
+  "affiliation": "팀 오딧세이",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주&page=2"
+  ]
+ },
+ {
+  "id": "gwangju-022",
+  "name": "킹덤풍암",
+  "region": "광주",
+  "district": "서구",
+  "address": "광주 서구 풍암중앙로 49 2층",
+  "lat": 35.125458,
+  "lng": 126.879619,
+  "affiliation": "킹덤",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주&page=2"
+  ]
+ },
+ {
+  "id": "gwangju-023",
+  "name": "브로스짐",
+  "region": "광주",
+  "district": "서구",
+  "address": "광주 서구 유촌동 859 2층",
+  "lat": 35.165733,
+  "lng": 126.859005,
+  "affiliation": "동천백산",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주&page=2"
+  ]
+ },
+ {
+  "id": "gwangju-024",
+  "name": "아워맷 주짓수 아카데미",
+  "region": "광주",
+  "district": "북구",
+  "address": "광주 북구 서강로 61 3층",
+  "lat": 35.177376,
+  "lng": 126.870979,
+  "affiliation": "아워맷 주짓수 아카데미 / 이마나리 주짓수",
+  "phone": "062-523-0609",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주&page=2"
+  ]
+ },
+ {
+  "id": "gwangju-025",
+  "name": "멋짐주짓수",
+  "region": "광주",
+  "district": "광산구",
+  "address": "광주 광산구 수등로 273-6 5층 멋짐체육관",
+  "lat": 35.185609,
+  "lng": 126.83903,
+  "affiliation": "오딧세이",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주&page=2"
+  ]
+ },
+ {
+  "id": "gwangju-026",
+  "name": "팀크로우즈",
+  "region": "광주",
+  "district": "북구",
+  "address": "광주 북구 문흥동 998-4 4층",
+  "lat": 35.186016,
+  "lng": 126.921446,
+  "affiliation": "마차도",
+  "phone": "070-4155-8227",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주&page=2"
+  ]
+ },
+ {
+  "id": "gwangju-027",
+  "name": "킹콩짐",
+  "region": "광주",
+  "district": "동구",
+  "address": "광주 동구 필문대로273번길 2-1 1층 킹콩짐 체육관",
+  "lat": 35.146677,
+  "lng": 126.927836,
+  "affiliation": "마차도주짓수 코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주&page=2"
+  ]
+ },
+ {
+  "id": "gwangju-028",
+  "name": "오에스짐",
+  "region": "광주",
+  "district": "북구",
+  "address": "광주 북구 북문대로103번길 5 4층",
+  "lat": 35.178687,
+  "lng": 126.875724,
+  "affiliation": "오딧세이",
+  "phone": "062-525-6952",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주&page=2"
+  ]
+ },
+ {
+  "id": "gwangju-029",
+  "name": "주짓수팜 광주",
+  "region": "광주",
+  "district": "광산구",
+  "address": "광주 광산구 월계로 109 상가2층 주짓수 플래닛",
+  "lat": 35.214127,
+  "lng": 126.837892,
+  "affiliation": "CTA-KOREA",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주&page=2"
+  ]
+ },
+ {
+  "id": "gwangju-030",
+  "name": "렛츠롤짐",
+  "region": "광주",
+  "district": "서구",
+  "address": "광주 서구 염화로 96 지하1층",
+  "lat": 35.142547,
+  "lng": 126.875033,
+  "affiliation": "오딧세이",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주&page=3"
+  ]
+ },
+ {
+  "id": "gwangju-031",
+  "name": "광주와이어주짓수",
+  "region": "광주",
+  "district": "남구",
+  "address": "광주 남구 효덕로 310 2층",
+  "lat": 35.11107,
+  "lng": 126.896379,
+  "affiliation": "와이어주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주&page=3"
+  ]
+ },
+ {
+  "id": "gwangju-032",
+  "name": "주짓수그라운드",
+  "region": "광주",
+  "district": "북구",
+  "address": "광주 북구 용주로30번길 16 상가 3층",
+  "lat": 35.180897,
+  "lng": 126.901366,
+  "affiliation": "쎈짐",
+  "phone": "062-719-1018",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주&page=3"
+  ]
+ },
+ {
+  "id": "gwangju-033",
+  "name": "아우라주짓수 광주쌍촌",
+  "region": "광주",
+  "district": "서구",
+  "address": "광주 서구 상무대로 990 2층",
+  "lat": 35.151359,
+  "lng": 126.870087,
+  "affiliation": "아우라주짓수",
+  "phone": "062-371-7585",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주&page=3"
+  ]
+ },
+ {
+  "id": "jeonnam-001",
+  "name": "오아시스 주짓수 죽림",
+  "region": "전남",
+  "district": "여수시",
+  "address": "전남광주통합특별시 여수시 소라면 죽림중앙로 13-8 2층",
+  "lat": 34.762209,
+  "lng": 127.635357,
+  "affiliation": "주짓수랜드",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전남"
+  ]
+ },
+ {
+  "id": "jeonnam-002",
+  "name": "오룡주짓수",
+  "region": "전남",
+  "district": "무안군",
+  "address": "전남광주통합특별시 무안군 일로읍 오룡번영3로 30 3층 303호",
+  "lat": 34.803562,
+  "lng": 126.482378,
+  "affiliation": "도미넌트주짓수",
+  "phone": "061-285-5378",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전남"
+  ]
+ },
+ {
+  "id": "jeonnam-003",
+  "name": "델타주짓수",
+  "region": "전남",
+  "district": "곡성군",
+  "address": "전남 곡성군 옥과면 대학로 194 델타주짓수",
+  "lat": 35.276448,
+  "lng": 127.14028,
+  "affiliation": "베이스주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전남"
+  ]
+ },
+ {
+  "id": "jeonnam-004",
+  "name": "오아시스 주짓수 순천",
+  "region": "전남",
+  "district": "순천시",
+  "address": "전남 순천시 해룡면 신대로 20 2층 오아시스주짓수",
+  "lat": 34.927269,
+  "lng": 127.551096,
+  "affiliation": "존프랭클",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전남"
+  ]
+ },
+ {
+  "id": "jeonnam-005",
+  "name": "더블짐",
+  "region": "전남",
+  "district": "나주시",
+  "address": "전남 나주시 그린로 335 4층 403/404호",
+  "lat": 35.016247,
+  "lng": 126.794253,
+  "affiliation": "그레이시바하순천",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전남"
+  ]
+ },
+ {
+  "id": "jeonnam-006",
+  "name": "목포주짓수 삼손짐",
+  "region": "전남",
+  "district": "목포시",
+  "address": "전남 목포시 백년대로337번길 11 지하1층",
+  "lat": 34.806629,
+  "lng": 126.423121,
+  "affiliation": "인글로리어스 그래플러스",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전남"
+  ]
+ },
+ {
+  "id": "jeonnam-007",
+  "name": "캡스톤 주짓수",
+  "region": "전남",
+  "district": "장흥군",
+  "address": "전남 장흥군 장흥읍 중앙로 7 2층",
+  "lat": 34.676733,
+  "lng": 126.909004,
+  "affiliation": "킹덤",
+  "phone": "061-867-2177",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전남"
+  ]
+ },
+ {
+  "id": "jeonnam-008",
+  "name": "GRACIE BARRA 순천",
+  "region": "전남",
+  "district": "순천시",
+  "address": "전남 순천시 해룡면 매안로 111 2-3층",
+  "lat": 34.934813,
+  "lng": 127.553353,
+  "affiliation": "그레이시바하",
+  "phone": "061-727-2112",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전남"
+  ]
+ },
+ {
+  "id": "jeonnam-009",
+  "name": "구례주짓수",
+  "region": "전남",
+  "district": "구례군",
+  "address": "전남 구례군 구례읍 봉성로 69-1 금호빌딩2층",
+  "lat": 35.208504,
+  "lng": 127.46433,
+  "phone": "061-781-3964",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전남"
+  ]
+ },
+ {
+  "id": "jeonnam-010",
+  "name": "마스터리유도주짓수멀티짐",
+  "region": "전남",
+  "district": "무안군",
+  "address": "전남 무안군 삼향읍 남악4로 40 202동 204호",
+  "lat": 34.809309,
+  "lng": 126.466395,
+  "affiliation": "팀타일런트",
+  "phone": "061-282-1065",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전남"
+  ]
+ },
+ {
+  "id": "jeonnam-011",
+  "name": "팀타일런트 여수지부",
+  "region": "전남",
+  "district": "여수시",
+  "address": "전남 여수시 예울마루로 43 해웅빌딩 3층 1호",
+  "lat": 34.746924,
+  "lng": 127.670429,
+  "affiliation": "팀타일런트",
+  "phone": "031-683-1235",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전남"
+  ]
+ },
+ {
+  "id": "jeonnam-012",
+  "name": "블랙맘바",
+  "region": "전남",
+  "district": "순천시",
+  "address": "전남 순천시 연향번영길 116 3층 블랙맘바",
+  "lat": 34.951988,
+  "lng": 127.51859,
+  "affiliation": "아라반카",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전남"
+  ]
+ },
+ {
+  "id": "jeonnam-013",
+  "name": "순천오션주짓수&복싱",
+  "region": "전남",
+  "district": "순천시",
+  "address": "전남 순천시 왕궁1길 10 2층 GBK오션주짓수",
+  "lat": 34.953655,
+  "lng": 127.531882,
+  "affiliation": "그레이시바하코리아",
+  "phone": "061-721-6543",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전남"
+  ]
+ },
+ {
+  "id": "jeonnam-014",
+  "name": "오아시스 주짓수 여수",
+  "region": "전남",
+  "district": "여수시",
+  "address": "전남 여수시 선소로 63 3층 오아시스 주짓수",
+  "lat": 34.758573,
+  "lng": 127.667083,
+  "affiliation": "JIU JITSU LAND",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전남"
+  ]
+ },
+ {
+  "id": "jeonnam-015",
+  "name": "에이블주짓수&MMA",
+  "region": "전남",
+  "district": "순천시",
+  "address": "전남 순천시 왕지1길 9 2층",
+  "lat": 34.970891,
+  "lng": 127.523076,
+  "affiliation": "저스트주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전남&page=2"
+  ]
+ },
+ {
+  "id": "jeonnam-016",
+  "name": "GY멀티짐",
+  "region": "전남",
+  "district": "영암군",
+  "address": "전남 영암군 삼호읍 대불주거로 150 2층 GY멀티짐",
+  "lat": 34.752226,
+  "lng": 126.45837,
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전남&page=2"
+  ]
+ },
+ {
+  "id": "jeonnam-017",
+  "name": "비(B)9 주짓수 화순",
+  "region": "전남",
+  "district": "화순군",
+  "address": "전남 화순군 화순읍 중앙로 82 4층 B9주짓수화순",
+  "lat": 35.060229,
+  "lng": 126.990369,
+  "affiliation": "B9",
+  "phone": "061-375-3999",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전남&page=2"
+  ]
+ },
+ {
+  "id": "jeonnam-018",
+  "name": "여수더원주짓수",
+  "region": "전남",
+  "district": "여수시",
+  "address": "전남 여수시 소라면 죽림로 11 2층 더원트레이닝센터",
+  "lat": 34.761874,
+  "lng": 127.639574,
+  "affiliation": "OVERLIMIT WORLD ASSOCIATION",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전남&page=2"
+  ]
+ },
+ {
+  "id": "jeonnam-019",
+  "name": "도미넌트주짓수",
+  "region": "전남",
+  "district": "목포시",
+  "address": "전남 목포시 고하대로 698 3층",
+  "lat": 34.808958,
+  "lng": 126.373567,
+  "affiliation": "DMNT",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전남&page=2"
+  ]
+ },
+ {
+  "id": "jeonnam-020",
+  "name": "나주퍼스트짐",
+  "region": "전남",
+  "district": "나주시",
+  "address": "전남 나주시 중야2길 10 호숫가빌딩 203호",
+  "lat": 35.015879,
+  "lng": 126.784601,
+  "affiliation": "퍼스트짐",
+  "phone": "061-335-3256",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전남&page=2"
+  ]
+ },
+ {
+  "id": "jeonbuk-001",
+  "name": "파라에스트라 주짓수 군산",
+  "region": "전북",
+  "district": "군산시",
+  "address": "전북특별자치도 군산시 조촌로 105 2층 201호",
+  "lat": 35.973455,
+  "lng": 126.737389,
+  "affiliation": "파라에스트라",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전북"
+  ]
+ },
+ {
+  "id": "jeonbuk-002",
+  "name": "퍼스트짐 도청점",
+  "region": "전북",
+  "district": "전주시",
+  "address": "전북특별자치도 전주시 완산구 홍산중앙로 17 6층 601호",
+  "lat": 35.815151,
+  "lng": 127.108734,
+  "affiliation": "퍼스트짐",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전북"
+  ]
+ },
+ {
+  "id": "jeonbuk-003",
+  "name": "퍼스트짐 반월",
+  "region": "전북",
+  "district": "전주시",
+  "address": "전북특별자치도 전주시 덕진구 쪽구름로 115 2층",
+  "lat": 35.873698,
+  "lng": 127.072671,
+  "affiliation": "퍼스트짐",
+  "phone": "0507-1480-1145",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전북"
+  ]
+ },
+ {
+  "id": "jeonbuk-004",
+  "name": "오니짐",
+  "region": "전북",
+  "district": "전주시",
+  "address": "전북특별자치도 전주시 덕진구 솔내로 175 3층",
+  "lat": 35.865754,
+  "lng": 127.126845,
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전북"
+  ]
+ },
+ {
+  "id": "jeonbuk-005",
+  "name": "삼봉퍼스트짐",
+  "region": "전북",
+  "district": "완주군",
+  "address": "전북 완주군 삼례읍 삼봉2로 12 404호 삼봉퍼스트짐",
+  "lat": 35.92049,
+  "lng": 127.123681,
+  "affiliation": "퍼스트짐",
+  "phone": "063-263-1112",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전북"
+  ]
+ },
+ {
+  "id": "jeonbuk-006",
+  "name": "전북대퍼스트짐",
+  "region": "전북",
+  "district": "전주시",
+  "address": "전북특별자치도 전주시 덕진구 권삼득로 307 3층",
+  "lat": 35.843426,
+  "lng": 127.128135,
+  "affiliation": "퍼스트짐",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전북"
+  ]
+ },
+ {
+  "id": "jeonbuk-007",
+  "name": "훈 주짓수",
+  "region": "전북",
+  "district": "정읍시",
+  "address": "전북특별자치도 정읍시 샘골로 88 2층",
+  "lat": 35.577638,
+  "lng": 126.855776,
+  "affiliation": "팀JS",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전북"
+  ]
+ },
+ {
+  "id": "jeonbuk-008",
+  "name": "STA 주짓수",
+  "region": "전북",
+  "district": "전주시",
+  "address": "전북특별자치도 전주시 완산구 서원로 8 청광빌딩 202호",
+  "lat": 35.813404,
+  "lng": 127.095229,
+  "affiliation": "퍼스트짐(Firstgym)",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전북"
+  ]
+ },
+ {
+  "id": "jeonbuk-009",
+  "name": "퍼스트짐 김제",
+  "region": "전북",
+  "district": "김제시",
+  "address": "전북 김제시 검산택지5길 36 2층",
+  "lat": 35.802016,
+  "lng": 126.902481,
+  "affiliation": "퍼스트짐",
+  "phone": "063-547-1103",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전북"
+  ]
+ },
+ {
+  "id": "jeonbuk-010",
+  "name": "전주퍼스트짐",
+  "region": "전북",
+  "district": "전주시",
+  "address": "전북 전주시 완산구 새터로 52-7 상가 201~202호",
+  "lat": 35.834961,
+  "lng": 127.112349,
+  "affiliation": "퍼스트짐",
+  "phone": "063-253-3222",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전북"
+  ]
+ },
+ {
+  "id": "jeonbuk-011",
+  "name": "혁신퍼스트짐",
+  "region": "전북",
+  "district": "전주시",
+  "address": "전북 전주시 덕진구 안전로 154 4층 401호",
+  "lat": 35.837767,
+  "lng": 127.058983,
+  "affiliation": "퍼스트짐",
+  "phone": "063-229-0623",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전북"
+  ]
+ },
+ {
+  "id": "jeonbuk-012",
+  "name": "썬주짓수",
+  "region": "전북",
+  "district": "익산시",
+  "address": "전북 익산시 고현로7길 4 203호",
+  "lat": 35.945971,
+  "lng": 126.943101,
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전북"
+  ]
+ },
+ {
+  "id": "jeonbuk-013",
+  "name": "퍼스트짐 정읍",
+  "region": "전북",
+  "district": "정읍시",
+  "address": "전북 정읍시 학산로 89-19 학산타워 601호 퍼스트짐 정읍",
+  "lat": 35.559526,
+  "lng": 126.8759,
+  "affiliation": "퍼스트짐",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전북"
+  ]
+ },
+ {
+  "id": "jeonbuk-014",
+  "name": "봉동 퍼스트짐",
+  "region": "전북",
+  "district": "완주군",
+  "address": "전북 완주군 봉동읍 낙평장기로 53 2층 봉동 퍼스트짐",
+  "lat": 35.9365,
+  "lng": 127.162762,
+  "affiliation": "퍼스트짐 / 동천백산",
+  "phone": "063-263-1112",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전북"
+  ]
+ },
+ {
+  "id": "jeonbuk-015",
+  "name": "올주짓수스튜디오",
+  "region": "전북",
+  "district": "전주시",
+  "address": "전북 전주시 덕진구 무삼지로 72 2층 올주짓수스튜디오",
+  "lat": 35.831931,
+  "lng": 127.163353,
+  "affiliation": "카이오테라코리아",
+  "phone": "0507-1344-3777",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전북&page=2"
+  ]
+ },
+ {
+  "id": "jeonbuk-016",
+  "name": "남원퍼스트짐",
+  "region": "전북",
+  "district": "남원시",
+  "address": "전북특별자치도 남원시 오들2길 1 3층 퍼스트짐",
+  "lat": 35.419847,
+  "lng": 127.400937,
+  "affiliation": "동천백산",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전북&page=2"
+  ]
+ },
+ {
+  "id": "jeonbuk-017",
+  "name": "퍼스트짐 송천점",
+  "region": "전북",
+  "district": "전주시",
+  "address": "전북 전주시 덕진구 솔내로 164 삼성빌딩 2층 퍼스트짐",
+  "lat": 35.864666,
+  "lng": 127.127251,
+  "affiliation": "퍼스트짐",
+  "phone": "063-252-0623",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전북&page=2"
+  ]
+ },
+ {
+  "id": "jeonbuk-018",
+  "name": "퍼스트짐 군산",
+  "region": "전북",
+  "district": "군산시",
+  "address": "전북 군산시 신설로 6 2F",
+  "lat": 35.969341,
+  "lng": 126.696799,
+  "affiliation": "동천백산 퍼스트짐",
+  "phone": "070-7696-1106",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전북&page=2"
+  ]
+ },
+ {
+  "id": "jeonbuk-019",
+  "name": "퍼스트짐 봉동 둔산",
+  "region": "전북",
+  "district": "완주군",
+  "address": "전북특별자치도 완주군 봉동읍 둔산3로 64 5층퍼스트짐",
+  "lat": 35.960458,
+  "lng": 127.126544,
+  "affiliation": "퍼스트짐",
+  "phone": "063-262-1282",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전북&page=2"
+  ]
+ },
+ {
+  "id": "gwangju-034",
+  "name": "마루나 주짓수",
+  "region": "광주",
+  "district": "서구",
+  "address": "광주광역시 서구 운천로 9 (금호동)",
+  "lat": 35.133611,
+  "lng": 126.859017,
+  "affiliation": "Kowloon Jiu Jitsu",
+  "hours": "15:30~22:00",
+  "fee": "별도 문의",
+  "phone": "0507-1338-5174",
+  "website": "https://blog.naver.com/marunajj",
+  "tags": [
+   "샤워실",
+   "일일 체험"
+  ],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=광주",
+   "https://daangn.com/kr/local-profile/%EB%A7%88%EB%A3%A8%EB%82%98-%EC%A3%BC%EC%A7%93%EC%88%98-y1o6whytex2o/",
+   "https://gwangjunewsgic.com/community/sports/maruna-jiu-jitsu/"
+  ]
+ },
+ {
+  "id": "jeonbuk-020",
+  "name": "퍼스트짐 익산",
+  "region": "전북",
+  "district": "익산시",
+  "address": "전북특별자치도 익산시 무왕로 1091",
+  "lat": 35.958793,
+  "lng": 126.977965,
+  "affiliation": "퍼스트짐",
+  "hours": "16:00~22:00",
+  "fee": "1개월 130,000원~, 3개월 360,000원~",
+  "tags": [
+   "일일 체험",
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전북",
+   "https://daangn.com/kr/local-profile/%ED%8D%BC%EC%8A%A4%ED%8A%B8%EC%A7%90-%EC%9D%B5%EC%82%B0-iw5uni2r9u2e/"
+  ]
+ },
+ {
+  "id": "gwangju-035",
+  "name": "워리어짐",
+  "region": "광주",
+  "district": "광산구",
+  "address": "광주광역시 광산구 무진대로231번길 29-13 (우산동)",
+  "lat": 35.163426,
+  "lng": 126.805293,
+  "hours": "10:00~22:30, 일요일 휴무 (주짓수 21:00~22:00)",
+  "fee": "1개월 160,000원~, 3개월 400,000원~, 6개월 750,000원~",
+  "instagram": "jjang.han",
+  "tags": [
+   "키즈"
+  ],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://www.daangn.com/kr/local-profile/%EC%9B%8C%EB%A6%AC%EC%96%B4%EC%A7%90-xdz8f782x4st/"
+  ]
+ },
+ {
+  "id": "jeonnam-021",
+  "name": "완도주짓수",
+  "region": "전남",
+  "district": "완도군",
+  "address": "전라남도 완도군 완도읍 개포로145번길 38",
+  "lat": 34.32227,
+  "lng": 126.74277,
+  "affiliation": "marc 팀크러쉬",
+  "hours": "14:00~22:00",
+  "phone": "0508-9309-0975",
+  "instagram": "wandojiujitsu",
+  "tags": [
+   "주차",
+   "일일 체험"
+  ],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=전남",
+   "https://daangn.com/kr/local-profile/%EC%99%84%EB%8F%84%EC%A3%BC%EC%A7%93%EC%88%98-wj4xjqqsaquq/"
+  ]
+ },
+ {
+  "id": "daejeon-001",
+  "name": "팀 타이런트 대전 지부",
+  "region": "대전",
+  "district": "서구",
+  "address": "대전 서구 계룡로 367 3층",
+  "lat": 36.35288,
+  "lng": 127.36972,
+  "affiliation": "팀 타이런트",
+  "website": "https://blog.naver.com/hh6818",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전"
+  ]
+ },
+ {
+  "id": "daejeon-002",
+  "name": "본사이코리아 상대",
+  "region": "대전",
+  "district": "유성구",
+  "address": "대전 유성구 월드컵대로316번길 36 B1층",
+  "lat": 36.346488,
+  "lng": 127.335064,
+  "affiliation": "본사이코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전"
+  ]
+ },
+ {
+  "id": "daejeon-003",
+  "name": "본사이코리아 한밭대",
+  "region": "대전",
+  "district": "유성구",
+  "address": "대전 유성구 학하서로121번길 71-8 3층",
+  "lat": 36.350184,
+  "lng": 127.297885,
+  "affiliation": "본사이코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전"
+  ]
+ },
+ {
+  "id": "daejeon-004",
+  "name": "파다코리아 진잠",
+  "region": "대전",
+  "district": "유성구",
+  "address": "대전 유성구 원내로 20-3 2층 201호",
+  "lat": 36.299496,
+  "lng": 127.318019,
+  "affiliation": "파다주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전"
+  ]
+ },
+ {
+  "id": "daejeon-005",
+  "name": "반석주짓수",
+  "region": "대전",
+  "district": "유성구",
+  "address": "대전 유성구 지족동 1101 101호",
+  "lat": 36.3881,
+  "lng": 127.307936,
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전"
+  ]
+ },
+ {
+  "id": "daejeon-006",
+  "name": "관평주짓수",
+  "region": "대전",
+  "district": "유성구",
+  "address": "대전 유성구 관평동 814 2층",
+  "lat": 36.426386,
+  "lng": 127.389456,
+  "affiliation": "동천백산",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전"
+  ]
+ },
+ {
+  "id": "daejeon-007",
+  "name": "본사이코리아 한남대점",
+  "region": "대전",
+  "district": "동구",
+  "address": "대전 동구 한남로 11 3층",
+  "lat": 36.351033,
+  "lng": 127.426933,
+  "affiliation": "본사이코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전"
+  ]
+ },
+ {
+  "id": "daejeon-008",
+  "name": "본사이코리아 천동 하프문주짓수",
+  "region": "대전",
+  "district": "동구",
+  "address": "대전 동구 천동 518 3층 302호",
+  "lat": 36.316566,
+  "lng": 127.447649,
+  "affiliation": "본사이코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전"
+  ]
+ },
+ {
+  "id": "daejeon-009",
+  "name": "본사이코리아 주짓수 서대전짐",
+  "region": "대전",
+  "district": "중구",
+  "address": "대전 중구 계백로 1625 4층 404호",
+  "lat": 36.319415,
+  "lng": 127.400343,
+  "affiliation": "본사이코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전"
+  ]
+ },
+ {
+  "id": "daejeon-010",
+  "name": "대전 터틀즈 본사이",
+  "region": "대전",
+  "district": "유성구",
+  "address": "대전 유성구 죽동로297번길 76 서진프라자 503호",
+  "lat": 36.370109,
+  "lng": 127.338425,
+  "affiliation": "본사이코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전"
+  ]
+ },
+ {
+  "id": "daejeon-011",
+  "name": "주짓수젠 태평",
+  "region": "대전",
+  "district": "중구",
+  "address": "대전 중구 유천동 324-1 6층",
+  "lat": 36.320161,
+  "lng": 127.392948,
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전"
+  ]
+ },
+ {
+  "id": "daejeon-012",
+  "name": "본사이코리아 목동",
+  "region": "대전",
+  "district": "중구",
+  "address": "대전 중구 목동 10-11 3층",
+  "lat": 36.335892,
+  "lng": 127.411027,
+  "affiliation": "본사이코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전"
+  ]
+ },
+ {
+  "id": "daejeon-013",
+  "name": "탑 주짓수",
+  "region": "대전",
+  "district": "유성구",
+  "address": "대전 유성구 학하중앙로 135 2층",
+  "lat": 36.341103,
+  "lng": 127.307364,
+  "affiliation": "Purebred Korea",
+  "phone": "042-335-1603",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전"
+  ]
+ },
+ {
+  "id": "daejeon-014",
+  "name": "팀피니쉬 법동점",
+  "region": "대전",
+  "district": "대덕구",
+  "address": "대전 대덕구 법동 287-2 4층",
+  "lat": 36.367389,
+  "lng": 127.428925,
+  "affiliation": "호야주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전"
+  ]
+ },
+ {
+  "id": "daejeon-015",
+  "name": "파다주짓수 코리아 문화",
+  "region": "대전",
+  "district": "중구",
+  "address": "대전 중구 문화로 212 3층",
+  "lat": 36.315562,
+  "lng": 127.408535,
+  "affiliation": "파다주짓수",
+  "phone": "042-585-8522",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전"
+  ]
+ },
+ {
+  "id": "daejeon-016",
+  "name": "노은주짓수아카데미",
+  "region": "대전",
+  "district": "유성구",
+  "address": "대전 유성구 노은로 174 703호",
+  "lat": 36.375211,
+  "lng": 127.318434,
+  "affiliation": "동천백산유술회 호서지부",
+  "phone": "042-471-9932",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전&page=2"
+  ]
+ },
+ {
+  "id": "daejeon-017",
+  "name": "원주짓수",
+  "region": "대전",
+  "district": "유성구",
+  "address": "대전 유성구 반석로 10 반석역프라자 208호",
+  "lat": 36.392119,
+  "lng": 127.31347,
+  "affiliation": "Purebred Korea",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전&page=2"
+  ]
+ },
+ {
+  "id": "daejeon-018",
+  "name": "주짓수스타일 (팀JS 도마)",
+  "region": "대전",
+  "district": "서구",
+  "address": "대전 서구 도솔4길 31 2층 201호",
+  "lat": 36.316545,
+  "lng": 127.372204,
+  "affiliation": "팀JS",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전&page=2"
+  ]
+ },
+ {
+  "id": "daejeon-019",
+  "name": "시나브로 주짓수",
+  "region": "대전",
+  "district": "대덕구",
+  "address": "대전 대덕구 석봉북로24번길 5 용천빌딩 2층",
+  "lat": 36.449602,
+  "lng": 127.425136,
+  "affiliation": "Purebred Korea",
+  "instagram": "purebred_sinabro",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전&page=2"
+  ]
+ },
+ {
+  "id": "daejeon-020",
+  "name": "BK주짓수아카데미",
+  "region": "대전",
+  "district": "유성구",
+  "address": "대전 유성구 가정로 65 대림두레아파트 상가 2층 207~209호",
+  "lat": 36.386102,
+  "lng": 127.35171,
+  "affiliation": "Purebred Korea",
+  "website": "https://m.blog.naver.com/PostList.naver?blogId=c2sue",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전&page=2"
+  ]
+ },
+ {
+  "id": "daejeon-021",
+  "name": "베이직주짓수클럽",
+  "region": "대전",
+  "district": "유성구",
+  "address": "대전 유성구 유성대로 778 601호",
+  "lat": 36.361423,
+  "lng": 127.336545,
+  "affiliation": "Purebred Korea",
+  "website": "https://blog.naver.com/basic_jiujitsu2022",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전&page=2"
+  ]
+ },
+ {
+  "id": "daejeon-022",
+  "name": "팀피니쉬 (비래동)",
+  "region": "대전",
+  "district": "대덕구",
+  "address": "대전 대덕구 비래동로 19 2층",
+  "lat": 36.355857,
+  "lng": 127.449883,
+  "affiliation": "스웰즈코리아",
+  "phone": "042-628-1818",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전&page=2"
+  ]
+ },
+ {
+  "id": "daejeon-023",
+  "name": "팀 필 주짓수 대전 유성",
+  "region": "대전",
+  "district": "유성구",
+  "address": "대전 유성구 대학로155번길 29 5층",
+  "lat": 36.362141,
+  "lng": 127.350486,
+  "affiliation": "Purebred Korea",
+  "website": "https://m.blog.naver.com/PostList.naver?blogId=sangkuk11",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전&page=2"
+  ]
+ },
+ {
+  "id": "daejeon-024",
+  "name": "팀영",
+  "region": "대전",
+  "district": "서구",
+  "address": "대전 서구 도안동로11번길 32 301호",
+  "lat": 36.306101,
+  "lng": 127.350994,
+  "affiliation": "스웰즈코리아",
+  "phone": "042-542-9358",
+  "website": "https://m.blog.naver.com/dkqlffl",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전&page=2"
+  ]
+ },
+ {
+  "id": "daejeon-025",
+  "name": "팀그라운드주짓수",
+  "region": "대전",
+  "district": "유성구",
+  "address": "대전 유성구 전민로 74 만조빌딩 2층",
+  "lat": 36.39931,
+  "lng": 127.400501,
+  "affiliation": "Purebred Korea",
+  "website": "https://blog.naver.com/kkytj",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전&page=2"
+  ]
+ },
+ {
+  "id": "daejeon-026",
+  "name": "인파이터",
+  "region": "대전",
+  "district": "서구",
+  "address": "대전 서구 월평동 227 5층",
+  "lat": 36.362759,
+  "lng": 127.378103,
+  "affiliation": "스웰즈코리아",
+  "phone": "042-482-4586",
+  "instagram": "in_fighter_",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전&page=2"
+  ]
+ },
+ {
+  "id": "daejeon-027",
+  "name": "팀JS 충남대",
+  "region": "대전",
+  "district": "유성구",
+  "address": "대전 유성구 대학로 86 포커스타운 502호",
+  "lat": 36.361086,
+  "lng": 127.344775,
+  "affiliation": "팀JS",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전&page=2"
+  ]
+ },
+ {
+  "id": "daejeon-028",
+  "name": "관저주짓수",
+  "region": "대전",
+  "district": "서구",
+  "address": "대전 서구 관저중로80번길 2 지하1",
+  "lat": 36.299136,
+  "lng": 127.33564,
+  "affiliation": "Purebred Korea",
+  "phone": "042-542-7958",
+  "website": "https://blog.naver.com/bjjlotus",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전&page=2"
+  ]
+ },
+ {
+  "id": "daejeon-029",
+  "name": "갈마주짓수 (자스튜디오)",
+  "region": "대전",
+  "district": "서구",
+  "address": "대전 서구 대덕대로 137 동해빌딩 지하 1층",
+  "lat": 36.345953,
+  "lng": 127.374499,
+  "affiliation": "OVERLIMIT World Association",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전&page=2"
+  ]
+ },
+ {
+  "id": "daejeon-030",
+  "name": "성킥복싱",
+  "region": "대전",
+  "district": "유성구",
+  "address": "대전 유성구 궁동 432-9 2층",
+  "lat": 36.36058,
+  "lng": 127.352915,
+  "affiliation": "OVERLIMIT World Association",
+  "phone": "042-822-6977",
+  "website": "http://www.sungkickboxing.com",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전&page=2"
+  ]
+ },
+ {
+  "id": "daejeon-031",
+  "name": "둔산주짓수클럽",
+  "region": "대전",
+  "district": "서구",
+  "address": "대전 서구 탄방동 757 3층",
+  "lat": 36.346105,
+  "lng": 127.388877,
+  "affiliation": "Purebred Korea",
+  "phone": "042-485-8226",
+  "website": "http://dunsan-bjj.pro.s3-website.ap-northeast-2.amazonaws.com/",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전&page=3"
+  ]
+ },
+ {
+  "id": "daejeon-032",
+  "name": "팀피니쉬 본관",
+  "region": "대전",
+  "district": "중구",
+  "address": "대전 중구 대종로 169 5층",
+  "lat": 36.30641,
+  "lng": 127.447469,
+  "affiliation": "스웰즈코리아",
+  "phone": "042-223-0275",
+  "instagram": "teamfinish_2006",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전&page=3"
+  ]
+ },
+ {
+  "id": "daejeon-033",
+  "name": "팀JS 월평 주짓수",
+  "region": "대전",
+  "district": "서구",
+  "address": "대전 서구 한밭대로707번길 13 4층",
+  "lat": 36.35848,
+  "lng": 127.377241,
+  "affiliation": "팀JS",
+  "phone": "042-471-5850",
+  "website": "https://blog.naver.com/b2g1",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전&page=3"
+  ]
+ },
+ {
+  "id": "daejeon-034",
+  "name": "비트주짓수",
+  "region": "대전",
+  "district": "동구",
+  "address": "대전 동구 우암로 231 3층",
+  "lat": 36.34391,
+  "lng": 127.441964,
+  "affiliation": "Purebred Korea",
+  "phone": "042-624-6379",
+  "website": "https://blog.naver.com/beat-jiujitsu",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전&page=3"
+  ]
+ },
+ {
+  "id": "daejeon-035",
+  "name": "브레이브 주짓수",
+  "region": "대전",
+  "district": "서구",
+  "address": "대전 서구 복수동로 48 3층",
+  "lat": 36.30008,
+  "lng": 127.378364,
+  "affiliation": "Purebred Korea",
+  "phone": "042-585-5887",
+  "website": "https://m.blog.naver.com/PostList.naver?blogId=jeonkibong",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전&page=3"
+  ]
+ },
+ {
+  "id": "daejeon-036",
+  "name": "팀JS 도안주짓수",
+  "region": "대전",
+  "district": "서구",
+  "address": "대전 서구 도안북로 101 203호",
+  "lat": 36.330343,
+  "lng": 127.339867,
+  "affiliation": "팀JS",
+  "website": "https://blog.naver.com/hongjinung",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전&page=3"
+  ]
+ },
+ {
+  "id": "daejeon-037",
+  "name": "배재주짓수클럽",
+  "region": "대전",
+  "district": "서구",
+  "address": "대전 서구 배재로 180 3층",
+  "lat": 36.324492,
+  "lng": 127.370571,
+  "affiliation": "OVERLIMIT World Association",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전&page=3"
+  ]
+ },
+ {
+  "id": "daejeon-038",
+  "name": "송촌주짓수",
+  "region": "대전",
+  "district": "대덕구",
+  "address": "대전 대덕구 동춘당로114번길 47 상가동 203, 204호",
+  "lat": 36.369197,
+  "lng": 127.438885,
+  "affiliation": "Purebred Korea",
+  "website": "https://blog.naver.com/songchon_bjj",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=대전&page=3"
+  ]
+ },
+ {
+  "id": "daejeon-039",
+  "name": "용문주짓수",
+  "region": "대전",
+  "district": "서구",
+  "address": "대전광역시 서구 계룡로 638 (용문동)",
+  "lat": 36.338402,
+  "lng": 127.392611,
+  "hours": "09:30~22:00 (요일 미표기)",
+  "fee": "1개월 150,000원~, 3개월 420,000원~",
+  "phone": "0507-1485-0372",
+  "website": "https://litt.ly/yongmun_jiujitsu",
+  "tags": [
+   "일일 체험"
+  ],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://daangn.com/kr/local-profile/%EC%9A%A9%EB%AC%B8%EC%A3%BC%EC%A7%93%EC%88%98-vsav6zjy6hus/"
+  ]
+ },
+ {
+  "id": "daejeon-040",
+  "name": "팀훅 (TEAM HOOK)",
+  "region": "대전",
+  "district": "유성구",
+  "address": "대전광역시 유성구 와룡로 19 (송강동)",
+  "lat": 36.429036,
+  "lng": 127.383822,
+  "hours": "월~금 11:00~23:00, 주말·공휴일 휴무",
+  "fee": "성인·학생 1개월 150,000원~, 3개월 390,000원~",
+  "website": "https://m.blog.naver.com/PostList.naver?blogId=teamhook_",
+  "tags": [
+   "일일 체험",
+   "주차",
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://daangn.com/kr/local-profile/%ED%8C%80%ED%9B%85-ryhys6833eb5/"
+  ]
+ },
+ {
+  "id": "sejong-001",
+  "name": "칼슨그레이시 세종주짓수",
+  "region": "세종",
+  "district": "세종시",
+  "address": "세종특별자치시 한누리대로 157 금강프라자 5층",
+  "lat": 36.479325,
+  "lng": 127.262471,
+  "affiliation": "칼슨그레이시",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=세종"
+  ]
+ },
+ {
+  "id": "sejong-002",
+  "name": "테크네 세종 주짓수",
+  "region": "세종",
+  "district": "세종시",
+  "address": "세종특별자치시 호려울로 19 스마트허브3차 3층 302호",
+  "lat": 36.477368,
+  "lng": 127.288904,
+  "affiliation": "테크네 주짓수 (유키노리 사사)",
+  "phone": "044-867-6244",
+  "website": "https://blog.naver.com/techne_sj_bjj",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=세종"
+  ]
+ },
+ {
+  "id": "sejong-003",
+  "name": "팀필 주짓수 새롬",
+  "region": "세종",
+  "district": "세종시",
+  "address": "세종특별자치시 새롬중앙로 62-15 518호",
+  "lat": 36.486926,
+  "lng": 127.25123,
+  "affiliation": "Purebred Korea",
+  "phone": "044-863-5008",
+  "instagram": "purebred_feel",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=세종"
+  ]
+ },
+ {
+  "id": "sejong-004",
+  "name": "아레나 주짓수",
+  "region": "세종",
+  "district": "세종시",
+  "address": "세종시 소담1로 12 409호",
+  "lat": 36.485019,
+  "lng": 127.301475,
+  "affiliation": "Purebred Korea",
+  "phone": "044-863-4416",
+  "instagram": "bjj.arena",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=세종"
+  ]
+ },
+ {
+  "id": "sejong-005",
+  "name": "반곡주짓수",
+  "region": "세종",
+  "district": "세종시",
+  "address": "세종특별자치시 반곡동 867 그랜드타워 508호",
+  "lat": 36.497974,
+  "lng": 127.311094,
+  "affiliation": "Purebred Korea",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=세종"
+  ]
+ },
+ {
+  "id": "sejong-006",
+  "name": "태권짐",
+  "region": "세종",
+  "district": "세종시",
+  "address": "세종특별자치시 달빛로 41 백두산빌딩 5층",
+  "lat": 36.502485,
+  "lng": 127.250094,
+  "affiliation": "존프랭클",
+  "phone": "044-866-7982",
+  "website": "https://m.blog.naver.com/pando222",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=세종"
+  ]
+ },
+ {
+  "id": "sejong-007",
+  "name": "팀필 퓨어브레드 (보람)",
+  "region": "세종",
+  "district": "세종시",
+  "address": "세종특별자치시 보듬3로 100 해피라움1 4층 409호",
+  "lat": 36.511953,
+  "lng": 127.248624,
+  "affiliation": "Purebred Korea",
+  "phone": "044-715-5038",
+  "website": "https://blog.naver.com/cheonmu93",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=세종"
+  ]
+ },
+ {
+  "id": "sejong-008",
+  "name": "세종시 주짓수 아카데미",
+  "region": "세종",
+  "district": "세종시",
+  "address": "세종특별자치시 한누리대로 583 806호",
+  "lat": 36.515282,
+  "lng": 127.258483,
+  "affiliation": "존프랭클 주짓수",
+  "phone": "044-868-1779",
+  "instagram": "sj_bjj_academy",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=세종",
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ },
+ {
+  "id": "sejong-009",
+  "name": "세종시 주짓수 아카데미 2관",
+  "region": "세종",
+  "district": "세종시",
+  "address": "세종특별자치시 마음로 74 304호",
+  "lat": 36.505279,
+  "lng": 127.234076,
+  "affiliation": "존프랭클 주짓수",
+  "instagram": "sj_bjj_academy2",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=세종",
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ },
+ {
+  "id": "sejong-010",
+  "name": "몬스터주짓수",
+  "region": "세종",
+  "district": "세종시",
+  "address": "세종특별자치시 마음로 272-11 4층 401호",
+  "lat": 36.518817,
+  "lng": 127.236224,
+  "affiliation": "Purebred Korea",
+  "phone": "044-866-6602",
+  "website": "https://blog.naver.com/elitenov31",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=세종"
+  ]
+ },
+ {
+  "id": "sejong-011",
+  "name": "써밋주짓수 세종",
+  "region": "세종",
+  "district": "세종시",
+  "address": "세종특별자치시 조치원읍 세종로 2282 럭스스퀘어 714호",
+  "lat": 36.59106,
+  "lng": 127.292112,
+  "affiliation": "Purebred Korea",
+  "phone": "044-863-4746",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=세종"
+  ]
+ },
+ {
+  "id": "chungnam-001",
+  "name": "빛솔주짓수",
+  "region": "충남",
+  "district": "논산시",
+  "address": "충남 논산시 시민로258번길 30 2층",
+  "lat": 36.190871,
+  "lng": 127.098334,
+  "affiliation": "칼슨그레이시코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남"
+  ]
+ },
+ {
+  "id": "chungnam-002",
+  "name": "파다주짓수 천안",
+  "region": "충남",
+  "district": "천안시",
+  "address": "충남 천안시 서북구 백석4길 21-6 2층",
+  "lat": 36.822157,
+  "lng": 127.123891,
+  "affiliation": "파다주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남"
+  ]
+ },
+ {
+  "id": "chungnam-003",
+  "name": "본주짓수 충남내포",
+  "region": "충남",
+  "district": "홍성군",
+  "address": "충남 홍성군 홍북읍 청사로48번길 12-1 4층",
+  "lat": 36.647898,
+  "lng": 126.675821,
+  "affiliation": "본주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남"
+  ]
+ },
+ {
+  "id": "chungnam-004",
+  "name": "원코리아 팀레드비 천안",
+  "region": "충남",
+  "district": "천안시",
+  "address": "충남 천안시 서북구 두정동 661 201호",
+  "lat": 36.827128,
+  "lng": 127.129863,
+  "affiliation": "팀레드비",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남"
+  ]
+ },
+ {
+  "id": "chungnam-005",
+  "name": "서산주짓수아카데미 성연 (성연챔피언태권도)",
+  "region": "충남",
+  "district": "서산시",
+  "address": "충남 서산시 성연면 성연3로 57-7 알파빌딩 502호",
+  "lat": 36.823642,
+  "lng": 126.449731,
+  "affiliation": "팀레드",
+  "phone": "041-665-4404",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남"
+  ]
+ },
+ {
+  "id": "chungnam-006",
+  "name": "칼슨 그레이시 해적단",
+  "region": "충남",
+  "district": "아산시",
+  "address": "충남 아산시 탕정면 명암리 922-6 1층",
+  "lat": 36.797715,
+  "lng": 127.062838,
+  "affiliation": "칼슨그레이시",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남"
+  ]
+ },
+ {
+  "id": "chungnam-007",
+  "name": "원코리아주짓수 아산배방",
+  "region": "충남",
+  "district": "아산시",
+  "address": "충남 아산시 배방읍 배방로 53 황금프라자 202호",
+  "lat": 36.772107,
+  "lng": 127.055225,
+  "affiliation": "원코리아주짓수",
+  "phone": "041-541-4555",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남"
+  ]
+ },
+ {
+  "id": "chungnam-008",
+  "name": "아산 와이어 주짓수",
+  "region": "충남",
+  "district": "아산시",
+  "address": "충남 아산시 둔포면 아산밸리중앙로 79-6 현대프라자 6층",
+  "lat": 36.924273,
+  "lng": 127.057019,
+  "affiliation": "와이어주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남"
+  ]
+ },
+ {
+  "id": "chungnam-009",
+  "name": "아산 파라에스트라",
+  "region": "충남",
+  "district": "아산시",
+  "address": "충남 아산시 온천대로1333번길 32 2층",
+  "lat": 36.787747,
+  "lng": 126.988424,
+  "affiliation": "파라에스트라",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남"
+  ]
+ },
+ {
+  "id": "chungnam-010",
+  "name": "금산그래플짐",
+  "region": "충남",
+  "district": "금산군",
+  "address": "충남 금산군 금산읍 금산로 1490 4층",
+  "lat": 36.106629,
+  "lng": 127.48976,
+  "affiliation": "오버리미트/그리즐리",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남"
+  ]
+ },
+ {
+  "id": "chungnam-011",
+  "name": "화랑합기도&부여주짓수",
+  "region": "충남",
+  "district": "부여군",
+  "address": "충남 부여군 부여읍 계백로 405 3층 1호",
+  "lat": 36.282255,
+  "lng": 126.921014,
+  "affiliation": "Purebred Korea",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남"
+  ]
+ },
+ {
+  "id": "chungnam-012",
+  "name": "칼슨그레이시코리아 신창주짓수",
+  "region": "충남",
+  "district": "아산시",
+  "address": "충남 아산시 신창면 남성길 134 501호",
+  "lat": 36.790884,
+  "lng": 126.955717,
+  "affiliation": "칼슨그레이시코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남"
+  ]
+ },
+ {
+  "id": "chungnam-013",
+  "name": "뉴웨이브주짓수 천안",
+  "region": "충남",
+  "district": "천안시",
+  "address": "충남 천안시 서북구 두정동 608 1층",
+  "lat": 36.826162,
+  "lng": 127.127517,
+  "affiliation": "뉴웨이브",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남"
+  ]
+ },
+ {
+  "id": "chungnam-014",
+  "name": "대천주짓수",
+  "region": "충남",
+  "district": "보령시",
+  "address": "충남 보령시 대천로 83 2층",
+  "lat": 36.3546,
+  "lng": 126.601859,
+  "affiliation": "오버리밋 그리즐리",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남"
+  ]
+ },
+ {
+  "id": "chungnam-015",
+  "name": "보령주짓수 아카데미",
+  "region": "충남",
+  "district": "보령시",
+  "address": "충남 보령시 한내로 19 2층",
+  "lat": 36.34762,
+  "lng": 126.606277,
+  "affiliation": "원코리아주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남&page=2"
+  ]
+ },
+ {
+  "id": "chungnam-016",
+  "name": "불당주짓수",
+  "region": "충남",
+  "district": "천안시",
+  "address": "충남 천안시 서북구 불당23로 73-27 2층",
+  "lat": 36.820415,
+  "lng": 127.109689,
+  "affiliation": "Purebred Korea",
+  "instagram": "buldang_bjj",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남&page=2"
+  ]
+ },
+ {
+  "id": "chungnam-017",
+  "name": "파다주짓수코리아 홍성",
+  "region": "충남",
+  "district": "홍성군",
+  "address": "충남 홍성군 홍성읍 월산리 897-10 4층",
+  "lat": 36.599113,
+  "lng": 126.650055,
+  "affiliation": "팀레드비",
+  "instagram": "jiujitsu_hongsung",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남&page=2"
+  ]
+ },
+ {
+  "id": "chungnam-018",
+  "name": "서산주짓수아카데미",
+  "region": "충남",
+  "district": "서산시",
+  "address": "충남 서산시 호수공원8로 4-16 6층",
+  "lat": 36.773783,
+  "lng": 126.45141,
+  "affiliation": "팀레드비",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남&page=2"
+  ]
+ },
+ {
+  "id": "chungnam-019",
+  "name": "거산 주짓수 아카데미",
+  "region": "충남",
+  "district": "당진시",
+  "address": "충남 당진시 신평면 거산3거리길 28 3층",
+  "lat": 36.88001,
+  "lng": 126.754634,
+  "affiliation": "팀레드비",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남&page=2"
+  ]
+ },
+ {
+  "id": "chungnam-020",
+  "name": "당진채운주짓수",
+  "region": "충남",
+  "district": "당진시",
+  "address": "충남 당진시 서부로 239 3층",
+  "lat": 36.894117,
+  "lng": 126.623965,
+  "instagram": "dangjin_chaeun_bjj",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남&page=2"
+  ]
+ },
+ {
+  "id": "chungnam-021",
+  "name": "당진주짓수아카데미",
+  "region": "충남",
+  "district": "당진시",
+  "address": "충남 당진시 당진중앙2로 226-3 3층",
+  "lat": 36.897005,
+  "lng": 126.636372,
+  "affiliation": "팀레드비",
+  "instagram": "dangjin_jiujitsu_academy",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남&page=2"
+  ]
+ },
+ {
+  "id": "chungnam-022",
+  "name": "아산킹덤",
+  "region": "충남",
+  "district": "아산시",
+  "address": "충남 아산시 모종로 21 상가동 지하",
+  "lat": 36.786105,
+  "lng": 127.019424,
+  "affiliation": "킹덤",
+  "website": "https://blog.naver.com/jjsmguy",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남&page=2"
+  ]
+ },
+ {
+  "id": "chungnam-023",
+  "name": "청솔 주짓수",
+  "region": "충남",
+  "district": "천안시",
+  "address": "충남 천안시 서북구 봉서5길 27 3층",
+  "lat": 36.809856,
+  "lng": 127.13236,
+  "affiliation": "칼슨그레이시코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남&page=2"
+  ]
+ },
+ {
+  "id": "chungnam-024",
+  "name": "칼슨그레이시코리아 총본관",
+  "region": "충남",
+  "district": "천안시",
+  "address": "충남 천안시 서북구 월봉로 93 3층",
+  "lat": 36.798983,
+  "lng": 127.11793,
+  "affiliation": "칼슨그레이시코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남&page=2"
+  ]
+ },
+ {
+  "id": "chungnam-025",
+  "name": "칼슨그레이시코리아 서산본관",
+  "region": "충남",
+  "district": "서산시",
+  "address": "충남 서산시 고운로 260-5 동문동서동상가 2층",
+  "lat": 36.783852,
+  "lng": 126.464526,
+  "affiliation": "칼슨그레이시코리아",
+  "instagram": "carlsongracie_seosan",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남&page=2"
+  ]
+ },
+ {
+  "id": "chungnam-026",
+  "name": "구성동주짓수",
+  "region": "충남",
+  "district": "천안시",
+  "address": "충남 천안시 동남구 구성동 293-42 3층",
+  "lat": 36.793992,
+  "lng": 127.160406,
+  "affiliation": "Purebred Korea",
+  "website": "https://blog.naver.com/dbrldhr2554",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남&page=2"
+  ]
+ },
+ {
+  "id": "chungnam-027",
+  "name": "천안 와이어 주짓수",
+  "region": "충남",
+  "district": "천안시",
+  "address": "충남 천안시 서북구 불당25로 142 606호",
+  "lat": 36.813805,
+  "lng": 127.107628,
+  "affiliation": "와이어주짓수",
+  "phone": "041-522-1442",
+  "instagram": "wire_cheonan",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남&page=2"
+  ]
+ },
+ {
+  "id": "chungnam-028",
+  "name": "계룡멀티짐",
+  "region": "충남",
+  "district": "계룡시",
+  "address": "충남 계룡시 장안로 43 301호",
+  "lat": 36.273471,
+  "lng": 127.2516,
+  "affiliation": "오버리미트",
+  "phone": "042-841-6541",
+  "website": "http://m.blog.naver.com/rjr762002",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남&page=2"
+  ]
+ },
+ {
+  "id": "chungnam-029",
+  "name": "칼슨그레이시 공주지부",
+  "region": "충남",
+  "district": "공주시",
+  "address": "충남 공주시 번영1로 85-1 2층",
+  "lat": 36.474285,
+  "lng": 127.136987,
+  "affiliation": "칼슨그레이시",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남&page=2"
+  ]
+ },
+ {
+  "id": "chungnam-030",
+  "name": "칼슨그레이시코리아 아산본관",
+  "region": "충남",
+  "district": "아산시",
+  "address": "충남 아산시 어의정로183번길 13 202호",
+  "lat": 36.776104,
+  "lng": 127.015909,
+  "affiliation": "칼슨그레이시코리아",
+  "website": "https://blog.naver.com/dltjdehd123",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남&page=3"
+  ]
+ },
+ {
+  "id": "chungnam-031",
+  "name": "칼슨그레이시코리아 아산음봉도장",
+  "region": "충남",
+  "district": "아산시",
+  "address": "충남 아산시 음봉면 음봉로 807 2층",
+  "lat": 36.828917,
+  "lng": 127.096611,
+  "affiliation": "칼슨그레이시코리아",
+  "phone": "041-533-1336",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남&page=3"
+  ]
+ },
+ {
+  "id": "chungnam-032",
+  "name": "청당 와이어 주짓수",
+  "region": "충남",
+  "district": "천안시",
+  "address": "충남 천안시 동남구 청수14로 56 법조프라자 702호",
+  "lat": 36.783934,
+  "lng": 127.152608,
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남&page=3"
+  ]
+ },
+ {
+  "id": "chungnam-033",
+  "name": "칼슨그레이시 주짓수 신방본관",
+  "region": "충남",
+  "district": "천안시",
+  "address": "충남 천안시 동남구 신방동 1522 2층",
+  "lat": 36.774184,
+  "lng": 127.131696,
+  "affiliation": "칼슨그레이시",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충남&page=3"
+  ]
+ },
+ {
+  "id": "chungnam-034",
+  "name": "존프랭클주짓수 주짓수던전 (천안)",
+  "region": "충남",
+  "district": "천안시",
+  "address": "충남 천안시 서북구 두정동 1063번지 레몬타워 201호",
+  "lat": 36.837256,
+  "lng": 127.134072,
+  "affiliation": "존프랭클 주짓수",
+  "instagram": "cheonanbjj",
+  "website": "https://cafe.daum.net/JFPTT",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ },
+ {
+  "id": "chungnam-035",
+  "name": "존프랭클주짓수 MMA STORY 서산",
+  "region": "충남",
+  "district": "서산시",
+  "address": "충남 서산시 호수공원2로 27 골든타워 4층",
+  "lat": 36.776597,
+  "lng": 126.448397,
+  "affiliation": "존프랭클 주짓수",
+  "instagram": "seosan_jiujitsu",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ },
+ {
+  "id": "chungnam-036",
+  "name": "켈로짐",
+  "region": "충남",
+  "district": "아산시",
+  "address": "충청남도 아산시 배방읍 월천2길 8-20",
+  "lat": 36.772196,
+  "lng": 127.075648,
+  "hours": "09:00~23:00",
+  "fee": "1개월 180,000원~, 3개월 480,000원~, 6개월 840,000원~, 1년 1,440,000원~",
+  "phone": "041-912-9055",
+  "tags": [
+   "일일 체험",
+   "주차",
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://daangn.com/kr/local-profile/%EC%BC%88%EB%A1%9C%EC%A7%90-48yxmyx38qrk/"
+  ]
+ },
+ {
+  "id": "chungnam-037",
+  "name": "SY 복싱& 주짓수",
+  "region": "충남",
+  "district": "아산시",
+  "address": "충청남도 아산시 신창면 남성길 134",
+  "lat": 36.790884,
+  "lng": 126.955717,
+  "hours": "11:00~22:00 (12:00~15:30 휴식)",
+  "fee": "별도 문의",
+  "instagram": "sy_boxing_jiujitsu",
+  "tags": [
+   "주차",
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://daangn.com/kr/local-profile/sy-%EB%B3%B5%EC%8B%B1-%EC%A3%BC%EC%A7%93%EC%88%98-9be566on9ngu/"
+  ]
+ },
+ {
+  "id": "chungbuk-001",
+  "name": "에이펙스 존프랭클 주짓수",
+  "region": "충북",
+  "district": "청주시",
+  "address": "충북 청주시 청원구 오창읍 과학산업3로 202-7 동인빌딩 5층 502호",
+  "lat": 36.707092,
+  "lng": 127.429345,
+  "affiliation": "존프랭클 주짓수",
+  "phone": "043-211-2234",
+  "instagram": "apex_mma_ochang",
+  "website": "https://apexmma.shop",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북",
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ },
+ {
+  "id": "chungbuk-002",
+  "name": "인온주짓수 연수",
+  "region": "충북",
+  "district": "충주시",
+  "address": "충북 충주시 국원초5길 30 1층",
+  "lat": 36.981907,
+  "lng": 127.943247,
+  "affiliation": "인온주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북"
+  ]
+ },
+ {
+  "id": "chungbuk-003",
+  "name": "파라에스트라 하복대",
+  "region": "충북",
+  "district": "청주시",
+  "address": "충북 청주시 흥덕구 진재로 38 5층",
+  "lat": 36.634583,
+  "lng": 127.429715,
+  "affiliation": "파라에스트라",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북"
+  ]
+ },
+ {
+  "id": "chungbuk-004",
+  "name": "보은군 스포츠 클럽",
+  "region": "충북",
+  "district": "보은군",
+  "address": "충북 보은군 보은읍 군청길 71",
+  "lat": 36.484157,
+  "lng": 127.730646,
+  "affiliation": "퓨어브레드 / 써밋주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북"
+  ]
+ },
+ {
+  "id": "chungbuk-005",
+  "name": "다비드짐 (스웰즈코리아 율량)",
+  "region": "충북",
+  "district": "청주시",
+  "address": "충북 청주시 청원구 충청대로 169 302호",
+  "lat": 36.671351,
+  "lng": 127.495667,
+  "affiliation": "스웰즈코리아",
+  "phone": "043-218-1234",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북"
+  ]
+ },
+ {
+  "id": "chungbuk-006",
+  "name": "존프랭클 주짓수 챌린저팀 옥산점",
+  "region": "충북",
+  "district": "청주시",
+  "address": "충북 청주시 흥덕구 옥산면 오송가락로 1065 2층",
+  "lat": 36.676602,
+  "lng": 127.389105,
+  "affiliation": "존프랭클 주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북"
+  ]
+ },
+ {
+  "id": "chungbuk-007",
+  "name": "제천주짓수 히어로짐",
+  "region": "충북",
+  "district": "제천시",
+  "address": "충북 제천시 죽하로 51 2층",
+  "lat": 37.156286,
+  "lng": 128.224273,
+  "affiliation": "오버리미트",
+  "instagram": "jecheon_herogym",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북"
+  ]
+ },
+ {
+  "id": "chungbuk-008",
+  "name": "오송데미안주짓수",
+  "region": "충북",
+  "district": "청주시",
+  "address": "충북 청주시 흥덕구 오송읍 오송생명11로 48 609호",
+  "lat": 36.619202,
+  "lng": 127.316096,
+  "affiliation": "Purebred Korea",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북"
+  ]
+ },
+ {
+  "id": "chungbuk-009",
+  "name": "신사아카데미 합기도 주짓수 유도 (오송)",
+  "region": "충북",
+  "district": "청주시",
+  "address": "충북 청주시 흥덕구 오송읍 오송생명5로 179 7층 701호",
+  "lat": 36.630537,
+  "lng": 127.330311,
+  "affiliation": "존프랭클 주짓수",
+  "phone": "043-223-5336",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북",
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ },
+ {
+  "id": "chungbuk-010",
+  "name": "인온주짓수 한결",
+  "region": "충북",
+  "district": "충주시",
+  "address": "충북 충주시 중앙탑면 원앙4길 23 마루신협 4층",
+  "lat": 37.017641,
+  "lng": 127.828005,
+  "affiliation": "인온주짓수",
+  "phone": "043-855-4690",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북"
+  ]
+ },
+ {
+  "id": "chungbuk-011",
+  "name": "본주짓수 충북진천",
+  "region": "충북",
+  "district": "진천군",
+  "address": "충북 진천군 덕산읍 공원로 4 303호",
+  "lat": 36.90334,
+  "lng": 127.533553,
+  "affiliation": "본주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북"
+  ]
+ },
+ {
+  "id": "chungbuk-012",
+  "name": "써밋주짓수 충북혁신음성",
+  "region": "충북",
+  "district": "음성군",
+  "address": "충북 음성군 맹동면 사예1길 5 동성프라자2 201호",
+  "lat": 36.91044,
+  "lng": 127.542707,
+  "affiliation": "동천백산 유술회",
+  "instagram": "summit_eumseong",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북"
+  ]
+ },
+ {
+  "id": "chungbuk-013",
+  "name": "파라에스트라 진천",
+  "region": "충북",
+  "district": "진천군",
+  "address": "충북 진천군 진천읍 상산로 73 상산빌딩 2층",
+  "lat": 36.854747,
+  "lng": 127.442321,
+  "affiliation": "파라에스트라",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북"
+  ]
+ },
+ {
+  "id": "chungbuk-014",
+  "name": "대소 와이어 주짓수",
+  "region": "충북",
+  "district": "음성군",
+  "address": "충북 음성군 대소면 대금로 528 2층",
+  "lat": 36.965799,
+  "lng": 127.49686,
+  "affiliation": "와이어 주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북"
+  ]
+ },
+ {
+  "id": "chungbuk-015",
+  "name": "써밋주짓수 청주",
+  "region": "충북",
+  "district": "청주시",
+  "address": "충북 청주시 서원구 복대로 27 302호",
+  "lat": 36.619489,
+  "lng": 127.44526,
+  "affiliation": "Purebred Korea",
+  "phone": "043-231-4746",
+  "instagram": "summit_bjj",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북"
+  ]
+ },
+ {
+  "id": "chungbuk-016",
+  "name": "신사 합기도·유도·키즈짐 (내수)",
+  "region": "충북",
+  "district": "청주시",
+  "address": "충북 청주시 청원구 내수읍 마산5길 11-2 3층",
+  "lat": 36.724785,
+  "lng": 127.535589,
+  "affiliation": "존프랭클 주짓수",
+  "phone": "043-216-5336",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북&page=2",
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ },
+ {
+  "id": "chungbuk-017",
+  "name": "칼슨그레이시 오송",
+  "region": "충북",
+  "district": "청주시",
+  "address": "충북 청주시 흥덕구 오송읍 오송생명5로 184-4 3층 301호",
+  "lat": 36.630539,
+  "lng": 127.32964,
+  "affiliation": "칼슨그레이시코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북&page=2"
+  ]
+ },
+ {
+  "id": "chungbuk-018",
+  "name": "제우스짐",
+  "region": "충북",
+  "district": "진천군",
+  "address": "충북 진천군 광혜원면 화랑5길 19 2층",
+  "lat": 36.99262,
+  "lng": 127.438316,
+  "affiliation": "파라에스트라 코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북&page=2"
+  ]
+ },
+ {
+  "id": "chungbuk-019",
+  "name": "칼슨그레이시코리아 오창지부",
+  "region": "충북",
+  "district": "청주시",
+  "address": "충북 청주시 청원구 오창읍 2산단로 184 2층",
+  "lat": 36.736762,
+  "lng": 127.454776,
+  "affiliation": "칼슨그레이시코리아",
+  "phone": "043-213-1269",
+  "website": "https://blog.naver.com/angn4012",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북&page=2"
+  ]
+ },
+ {
+  "id": "chungbuk-020",
+  "name": "인온주짓수 충주",
+  "region": "충북",
+  "district": "충주시",
+  "address": "충북 충주시 형설로 54-8 3층",
+  "lat": 36.958133,
+  "lng": 127.941028,
+  "affiliation": "인온주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북&page=2"
+  ]
+ },
+ {
+  "id": "chungbuk-021",
+  "name": "써밋주짓수 분평",
+  "region": "충북",
+  "district": "청주시",
+  "address": "충북 청주시 서원구 분평동 1327 5층",
+  "lat": 36.609191,
+  "lng": 127.495714,
+  "affiliation": "Purebred Korea",
+  "website": "https://blog.naver.com/summitbp",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북&page=2"
+  ]
+ },
+ {
+  "id": "chungbuk-022",
+  "name": "펀멀티짐",
+  "region": "충북",
+  "district": "청주시",
+  "address": "충북 청주시 상당구 산성로104번길 11 4층",
+  "lat": 36.631969,
+  "lng": 127.505182,
+  "phone": "043-288-2351",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북&page=2"
+  ]
+ },
+ {
+  "id": "chungbuk-023",
+  "name": "파라에스트라 봉명",
+  "region": "충북",
+  "district": "청주시",
+  "address": "충북 청주시 흥덕구 1순환로570번길 116 리치스퀘어 2층",
+  "lat": 36.642883,
+  "lng": 127.455281,
+  "affiliation": "파라에스트라",
+  "instagram": "paraestra_bm",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북&page=2"
+  ]
+ },
+ {
+  "id": "chungbuk-024",
+  "name": "칼슨그레이시코리아 충북 총본관",
+  "region": "충북",
+  "district": "청주시",
+  "address": "충북 청주시 청원구 오창읍 과학산업5로 118-6 3층",
+  "lat": 36.708088,
+  "lng": 127.415863,
+  "affiliation": "칼슨그레이시코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북&page=2"
+  ]
+ },
+ {
+  "id": "chungbuk-025",
+  "name": "파라에스트라 지웰점",
+  "region": "충북",
+  "district": "청주시",
+  "address": "충북 청주시 흥덕구 대농로 58 엔젤타워 5층",
+  "lat": 36.641565,
+  "lng": 127.428668,
+  "affiliation": "파라에스트라",
+  "phone": "043-235-7433",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북&page=2"
+  ]
+ },
+ {
+  "id": "chungbuk-026",
+  "name": "존 프랭클 주짓수 충주 아카데미",
+  "region": "충북",
+  "district": "충주시",
+  "address": "충북 충주시 금제9길 40 4층",
+  "lat": 36.989232,
+  "lng": 127.92783,
+  "affiliation": "존프랭클 주짓수",
+  "phone": "043-854-5412",
+  "website": "http://blog.naver.com/jaeminlee1992",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북&page=2",
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ },
+ {
+  "id": "chungbuk-027",
+  "name": "파라에스트라 증평",
+  "region": "충북",
+  "district": "증평군",
+  "address": "충북 증평군 증평읍 아랫장뜰길 52-2 지하",
+  "lat": 36.783532,
+  "lng": 127.583858,
+  "affiliation": "파라에스트라",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북&page=2"
+  ]
+ },
+ {
+  "id": "chungbuk-028",
+  "name": "파라에스트라 분평",
+  "region": "충북",
+  "district": "청주시",
+  "address": "충북 청주시 서원구 월평로 4 대상탑존빌딩 지하1층",
+  "lat": 36.611002,
+  "lng": 127.485293,
+  "affiliation": "파라에스트라",
+  "phone": "043-285-1009",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북&page=2"
+  ]
+ },
+ {
+  "id": "chungbuk-029",
+  "name": "킹덤주짓수 오창",
+  "region": "충북",
+  "district": "청주시",
+  "address": "충북 청주시 청원구 오창읍 각리 648-5 4층",
+  "lat": 36.709015,
+  "lng": 127.41706,
+  "affiliation": "킹덤주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북&page=2"
+  ]
+ },
+ {
+  "id": "chungbuk-030",
+  "name": "금천 주짓수",
+  "region": "충북",
+  "district": "청주시",
+  "address": "충북 청주시 상당구 산성로98번길 35 2층",
+  "lat": 36.631071,
+  "lng": 127.505729,
+  "affiliation": "동천백산 / Purebred Korea",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북&page=2"
+  ]
+ },
+ {
+  "id": "chungbuk-031",
+  "name": "파라에스트라 용암",
+  "region": "충북",
+  "district": "청주시",
+  "address": "충북 청주시 상당구 1순환로 1247 7층",
+  "lat": 36.607706,
+  "lng": 127.504121,
+  "affiliation": "파라에스트라",
+  "instagram": "paraestra_yongam",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북&page=3"
+  ]
+ },
+ {
+  "id": "chungbuk-032",
+  "name": "파라에스트라 충주",
+  "region": "충북",
+  "district": "충주시",
+  "address": "충북 충주시 형설로 149 근린상가 3층",
+  "lat": 36.967254,
+  "lng": 127.938343,
+  "affiliation": "파라에스트라 코리아",
+  "phone": "043-851-7989",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북&page=3"
+  ]
+ },
+ {
+  "id": "chungbuk-033",
+  "name": "천하체육관",
+  "region": "충북",
+  "district": "옥천군",
+  "address": "충북 옥천군 옥천읍 중앙로 79",
+  "lat": 36.304072,
+  "lng": 127.570742,
+  "affiliation": "OVERLIMIT World Association",
+  "phone": "043-733-2116",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북&page=3"
+  ]
+ },
+ {
+  "id": "chungbuk-034",
+  "name": "파라에스트라 가경본관",
+  "region": "충북",
+  "district": "청주시",
+  "address": "충북 청주시 흥덕구 가경로 148 지하1층",
+  "lat": 36.628197,
+  "lng": 127.437289,
+  "affiliation": "파라에스트라 코리아",
+  "phone": "043-235-7433",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북&page=3"
+  ]
+ },
+ {
+  "id": "chungbuk-035",
+  "name": "파라에스트라 산남 주짓수",
+  "region": "충북",
+  "district": "청주시",
+  "address": "충북 청주시 서원구 산남동 501 스타빌딩 4층",
+  "lat": 36.611604,
+  "lng": 127.470127,
+  "affiliation": "파라에스트라",
+  "website": "https://blog.naver.com/7718045",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북&page=3"
+  ]
+ },
+ {
+  "id": "chungbuk-036",
+  "name": "파라에스트라 율량",
+  "region": "충북",
+  "district": "청주시",
+  "address": "충북 청주시 청원구 율봉로 130 2층",
+  "lat": 36.6678,
+  "lng": 127.483383,
+  "affiliation": "파라에스트라",
+  "phone": "043-211-1517",
+  "website": "https://blog.naver.com/kimhan82",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북&page=3"
+  ]
+ },
+ {
+  "id": "chungbuk-037",
+  "name": "미스터 초크 MMA & 주짓수",
+  "region": "충북",
+  "district": "청주시",
+  "address": "충북 청주시 상당구 중고개로141번길 13-20 허브프라자 6층",
+  "lat": 36.615941,
+  "lng": 127.517138,
+  "instagram": "mr.choke_",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=충북&page=3"
+  ]
+ },
+ {
+  "id": "chungbuk-038",
+  "name": "존프랭클주짓수 청주금천아카데미",
+  "region": "충북",
+  "district": "청주시",
+  "address": "충북 청주 상당구 신성로112번길 32 3층",
+  "affiliation": "존프랭클 주짓수",
+  "instagram": "challenger_team_bjj",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ },
+ {
+  "id": "chungbuk-039",
+  "name": "존프랭클주짓수 오송 위즈덤",
+  "region": "충북",
+  "district": "청주시",
+  "address": "청주시 흥덕구 오송생명8로 169 스타플릭스2 805호",
+  "lat": 36.61846,
+  "lng": 127.317516,
+  "affiliation": "존프랭클 주짓수",
+  "instagram": "jf_wisdom_jiujitsu",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ },
+ {
+  "id": "ulsan-001",
+  "name": "삼산주짓수아카데미",
+  "region": "울산",
+  "district": "남구",
+  "address": "울산 남구 월평로 242 2층",
+  "lat": 35.546975,
+  "lng": 129.331186,
+  "affiliation": "골든라이온",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=울산"
+  ]
+ },
+ {
+  "id": "ulsan-002",
+  "name": "구영주짓수공간 NR유술",
+  "region": "울산",
+  "district": "울주군",
+  "address": "울산 울주군 범서읍 구영로 94 605호",
+  "lat": 35.574109,
+  "lng": 129.241285,
+  "tags": [
+   "오픈매트"
+  ],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=울산",
+   "https://bjj.space/gyms/south-korea/ulsan/jiu-jitsu-gonggan"
+  ]
+ },
+ {
+  "id": "ulsan-003",
+  "name": "파라에스트라 울산",
+  "region": "울산",
+  "district": "동구",
+  "address": "울산 동구 동해안로 49 3층",
+  "lat": 35.542355,
+  "lng": 129.428563,
+  "affiliation": "파라에스트라",
+  "phone": "052-233-4123",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=울산"
+  ]
+ },
+ {
+  "id": "ulsan-004",
+  "name": "파라에스트라 전하",
+  "region": "울산",
+  "district": "동구",
+  "address": "울산 동구 진성13길 101 2층",
+  "lat": 35.51103,
+  "lng": 129.426522,
+  "affiliation": "파라에스트라",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=울산"
+  ]
+ },
+ {
+  "id": "ulsan-005",
+  "name": "드릴",
+  "region": "울산",
+  "district": "중구",
+  "address": "울산 중구 태화로 180 2층",
+  "lat": 35.552113,
+  "lng": 129.295371,
+  "affiliation": "골든라이온",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=울산"
+  ]
+ },
+ {
+  "id": "ulsan-006",
+  "name": "송정주짓수 더블파이브(doublefive)",
+  "region": "울산",
+  "district": "북구",
+  "address": "울산 북구 화산로 123 골드테라스 8층 804호",
+  "lat": 35.602908,
+  "lng": 129.365065,
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=울산"
+  ]
+ },
+ {
+  "id": "ulsan-007",
+  "name": "킹콩GYM 와이어주짓수",
+  "region": "울산",
+  "district": "남구",
+  "address": "울산 남구 돋질로306번길 10-1 2층",
+  "lat": 35.54257,
+  "lng": 129.337963,
+  "affiliation": "와이어주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=울산"
+  ]
+ },
+ {
+  "id": "ulsan-008",
+  "name": "울산와이어주짓수 킹콩짐",
+  "region": "울산",
+  "district": "중구",
+  "address": "울산 중구 당산4길 3 2층",
+  "lat": 35.554098,
+  "lng": 129.309491,
+  "affiliation": "와이어주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=울산"
+  ]
+ },
+ {
+  "id": "ulsan-009",
+  "name": "천곡 드릴짐",
+  "region": "울산",
+  "district": "북구",
+  "address": "울산 북구 천곡길 131 B동 2층 1호",
+  "lat": 35.638847,
+  "lng": 129.330756,
+  "affiliation": "골든라이온",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=울산"
+  ]
+ },
+ {
+  "id": "ulsan-010",
+  "name": "야음 달동 드릴짐",
+  "region": "울산",
+  "district": "남구",
+  "address": "울산 남구 대암로 110 3층",
+  "lat": 35.529477,
+  "lng": 129.327359,
+  "affiliation": "골든라이온",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=울산"
+  ]
+ },
+ {
+  "id": "ulsan-011",
+  "name": "드릴짐 온양점",
+  "region": "울산",
+  "district": "울주군",
+  "address": "울산 울주군 온양읍 솔밭1길 21 2층",
+  "lat": 35.407279,
+  "lng": 129.287048,
+  "affiliation": "골든라이온",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=울산"
+  ]
+ },
+ {
+  "id": "ulsan-012",
+  "name": "언양 주짓수&유도 디투짐",
+  "region": "울산",
+  "district": "울주군",
+  "address": "울산 울주군 언양읍 서부리 244-14 3층",
+  "lat": 35.567086,
+  "lng": 129.111602,
+  "affiliation": "골든라이온",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=울산"
+  ]
+ },
+ {
+  "id": "ulsan-013",
+  "name": "언더독MMA",
+  "region": "울산",
+  "district": "동구",
+  "address": "울산 동구 슬도로 25 3층",
+  "lat": 35.487447,
+  "lng": 129.428552,
+  "affiliation": "얼라이언스코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=울산"
+  ]
+ },
+ {
+  "id": "ulsan-014",
+  "name": "울산 주짓수 팀포스",
+  "region": "울산",
+  "district": "중구",
+  "address": "울산 중구 번영로 584 4층",
+  "lat": 35.5687,
+  "lng": 129.345777,
+  "affiliation": "그레이시 바하",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=울산"
+  ]
+ },
+ {
+  "id": "ulsan-015",
+  "name": "울산 주짓수 언브로큰",
+  "region": "울산",
+  "district": "북구",
+  "address": "울산 북구 제내5길 14 3층",
+  "lat": 35.634106,
+  "lng": 129.35055,
+  "affiliation": "OVERLIMIT WORLD ASSOCIATION",
+  "phone": "052-296-7747",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=울산&page=2"
+  ]
+ },
+ {
+  "id": "ulsan-016",
+  "name": "범서레지오짐",
+  "region": "울산",
+  "district": "울주군",
+  "address": "울산 울주군 범서읍 천상3길 10-9 2층",
+  "lat": 35.563091,
+  "lng": 129.226758,
+  "affiliation": "골든라이온",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=울산&page=2"
+  ]
+ },
+ {
+  "id": "ulsan-017",
+  "name": "울산파이트짐 신정지부",
+  "region": "울산",
+  "district": "남구",
+  "address": "울산 남구 삼산로 31 3층",
+  "lat": 35.533516,
+  "lng": 129.311394,
+  "affiliation": "골든라이온",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=울산&page=2"
+  ]
+ },
+ {
+  "id": "ulsan-018",
+  "name": "PARAESTR 천곡주짓수",
+  "region": "울산",
+  "district": "북구",
+  "address": "울산광역시 북구 가재길 113-6",
+  "lat": 35.636136,
+  "lng": 129.332502,
+  "hours": "10:00-23:00, 주말 운동 가능",
+  "fee": "1개월 140,000원~, 3개월 390,000원~ (신규 등록 시 도복 증정)",
+  "tags": [
+   "주차",
+   "샤워실",
+   "키즈",
+   "일일 체험"
+  ],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://daangn.com/kr/local-profile/paraestr-%EC%B2%9C%EA%B3%A1%EC%A3%BC%EC%A7%93%EC%88%98-qi6pmds65aes/"
+  ]
+ },
+ {
+  "id": "gyeongnam-001",
+  "name": "하야로비MMA",
+  "region": "경남",
+  "district": "남해군",
+  "address": "경남 남해군 남해읍 망운로 7 2층 3층",
+  "lat": 34.838034,
+  "lng": 127.893223,
+  "affiliation": "동천백산",
+  "phone": "070-4524-0404",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남"
+  ]
+ },
+ {
+  "id": "gyeongnam-002",
+  "name": "하이브주짓수 유니시티",
+  "region": "경남",
+  "district": "창원시",
+  "address": "경남 창원시 의창구 중동중앙로 47 8층",
+  "lat": 35.256626,
+  "lng": 128.624998,
+  "affiliation": "하이브주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남"
+  ]
+ },
+ {
+  "id": "gyeongnam-003",
+  "name": "킹덤주짓수 고성",
+  "region": "경남",
+  "district": "고성군",
+  "address": "경남 고성군 고성읍 성내로 92 3층",
+  "lat": 34.975417,
+  "lng": 128.319079,
+  "affiliation": "킹덤주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남"
+  ]
+ },
+ {
+  "id": "gyeongnam-004",
+  "name": "와이주짓수",
+  "region": "경남",
+  "district": "김해시",
+  "address": "경남 김해시 월산로 1 4층",
+  "lat": 35.201661,
+  "lng": 128.811407,
+  "affiliation": "또지코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남",
+   "https://bjj.space/gyms/south-korea/gimhae/y-jiu-jitsu"
+  ]
+ },
+ {
+  "id": "gyeongnam-005",
+  "name": "제이와이멀티짐 삼계점",
+  "region": "경남",
+  "district": "김해시",
+  "address": "경남 김해시 삼계중앙로 34 두곡빌딩 5층",
+  "lat": 35.260241,
+  "lng": 128.868709,
+  "affiliation": "JY멀티짐",
+  "phone": "055-325-1052",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남"
+  ]
+ },
+ {
+  "id": "gyeongnam-006",
+  "name": "하이브주짓수 상남",
+  "region": "경남",
+  "district": "창원시",
+  "address": "경남 창원시 성산구 원이대로 716 b101호",
+  "lat": 35.221025,
+  "lng": 128.690154,
+  "affiliation": "하이브주짓수",
+  "phone": "055-274-1315",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남"
+  ]
+ },
+ {
+  "id": "gyeongnam-007",
+  "name": "킹덤주짓수 신마산",
+  "region": "경남",
+  "district": "창원시",
+  "address": "경남 창원시 마산합포구 월영동서로 17 5층",
+  "lat": 35.179752,
+  "lng": 128.559912,
+  "affiliation": "킹덤주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남"
+  ]
+ },
+ {
+  "id": "gyeongnam-008",
+  "name": "팀제이유",
+  "region": "경남",
+  "district": "양산시",
+  "address": "경남 양산시 덕계동 930 3층",
+  "lat": 35.375422,
+  "lng": 129.151477,
+  "affiliation": "JY멀티짐",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남"
+  ]
+ },
+ {
+  "id": "gyeongnam-009",
+  "name": "진해브라질리안주짓수",
+  "region": "경남",
+  "district": "창원시",
+  "address": "경남 창원시 진해구 충장로657번길 28 EM시티빌딩 3층 307호",
+  "lat": 35.130552,
+  "lng": 128.706588,
+  "affiliation": "new-wave team",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남"
+  ]
+ },
+ {
+  "id": "gyeongnam-010",
+  "name": "아레테짐",
+  "region": "경남",
+  "district": "밀양시",
+  "address": "경상남도 밀양시 미리벌로2길 2",
+  "lat": 35.481198,
+  "lng": 128.748739,
+  "affiliation": "젤로주짓수",
+  "hours": "14:00-22:30 (공지상 15:00-23:00), 주말 자율운동",
+  "fee": "주3회 1개월 120,000원 / 주5회 1개월 140,000원 / 주3회 3개월 330,000원 / 주5회 3개월 390,000원",
+  "website": "https://blog.naver.com/qudco0413",
+  "tags": [
+   "주차",
+   "키즈",
+   "일일 체험"
+  ],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남",
+   "https://daangn.com/kr/local-profile/%EC%95%84%EB%A0%88%ED%85%8C%EC%A7%90-h41ioe4vb6dn/"
+  ]
+ },
+ {
+  "id": "gyeongnam-011",
+  "name": "루트BJJ 빈스짐",
+  "region": "경남",
+  "district": "거제시",
+  "address": "경남 거제시 계룡로 138",
+  "lat": 34.882064,
+  "lng": 128.621518,
+  "affiliation": "마크유니온",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남"
+  ]
+ },
+ {
+  "id": "gyeongnam-012",
+  "name": "킹덤거제주짓수",
+  "region": "경남",
+  "district": "거제시",
+  "address": "경남 거제시 중곡1로 92 203호",
+  "lat": 34.897216,
+  "lng": 128.629073,
+  "affiliation": "킹덤주짓수",
+  "hours": "16:00-22:30",
+  "phone": "055-633-9515",
+  "instagram": "kingdom_geoje_jiujitsu",
+  "tags": [
+   "키즈"
+  ],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남",
+   "https://daangn.com/kr/local-profile/%ED%82%B9%EB%8D%A4%EC%A3%BC%EC%A7%93%EC%88%98-2sufcgbmxc3o/"
+  ]
+ },
+ {
+  "id": "gyeongnam-013",
+  "name": "골든라이온 주짓수 종합체육관",
+  "region": "경남",
+  "district": "통영시",
+  "address": "경남 통영시 광도면 죽림리 1577-4",
+  "lat": 34.879881,
+  "lng": 128.415212,
+  "affiliation": "골든라이온",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남"
+  ]
+ },
+ {
+  "id": "gyeongnam-014",
+  "name": "팀매드 주니어 클럽",
+  "region": "경남",
+  "district": "김해시",
+  "address": "경남 김해시 율하1로 97 3층",
+  "lat": 35.173847,
+  "lng": 128.81479,
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남"
+  ]
+ },
+ {
+  "id": "gyeongnam-015",
+  "name": "그로브주짓수",
+  "region": "경남",
+  "district": "거제시",
+  "address": "경남 거제시 아주2로 35 2층",
+  "lat": 34.867202,
+  "lng": 128.687193,
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남"
+  ]
+ },
+ {
+  "id": "gyeongnam-016",
+  "name": "페로자주짓수",
+  "region": "경남",
+  "district": "김해시",
+  "address": "경남 김해시 장유로334번길 91 201호",
+  "lat": 35.191301,
+  "lng": 128.80902,
+  "affiliation": "젤로주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=2",
+   "https://bjj.space/gyms/south-korea/gimhae/ferozah-jiu-jitsu"
+  ]
+ },
+ {
+  "id": "gyeongnam-017",
+  "name": "주짓수밸리 물금",
+  "region": "경남",
+  "district": "양산시",
+  "address": "경남 양산시 물금읍 황산로 405 3층",
+  "lat": 35.312236,
+  "lng": 128.987941,
+  "affiliation": "젤로코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=2",
+   "https://bjj.space/gyms/south-korea/yangsan/jiu-jitsu-valley-mulgeum"
+  ]
+ },
+ {
+  "id": "gyeongnam-018",
+  "name": "팀 킬러웨일 주짓수",
+  "region": "경남",
+  "district": "거제시",
+  "address": "경남 거제시 상동1길 18-3 상동 블루핸즈 3층",
+  "affiliation": "팀거제",
+  "phone": "055-638-3443",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=2"
+  ]
+ },
+ {
+  "id": "gyeongnam-019",
+  "name": "팀 미르 주짓수",
+  "region": "경남",
+  "district": "사천시",
+  "address": "경남 사천시 사천읍 진삼로 1403 2층",
+  "lat": 35.076906,
+  "lng": 128.084553,
+  "affiliation": "골든라이온",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=2"
+  ]
+ },
+ {
+  "id": "gyeongnam-020",
+  "name": "마산킹덤",
+  "region": "경남",
+  "district": "창원시",
+  "address": "경남 창원시 마산회원구 합성동 101-20 2층",
+  "lat": 35.236863,
+  "lng": 128.58101,
+  "affiliation": "킹덤주짓수",
+  "phone": "055-251-5653",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=2"
+  ]
+ },
+ {
+  "id": "gyeongnam-021",
+  "name": "주짓수밸리 율하",
+  "region": "경남",
+  "district": "김해시",
+  "address": "경남 김해시 율하3로7번길 31 1층",
+  "lat": 35.170464,
+  "lng": 128.810644,
+  "affiliation": "젤로코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=2",
+   "https://bjj.space/gyms/south-korea/gimhae/jiu-jitsu-valley"
+  ]
+ },
+ {
+  "id": "gyeongnam-022",
+  "name": "창원동천백산주짓수",
+  "region": "경남",
+  "district": "창원시",
+  "address": "경남 창원시 마산회원구 3.15대로 759 2층",
+  "lat": 35.239685,
+  "lng": 128.583165,
+  "affiliation": "골든라이온",
+  "phone": "055-294-2385",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=2"
+  ]
+ },
+ {
+  "id": "gyeongnam-023",
+  "name": "팀 인피니티 주짓수",
+  "region": "경남",
+  "district": "진주시",
+  "address": "경남 진주시 동진로38번길 8 3층",
+  "lat": 35.17837,
+  "lng": 128.095372,
+  "affiliation": "골든라이온",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=2"
+  ]
+ },
+ {
+  "id": "gyeongnam-024",
+  "name": "TEAMGJ 주짓수랩 내동",
+  "region": "경남",
+  "district": "김해시",
+  "address": "경남 김해시 내동 1120-2 거북빌딩 3층",
+  "lat": 35.236655,
+  "lng": 128.866291,
+  "affiliation": "주짓수랩",
+  "phone": "055-322-4487",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=2",
+   "https://bjj.space/gyms/south-korea/gimhae/team-gj-jiu-jitsu-naedong"
+  ]
+ },
+ {
+  "id": "gyeongnam-025",
+  "name": "삼천포주짓수아카데미",
+  "region": "경남",
+  "district": "사천시",
+  "address": "경남 사천시 문선1길 84 2층",
+  "lat": 34.935504,
+  "lng": 128.079911,
+  "affiliation": "얼라이언스",
+  "phone": "055-835-5536",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=2"
+  ]
+ },
+ {
+  "id": "gyeongnam-026",
+  "name": "엠엠에이(MMA)팩토리 하대",
+  "region": "경남",
+  "district": "진주시",
+  "address": "경남 진주시 하대로 87 지하1층",
+  "lat": 35.193284,
+  "lng": 128.121343,
+  "affiliation": "마차도코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=2"
+  ]
+ },
+ {
+  "id": "gyeongnam-027",
+  "name": "프라이드오브주짓수",
+  "region": "경남",
+  "district": "사천시",
+  "address": "경남 사천시 사천읍 진삼로 1317-3 2층",
+  "lat": 35.070392,
+  "lng": 128.079399,
+  "affiliation": "동천백산",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=2"
+  ]
+ },
+ {
+  "id": "gyeongnam-028",
+  "name": "더원주짓수 석산",
+  "region": "경남",
+  "district": "양산시",
+  "address": "경남 양산시 동면 금오13길 48 2층",
+  "lat": 35.320001,
+  "lng": 129.025146,
+  "affiliation": "더원주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=2",
+   "https://bjj.space/gyms/south-korea/yangsan/the-one-jiu-jitsu-seoksan"
+  ]
+ },
+ {
+  "id": "gyeongnam-029",
+  "name": "평산주짓수",
+  "region": "경남",
+  "district": "양산시",
+  "address": "경남 양산시 번영로 142 2층",
+  "lat": 35.384247,
+  "lng": 129.1485,
+  "affiliation": "골든라이온",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=2"
+  ]
+ },
+ {
+  "id": "gyeongnam-030",
+  "name": "킹덤주짓수 충무",
+  "region": "경남",
+  "district": "진주시",
+  "address": "경남 진주시 충의로 119 A동 504호",
+  "lat": 35.17461,
+  "lng": 128.152774,
+  "affiliation": "킹덤주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=2"
+  ]
+ },
+ {
+  "id": "gyeongnam-031",
+  "name": "더원주짓수 물금",
+  "region": "경남",
+  "district": "양산시",
+  "address": "경남 양산시 물금읍 가촌리 557-10 2층",
+  "lat": 35.320377,
+  "lng": 128.99091,
+  "affiliation": "더원주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=3"
+  ]
+ },
+ {
+  "id": "gyeongnam-032",
+  "name": "킹덤 창원주짓수",
+  "region": "경남",
+  "district": "창원시",
+  "address": "경남 창원시 성산구 원이대로589번길 6-2 지하",
+  "lat": 35.228463,
+  "lng": 128.680046,
+  "affiliation": "킹덤주짓수",
+  "phone": "055-264-3393",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=3"
+  ]
+ },
+ {
+  "id": "gyeongnam-033",
+  "name": "킹덤주짓수 반월",
+  "region": "경남",
+  "district": "창원시",
+  "address": "경남 창원시 마산합포구 3.15대로 152 득양빌딩 3층",
+  "lat": 35.192055,
+  "lng": 128.564848,
+  "affiliation": "킹덤주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=3"
+  ]
+ },
+ {
+  "id": "gyeongnam-034",
+  "name": "킹덤주짓수 가호지부",
+  "region": "경남",
+  "district": "진주시",
+  "address": "경남 진주시 관문로 7 209호",
+  "lat": 35.152208,
+  "lng": 128.116825,
+  "affiliation": "킹덤주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=3"
+  ]
+ },
+ {
+  "id": "gyeongnam-035",
+  "name": "팔판주짓수",
+  "region": "경남",
+  "district": "김해시",
+  "address": "경남 김해시 계동로 17 3층",
+  "lat": 35.177966,
+  "lng": 128.795729,
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=3"
+  ]
+ },
+ {
+  "id": "gyeongnam-036",
+  "name": "탑멀티짐",
+  "region": "경남",
+  "district": "진주시",
+  "address": "경남 진주시 새들말로 26 대성빌딩 301호",
+  "lat": 35.166274,
+  "lng": 128.057357,
+  "affiliation": "그레이시바하코리아",
+  "phone": "055-747-0965",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=3"
+  ]
+ },
+ {
+  "id": "gyeongnam-037",
+  "name": "그레이시주짓수 양산",
+  "region": "경남",
+  "district": "양산시",
+  "address": "경남 양산시 물금읍 청운로 185 4층 401호",
+  "lat": 35.317207,
+  "lng": 129.002835,
+  "affiliation": "그레이시주짓수",
+  "phone": "055-367-5555",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=3",
+   "https://bjj.space/gyms/south-korea/yangsan/gracie-jiu-jitsu-yangsan"
+  ]
+ },
+ {
+  "id": "gyeongnam-038",
+  "name": "창원 주짓수 라스칼 짐",
+  "region": "경남",
+  "district": "창원시",
+  "address": "경남 창원시 마산합포구 자산삼거리로 2-1 3층",
+  "lat": 35.202424,
+  "lng": 128.56736,
+  "affiliation": "라스칼 짐",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=3"
+  ]
+ },
+ {
+  "id": "gyeongnam-039",
+  "name": "킹덤주짓수MMA",
+  "region": "경남",
+  "district": "창원시",
+  "address": "경남 창원시 의창구 태복산로23번길 39 3층",
+  "lat": 35.25642,
+  "lng": 128.638134,
+  "affiliation": "킹덤주짓수",
+  "phone": "055-601-0075",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=3"
+  ]
+ },
+ {
+  "id": "gyeongnam-040",
+  "name": "현무관",
+  "region": "경남",
+  "district": "양산시",
+  "address": "경남 양산시 대운로 169 2층",
+  "lat": 35.403112,
+  "lng": 129.17079,
+  "affiliation": "동천백산",
+  "phone": "055-382-7875",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=3"
+  ]
+ },
+ {
+  "id": "gyeongnam-041",
+  "name": "감계킹덤주짓수",
+  "region": "경남",
+  "district": "창원시",
+  "address": "경남 창원시 의창구 북면 감계로110번길 54-15 3층 303, 304",
+  "lat": 35.301572,
+  "lng": 128.594314,
+  "affiliation": "킹덤주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=3"
+  ]
+ },
+ {
+  "id": "gyeongnam-042",
+  "name": "또지코리아 주짓수 양산점",
+  "region": "경남",
+  "district": "양산시",
+  "address": "경남 양산시 물금읍 범구로 23 오스타프라자 4층",
+  "lat": 35.327613,
+  "lng": 129.014041,
+  "affiliation": "또지코리아",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=3"
+  ]
+ },
+ {
+  "id": "gyeongnam-043",
+  "name": "킬러웨일 주짓수 옥포",
+  "region": "경남",
+  "district": "거제시",
+  "address": "경남 거제시 옥포중앙로 46 2층",
+  "lat": 34.895935,
+  "lng": 128.690916,
+  "affiliation": "동천백산",
+  "phone": "055-687-6124",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=3"
+  ]
+ },
+ {
+  "id": "gyeongnam-044",
+  "name": "챌린지무예스쿨",
+  "region": "경남",
+  "district": "창원시",
+  "address": "경남 창원시 마산회원구 3.15대로 672 4층",
+  "lat": 35.232677,
+  "lng": 128.578499,
+  "affiliation": "동천백산유술회",
+  "phone": "055-299-1331",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=3"
+  ]
+ },
+ {
+  "id": "gyeongnam-045",
+  "name": "진주킹덤주짓수",
+  "region": "경남",
+  "district": "진주시",
+  "address": "경남 진주시 진양호로 243 3층",
+  "lat": 35.175811,
+  "lng": 128.061982,
+  "affiliation": "킹덤주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=3"
+  ]
+ },
+ {
+  "id": "gyeongnam-046",
+  "name": "동천백산 팀와프",
+  "region": "경남",
+  "district": "창원시",
+  "address": "경남 창원시 진해구 용원로7번길 7 4층",
+  "lat": 35.101043,
+  "lng": 128.810146,
+  "affiliation": "동천백산",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=4"
+  ]
+ },
+ {
+  "id": "gyeongnam-047",
+  "name": "MK가온",
+  "region": "경남",
+  "district": "김해시",
+  "address": "경남 김해시 대청로210번길 20 비젼타워 2층 202호",
+  "lat": 35.193728,
+  "lng": 128.797001,
+  "affiliation": "동천백산유술회",
+  "phone": "055-314-1225",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=4"
+  ]
+ },
+ {
+  "id": "gyeongnam-048",
+  "name": "율하주짓수",
+  "region": "경남",
+  "district": "김해시",
+  "address": "경남 김해시 율하로 488 4층 402호",
+  "lat": 35.1675,
+  "lng": 128.827917,
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=4"
+  ]
+ },
+ {
+  "id": "gyeongnam-049",
+  "name": "존프랭클주짓수 진주",
+  "region": "경남",
+  "district": "진주시",
+  "address": "경남 진주시 범골로 56 혁신1번지빌딩 3층",
+  "lat": 35.169612,
+  "lng": 128.131077,
+  "affiliation": "존프랭클주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=4",
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ },
+ {
+  "id": "gyeongnam-050",
+  "name": "팀지제이 밀양주짓수",
+  "region": "경남",
+  "district": "밀양시",
+  "address": "경남 밀양시 중앙로 396 파이낸스빌딩 3층",
+  "lat": 35.49637,
+  "lng": 128.749856,
+  "affiliation": "주짓수랩팀지제이",
+  "phone": "055-355-9682",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=4"
+  ]
+ },
+ {
+  "id": "gyeongnam-051",
+  "name": "언더커버주짓수",
+  "region": "경남",
+  "district": "거제시",
+  "address": "경남 거제시 중곡2로6길 15 상가3층",
+  "lat": 34.894202,
+  "lng": 128.629149,
+  "affiliation": "팀언더커버",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=4"
+  ]
+ },
+ {
+  "id": "gyeongnam-052",
+  "name": "거제주짓수팩토리",
+  "region": "경남",
+  "district": "거제시",
+  "address": "경남 거제시 계룡로 39 부영빌딩 3층",
+  "lat": 34.874846,
+  "lng": 128.627616,
+  "affiliation": "얼라이언스코리아",
+  "phone": "055-634-0204",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=4"
+  ]
+ },
+ {
+  "id": "gyeongnam-053",
+  "name": "오버리미트거제주짓수",
+  "region": "경남",
+  "district": "거제시",
+  "address": "경남 거제시 수양로 473 2층",
+  "lat": 34.890995,
+  "lng": 128.639805,
+  "affiliation": "OVERLIMIT WORLD ASSOCIATION",
+  "phone": "055-632-0037",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=4"
+  ]
+ },
+ {
+  "id": "gyeongnam-054",
+  "name": "창원주짓수아카데미",
+  "region": "경남",
+  "district": "창원시",
+  "address": "경남 창원시 성산구 원이대로589번길 12 5층",
+  "lat": 35.228691,
+  "lng": 128.67971,
+  "affiliation": "ALLIANCE",
+  "phone": "055-282-4321",
+  "tags": [
+   "노기"
+  ],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=4",
+   "https://bjj.space/gyms/south-korea/changwon-si/alliance-jiu-jitsu-changwon-si"
+  ]
+ },
+ {
+  "id": "gyeongnam-055",
+  "name": "MMA팩토리 남강로",
+  "region": "경남",
+  "district": "진주시",
+  "address": "경남 진주시 남강로309번길 12 2층",
+  "lat": 35.168881,
+  "lng": 128.062966,
+  "affiliation": "마차도주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=4"
+  ]
+ },
+ {
+  "id": "gyeongnam-056",
+  "name": "호계주짓수",
+  "region": "경남",
+  "district": "창원시",
+  "address": "경남 창원시 마산회원구 내서읍 광려천북로 196 한백아파트상가 지하",
+  "lat": 35.267212,
+  "lng": 128.523042,
+  "affiliation": "킹덤주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=4"
+  ]
+ },
+ {
+  "id": "gyeongnam-057",
+  "name": "Purebred Gimhae Jiu-Jitsu Club",
+  "region": "경남",
+  "district": "김해시",
+  "address": "3F, 34 Hwalcheon-ro 267beon-gil, Gimhae",
+  "phone": "0507-1355-4083",
+  "instagram": "purebred_gimhae_jiujitsu_club",
+  "website": "https://blog.naver.com/thanos4083",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://bjj.space/gyms/south-korea/gimhae/purebred-gimhae-jiu-jitsu-club"
+  ]
+ },
+ {
+  "id": "gyeongnam-058",
+  "name": "Team Mad Gimhae Naeoe",
+  "region": "경남",
+  "district": "김해시",
+  "address": "501, 5F, 8 Hambak-ro 101beon-gil, Gimhae",
+  "phone": "0507-1407-2995",
+  "instagram": "teammad_gimhaenaeoe",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://bjj.space/gyms/south-korea/gimhae/team-mad-gimhae-naeoe"
+  ]
+ },
+ {
+  "id": "gyeongnam-059",
+  "name": "Team GJ Jiu-Jitsu Jangyu Yulha",
+  "region": "경남",
+  "district": "김해시",
+  "address": "2F, 29 Gwandong-ro 27beon-gil, Gimhae",
+  "phone": "0507-1327-3006",
+  "instagram": "teamgj_jangyu_yulha_offcial",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://bjj.space/gyms/south-korea/gimhae/team-gj-jiu-jitsu-jangyu-yulha"
+  ]
+ },
+ {
+  "id": "gyeongnam-060",
+  "name": "Team Orca Jiu-Jitsu Kickboxing",
+  "region": "경남",
+  "district": "김해시",
+  "address": "5F, 69 Yulha 3-ro, Gimhae",
+  "phone": "0507-1409-6421",
+  "instagram": "team__orca",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://bjj.space/gyms/south-korea/gimhae/team-orca-jiu-jitsu-kickboxing"
+  ]
+ },
+ {
+  "id": "gyeongnam-061",
+  "name": "Team GJ Jiu-Jitsu Yangsan Jeungsan",
+  "region": "경남",
+  "district": "양산시",
+  "address": "403, 139 Jeungsanyeok-ro, Mulgeum-eup, Yangsan",
+  "phone": "0507-1334-1883",
+  "instagram": "teamgj_yangsan_official",
+  "website": "https://blog.naver.com/jslhsh",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://bjj.space/gyms/south-korea/yangsan/team-gj-jiu-jitsu-yangsan-jeungsan"
+  ]
+ },
+ {
+  "id": "gangwon-001",
+  "name": "웨이브주짓수 평창",
+  "region": "강원",
+  "district": "평창군",
+  "address": "강원특별자치도 평창군 진부면 석두로 35 2층",
+  "lat": 37.634869,
+  "lng": 128.556933,
+  "affiliation": "웨이브주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=강원"
+  ]
+ },
+ {
+  "id": "gangwon-002",
+  "name": "MMASTORY동해 차정환짐",
+  "region": "강원",
+  "district": "동해시",
+  "address": "강원특별자치도 동해시 한섬로 30 2층 MMASTORY",
+  "lat": 37.519682,
+  "lng": 129.10719,
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=강원"
+  ]
+ },
+ {
+  "id": "gangwon-003",
+  "name": "옥토퍼스짐 마차도 주짓수",
+  "region": "강원",
+  "district": "영월군",
+  "address": "강원특별자치도 영월군 영월읍 하송안길 89 종합상가 2층 4호",
+  "lat": 37.182607,
+  "lng": 128.467121,
+  "affiliation": "마차도 주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=강원"
+  ]
+ },
+ {
+  "id": "gangwon-004",
+  "name": "양양와이어주짓수",
+  "region": "강원",
+  "district": "양양군",
+  "address": "강원특별자치도 양양군 양양읍 남문로 16 2층",
+  "lat": 38.073614,
+  "lng": 128.620816,
+  "affiliation": "와이어 주짓수",
+  "website": "http://blog.naver.com/wire_yangyang",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=강원"
+  ]
+ },
+ {
+  "id": "gangwon-005",
+  "name": "무아짐 ROANJUCAO",
+  "region": "강원",
+  "district": "원주시",
+  "address": "강원특별자치도 원주시 문막읍 건등로 24 2층",
+  "lat": 37.312697,
+  "lng": 127.818984,
+  "affiliation": "Roan Jucão",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=강원",
+   "https://bjj.space/places/south-korea/wonju-si-gang-won-do"
+  ]
+ },
+ {
+  "id": "gangwon-006",
+  "name": "문 주짓수 팀고릴라",
+  "region": "강원",
+  "district": "원주시",
+  "address": "강원특별자치도 원주시 혁신로 35 3층",
+  "lat": 37.324323,
+  "lng": 127.978146,
+  "affiliation": "팀고릴라",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=강원"
+  ]
+ },
+ {
+  "id": "gangwon-007",
+  "name": "리샤주짓수 신동",
+  "region": "강원",
+  "district": "춘천시",
+  "address": "강원특별자치도 춘천시 사우벌길 61 태영빌딩 204호",
+  "lat": 37.912426,
+  "lng": 127.732074,
+  "affiliation": "리샤주짓수",
+  "website": "http://blog.naver.com/dmzdew",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=강원"
+  ]
+ },
+ {
+  "id": "gangwon-008",
+  "name": "ROAD FC X 배가짐",
+  "region": "강원",
+  "district": "원주시",
+  "address": "강원특별자치도 원주시 봉화서부로 6 3층",
+  "lat": 37.356342,
+  "lng": 127.920901,
+  "hours": "월~토 09:00~22:30, 일요일 휴무",
+  "fee": "종합격투기+주짓수 대표 170,000원~ (3개월 이상 등록 10% 할인 이벤트)",
+  "website": "https://m.blog.naver.com/lsk0088",
+  "tags": [
+   "일일 체험",
+   "키즈",
+   "주차"
+  ],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=강원",
+   "https://daangn.com/kr/local-profile/roadfc-x-%EB%B0%B0%EA%B0%80%EC%A7%90-8r548ic4uix6/"
+  ]
+ },
+ {
+  "id": "gangwon-009",
+  "name": "로꼬주짓수 얼라이언스 코리아",
+  "region": "강원",
+  "district": "동해시",
+  "address": "강원특별자치도 동해시 청운1길 51-1 거성빌딩 4층",
+  "lat": 37.486271,
+  "lng": 129.109022,
+  "affiliation": "얼라이언스",
+  "hours": "11:00~22:00",
+  "phone": "0504-0665-1908",
+  "instagram": "bjj_donghae_loco",
+  "website": "http://blog.naver.com/100torwhddl",
+  "tags": [
+   "일일 체험",
+   "주차",
+   "키즈",
+   "샤워실"
+  ],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=강원",
+   "https://daangn.com/kr/local-profile/%EB%A1%9C%EA%BC%AC%EC%A3%BC%EC%A7%93%EC%88%98-96r5ib3uy916/"
+  ]
+ },
+ {
+  "id": "gangwon-010",
+  "name": "홍천롤링스타주짓수",
+  "region": "강원",
+  "district": "홍천군",
+  "address": "강원 홍천군 홍천읍 닭바위1길 64 2층",
+  "lat": 37.695276,
+  "lng": 127.90262,
+  "affiliation": "롤링스타주짓수",
+  "website": "https://blog.naver.com/hongchun_jiujitsu",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=강원"
+  ]
+ },
+ {
+  "id": "gangwon-011",
+  "name": "원주웨이브주짓수",
+  "region": "강원",
+  "district": "원주시",
+  "address": "강원특별자치도 원주시 영랑길 14 3층",
+  "lat": 37.340939,
+  "lng": 127.972241,
+  "affiliation": "웨이브주짓수",
+  "instagram": "wonju_wavebjj",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=강원"
+  ]
+ },
+ {
+  "id": "gangwon-012",
+  "name": "앤트주짓수 팀리샤",
+  "region": "강원",
+  "district": "춘천시",
+  "address": "강원특별자치도 춘천시 영서로 2305 2층 앤트주짓수",
+  "lat": 37.866104,
+  "lng": 127.718913,
+  "affiliation": "리샤주짓수",
+  "website": "https://m.blog.naver.com/honmm2080",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=강원"
+  ]
+ },
+ {
+  "id": "gangwon-013",
+  "name": "리샤주짓수 스테디 레전드짐",
+  "region": "강원",
+  "district": "원주시",
+  "address": "강원특별자치도 원주시 구곡길 2-25 3층 주짓수 체육관",
+  "lat": 37.32253,
+  "lng": 127.949485,
+  "affiliation": "리샤주짓수 / 질리히베이로",
+  "instagram": "legend_gym_bjj",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=강원"
+  ]
+ },
+ {
+  "id": "gangwon-014",
+  "name": "속초 존프랭클 주짓수 아카데미",
+  "region": "강원",
+  "district": "속초시",
+  "address": "강원 속초시 만천3길 8 속초 존프랭클 주짓수 아카데미",
+  "lat": 38.199041,
+  "lng": 128.575179,
+  "affiliation": "존프랭클 주짓수",
+  "instagram": "bjj_sokcho",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=강원",
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ },
+ {
+  "id": "gangwon-015",
+  "name": "웨이브주짓수아카데미 강릉",
+  "region": "강원",
+  "district": "강릉시",
+  "address": "강원특별자치도 강릉시 하평3길 11 6층 웨이브주짓수아카데미",
+  "lat": 37.770304,
+  "lng": 128.916927,
+  "affiliation": "웨이브주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=강원"
+  ]
+ },
+ {
+  "id": "gangwon-016",
+  "name": "존프랭클주짓수 춘천아카데미",
+  "region": "강원",
+  "district": "춘천시",
+  "address": "강원 춘천시 지석로 85 강남플라자 6층",
+  "lat": 37.85115,
+  "lng": 127.744862,
+  "affiliation": "존프랭클 주짓수",
+  "website": "https://blog.naver.com/mma7075",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=강원&page=2",
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ },
+ {
+  "id": "gangwon-017",
+  "name": "웨이브주짓수 삼척",
+  "region": "강원",
+  "district": "삼척시",
+  "address": "강원 삼척시 척주로 22 3층",
+  "lat": 37.443895,
+  "lng": 129.166338,
+  "affiliation": "웨이브주짓수",
+  "instagram": "wave_bjj_samcheok",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=강원&page=2"
+  ]
+ },
+ {
+  "id": "gangwon-018",
+  "name": "스테디 주짓수&MMA 강릉",
+  "region": "강원",
+  "district": "강릉시",
+  "address": "강원 강릉시 정원로 44 3층 주짓수컴퍼니",
+  "lat": 37.76232,
+  "lng": 128.876874,
+  "affiliation": "질리히베이로",
+  "website": "https://blog.naver.com/bjj_gangneung",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=강원&page=2"
+  ]
+ },
+ {
+  "id": "gangwon-019",
+  "name": "리샤주짓수 본관",
+  "region": "강원",
+  "district": "춘천시",
+  "address": "강원 춘천시 백령로 157-1 b1",
+  "lat": 37.875755,
+  "lng": 127.743829,
+  "affiliation": "리샤주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=강원&page=2",
+   "https://bjj.space/places/south-korea/chuncheon-si-gangwon-do"
+  ]
+ },
+ {
+  "id": "gangwon-020",
+  "name": "리샤주짓수 유타짐",
+  "region": "강원",
+  "district": "춘천시",
+  "address": "강원 춘천시 퇴계로 199",
+  "lat": 37.857068,
+  "lng": 127.740724,
+  "affiliation": "리샤주짓수",
+  "website": "https://cafe.naver.com/yutajim",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=강원&page=2"
+  ]
+ },
+ {
+  "id": "gangwon-021",
+  "name": "춘천 런주짓수",
+  "region": "강원",
+  "district": "춘천시",
+  "address": "강원 춘천시 김유정로 1875 대림빌딩4층",
+  "lat": 37.854024,
+  "lng": 127.736119,
+  "website": "https://m.blog.naver.com/chuncheonbjj",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=강원&page=2"
+  ]
+ },
+ {
+  "id": "gangwon-022",
+  "name": "웨이브주짓수 core bjj",
+  "region": "강원",
+  "district": "강릉시",
+  "address": "강원 강릉시 율곡로 2816 2층",
+  "lat": 37.756004,
+  "lng": 128.899576,
+  "affiliation": "웨이브주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=강원&page=2"
+  ]
+ },
+ {
+  "id": "gangwon-023",
+  "name": "D파이터클럽 TEAM.D",
+  "region": "강원",
+  "district": "홍천군",
+  "address": "강원 홍천군 홍천읍 꽃뫼로 103 D파이터클럽TEAM.D",
+  "lat": 37.691623,
+  "lng": 127.885106,
+  "affiliation": "트라이스톤(마차도)",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=강원&page=2"
+  ]
+ },
+ {
+  "id": "gangwon-024",
+  "name": "리샤주짓수 스테디 원주기업",
+  "region": "강원",
+  "district": "원주시",
+  "address": "강원 원주시 지정면 신지정로 322-1 6층 601호",
+  "lat": 37.382388,
+  "lng": 127.873211,
+  "affiliation": "리샤주짓수",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=강원&page=2"
+  ]
+ },
+ {
+  "id": "gangwon-025",
+  "name": "리샤주짓수 바비짐",
+  "region": "강원",
+  "district": "춘천시",
+  "address": "강원특별자치도 춘천시 동면 춘천순환로 613 602호",
+  "lat": 37.893396,
+  "lng": 127.755584,
+  "affiliation": "리샤주짓수",
+  "website": "https://blog.naver.com/thdtjsxo8944",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=강원&page=2"
+  ]
+ },
+ {
+  "id": "gangwon-026",
+  "name": "문무도장 마차도주짓수",
+  "region": "강원",
+  "district": "태백시",
+  "address": "강원특별자치도 태백시 번영로 181 상양빌딩 2층",
+  "lat": 37.159695,
+  "lng": 128.98597,
+  "affiliation": "팀컨트롤 마차도주짓수",
+  "hours": "10:30~23:00 (성인부 월·수 10:30~11:30 및 평일 15:00~16:00, 초등부 17:00~18:00·19:00~20:00, 중고등부 21:00~22:20)",
+  "phone": "033-554-1245",
+  "tags": [
+   "키즈"
+  ],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=강원&page=2",
+   "https://daangn.com/kr/local-profile/%EB%AC%B8%EB%AC%B4%EB%8F%84%EC%9E%A5-8nx3xdoj7mua/"
+  ]
+ },
+ {
+  "id": "gangwon-027",
+  "name": "동해주짓수 액션리액션",
+  "region": "강원",
+  "district": "동해시",
+  "address": "강원 동해시 발한로 97-1 3층",
+  "lat": 37.541155,
+  "lng": 129.101496,
+  "phone": "033-531-3355",
+  "website": "http://동해주짓수.com",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=강원&page=2"
+  ]
+ },
+ {
+  "id": "gangwon-028",
+  "name": "스테디 주짓수 원주아카데미",
+  "region": "강원",
+  "district": "원주시",
+  "address": "강원 원주시 능라동길 48-1 208호 질리히베이로주짓수",
+  "lat": 37.334128,
+  "lng": 127.929723,
+  "affiliation": "질리히베이로",
+  "website": "https://blog.naver.com/onix_yoon",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=강원&page=2"
+  ]
+ },
+ {
+  "id": "gangwon-029",
+  "name": "서브미션33",
+  "region": "강원",
+  "district": "강릉시",
+  "address": "강원특별자치도 강릉시 강변로 86",
+  "lat": 37.743275,
+  "lng": 128.878628,
+  "hours": "15:00~22:00 (수업 15:00, 17:00, 19:00, 21:00)",
+  "fee": "별도 문의 (입관 시 도복 증정)",
+  "phone": "0508-9593-0150",
+  "tags": [
+   "주차",
+   "일일 체험",
+   "키즈"
+  ],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://daangn.com/kr/local-profile/%EC%84%9C%EB%B8%8C%EB%AF%B8%EC%85%9833-avvqrghwjgoc/"
+  ]
+ },
+ {
+  "id": "jeju-001",
+  "name": "옥토짐",
+  "region": "제주",
+  "district": "제주시",
+  "address": "제주특별자치도 제주시 우령2길 2 대원상록수10차 201호",
+  "lat": 33.489032,
+  "lng": 126.431415,
+  "phone": "064-747-6665",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=제주"
+  ]
+ },
+ {
+  "id": "jeju-002",
+  "name": "드림아트 주짓수 제주",
+  "region": "제주",
+  "district": "제주시",
+  "address": "제주특별자치도 제주시 오남로 7-6 가동 지하",
+  "lat": 33.494231,
+  "lng": 126.520279,
+  "affiliation": "드림아트",
+  "phone": "070-4070-0704",
+  "website": "https://jiujitsu-island.tistory.com",
+  "tags": [
+   "일일 체험"
+  ],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=제주",
+   "https://jiujitsu-island.tistory.com"
+  ]
+ },
+ {
+  "id": "jeju-003",
+  "name": "제주 주짓수월드 삼화점",
+  "region": "제주",
+  "district": "제주시",
+  "address": "제주특별자치도 제주시 화삼로 23 4층 주짓수월드 삼화점",
+  "lat": 33.514442,
+  "lng": 126.57572,
+  "affiliation": "존프랭클 주짓수(주짓수월드)",
+  "phone": "064-753-1228",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=제주"
+  ]
+ },
+ {
+  "id": "jeju-004",
+  "name": "제주주짓수월드 존프랭클 팀",
+  "region": "제주",
+  "district": "제주시",
+  "address": "제주특별자치도 제주시 연삼로 384 2층",
+  "lat": 33.494031,
+  "lng": 126.532927,
+  "affiliation": "존프랭클 주짓수",
+  "phone": "064-752-2221",
+  "website": "https://blog.naver.com/jejiu",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=제주",
+   "https://www.jfbjj.com/academy-1-1",
+   "https://www.bjjglobetrotters.com/?p=26734"
+  ]
+ },
+ {
+  "id": "jeju-005",
+  "name": "제주주짓수월드 연동",
+  "region": "제주",
+  "district": "제주시",
+  "address": "제주특별자치도 제주시 국기로 7 3층 연동주짓수월드",
+  "lat": 33.481144,
+  "lng": 126.490042,
+  "affiliation": "존프랭클 주짓수",
+  "website": "https://blog.naver.com/jiujitsuworld_yd",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=제주",
+   "https://www.jfbjj.com/academy-1-1"
+  ]
+ },
+ {
+  "id": "jeju-006",
+  "name": "터틀주짓수 서귀포지부",
+  "region": "제주",
+  "district": "서귀포시",
+  "address": "제주특별자치도 서귀포시 태평로 488 3층 주짓수",
+  "lat": 33.24897,
+  "lng": 126.570899,
+  "affiliation": "동천백산유술회",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=제주"
+  ]
+ },
+ {
+  "id": "jeju-007",
+  "name": "제주 주짓수 팀루츠",
+  "region": "제주",
+  "district": "제주시",
+  "address": "제주특별자치도 제주시 원노형남1길 19 2층 제주 주짓수 팀루츠",
+  "lat": 33.484109,
+  "lng": 126.482578,
+  "affiliation": "팀루츠",
+  "phone": "064-712-5262",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=제주"
+  ]
+ },
+ {
+  "id": "jeju-008",
+  "name": "파라에스트라제주(신서귀포주짓수)",
+  "region": "제주",
+  "district": "서귀포시",
+  "address": "제주특별자치도 서귀포시 신중남로 26 2층 201호",
+  "lat": 33.25379,
+  "lng": 126.509465,
+  "affiliation": "파라에스트라",
+  "instagram": "paraestra_jeju",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=제주"
+  ]
+ },
+ {
+  "id": "jeju-009",
+  "name": "올주짓수 삼화",
+  "region": "제주",
+  "district": "제주시",
+  "address": "제주특별자치도 제주시 건주로4길 6-8 4F 402호",
+  "lat": 33.516767,
+  "lng": 126.580294,
+  "affiliation": "올주짓수",
+  "instagram": "wol_bjj_samhwa",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=제주"
+  ]
+ },
+ {
+  "id": "jeju-010",
+  "name": "구제주주짓수 동천백산유술회",
+  "region": "제주",
+  "district": "제주시",
+  "address": "제주특별자치도 제주시 고마로15길 9 3층 제주터틀즈 동천백산유술회",
+  "lat": 33.507312,
+  "lng": 126.541294,
+  "affiliation": "동천백산유술회",
+  "phone": "064-900-5292",
+  "website": "http://blog.naver.com/leeca88",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=제주"
+  ]
+ },
+ {
+  "id": "jeju-011",
+  "name": "팀HJ 스캠프짐",
+  "region": "제주",
+  "district": "제주시",
+  "address": "제주특별자치도 제주시 한라대학로 37 3층 스캠프",
+  "lat": 33.478266,
+  "lng": 126.475417,
+  "affiliation": "팀HJ",
+  "instagram": "scamp_gym",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=제주"
+  ]
+ },
+ {
+  "id": "jeju-012",
+  "name": "ODD 주짓수",
+  "region": "제주",
+  "district": "제주시",
+  "address": "제주특별자치도 제주시 신설로7길 33 2층",
+  "lat": 33.49446,
+  "lng": 126.545105,
+  "affiliation": "올주짓수",
+  "website": "https://blog.naver.com/jeju_jiujitsu",
+  "tags": [],
+  "verifiedAt": "2026-11-13",
+  "sources": [
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=제주"
+  ]
  }
 ]
