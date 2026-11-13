@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { type TechniqueGuide, guideByName } from "@/lib/techniqueGuide";
@@ -66,12 +67,26 @@ function Sources({ urls }: { urls: string[] }) {
   );
 }
 
+const KEY_IMAGE_WIDTH = 960;
+const KEY_IMAGE_HEIGHT = 640;
+
+// 기술의 결정적 순간(마무리·넘기는 순간 등) 그림. 앱에 함께 들어가며 외부에서 불러오지 않는다.
+function KeyMoment({ guide }: { guide: TechniqueGuide }) {
+  return (
+    <figure className="mb-4 overflow-hidden rounded-lg border">
+      <Image src={`/techniques/${guide.image}.webp`} alt={`${guide.nameKo} 핵심 장면: 파란 도복이 나, 흰 도복이 상대`} width={KEY_IMAGE_WIDTH} height={KEY_IMAGE_HEIGHT} className="h-auto w-full bg-white" />
+      <figcaption className="border-t px-3 py-2 text-xs text-muted-foreground">핵심 장면 · 파란 도복 = 나</figcaption>
+    </figure>
+  );
+}
+
 function GuideView({ guide }: { guide: TechniqueGuide }) {
   return (
     <PageShell title={guide.nameKo}>
       <p className="-mt-3 mb-3 text-sm text-muted-foreground">{guide.nameEn}</p>
       <Badges guide={guide} />
       <p className="mb-4 leading-relaxed">{guide.summary}</p>
+      {guide.image && <KeyMoment guide={guide} />}
       <PositionCard position={guide.startPosition} />
       <Section title="순서대로 따라 하기"><Steps steps={guide.steps} /></Section>
       <Section title="핵심 포인트"><Bullets items={guide.keyPoints} /></Section>

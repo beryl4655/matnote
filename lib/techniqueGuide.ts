@@ -35,6 +35,7 @@ export interface TechniqueGuide {
   mistakes: string[];
   related: string[];
   sources: string[];
+  image?: string; // public/techniques/<image>.webp, 핵심 장면 그림 (점검 통과한 기술만)
 }
 
 export function guideByName(guides: TechniqueGuide[], nameKo: string): TechniqueGuide | undefined {

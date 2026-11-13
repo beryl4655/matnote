@@ -36,7 +36,8 @@
   "sources": [
    "https://en.wikipedia.org/wiki/Double_leg_takedown",
    "https://www.bjjee.com/articles/everything-you-need-to-know-about-the-double-leg-takedown/"
-  ]
+  ],
+  "image": "double-leg-takedown"
  },
  {
   "nameKo": "싱글 레그 테이크다운",
@@ -75,7 +76,8 @@
   "sources": [
    "https://en.wikipedia.org/wiki/Single_leg_takedown",
    "https://lowkickmma.com/single-leg-takedown"
-  ]
+  ],
+  "image": "single-leg-takedown"
  },
  {
   "nameKo": "하이 크로치",
@@ -111,7 +113,8 @@
   "sources": [
    "https://evolve-mma.com/blog/here-are-3-takedowns-you-can-perform-with-the-underhook/",
    "https://lowkickmma.com/single-leg-takedown"
-  ]
+  ],
+  "image": "high-crotch"
  },
  {
   "nameKo": "앵클 픽",
@@ -148,7 +151,8 @@
   "sources": [
    "https://evolve-mma.com/blog/heres-how-to-utilize-ankle-picks-for-bjj/",
    "https://en.wikipedia.org/wiki/Single_leg_takedown"
-  ]
+  ],
+  "image": "ankle-pick"
  },
  {
   "nameKo": "니 탭",
@@ -183,7 +187,8 @@
   "sources": [
    "https://bjjfanatics.com/blogs/news/the-knee-tap-takedown",
    "https://evolve-mma.com/blog/here-are-3-takedowns-you-can-perform-with-the-underhook/"
-  ]
+  ],
+  "image": "knee-tap"
  },
  {
   "nameKo": "바디 락 테이크다운",
@@ -220,7 +225,8 @@
   "sources": [
    "https://evolve-mma.com/blog/how-to-use-the-body-lock-takedown-in-bjj-and-wrestling/",
    "https://en.wikipedia.org/wiki/Double_leg_takedown"
-  ]
+  ],
+  "image": "body-lock-takedown"
  },
  {
   "nameKo": "암 드래그",
@@ -253,7 +259,8 @@
   "sources": [
    "https://www.grapplearts.com/four-simple-armdrags-for-bjj-and-submission-grappling/",
    "https://lowkickmma.com/single-leg-takedown"
-  ]
+  ],
+  "image": "arm-drag"
  },
  {
   "nameKo": "스냅다운",
@@ -290,7 +297,8 @@
   "sources": [
    "https://evolve-mma.com/blog/bjj-takedown-101-the-snap-down/",
    "https://en.wikipedia.org/wiki/Double_leg_takedown"
-  ]
+  ],
+  "image": "snapdown"
  },
  {
   "nameKo": "프론트 헤드락",
@@ -326,7 +334,8 @@
   "sources": [
    "https://evolve-mma.com/blog/3-ways-to-use-the-front-headlock-in-bjj/",
    "https://evolve-mma.com/blog/bjj-takedown-101-the-snap-down/"
-  ]
+  ],
+  "image": "front-headlock"
  },
  {
   "nameKo": "길로틴 초크",
@@ -364,7 +373,8 @@
   "sources": [
    "https://en.wikipedia.org/wiki/Guillotine_choke",
    "https://evolve-mma.com/blog/3-ways-to-use-the-front-headlock-in-bjj/"
-  ]
+  ],
+  "image": "guillotine-choke"
  },
  {
   "nameKo": "스프롤",
@@ -401,7 +411,8 @@
   "sources": [
    "https://bjjfanatics.com/blogs/news/how-to-sprawl-correctly-for-jiu-jitsu",
    "https://en.wikipedia.org/wiki/Double_leg_takedown"
-  ]
+  ],
+  "image": "sprawl"
  },
  {
   "nameKo": "가드 풀",
@@ -436,7 +447,8 @@
   ],
   "sources": [
    "https://lowkickmma.com/pull-guard"
-  ]
+  ],
+  "image": "guard-pull"
  },
  {
   "nameKo": "오소토가리",
@@ -473,7 +485,8 @@
   "sources": [
    "https://www.elitesports.com/blogs/news/basic-judo-throws",
    "https://jitsuiq.com/takedowns/osoto-gari.html"
-  ]
+  ],
+  "image": "osoto-gari"
  },
  {
   "nameKo": "오우치가리",
@@ -508,7 +521,8 @@
   "sources": [
    "https://www.elitesports.com/blogs/news/basic-judo-throws",
    "https://en.wikipedia.org/wiki/%C5%8Cuchi_gari"
-  ]
+  ],
+  "image": "ouchi-gari"
  },
  {
   "nameKo": "코우치가리",
@@ -542,7 +556,8 @@
   "sources": [
    "https://www.kokakids.co.uk/judo-throws/kouchi-gari",
    "https://en.wikipedia.org/wiki/Kouchi_gari"
-  ]
+  ],
+  "image": "kouchi-gari"
  },
  {
   "nameKo": "데아시바라이",
@@ -577,7 +592,8 @@
   ],
   "sources": [
    "https://www.elitesports.com/blogs/news/basic-judo-throws"
-  ]
+  ],
+  "image": "de-ashi-harai"
  },
  {
   "nameKo": "사사에쓰리코미아시",
@@ -610,7 +626,8 @@
   ],
   "sources": [
    "https://www.elitesports.com/blogs/news/basic-judo-throws"
-  ]
+  ],
+  "image": "sasae-tsurikomi-ashi"
  },
  {
   "nameKo": "오고시",
@@ -645,7 +662,8 @@
   ],
   "sources": [
    "https://www.elitesports.com/blogs/news/basic-judo-throws"
-  ]
+  ],
+  "image": "o-goshi"
  },
  {
   "nameKo": "세오이나게",
@@ -681,7 +699,8 @@
   "sources": [
    "https://www.elitesports.com/blogs/news/basic-judo-throws",
    "https://www.kokakids.co.uk/ashi-waza"
-  ]
+  ],
+  "image": "seoi-nage"
  },
  {
   "nameKo": "우치마타",
@@ -716,7 +735,8 @@
   ],
   "sources": [
    "https://www.kokakids.co.uk/judo-throws/uchi-mata"
-  ]
+  ],
+  "image": "uchi-mata"
  },
  {
   "nameKo": "하라이고시",
@@ -752,7 +772,8 @@
   "sources": [
    "https://www.kokakids.co.uk/judo-throws/harai-goshi",
    "https://www.kokakids.co.uk/ashi-waza"
-  ]
+  ],
+  "image": "harai-goshi"
  },
  {
   "nameKo": "토모에나게",
@@ -786,7 +807,8 @@
   ],
   "sources": [
    "https://en.wikipedia.org/wiki/Tomoe_nage"
-  ]
+  ],
+  "image": "tomoe-nage"
  },
  {
   "nameKo": "암바",
@@ -824,7 +846,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/bjj-101-the-armbar/"
-  ]
+  ],
+  "image": "armbar-from-closed-guard"
  },
  {
   "nameKo": "트라이앵글 초크",
@@ -861,7 +884,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/bjj-101-the-triangle-choke/"
-  ]
+  ],
+  "image": "triangle-choke"
  },
  {
   "nameKo": "오모플라타",
@@ -898,7 +922,8 @@
   ],
   "sources": [
    "https://lowkickmma.com/omoplata"
-  ]
+  ],
+  "image": "omoplata"
  },
  {
   "nameKo": "기무라",
@@ -933,7 +958,8 @@
   ],
   "sources": [
    "https://www.grapplearts.com/?p=3832"
-  ]
+  ],
+  "image": "kimura-from-closed-guard"
  },
  {
   "nameKo": "루프 초크",
@@ -969,7 +995,8 @@
   ],
   "sources": [
    "https://www.lowkickmma.com/loop-choke/"
-  ]
+  ],
+  "image": "loop-choke"
  },
  {
   "nameKo": "시저 스윕",
@@ -1005,7 +1032,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/how-to-use-the-scissor-sweep-in-bjj-effectively/"
-  ]
+  ],
+  "image": "scissor-sweep"
  },
  {
   "nameKo": "힙 범프 스윕",
@@ -1041,7 +1069,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/how-to-use-the-hip-bump-sweep-in-bjj/"
-  ]
+  ],
+  "image": "hip-bump-sweep"
  },
  {
   "nameKo": "플라워 스윕",
@@ -1077,7 +1106,8 @@
   ],
   "sources": [
    "https://jitsuiq.com/sweeps/flower-sweep.html"
-  ]
+  ],
+  "image": "flower-sweep"
  },
  {
   "nameKo": "오버헤드 스윕",
@@ -1113,7 +1143,8 @@
   ],
   "sources": [
    "https://jitsuiq.com/sweeps/overhead-sweep.html"
-  ]
+  ],
+  "image": "overhead-sweep"
  },
  {
   "nameKo": "가드 크로스 칼라 초크",
@@ -1149,7 +1180,8 @@
   ],
   "sources": [
    "https://jitsuiq.com/submissions/chokes/cross-collar-choke.html"
-  ]
+  ],
+  "image": "cross-collar-choke-from-closed-guard"
  },
  {
   "nameKo": "가드 길로틴",
@@ -1184,7 +1216,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/bjj-101-the-guillotine-choke/"
-  ]
+  ],
+  "image": "guillotine-choke-from-closed-guard"
  },
  {
   "nameKo": "암 드래그 백테이크",
@@ -1220,7 +1253,8 @@
   ],
   "sources": [
    "https://bjjfanatics.com/blogs/news/taking-the-back-from-the-closed-guard"
-  ]
+  ],
+  "image": "arm-drag-to-back-take-from-closed-guard"
  },
  {
   "nameKo": "리버스 암바",
@@ -1256,7 +1290,8 @@
   ],
   "sources": [
    "https://www.grapplearts.com/reverse-armbar-from-closed-guard/"
-  ]
+  ],
+  "image": "reverse-armbar-from-closed-guard"
  },
  {
   "nameKo": "가드 바이셉 슬라이서",
@@ -1291,7 +1326,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/what-is-the-bicep-slicer-submission-in-bjj/"
-  ]
+  ],
+  "image": "biceps-slicer-from-closed-guard"
  },
  {
   "nameKo": "가드 리스트락",
@@ -1324,7 +1360,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/heres-what-you-need-to-know-about-wrist-locks-in-bjj/"
-  ]
+  ],
+  "image": "wrist-lock-from-closed-guard"
  },
  {
   "nameKo": "트라이앵글 암바",
@@ -1359,7 +1396,8 @@
   ],
   "sources": [
    "https://www.graciemag.com/?p=71482"
-  ]
+  ],
+  "image": "armbar-from-triangle"
  },
  {
   "nameKo": "하이 가드",
@@ -1397,7 +1435,8 @@
    "https://jitsuiq.com/positions/guard/high-guard.html",
    "https://www.grapplearts.com/a-glossary-of-guards-part-1-the-closed-guard/",
    "https://bjjfanatics.com/blogs/news/closed-guard-armbar-against-a-standing-opponent"
-  ]
+  ],
+  "image": "high-guard"
  },
  {
   "nameKo": "러버 가드",
@@ -1434,7 +1473,8 @@
   "sources": [
    "https://en.wikipedia.org/wiki/Rubber_guard",
    "https://www.grapplearts.com/a-glossary-of-guards-part-1-the-closed-guard/"
-  ]
+  ],
+  "image": "rubber-guard"
  },
  {
   "nameKo": "고고플라타",
@@ -1469,7 +1509,8 @@
   "sources": [
    "https://evolve-mma.com/blog/bjj-101-the-gogoplata/",
    "https://en.wikipedia.org/wiki/Gogoplata"
-  ]
+  ],
+  "image": "gogoplata"
  },
  {
   "nameKo": "럼버잭 스윕",
@@ -1507,7 +1548,8 @@
   "sources": [
    "https://evolve-mma.com/blog/what-is-the-lumberjack-sweep-in-bjj/",
    "https://www.bjjee.com/articles/heres-how-to-shut-down-the-annoying-muscle-sweep-from-closed-guard/"
-  ]
+  ],
+  "image": "lumberjack-sweep"
  },
  {
   "nameKo": "버터플라이 가드 기본",
@@ -1543,7 +1585,8 @@
   "sources": [
    "https://en.wikipedia.org/wiki/Guard_(grappling)",
    "https://jitsuiq.com/sweeps/butterfly-sweep.html"
-  ]
+  ],
+  "image": "butterfly-guard-basics"
  },
  {
   "nameKo": "버터플라이 스윕",
@@ -1580,7 +1623,8 @@
   "sources": [
    "https://jitsuiq.com/sweeps/butterfly-sweep.html",
    "https://en.wikipedia.org/wiki/Guard_(grappling)"
-  ]
+  ],
+  "image": "butterfly-sweep"
  },
  {
   "nameKo": "버터플라이 암 드래그",
@@ -1616,7 +1660,8 @@
   "sources": [
    "https://www.grapplearts.com/the-bjj-arm-drag/",
    "https://www.grapplearts.com/four-simple-armdrags-for-bjj-and-submission-grappling/"
-  ]
+  ],
+  "image": "butterfly-guard-arm-drag-to-back-take"
  },
  {
   "nameKo": "버터플라이에서 X 가드 진입",
@@ -1653,7 +1698,8 @@
   "sources": [
    "https://www.grapplearts.com/butterfly-guard-to-x-guard-standup-sweep/",
    "https://www.grapplearts.com/?p=22533"
-  ]
+  ],
+  "image": "butterfly-guard-to-x-guard-entry"
  },
  {
   "nameKo": "X 가드 스윕",
@@ -1690,7 +1736,8 @@
   "sources": [
    "https://evolve-mma.com/blog/3-attacks-from-x-guard-worth-adding-to-your-bjj-game/",
    "https://www.grapplearts.com/butterfly-guard-to-x-guard-standup-sweep/"
-  ]
+  ],
+  "image": "x-guard-technical-stand-up-sweep"
  },
  {
   "nameKo": "X 가드 넉백 스윕",
@@ -1724,7 +1771,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/3-attacks-from-x-guard-worth-adding-to-your-bjj-game/"
-  ]
+  ],
+  "image": "x-guard-knock-back-sweep"
  },
  {
   "nameKo": "데라히바 가드 기본",
@@ -1760,7 +1808,8 @@
   "sources": [
    "https://evolve-mma.com/blog/heres-what-you-need-to-know-about-the-berimbolo/",
    "https://en.wikipedia.org/wiki/Guard_(grappling)"
-  ]
+  ],
+  "image": "de-la-riva-guard-basics"
  },
  {
   "nameKo": "데라히바 스윕",
@@ -1797,7 +1846,8 @@
   "sources": [
    "https://jitsuiq.com/sweeps/de-la-riva-sweep.html",
    "https://evolve-mma.com/blog/heres-what-you-need-to-know-about-the-berimbolo/"
-  ]
+  ],
+  "image": "de-la-riva-sweep"
  },
  {
   "nameKo": "베림볼로",
@@ -1835,7 +1885,8 @@
   "sources": [
    "https://www.grapplearts.com/Blog/2013/11/the-3-steps-of-berimbolo/",
    "https://evolve-mma.com/blog/heres-what-you-need-to-know-about-the-berimbolo/"
-  ]
+  ],
+  "image": "berimbolo"
  },
  {
   "nameKo": "키스 오브 드래곤",
@@ -1875,7 +1926,8 @@
    "https://www.graciemag.com/?p=217422",
    "https://jitsuiq.com/positions/guard/reverse-de-la-riva.html",
    "https://bjjfanatics.com/blogs/news/kiss-of-the-dragon-to-x-guard"
-  ]
+  ],
+  "image": "kiss-of-the-dragon"
  },
  {
   "nameKo": "싯업 가드 스윕",
@@ -1911,7 +1963,8 @@
   ],
   "sources": [
    "https://bjjfanatics.com/blogs/news/learn-a-quick-sit-up-guard-sweep-with-cobrinha"
-  ]
+  ],
+  "image": "sit-up-guard-sweep"
  },
  {
   "nameKo": "웜 가드 기본",
@@ -1945,7 +1998,8 @@
   ],
   "sources": [
    "https://www.lowkickmma.com/worm-guard/"
-  ]
+  ],
+  "image": "worm-guard-basics"
  },
  {
   "nameKo": "웜 가드 스윕",
@@ -1980,7 +2034,8 @@
   ],
   "sources": [
    "https://www.lowkickmma.com/worm-guard/"
-  ]
+  ],
+  "image": "de-la-riva-worm-sweep"
  },
  {
   "nameKo": "싱글 레그 X 스윕",
@@ -2017,7 +2072,8 @@
   "sources": [
    "https://bjjfanatics.com/blogs/news/new-to-single-leg-x-here-is-your-first-sweep",
    "https://jitsuiq.com/positions/guard/single-leg-x-guard.html"
-  ]
+  ],
+  "image": "single-leg-x-sweep"
  },
  {
   "nameKo": "스파이더 가드 기본",
@@ -2053,7 +2109,8 @@
   "sources": [
    "https://www.grapplearts.com/?p=23108",
    "https://en.wikipedia.org/wiki/Guard_(grappling)"
-  ]
+  ],
+  "image": "spider-guard-basics"
  },
  {
   "nameKo": "스파이더 가드 스윕",
@@ -2089,7 +2146,8 @@
   ],
   "sources": [
    "https://www.grapplearts.com/?p=23108"
-  ]
+  ],
+  "image": "spider-guard-kite-sweep"
  },
  {
   "nameKo": "벌룬 스윕",
@@ -2125,7 +2183,8 @@
   ],
   "sources": [
    "https://jitsuiq.com/sweeps/balloon-sweep.html"
-  ]
+  ],
+  "image": "balloon-sweep"
  },
  {
   "nameKo": "라쏘 가드 스윕",
@@ -2160,7 +2219,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/sweeps-from-the-lasso-guard-a-complete-beginners-guide/"
-  ]
+  ],
+  "image": "lasso-guard-sweep"
  },
  {
   "nameKo": "라쏘 푸시 스윕",
@@ -2195,7 +2255,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/sweeps-from-the-lasso-guard-a-complete-beginners-guide/"
-  ]
+  ],
+  "image": "lasso-spider-push-sweep"
  },
  {
   "nameKo": "라쏘 오모플라타 스윕",
@@ -2230,7 +2291,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/sweeps-from-the-lasso-guard-a-complete-beginners-guide/"
-  ]
+  ],
+  "image": "lasso-omoplata-sweep"
  },
  {
   "nameKo": "칼라 슬리브 스윕",
@@ -2266,7 +2328,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/beginners-guide-to-the-collar-sleeve-guard-in-bjj/"
-  ]
+  ],
+  "image": "collar-sleeve-overhead-sweep"
  },
  {
   "nameKo": "칼라 슬리브 오모플라타 스윕",
@@ -2300,7 +2363,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/beginners-guide-to-the-collar-sleeve-guard-in-bjj/"
-  ]
+  ],
+  "image": "collar-sleeve-omoplata-sweep"
  },
  {
   "nameKo": "트라이포드 스윕",
@@ -2337,7 +2401,8 @@
   "sources": [
    "https://jitsuiq.com/sweeps/tripod-sweep.html",
    "https://evolve-mma.com/blog/unlocking-the-secrets-of-the-bjj-tripod-sweep/"
-  ]
+  ],
+  "image": "tripod-sweep"
  },
  {
   "nameKo": "시클 스윕",
@@ -2373,7 +2438,8 @@
   "sources": [
    "https://jitsuiq.com/sweeps/sickle-sweep.html",
    "https://evolve-mma.com/blog/unlocking-the-secrets-of-the-bjj-tripod-sweep/"
-  ]
+  ],
+  "image": "sickle-sweep"
  },
  {
   "nameKo": "신 투 신 스윕",
@@ -2409,7 +2475,8 @@
   "sources": [
    "https://evolve-mma.com/blog/bjj-101-the-shin-to-shin-position/",
    "https://evolve-mma.com/blog/unlocking-the-secrets-of-the-bjj-tripod-sweep/"
-  ]
+  ],
+  "image": "shin-to-shin-single-leg-sweep"
  },
  {
   "nameKo": "가드 리텐션",
@@ -2445,7 +2512,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/how-to-improve-bjj-guard-retention/"
-  ]
+  ],
+  "image": "guard-retention"
  },
  {
   "nameKo": "프레임 힙 이스케이프 가드 리커버리",
@@ -2481,7 +2549,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/how-to-improve-bjj-guard-retention/"
-  ]
+  ],
+  "image": "frame-and-hip-escape-guard-recovery"
  },
  {
   "nameKo": "하프 그랜비 롤",
@@ -2515,7 +2584,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/how-to-improve-bjj-guard-retention/"
-  ]
+  ],
+  "image": "half-granby-roll-guard-recovery"
  },
  {
   "nameKo": "올드스쿨 스윕",
@@ -2554,7 +2624,8 @@
    "https://jitsuiq.com/sweeps/old-school-sweep.html",
    "https://evolve-mma.com/blog/the-5-best-sweeps-from-the-half-guard-in-bjj/",
    "https://bjj-atlas.pages.dev/sweeps/old-school-sweep"
-  ]
+  ],
+  "image": "old-school-sweep"
  },
  {
   "nameKo": "도그파이트 스윕",
@@ -2591,7 +2662,8 @@
   "sources": [
    "https://digitsu.com/v/underhook-attacks-dogfight-and-raking-the-leg-mason-fowler",
    "https://bjj-atlas.pages.dev/sweeps/old-school-sweep"
-  ]
+  ],
+  "image": "dogfight-sweep"
  },
  {
   "nameKo": "딥 하프 가드 스윕",
@@ -2630,7 +2702,8 @@
    "https://evolve-university.com/blog/4-sweeps-from-deep-half-guard-you-need-to-know/",
    "https://digitsu.com/t/deep-half-entry",
    "https://bjj-atlas.pages.dev/guard-system/deep-half-guard"
-  ]
+  ],
+  "image": "deep-half-guard-sweep"
  },
  {
   "nameKo": "딥 하프 진입",
@@ -2666,7 +2739,8 @@
   "sources": [
    "https://digitsu.com/t/deep-half-entry",
    "https://bjj-atlas.pages.dev/guard-system/deep-half-guard"
-  ]
+  ],
+  "image": "deep-half-guard-entry"
  },
  {
   "nameKo": "웨이터 스윕",
@@ -2702,7 +2776,8 @@
   "sources": [
    "https://bjj-atlas.pages.dev/sweeps/waiter-sweep",
    "https://evolve-university.com/blog/4-sweeps-from-deep-half-guard-you-need-to-know/"
-  ]
+  ],
+  "image": "waiter-sweep"
  },
  {
   "nameKo": "호머 심슨 스윕",
@@ -2739,7 +2814,8 @@
    "https://bjjfanatics.com/blogs/news/the-homer-simpson-sweep-from-deep-half-guard-with-jeff-glover",
    "https://evolve-university.com/blog/4-sweeps-from-deep-half-guard-you-need-to-know/",
    "https://bjj-atlas.pages.dev/guard-system/deep-half-guard"
-  ]
+  ],
+  "image": "homer-simpson-sweep"
  },
  {
   "nameKo": "딥 하프 백도어",
@@ -2775,7 +2851,8 @@
   "sources": [
    "https://bjj-atlas.pages.dev/guard-system/deep-half-guard",
    "https://digitsu.com/t/deep-half-entry"
-  ]
+  ],
+  "image": "deep-half-back-door"
  },
  {
   "nameKo": "니 실드 하프가드",
@@ -2813,7 +2890,8 @@
   "sources": [
    "https://evolve-mma.com/blog/bjj-101-knee-shield-half-guard/",
    "https://en.wikipedia.org/wiki/Half_guard"
-  ]
+  ],
+  "image": "knee-shield-half-guard"
  },
  {
   "nameKo": "니 실드 시저 스윕",
@@ -2849,7 +2927,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/bjj-101-knee-shield-half-guard/"
-  ]
+  ],
+  "image": "knee-shield-scissor-sweep"
  },
  {
   "nameKo": "샤오린 스윕",
@@ -2882,7 +2961,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/bjj-101-knee-shield-half-guard/"
-  ]
+  ],
+  "image": "shaolin-sweep"
  },
  {
   "nameKo": "존 웨인 스윕",
@@ -2919,7 +2999,8 @@
   "sources": [
    "https://digitsu.com/t/knee-lever-sweep",
    "https://evolve-mma.com/blog/the-5-best-sweeps-from-the-half-guard-in-bjj/"
-  ]
+  ],
+  "image": "john-wayne-sweep"
  },
  {
   "nameKo": "언더훅 백테이크",
@@ -2955,7 +3036,8 @@
   "sources": [
    "https://bjj-atlas.pages.dev/sweeps/old-school-sweep",
    "https://evolve-mma.com/blog/the-5-best-sweeps-from-the-half-guard-in-bjj/"
-  ]
+  ],
+  "image": "half-guard-underhook-back-take"
  },
  {
   "nameKo": "하프가드 기무라",
@@ -2991,7 +3073,8 @@
   "sources": [
    "https://bjjfanatics.com/blogs/news/the-half-guard-kimura",
    "https://en.wikipedia.org/wiki/Half_guard"
-  ]
+  ],
+  "image": "half-guard-kimura"
  },
  {
   "nameKo": "락다운",
@@ -3028,7 +3111,8 @@
   "sources": [
    "https://bjjfanatics.com/blogs/news/lockdown-bjj",
    "https://en.wikipedia.org/wiki/Half_guard"
-  ]
+  ],
+  "image": "lockdown"
  },
  {
   "nameKo": "일렉트릭 체어 스윕",
@@ -3064,7 +3148,8 @@
   "sources": [
    "https://bjjfanatics.com/blogs/news/incredibly-strong-half-guard-sweep-the-electric-chair",
    "https://bjjfanatics.com/blogs/news/lockdown-bjj"
-  ]
+  ],
+  "image": "electric-chair-sweep"
  },
  {
   "nameKo": "Z 가드",
@@ -3100,7 +3185,8 @@
   "sources": [
    "https://jitsuiq.com/positions/guard/z-guard.html",
    "https://en.wikipedia.org/wiki/Half_guard"
-  ]
+  ],
+  "image": "z-guard"
  },
  {
   "nameKo": "하프 버터플라이 스윕",
@@ -3136,7 +3222,8 @@
   ],
   "sources": [
    "https://www.grapplearts.com/the-butterfly-sweep-from-half-guard/"
-  ]
+  ],
+  "image": "half-butterfly-sweep"
  },
  {
   "nameKo": "코요테 하프가드",
@@ -3171,7 +3258,8 @@
   ],
   "sources": [
    "https://bjjfanatics.com/blogs/news/coyote-guard-bjj"
-  ]
+  ],
+  "image": "coyote-half-guard-sweep"
  },
  {
   "nameKo": "플랫 하프에서 엘보 프레임",
@@ -3207,7 +3295,8 @@
   "sources": [
    "https://evolve-mma.com/blog/5-essential-rules-for-a-killer-half-guard/",
    "https://evolve-mma.com/blog/bjj-101-knee-shield-half-guard/"
-  ]
+  ],
+  "image": "flat-half-guard-recovery-with-elbow-frame"
  },
  {
   "nameKo": "클로즈드 가드 브레이크(무릎)",
@@ -3245,7 +3334,8 @@
   "sources": [
    "https://evolve-mma.com/blog/10-tips-on-improving-bjj-guard-passing/",
    "https://bjjfanatics.com/blogs/news/breaking-the-closed-guard-on-your-knees-vs-standing"
-  ]
+  ],
+  "image": "kneeling-closed-guard-break"
  },
  {
   "nameKo": "스탠딩 가드 브레이크",
@@ -3283,7 +3373,8 @@
   "sources": [
    "https://www.grapplearts.com/breaking-closed-guard/",
    "https://bjjfanatics.com/blogs/news/breaking-the-closed-guard-on-your-knees-vs-standing"
-  ]
+  ],
+  "image": "standing-closed-guard-break"
  },
  {
   "nameKo": "로그스플리터 가드 브레이크",
@@ -3319,7 +3410,8 @@
   ],
   "sources": [
    "https://bjjfanatics.com/blogs/news/opening-the-closed-guard-without-the-gi"
-  ]
+  ],
+  "image": "logsplitter-guard-break"
  },
  {
   "nameKo": "토리안도 패스",
@@ -3357,7 +3449,8 @@
   "sources": [
    "https://evolve-mma.com/blog/what-is-the-toreando-pass-in-bjj/",
    "https://evolve-mma.com/blog/bjj-101-the-standing-guard-pass/"
-  ]
+  ],
+  "image": "toreando-pass"
  },
  {
   "nameKo": "숄더 핀 토리안도",
@@ -3390,7 +3483,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/what-is-the-toreando-pass-in-bjj/"
-  ]
+  ],
+  "image": "toreando-with-shoulder-pin"
  },
  {
   "nameKo": "니 슬라이스 패스",
@@ -3428,7 +3522,8 @@
   "sources": [
    "https://evolve-mma.com/blog/how-to-perform-the-knee-slice-cut-pass-in-bjj/",
    "https://bjj-atlas.pages.dev/guard-passing/knee-cut"
-  ]
+  ],
+  "image": "knee-slice-pass"
  },
  {
   "nameKo": "크로스페이스 니 컷 패스",
@@ -3465,7 +3560,8 @@
   "sources": [
    "https://www.grapplearts.com/high-percentage-half-guard-pass-works-gi-no-gi/",
    "https://bjj-atlas.pages.dev/guard-passing/half-guard-passing"
-  ]
+  ],
+  "image": "half-guard-knee-cut-with-crossface"
  },
  {
   "nameKo": "백스텝 니 컷",
@@ -3498,7 +3594,8 @@
   ],
   "sources": [
    "https://bjj-atlas.pages.dev/guard-passing/knee-cut"
-  ]
+  ],
+  "image": "backstep-knee-cut"
  },
  {
   "nameKo": "헤드쿼터 포지션",
@@ -3536,7 +3633,8 @@
   "sources": [
    "https://evolve-mma.com/blog/understanding-headquarters-passing-in-bjj/",
    "https://bjj-atlas.pages.dev/guard-passing/smash-pass"
-  ]
+  ],
+  "image": "headquarters-position"
  },
  {
   "nameKo": "리버스 니 컷",
@@ -3569,7 +3667,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/understanding-headquarters-passing-in-bjj/"
-  ]
+  ],
+  "image": "reverse-knee-cut"
  },
  {
   "nameKo": "레그 펌멜 패스",
@@ -3602,7 +3701,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/understanding-headquarters-passing-in-bjj/"
-  ]
+  ],
+  "image": "leg-pummel-pass"
  },
  {
   "nameKo": "더블 언더 패스",
@@ -3638,7 +3738,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/how-to-properly-utilize-the-double-under-pass-for-bjj/"
-  ]
+  ],
+  "image": "double-under-pass"
  },
  {
   "nameKo": "스택 패스",
@@ -3674,7 +3775,8 @@
   ],
   "sources": [
    "https://bjj-atlas.pages.dev/guard-passing/stack-pass"
-  ]
+  ],
+  "image": "stack-pass"
  },
  {
   "nameKo": "오버 언더 패스",
@@ -3712,7 +3814,8 @@
   "sources": [
    "https://bjj-atlas.pages.dev/guard-passing/over-under-pass",
    "https://evolve-university.com/blog/bjj-over-under-guard-passing/"
-  ]
+  ],
+  "image": "over-under-pass"
  },
  {
   "nameKo": "하프가드 오버 언더 패스",
@@ -3745,7 +3848,8 @@
   ],
   "sources": [
    "https://bjj-atlas.pages.dev/guard-passing/over-under-pass"
-  ]
+  ],
+  "image": "over-under-pass-vs-half-guard"
  },
  {
   "nameKo": "레그 드래그",
@@ -3783,7 +3887,8 @@
   "sources": [
    "https://bjj-atlas.pages.dev/guard-passing/leg-drag",
    "https://evolve-mma.com/blog/bjj-101-the-standing-guard-pass/"
-  ]
+  ],
+  "image": "leg-drag-pass"
  },
  {
   "nameKo": "롱스텝 패스",
@@ -3821,7 +3926,8 @@
   "sources": [
    "https://evolve-mma.com/blog/how-to-perfect-the-long-step-pass-in-bjj/",
    "https://evolve-university.com/blog/how-to-pass-the-butterfly-guard-in-bjj/"
-  ]
+  ],
+  "image": "long-step-pass"
  },
  {
   "nameKo": "X 패스",
@@ -3856,7 +3962,8 @@
   "sources": [
    "https://evolve-mma.com/blog/how-to-do-an-x-pass-in-bjj/",
    "https://evolve-mma.com/blog/bjj-101-the-standing-guard-pass/"
-  ]
+  ],
+  "image": "x-pass"
  },
  {
   "nameKo": "바디락 패스",
@@ -3890,7 +3997,8 @@
   ],
   "sources": [
    "https://bjjfanatics.com/blogs/news/the-5-stages-of-the-body-lock-pass"
-  ]
+  ],
+  "image": "body-lock-pass"
  },
  {
   "nameKo": "레그 위브 패스",
@@ -3926,7 +4034,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/how-to-perform-the-leg-weave-pass-in-bjj/"
-  ]
+  ],
+  "image": "leg-weave-pass"
  },
  {
   "nameKo": "스매시 패스",
@@ -3963,7 +4072,8 @@
   ],
   "sources": [
    "https://bjj-atlas.pages.dev/guard-passing/smash-pass"
-  ]
+  ],
+  "image": "smash-pass"
  },
  {
   "nameKo": "하프가드 언더훅 패스",
@@ -4000,7 +4110,8 @@
   "sources": [
    "https://bjj-atlas.pages.dev/guard-passing/half-guard-passing",
    "https://www.grapplearts.com/high-percentage-half-guard-pass-works-gi-no-gi/"
-  ]
+  ],
+  "image": "half-guard-underhook-pass"
  },
  {
   "nameKo": "힙 스위치 패스",
@@ -4034,7 +4145,8 @@
   ],
   "sources": [
    "https://bjj-atlas.pages.dev/guard-passing/half-guard-passing"
-  ]
+  ],
+  "image": "hip-switch-pass"
  },
  {
   "nameKo": "하프가드 백스텝 패스",
@@ -4069,7 +4181,8 @@
   ],
   "sources": [
    "https://jitsuiq.com/guard-passes/backstep-pass.html"
-  ]
+  ],
+  "image": "half-guard-backstep-pass"
  },
  {
   "nameKo": "플로트 패스",
@@ -4106,7 +4219,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/introduction-to-float-passing-in-bjj/"
-  ]
+  ],
+  "image": "float-pass"
  },
  {
   "nameKo": "버터플라이 가드 패스",
@@ -4142,7 +4256,8 @@
   ],
   "sources": [
    "https://evolve-university.com/blog/how-to-pass-the-butterfly-guard-in-bjj/"
-  ]
+  ],
+  "image": "butterfly-guard-pass"
  },
  {
   "nameKo": "사이드 컨트롤 유지",
@@ -4181,7 +4296,8 @@
    "https://evolve-mma.com/blog/bjj-101-side-control/",
    "https://bjjfanatics.com/blogs/news/side-control-mastery",
    "https://en.wikipedia.org/wiki/Side_control"
-  ]
+  ],
+  "image": "side-control-maintenance"
  },
  {
   "nameKo": "아메리카나",
@@ -4258,7 +4374,8 @@
    "https://en.wikipedia.org/wiki/Kimura_lock",
    "https://evolve-mma.com/blog/5-submissions-from-mount-to-add-to-your-arsenal/",
    "https://evolve-mma.com/blog/bjj-101-side-control/"
-  ]
+  ],
+  "image": "kimura-from-side-control"
  },
  {
   "nameKo": "페이퍼 커터 초크",
@@ -4296,7 +4413,8 @@
   "sources": [
    "https://evolve-mma.com/blog/everything-you-need-to-know-about-the-paper-cutter-choke-in-bjj/",
    "https://evolve-mma.com/blog/bjj-101-side-control/"
-  ]
+  ],
+  "image": "paper-cutter-choke"
  },
  {
   "nameKo": "다스 초크",
@@ -4333,7 +4451,8 @@
   "sources": [
    "https://en.wikipedia.org/wiki/Arm_triangle_choke",
    "https://evolve-mma.com/blog/bjj-101-brabo-choke/"
-  ]
+  ],
+  "image": "d-arce-choke"
  },
  {
   "nameKo": "니어 사이드 암바",
@@ -4370,7 +4489,8 @@
   "sources": [
    "https://www.grapplearts.com/ambar-attacks-from-side-control/",
    "https://evolve-mma.com/blog/bjj-101-side-control/"
-  ]
+  ],
+  "image": "near-side-armbar"
  },
  {
   "nameKo": "파 사이드 암바",
@@ -4408,7 +4528,8 @@
   "sources": [
    "https://bjjfanatics.com/blogs/news/far-side-arm-bar-from-side-control-with-lachlan-giles",
    "https://www.grapplearts.com/ambar-attacks-from-side-control/"
-  ]
+  ],
+  "image": "far-side-armbar"
  },
  {
   "nameKo": "바이셉 슬라이서",
@@ -4443,7 +4564,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/what-is-the-bicep-slicer-submission-in-bjj/"
-  ]
+  ],
+  "image": "bicep-slicer"
  },
  {
   "nameKo": "케사 가타메",
@@ -4480,7 +4602,8 @@
   "sources": [
    "https://en.wikipedia.org/wiki/Side_control",
    "https://bjjfanatics.com/blogs/news/side-control-mastery"
-  ]
+  ],
+  "image": "kesa-gatame"
  },
  {
   "nameKo": "노스 사우스 전환",
@@ -4515,7 +4638,8 @@
   "sources": [
    "https://evolve-mma.com/blog/bjj-101-side-control/",
    "https://www.grapplearts.com/how-to-do-the-north-south-choke/"
-  ]
+  ],
+  "image": "side-control-to-north-south"
  },
  {
   "nameKo": "노스 사우스 초크",
@@ -4552,7 +4676,8 @@
   "sources": [
    "https://www.grapplearts.com/how-to-do-the-north-south-choke/",
    "https://en.wikipedia.org/wiki/North%E2%80%93south_choke"
-  ]
+  ],
+  "image": "north-south-choke"
  },
  {
   "nameKo": "노스 사우스 기무라",
@@ -4589,7 +4714,8 @@
   "sources": [
    "https://bjjlegends.com/2013/10/perfecting-the-kimura-with-sergio-gasparelli/",
    "https://en.wikipedia.org/wiki/Kimura_lock"
-  ]
+  ],
+  "image": "north-south-kimura"
  },
  {
   "nameKo": "니 온 벨리",
@@ -4626,7 +4752,8 @@
   "sources": [
    "https://en.wikipedia.org/wiki/Knee-on-stomach",
    "https://evolve-mma.com/blog/bjj-101-side-control/"
-  ]
+  ],
+  "image": "knee-on-belly"
  },
  {
   "nameKo": "니 온 벨리 암바",
@@ -4662,7 +4789,8 @@
   "sources": [
    "https://bjjfanatics.com/blogs/news/three-submission-options-from-knee-on-belly",
    "https://en.wikipedia.org/wiki/Knee-on-stomach"
-  ]
+  ],
+  "image": "armbar-from-knee-on-belly"
  },
  {
   "nameKo": "베이스볼 배트 초크",
@@ -4699,7 +4827,8 @@
   "sources": [
    "https://evolve-mma.com/blog/bjj-101-baseball-choke/",
    "https://bjjfanatics.com/blogs/news/three-submission-options-from-knee-on-belly"
-  ]
+  ],
+  "image": "baseball-bat-choke"
  },
  {
   "nameKo": "니 온 벨리 크로스 초크",
@@ -4734,7 +4863,8 @@
   ],
   "sources": [
    "https://bjjfanatics.com/blogs/news/three-submission-options-from-knee-on-belly"
-  ]
+  ],
+  "image": "cross-choke-from-knee-on-belly"
  },
  {
   "nameKo": "사이드에서 마운트 전환",
@@ -4771,7 +4901,8 @@
   "sources": [
    "https://www.akban.org/wiki/Mounting_by_sliding_the_knee",
    "https://evolve-mma.com/blog/bjj-101-side-control/"
-  ]
+  ],
+  "image": "side-control-to-mount"
  },
  {
   "nameKo": "마운트 유지",
@@ -4809,7 +4940,8 @@
   "sources": [
    "https://evolve-mma.com/blog/using-the-grapevine-to-build-a-crushing-mount-game-in-bjj-mma/",
    "https://en.wikipedia.org/wiki/Mount_(grappling)"
-  ]
+  ],
+  "image": "mount-maintenance"
  },
  {
   "nameKo": "하이 마운트",
@@ -4847,7 +4979,8 @@
   "sources": [
    "https://www.elitesports.com/blogs/news/high-mounts-in-bjj-getting-retaining-and-escaping-high-mounts",
    "https://en.wikipedia.org/wiki/Mount_(grappling)"
-  ]
+  ],
+  "image": "high-mount"
  },
  {
   "nameKo": "S 마운트",
@@ -4882,7 +5015,8 @@
   "sources": [
    "https://evolve-mma.com/blog/how-to-perform-the-s-mount-in-bjj/",
    "https://en.wikipedia.org/wiki/Mount_(grappling)"
-  ]
+  ],
+  "image": "s-mount"
  },
  {
   "nameKo": "S 마운트 암바",
@@ -4918,7 +5052,8 @@
   "sources": [
    "https://evolve-mma.com/blog/how-to-perform-the-s-mount-in-bjj/",
    "https://evolve-mma.com/blog/5-submissions-from-mount-to-add-to-your-arsenal/"
-  ]
+  ],
+  "image": "s-mount-armbar"
  },
  {
   "nameKo": "마운트 암바",
@@ -4956,7 +5091,8 @@
   "sources": [
    "https://www.grapplearts.com/the-step-by-step-armbar-from-mount/",
    "https://evolve-mma.com/blog/5-attacks-from-the-mount-position-in-bjj/"
-  ]
+  ],
+  "image": "armbar-from-mount"
  },
  {
   "nameKo": "마운트 아메리카나",
@@ -4994,7 +5130,8 @@
    "https://evolve-mma.com/blog/5-submissions-from-mount-to-add-to-your-arsenal/",
    "https://evolve-mma.com/blog/5-attacks-from-the-mount-position-in-bjj/",
    "https://en.wikipedia.org/wiki/Keylock"
-  ]
+  ],
+  "image": "americana-from-mount"
  },
  {
   "nameKo": "마운트 기무라",
@@ -5030,7 +5167,8 @@
   "sources": [
    "https://evolve-mma.com/blog/5-submissions-from-mount-to-add-to-your-arsenal/",
    "https://en.wikipedia.org/wiki/Kimura_lock"
-  ]
+  ],
+  "image": "kimura-from-mount"
  },
  {
   "nameKo": "크로스 칼라 초크",
@@ -5067,7 +5205,8 @@
   "sources": [
    "https://evolve-mma.com/blog/bjj-101-collar-choke/",
    "https://evolve-mma.com/blog/5-attacks-from-the-mount-position-in-bjj/"
-  ]
+  ],
+  "image": "cross-collar-choke-from-mount"
  },
  {
   "nameKo": "에제키엘 초크",
@@ -5105,7 +5244,8 @@
    "https://en.wikipedia.org/wiki/Ezekiel_choke",
    "https://evolve-mma.com/blog/bjj-101-ezekiel-choke/",
    "https://evolve-mma.com/blog/5-attacks-from-the-mount-position-in-bjj/"
-  ]
+  ],
+  "image": "ezekiel-choke"
  },
  {
   "nameKo": "암 트라이앵글 초크",
@@ -5142,7 +5282,8 @@
   "sources": [
    "https://en.wikipedia.org/wiki/Arm_triangle_choke",
    "https://evolve-mma.com/blog/5-submissions-from-mount-to-add-to-your-arsenal/"
-  ]
+  ],
+  "image": "arm-triangle-choke"
  },
  {
   "nameKo": "마운트 트라이앵글",
@@ -5180,7 +5321,8 @@
   "sources": [
    "https://bjjfanatics.com/blogs/news/how-to-attack-the-triangle-from-mount",
    "https://evolve-mma.com/blog/5-attacks-from-the-mount-position-in-bjj/"
-  ]
+  ],
+  "image": "mounted-triangle"
  },
  {
   "nameKo": "기프트랩",
@@ -5215,7 +5357,8 @@
   "sources": [
    "https://evolve-university.com/blog/how-to-use-the-gift-wrap-to-improve-your-bjj/",
    "https://bjjfanatics.com/blogs/news/how-to-get-to-back-control-from-mount"
-  ]
+  ],
+  "image": "gift-wrap"
  },
  {
   "nameKo": "마운트에서 백테이크",
@@ -5251,7 +5394,8 @@
   "sources": [
    "https://bjjfanatics.com/blogs/news/how-to-get-to-back-control-from-mount",
    "https://evolve-university.com/blog/how-to-use-the-gift-wrap-to-improve-your-bjj/"
-  ]
+  ],
+  "image": "back-take-from-mount"
  },
  {
   "nameKo": "리어 네이키드 초크",
@@ -5289,7 +5433,8 @@
   "sources": [
    "https://en.wikipedia.org/wiki/Rear_naked_choke",
    "https://evolve-mma.com/blog/bjj-101-the-rear-naked-choke/"
-  ]
+  ],
+  "image": "rear-naked-choke"
  },
  {
   "nameKo": "보우 앤 애로우 초크",
@@ -5326,7 +5471,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/how-to-complete-the-bow-and-arrow-choke-in-bjj/"
-  ]
+  ],
+  "image": "bow-and-arrow-choke"
  },
  {
   "nameKo": "슬라이딩 칼라 초크",
@@ -5361,7 +5507,8 @@
   ],
   "sources": [
    "https://ultimatejujitsu.com/learn-jujitsu-techniques/brazilian-jiu-jitsu-techniques/chokes/sliding-collar-choke-from-the-back-mount"
-  ]
+  ],
+  "image": "sliding-collar-choke"
  },
  {
   "nameKo": "백 테이크",
@@ -5399,7 +5546,8 @@
   "sources": [
    "https://www.grapplearts.com/taking-the-back/",
    "https://jitsuiq.com/grips/body-grips/seatbelt.html"
-  ]
+  ],
+  "image": "back-take"
  },
  {
   "nameKo": "바디 트라이앵글",
@@ -5435,7 +5583,8 @@
   "sources": [
    "https://evolve-mma.com/blog/3-ways-to-secure-a-stronger-body-triangle-in-bjj/",
    "https://evolve-mma.com/blog/how-to-improve-your-back-mount-in-bjj/"
-  ]
+  ],
+  "image": "body-triangle"
  },
  {
   "nameKo": "시트벨트 그립",
@@ -5473,7 +5622,8 @@
   "sources": [
    "https://jitsuiq.com/grips/body-grips/seatbelt.html",
    "https://evolve-mma.com/blog/how-to-improve-your-back-mount-in-bjj/"
-  ]
+  ],
+  "image": "seatbelt-grip"
  },
  {
   "nameKo": "백 유지(훅 지키기)",
@@ -5510,7 +5660,8 @@
   "sources": [
    "https://evolve-mma.com/blog/how-to-improve-your-back-mount-in-bjj/",
    "https://jitsuiq.com/grips/body-grips/seatbelt.html"
-  ]
+  ],
+  "image": "back-control-maintenance"
  },
  {
   "nameKo": "숏 초크",
@@ -5546,7 +5697,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/what-is-the-short-choke-in-bjj/"
-  ]
+  ],
+  "image": "short-choke"
  },
  {
   "nameKo": "카타 하지메",
@@ -5582,7 +5734,8 @@
   "sources": [
    "https://en.wikipedia.org/wiki/Kata_ha_jime",
    "https://jitsuiq.com/submissions/chokes/single-wing-choke.html"
-  ]
+  ],
+  "image": "single-wing-choke"
  },
  {
   "nameKo": "백에서 암바",
@@ -5619,7 +5772,8 @@
   "sources": [
    "https://martialboss.com/armbar-bjj",
    "https://jitsuiq.com/submissions/locks/joint-locks/armbar.html"
-  ]
+  ],
+  "image": "armbar-from-back-control"
  },
  {
   "nameKo": "백 트라이앵글",
@@ -5655,7 +5809,8 @@
   ],
   "sources": [
    "https://www.grapplearts.com/triangle-chokes-from-the-back-a-users-guide/"
-  ]
+  ],
+  "image": "triangle-choke-from-the-back"
  },
  {
   "nameKo": "백에서 마운트 전환",
@@ -5691,7 +5846,8 @@
   ],
   "sources": [
    "https://outliermatminute.substack.com/p/transitioning-from-the-back-into"
-  ]
+  ],
+  "image": "back-to-mount-transition"
  },
  {
   "nameKo": "클락 초크",
@@ -5727,7 +5883,8 @@
   ],
   "sources": [
    "https://www.grapplearts.com/clock-choke/"
-  ]
+  ],
+  "image": "clock-choke"
  },
  {
   "nameKo": "크루시픽스",
@@ -5764,7 +5921,8 @@
   "sources": [
    "https://evolve-mma.com/blog/bjj-101-the-crucifix/",
    "https://grapplearts.com/controlling-and-submitting-from-the-crucifix-position-in-jiu-jitsu"
-  ]
+  ],
+  "image": "crucifix"
  },
  {
   "nameKo": "크루시픽스 초크",
@@ -5799,7 +5957,8 @@
   ],
   "sources": [
    "https://grapplearts.com/controlling-and-submitting-from-the-crucifix-position-in-jiu-jitsu"
-  ]
+  ],
+  "image": "short-choke-from-the-crucifix"
  },
  {
   "nameKo": "터틀 시트벨트 롤 백테이크",
@@ -5834,7 +5993,8 @@
   ],
   "sources": [
    "https://www.bjjee.com/articles/this-is-how-youll-take-the-back-from-turtle-each-and-every-time/"
-  ]
+  ],
+  "image": "seatbelt-rolling-back-take-from-turtle"
  },
  {
   "nameKo": "터틀 투 훅 백테이크",
@@ -5871,7 +6031,8 @@
   "sources": [
    "https://www.bjjee.com/articles/this-is-how-youll-take-the-back-from-turtle-each-and-every-time/",
    "https://www.grapplearts.com/taking-the-back/"
-  ]
+  ],
+  "image": "turtle-back-take-with-hooks"
  },
  {
   "nameKo": "아나콘다 초크",
@@ -5907,7 +6068,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/bjj-101-anaconda-choke/"
-  ]
+  ],
+  "image": "anaconda-choke"
  },
  {
   "nameKo": "터틀 기무라",
@@ -5944,7 +6106,8 @@
   "sources": [
    "https://awesomejiujitsu.com/2016/09/05/attacking-the-turtle-position-with-a-kimura/",
    "https://grapplearts.com/controlling-and-submitting-from-the-crucifix-position-in-jiu-jitsu"
-  ]
+  ],
+  "image": "kimura-from-turtle-top"
  },
  {
   "nameKo": "애시가라미",
@@ -5982,7 +6145,8 @@
   "sources": [
    "https://evolve-mma.com/blog/an-introduction-to-bjjs-basic-leg-lock-positions/",
    "https://digitsu.com/a/ashi-garami-explained"
-  ]
+  ],
+  "image": "ashi-garami"
  },
  {
   "nameKo": "아웃사이드 애시",
@@ -6019,7 +6183,8 @@
   "sources": [
    "https://evolve-mma.com/blog/an-introduction-to-bjjs-basic-leg-lock-positions/",
    "https://evolve-mma.com/blog/where-and-when-are-leg-locks-allowed-in-bjj/"
-  ]
+  ],
+  "image": "outside-ashi-garami"
  },
  {
   "nameKo": "새들(411)",
@@ -6058,7 +6223,8 @@
   "sources": [
    "https://evolve-mma.com/blog/ultimate-guide-to-the-inside-sankaku-411-in-bjj/",
    "https://grapplearts.com/implications-of-the-ibjjf-legalising-heel-hooks-and-reaping/"
-  ]
+  ],
+  "image": "inside-sankaku-saddle-411-honey-hole"
  },
  {
   "nameKo": "50/50 가드",
@@ -6095,7 +6261,8 @@
   "sources": [
    "https://jitsuiq.com/positions/guard/fifty-fifty-guard.html",
    "https://evolve-university.com/blog/how-to-escape-a-heel-hook/"
-  ]
+  ],
+  "image": "50-50-guard"
  },
  {
   "nameKo": "스트레이트 풋락",
@@ -6134,7 +6301,8 @@
   "sources": [
    "https://www.grapplearts.com/breaking-down-the-ankle-lock/",
    "https://evolve-mma.com/blog/where-and-when-are-leg-locks-allowed-in-bjj/"
-  ]
+  ],
+  "image": "straight-ankle-lock"
  },
  {
   "nameKo": "니바",
@@ -6174,7 +6342,8 @@
    "https://evolve-mma.com/blog/want-to-add-the-kneebar-to-your-bjj-game-read-this/",
    "https://en.wikipedia.org/wiki/Leglock",
    "https://evolve-mma.com/blog/where-and-when-are-leg-locks-allowed-in-bjj/"
-  ]
+  ],
+  "image": "kneebar"
  },
  {
   "nameKo": "토홀드",
@@ -6213,7 +6382,8 @@
    "https://evolve-mma.com/blog/bjj-101-the-toe-hold/",
    "https://en.wikipedia.org/wiki/Leglock",
    "https://evolve-mma.com/blog/where-and-when-are-leg-locks-allowed-in-bjj/"
-  ]
+  ],
+  "image": "toe-hold"
  },
  {
   "nameKo": "힐훅",
@@ -6253,7 +6423,8 @@
    "https://evolve-mma.com/blog/the-advanced-and-complete-guide-to-the-bjj-heel-hook/",
    "https://www.flograppling.com/articles/6856722-the-new-ibjjf-rules-for-heel-hooks-and-leg-reaping-in-2021",
    "https://en.wikipedia.org/wiki/Leglock"
-  ]
+  ],
+  "image": "heel-hook"
  },
  {
   "nameKo": "이너 힐훅",
@@ -6292,7 +6463,8 @@
    "https://evolve-mma.com/blog/the-advanced-and-complete-guide-to-the-bjj-heel-hook/",
    "https://evolve-mma.com/blog/ultimate-guide-to-the-inside-sankaku-411-in-bjj/",
    "https://www.flograppling.com/articles/6856722-the-new-ibjjf-rules-for-heel-hooks-and-leg-reaping-in-2021"
-  ]
+  ],
+  "image": "inside-heel-hook"
  },
  {
   "nameKo": "카프 슬라이서",
@@ -6329,7 +6501,8 @@
   "sources": [
    "https://evolve-mma.com/blog/heres-what-you-need-to-know-about-the-bjj-calf-slicer/",
    "https://en.wikipedia.org/wiki/Leglock"
-  ]
+  ],
+  "image": "calf-slicer"
  },
  {
   "nameKo": "에스티마 락",
@@ -6364,7 +6537,8 @@
   ],
   "sources": [
    "https://www.grapplearts.com/how-to-do-the-estima-lock/"
-  ]
+  ],
+  "image": "estima-lock"
  },
  {
   "nameKo": "에이오키 락",
@@ -6400,7 +6574,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/what-is-the-aoki-lock/"
-  ]
+  ],
+  "image": "aoki-lock"
  },
  {
   "nameKo": "벨리 다운 풋락",
@@ -6435,7 +6610,8 @@
   "sources": [
    "https://bjjfanatics.com/blogs/news/foot-lock-mastery-by-luiz-panza",
    "https://www.grapplearts.com/breaking-down-the-ankle-lock/"
-  ]
+  ],
+  "image": "belly-down-footlock"
  },
  {
   "nameKo": "이마나리 롤",
@@ -6473,7 +6649,8 @@
   "sources": [
    "https://evolve-mma.com/blog/how-to-perfect-the-imanari-roll-in-bjj/",
    "https://evolve-mma.com/blog/ultimate-guide-to-the-inside-sankaku-411-in-bjj/"
-  ]
+  ],
+  "image": "imanari-roll"
  },
  {
   "nameKo": "바나나 스플릿",
@@ -6507,7 +6684,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/heres-how-to-use-the-banana-split-in-bjj/"
-  ]
+  ],
+  "image": "banana-split"
  },
  {
   "nameKo": "힐훅 방어",
@@ -6546,7 +6724,8 @@
   "sources": [
    "https://evolve-university.com/blog/how-to-escape-a-heel-hook/",
    "https://evolve-mma.com/blog/the-bjj-leg-lock-escape-guide/"
-  ]
+  ],
+  "image": "heel-hook-defense"
  },
  {
   "nameKo": "스트레이트 풋락 방어",
@@ -6583,7 +6762,8 @@
   "sources": [
    "https://evolve-mma.com/blog/the-bjj-leg-lock-escape-guide/",
    "https://www.grapplearts.com/breaking-down-the-ankle-lock/"
-  ]
+  ],
+  "image": "straight-ankle-lock-escape"
  },
  {
   "nameKo": "니 리핑",
@@ -6619,7 +6799,8 @@
    "https://grapplearts.com/implications-of-the-ibjjf-legalising-heel-hooks-and-reaping/",
    "https://digitsu.com/a/ashi-garami-explained",
    "https://www.flograppling.com/articles/6856722-the-new-ibjjf-rules-for-heel-hooks-and-leg-reaping-in-2021"
-  ]
+  ],
+  "image": "knee-reaping"
  },
  {
   "nameKo": "엘보 이스케이프",
@@ -6657,7 +6838,8 @@
   "sources": [
    "https://jitsuiq.com/escapes/elbow-escape.html",
    "https://bjjfanatics.com/blogs/news/the-essential-mount-escapes"
-  ]
+  ],
+  "image": "elbow-escape"
  },
  {
   "nameKo": "브릿지 앤 롤",
@@ -6693,7 +6875,8 @@
   ],
   "sources": [
    "https://bjjfanatics.com/blogs/news/the-essential-mount-escapes"
-  ]
+  ],
+  "image": "bridge-and-roll"
  },
  {
   "nameKo": "사이드 가드 리커버리",
@@ -6731,7 +6914,8 @@
   "sources": [
    "https://www.grapplearts.com/how-to-escape-side-control/",
    "https://evolve-mma.com/blog/3-escapes-from-the-side-control-in-bjj/"
-  ]
+  ],
+  "image": "side-control-guard-recovery"
  },
  {
   "nameKo": "백 이스케이프",
@@ -6768,7 +6952,8 @@
   "sources": [
    "https://evolve-mma.com/blog/3-back-mount-escapes-you-need-to-know-in-bjj/",
    "https://www.grapplearts.com/how-to-defend-and-escape-the-rear-naked-choke"
-  ]
+  ],
+  "image": "back-escape"
  },
  {
   "nameKo": "테크니컬 스탠드업",
@@ -6806,7 +6991,8 @@
   "sources": [
    "https://www.grapplearts.com/the-four-variations-of-the-bjj-technical-standup/",
    "https://grapplearts.com/the-ultimate-guide-to-bjj-solo-drills/"
-  ]
+  ],
+  "image": "technical-stand-up"
  },
  {
   "nameKo": "그랜비 롤",
@@ -6844,7 +7030,8 @@
   "sources": [
    "https://jitsuiq.com/movement-mechanics/granby-roll.html",
    "https://grapplearts.com/the-ultimate-guide-to-bjj-solo-drills/"
-  ]
+  ],
+  "image": "granby-roll"
  },
  {
   "nameKo": "새우빼기 (쉬림프)",
@@ -6881,7 +7068,8 @@
   "sources": [
    "https://grapplearts.com/the-ultimate-guide-to-bjj-solo-drills/",
    "https://bjjfanatics.com/blogs/news/the-essential-mount-escapes"
-  ]
+  ],
+  "image": "shrimp"
  },
  {
   "nameKo": "브릿지 (업아)",
@@ -6917,7 +7105,8 @@
   "sources": [
    "https://grapplearts.com/the-ultimate-guide-to-bjj-solo-drills/",
    "https://bjjfanatics.com/blogs/news/the-essential-mount-escapes"
-  ]
+  ],
+  "image": "bridge"
  },
  {
   "nameKo": "사이드 컨트롤 언더훅 이스케이프",
@@ -6953,7 +7142,8 @@
   ],
   "sources": [
    "https://jitsuiq.com/escapes/underhook-escape.html"
-  ]
+  ],
+  "image": "side-control-underhook-escape"
  },
  {
   "nameKo": "니 온 벨리 이스케이프",
@@ -6989,7 +7179,8 @@
   ],
   "sources": [
    "https://bjjfanatics.com/blogs/news/escaping-knee-on-belly"
-  ]
+  ],
+  "image": "knee-on-belly-escape"
  },
  {
   "nameKo": "노스 사우스 이스케이프",
@@ -7025,7 +7216,8 @@
   ],
   "sources": [
    "https://jitsuiq.com/positions/mount/north-south-bottom.html"
-  ]
+  ],
+  "image": "north-south-escape"
  },
  {
   "nameKo": "터틀 싯아웃",
@@ -7061,7 +7253,8 @@
   ],
   "sources": [
    "https://jitsuiq.com/movement-mechanics/sit-out.html"
-  ]
+  ],
+  "image": "sit-out-from-turtle"
  },
  {
   "nameKo": "앞구르기 낙법",
@@ -7098,7 +7291,8 @@
   "sources": [
    "https://grapplearts.com/the-ultimate-guide-to-bjj-solo-drills/",
    "https://en.wikipedia.org/wiki/Ukemi"
-  ]
+  ],
+  "image": "forward-shoulder-roll"
  },
  {
   "nameKo": "뒤구르기 (백 숄더 롤)",
@@ -7133,7 +7327,8 @@
   ],
   "sources": [
    "https://grapplearts.com/the-ultimate-guide-to-bjj-solo-drills/"
-  ]
+  ],
+  "image": "backward-shoulder-roll"
  },
  {
   "nameKo": "뒤로 넘어지기 낙법",
@@ -7170,7 +7365,8 @@
   "sources": [
    "https://grapplearts.com/the-ultimate-guide-to-bjj-solo-drills/",
    "https://en.wikipedia.org/wiki/Ukemi"
-  ]
+  ],
+  "image": "back-breakfall"
  },
  {
   "nameKo": "프레임 만들기",
@@ -7207,7 +7403,8 @@
   "sources": [
    "https://evolve-mma.com/blog/3-escapes-from-the-side-control-in-bjj/",
    "https://jitsuiq.com/positions/mount/north-south-bottom.html"
-  ]
+  ],
+  "image": "framing"
  },
  {
   "nameKo": "고스트 이스케이프",
@@ -7242,7 +7439,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/3-escapes-from-the-side-control-in-bjj/"
-  ]
+  ],
+  "image": "ghost-escape"
  },
  {
   "nameKo": "백워드 롤 이스케이프",
@@ -7277,7 +7475,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/3-escapes-from-the-side-control-in-bjj/"
-  ]
+  ],
+  "image": "backward-roll-escape"
  },
  {
   "nameKo": "베이스볼 배트 이스케이프",
@@ -7311,7 +7510,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/3-back-mount-escapes-you-need-to-know-in-bjj/"
-  ]
+  ],
+  "image": "baseball-bat-grip-back-escape"
  },
  {
   "nameKo": "암바 방어 (히치하이커)",
@@ -7347,7 +7547,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/what-is-the-hitchhiker-escape-in-bjj/"
-  ]
+  ],
+  "image": "hitchhiker-armbar-escape"
  },
  {
   "nameKo": "트라이앵글 방어 (자세 세우기)",
@@ -7383,7 +7584,8 @@
   ],
   "sources": [
    "https://evolve-mma.com/blog/5-must-know-triangle-escapes-for-your-bjj-game/"
-  ]
+  ],
+  "image": "triangle-choke-defense"
  },
  {
   "nameKo": "기무라 방어",
@@ -7419,7 +7621,8 @@
   ],
   "sources": [
    "https://www.bjjee.com/articles/master-your-escapes-roger-gracies-kimura-defense-with-game-changing-details/"
-  ]
+  ],
+  "image": "kimura-defense"
  },
  {
   "nameKo": "리어 네이키드 초크 방어 (손싸움)",
@@ -7455,7 +7658,8 @@
   "sources": [
    "https://evolve-mma.com/blog/how-to-escape-the-rear-naked-choke/",
    "https://www.grapplearts.com/how-to-defend-and-escape-the-rear-naked-choke"
-  ]
+  ],
+  "image": "rear-naked-choke-defense"
  },
  {
   "nameKo": "길로틴 방어",
@@ -7491,7 +7695,8 @@
   ],
   "sources": [
    "https://www.grapplearts.com/standing-guillotine-choke-escapes"
-  ]
+  ],
+  "image": "guillotine-choke-defense"
  },
  {
   "nameKo": "다스 방어",
@@ -7526,7 +7731,8 @@
   ],
   "sources": [
    "https://jitsuiq.com/submissions/chokes/darce-choke.html"
-  ]
+  ],
+  "image": "d-arce-choke-defense"
  },
  {
   "nameKo": "오모플라타 방어",
@@ -7561,6 +7767,7 @@
   ],
   "sources": [
    "https://www.grapplearts.com/my-favourite-omoplata-escape/"
-  ]
+  ],
+  "image": "omoplata-escape"
  }
 ]

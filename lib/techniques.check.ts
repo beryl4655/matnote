@@ -41,6 +41,10 @@ assert.deepEqual(groupTechniques(defaults, "  "), groupTechniques(defaults, ""))
 const legacyRows = defaults.filter((t) => LEGACY_NAMES.includes(t.nameKo)).map((t, i) => ({ ...t, id: i + 1 }));
 assert.equal(missingDefaults(legacyRows, defaults).length, defaults.length - LEGACY_NAMES.length);
 assert.equal(missingDefaults([...defaults, custom], defaults).length, 0);
+// 핵심 장면 그림이 지정된 기술은 파일이 있어야 한다
+for (const g of guides.filter((x) => x.image)) {
+  assert.ok(existsSync(new URL(`../public/techniques/${g.image}.webp`, import.meta.url)), `기술 그림 없음: ${g.nameKo}`);
+}
 // 시작 자세마다 앱 그림이 있어야 한다 (없으면 화면에 깨진 그림이 보임)
 for (const key of Object.keys(START_POSITIONS)) {
   assert.ok(existsSync(new URL(`../public/positions/${key}.webp`, import.meta.url)), `자세 그림 없음: ${key}`);
