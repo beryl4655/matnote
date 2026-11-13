@@ -7379,90 +7379,108 @@
  },
  {
   "id": "busan-035",
-  "name": "Team Hyun Jiu-Jitsu",
+  "name": "TeamHyun 주짓수",
   "region": "부산",
   "district": "수영구",
-  "address": "3F, 16 Geumnyeon-ro 7beon-gil, Suyeong-gu, Busan",
+  "address": "부산 수영구 금련로7번길 16 3층",
+  "lat": 35.173109,
+  "lng": 129.097135,
   "affiliation": "존프랭클주짓수",
   "instagram": "challenger_team_bjj",
   "tags": [],
   "verifiedAt": "2026-11-13",
   "sources": [
    "https://www.jfbjj.com/academy-1-1",
-   "https://bjj.space/gyms/south-korea/busan/team-hyun-jiu-jitsu"
+   "https://bjj.space/gyms/south-korea/busan/team-hyun-jiu-jitsu",
+   "http://place.map.kakao.com/1843169024"
   ]
  },
  {
   "id": "busan-036",
-  "name": "B-Side Jiu-Jitsu",
+  "name": "비사이드 주짓수",
   "region": "부산",
   "district": "동래구",
-  "address": "2F, 67 Yeogo-ro, Dongnae-gu, Busan",
+  "address": "부산 동래구 여고로 67 2층",
+  "lat": 35.196425,
+  "lng": 129.071031,
   "phone": "0507-1368-6213",
   "instagram": "bside_bjj",
   "website": "https://blog.naver.com/bsidebjj",
   "tags": [],
   "verifiedAt": "2026-11-13",
   "sources": [
-   "https://bjj.space/gyms/south-korea/busan/b-side-jiu-jitsu"
+   "https://bjj.space/gyms/south-korea/busan/b-side-jiu-jitsu",
+   "http://place.map.kakao.com/1644640766"
   ]
  },
  {
   "id": "busan-037",
-  "name": "Busan Jiu-Jitsu Academy",
+  "name": "부산주짓수아카데미",
   "region": "부산",
   "district": "동래구",
-  "address": "3F, 25 Geumgang-ro, Dongnae-gu, Busan",
+  "address": "부산 동래구 금강로 25 3층",
+  "lat": 35.213165,
+  "lng": 129.073752,
   "phone": "0507-1457-3740",
   "website": "https://litt.ly/busanjujitsuacademy",
   "tags": [],
   "verifiedAt": "2026-11-13",
   "sources": [
-   "https://bjj.space/gyms/south-korea/busan/busan-jiu-jitsu-academy"
+   "https://bjj.space/gyms/south-korea/busan/busan-jiu-jitsu-academy",
+   "http://place.map.kakao.com/1300467524"
   ]
  },
  {
   "id": "busan-038",
-  "name": "Fun Two Jiu-Jitsu",
+  "name": "펀투주짓수",
   "region": "부산",
   "district": "수영구",
-  "address": "4F Seongam Bldg, 709 Suyeong-ro, Suyeong-gu, Busan",
+  "address": "부산 수영구 수영로 709 성암빌딩 4층",
+  "lat": 35.168171,
+  "lng": 129.116881,
   "phone": "0507-1342-7742",
   "instagram": "jayhe_coach",
   "tags": [],
   "verifiedAt": "2026-11-13",
   "sources": [
-   "https://bjj.space/gyms/south-korea/busan/fun-two-jiu-jitsu"
+   "https://bjj.space/gyms/south-korea/busan/fun-two-jiu-jitsu",
+   "http://place.map.kakao.com/1584186321"
   ]
  },
  {
   "id": "busan-039",
-  "name": "Jiu-Jitsu Lab Namcheon",
+  "name": "주짓수랩 남천점",
   "region": "부산",
   "district": "수영구",
-  "address": "7F Star Building, 38 Gwangnam-ro, Suyeong-gu, Busan",
+  "address": "부산 수영구 광남로 38 스타빌딩 7층",
+  "lat": 35.14602,
+  "lng": 129.111599,
   "affiliation": "주짓수랩",
   "phone": "0503-7153-0597",
   "instagram": "namcheon_lab",
   "tags": [],
   "verifiedAt": "2026-11-13",
   "sources": [
-   "https://bjj.space/gyms/south-korea/busan/jiu-jitsu-lab-namcheon"
+   "https://bjj.space/gyms/south-korea/busan/jiu-jitsu-lab-namcheon",
+   "http://place.map.kakao.com/161714129"
   ]
  },
  {
   "id": "busan-040",
-  "name": "Team Mad Kyungsung Univ",
+  "name": "팀매드 경성대",
   "region": "부산",
   "district": "남구",
-  "address": "8F Sky Tower, 13 Yongso-ro 13beon-gil, Nam-gu, Busan",
+  "address": "부산 남구 용소로13번길 13 스카이타워 8층",
+  "lat": 35.136674,
+  "lng": 129.10127,
   "affiliation": "팀매드",
   "phone": "0507-1442-2034",
   "instagram": "teammad_univx",
   "tags": [],
   "verifiedAt": "2026-11-13",
   "sources": [
-   "https://bjj.space/gyms/south-korea/busan/team-mad-kyungsung-univ"
+   "https://bjj.space/gyms/south-korea/busan/team-mad-kyungsung-univ",
+   "http://place.map.kakao.com/1159204803"
   ]
  },
  {
@@ -7470,7 +7488,9 @@
   "name": "Pulse Jiu-Jitsu MMA",
   "region": "부산",
   "district": "해운대구",
-  "address": "3F, 8 Daecheon-ro 106beon-gil, Haeundae-gu, Busan",
+  "address": "부산 해운대구 대천로106번길 8 3층",
+  "lat": 35.174284,
+  "lng": 129.174174,
   "phone": "0507-1370-3505",
   "instagram": "pulse._bjj_mma",
   "tags": [],
@@ -7481,17 +7501,20 @@
  },
  {
   "id": "busan-042",
-  "name": "Carpe Diem BJJ Seomyeon",
+  "name": "카르페디엠 주짓수 서면",
   "region": "부산",
   "district": "부산진구",
-  "address": "Level 3, 19, Jeonpo-daero 176beon-gil, Busanjin-gu, Busan",
+  "address": "부산 부산진구 전포대로176번길 19 3층",
+  "lat": 35.152433,
+  "lng": 129.06671,
   "affiliation": "Carpe Diem",
   "tags": [
    "노기"
   ],
   "verifiedAt": "2026-11-13",
   "sources": [
-   "https://bjj.space/gyms/south-korea/busan/carpe-diem-bjj-seomyeon"
+   "https://bjj.space/gyms/south-korea/busan/carpe-diem-bjj-seomyeon",
+   "http://place.map.kakao.com/2073480604"
   ]
  },
  {
@@ -13117,74 +13140,89 @@
  },
  {
   "id": "gyeongnam-057",
-  "name": "Purebred Gimhae Jiu-Jitsu Club",
+  "name": "김해주짓수클럽",
   "region": "경남",
   "district": "김해시",
-  "address": "3F, 34 Hwalcheon-ro 267beon-gil, Gimhae",
+  "address": "경남 김해시 활천로267번길 34 3층",
+  "lat": 35.246008,
+  "lng": 128.908599,
   "phone": "0507-1355-4083",
   "instagram": "purebred_gimhae_jiujitsu_club",
   "website": "https://blog.naver.com/thanos4083",
   "tags": [],
   "verifiedAt": "2026-11-13",
   "sources": [
-   "https://bjj.space/gyms/south-korea/gimhae/purebred-gimhae-jiu-jitsu-club"
+   "https://bjj.space/gyms/south-korea/gimhae/purebred-gimhae-jiu-jitsu-club",
+   "http://place.map.kakao.com/298707368"
   ]
  },
  {
   "id": "gyeongnam-058",
-  "name": "Team Mad Gimhae Naeoe",
+  "name": "팀매드 김해내외점",
   "region": "경남",
   "district": "김해시",
-  "address": "501, 5F, 8 Hambak-ro 101beon-gil, Gimhae",
+  "address": "경남 김해시 함박로101번길 8 경원빌딩 5층 501호",
+  "lat": 35.232842,
+  "lng": 128.865568,
   "phone": "0507-1407-2995",
   "instagram": "teammad_gimhaenaeoe",
   "tags": [],
   "verifiedAt": "2026-11-13",
   "sources": [
-   "https://bjj.space/gyms/south-korea/gimhae/team-mad-gimhae-naeoe"
+   "https://bjj.space/gyms/south-korea/gimhae/team-mad-gimhae-naeoe",
+   "http://place.map.kakao.com/34193129"
   ]
  },
  {
   "id": "gyeongnam-059",
-  "name": "Team GJ Jiu-Jitsu Jangyu Yulha",
+  "name": "팀GJ 장유율하점",
   "region": "경남",
   "district": "김해시",
-  "address": "2F, 29 Gwandong-ro 27beon-gil, Gimhae",
+  "address": "경남 김해시 관동로27번길 29 2층",
+  "lat": 35.178066,
+  "lng": 128.808997,
   "phone": "0507-1327-3006",
   "instagram": "teamgj_jangyu_yulha_offcial",
   "tags": [],
   "verifiedAt": "2026-11-13",
   "sources": [
-   "https://bjj.space/gyms/south-korea/gimhae/team-gj-jiu-jitsu-jangyu-yulha"
+   "https://bjj.space/gyms/south-korea/gimhae/team-gj-jiu-jitsu-jangyu-yulha",
+   "http://place.map.kakao.com/1465853642"
   ]
  },
  {
   "id": "gyeongnam-060",
-  "name": "Team Orca Jiu-Jitsu Kickboxing",
+  "name": "팀오르카주짓수킥복싱",
   "region": "경남",
   "district": "김해시",
-  "address": "5F, 69 Yulha 3-ro, Gimhae",
+  "address": "경남 김해시 율하3로 69 5층",
+  "lat": 35.173781,
+  "lng": 128.81572,
   "phone": "0507-1409-6421",
   "instagram": "team__orca",
   "tags": [],
   "verifiedAt": "2026-11-13",
   "sources": [
-   "https://bjj.space/gyms/south-korea/gimhae/team-orca-jiu-jitsu-kickboxing"
+   "https://bjj.space/gyms/south-korea/gimhae/team-orca-jiu-jitsu-kickboxing",
+   "http://place.map.kakao.com/1790919524"
   ]
  },
  {
   "id": "gyeongnam-061",
-  "name": "Team GJ Jiu-Jitsu Yangsan Jeungsan",
+  "name": "TEAM GJ양산주짓수",
   "region": "경남",
   "district": "양산시",
-  "address": "403, 139 Jeungsanyeok-ro, Mulgeum-eup, Yangsan",
+  "address": "경남 양산시 물금읍 증산역로 139 플러스시티 403호",
+  "lat": 35.310353,
+  "lng": 129.005634,
   "phone": "0507-1334-1883",
   "instagram": "teamgj_yangsan_official",
   "website": "https://blog.naver.com/jslhsh",
   "tags": [],
   "verifiedAt": "2026-11-13",
   "sources": [
-   "https://bjj.space/gyms/south-korea/yangsan/team-gj-jiu-jitsu-yangsan-jeungsan"
+   "https://bjj.space/gyms/south-korea/yangsan/team-gj-jiu-jitsu-yangsan-jeungsan",
+   "http://place.map.kakao.com/222080074"
   ]
  },
  {
