@@ -1,7 +1,10 @@
-export function PageShell({ title, children }: { title: string; children: React.ReactNode }) {
+export function PageShell({ title, action, children }: { title: string; action?: React.ReactNode; children: React.ReactNode }) {
   return (
     <section className="mx-auto max-w-md px-4 pt-6">
-      <h1 className="mb-4 text-xl font-bold">{title}</h1>
+      <div className="mb-4 flex items-center justify-between">
+        <h1 className="text-xl font-bold">{title}</h1>
+        {action}
+      </div>
       {children}
     </section>
   );

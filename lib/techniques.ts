@@ -90,3 +90,15 @@ const TECHNIQUES_BY_POSITION: Record<string, Entry[]> = {
 export const DEFAULT_TECHNIQUES: Technique[] = Object.entries(TECHNIQUES_BY_POSITION).flatMap(([position, entries]) =>
   entries.map(([nameKo, nameEn]) => ({ nameKo, nameEn, position, isCustom: false })),
 );
+
+export const TECHNIQUE_POSITIONS = Object.keys(TECHNIQUES_BY_POSITION);
+
+// 배우기 > 기술 사전: 한글·영문 이름으로 찾고 포지션별로 묶는다. 사용자가 만든 포지션은 기본 포지션 뒤에 붙인다.
+export function groupTechniques(techniques: Technique[], query: string): { position: string; items: Technique[] }[] {
+  const q = query.trim().toLowerCase();
+  const hit = (t: Technique) => !q || t.nameKo.toLowerCase().includes(q) || (t.nameEn ?? "").toLowerCase().includes(q);
+  const positions = [...new Set([...TECHNIQUE_POSITIONS, ...techniques.map((t) => t.position)])];
+  return positions
+    .map((position) => ({ position, items: techniques.filter((t) => t.position === position && hit(t)) }))
+    .filter((g) => g.items.length > 0);
+}

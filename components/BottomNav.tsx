@@ -10,7 +10,7 @@ const NAV_ITEMS = [
   { href: "/record/", label: "+ 작성" },
   { href: "/insights/", label: "인사이트" },
   { href: "/dojos/", label: "도장" },
-  { href: "/settings/", label: "설정" },
+  { href: "/learn/", label: "배우기" },
 ];
 
 const trimSlash = (path: string) => path.replace(/\/$/, "");
