@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { AppInit } from "@/components/AppInit";
 import { TopNav } from "@/components/TopNav";
+import { OfflineNotice } from "@/components/OfflineNotice";
 import "./globals.css";
 
 // 개인정보 미수집 원칙의 강제 장치: 같은 출처(self) 외의 모든 네트워크 요청을 브라우저가 차단한다.
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </head>
       <body className="min-h-dvh pb-[calc(2rem+env(safe-area-inset-bottom))] antialiased">
         <TopNav />
+        <OfflineNotice />
         <main>{children}</main>
         <AppInit />
       </body>

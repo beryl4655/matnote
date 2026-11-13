@@ -40,16 +40,16 @@ function SessionFields({ form }: { form: UseFormReturn<RecordInput> }) {
   );
 }
 
-async function loadInitialValues(editId?: number) {
+async function loadInitialValues(editId?: number, techniqueName?: string) {
   const existing = editId ? await loadRecordForEdit(editId) : undefined;
-  return existing ?? loadRecordDefaults();
+  return existing ?? loadRecordDefaults(techniqueName);
 }
 
-function RecordForm({ editId }: { editId?: number }) {
+function RecordForm({ editId, techniqueName }: { editId?: number; techniqueName?: string }) {
   const router = useRouter();
   const title = editId ? "기록 수정" : "기록 작성";
   const [saveError, setSaveError] = useState("");
-  const form = useForm<RecordInput>({ resolver: zodResolver(recordSchema), defaultValues: () => loadInitialValues(editId) });
+  const form = useForm<RecordInput>({ resolver: zodResolver(recordSchema), defaultValues: () => loadInitialValues(editId, techniqueName) });
   const { register, handleSubmit, watch, setValue, formState: { errors, isLoading, isSubmitting } } = form;
   const techniqueIds = watch("techniqueIds") ?? [];
 
@@ -94,8 +94,10 @@ function RecordForm({ editId }: { editId?: number }) {
 // 정적 export에서는 동적 라우트 대신 ?id= 쿼리로 수정 대상을 받는다.
 // 수정 화면에서 탭바 "+ 작성"을 눌러도 이전 입력이 남지 않도록 id별로 폼을 새로 만든다.
 function RecordFormByQuery() {
-  const editId = Number(useSearchParams().get("id")) || undefined;
-  return <RecordForm key={editId ?? "new"} editId={editId} />;
+  const params = useSearchParams();
+  const editId = Number(params.get("id")) || undefined;
+  const techniqueName = params.get("technique") ?? undefined;
+  return <RecordForm key={editId ?? `new-${techniqueName ?? ""}`} editId={editId} techniqueName={techniqueName} />;
 }
 
 export default function RecordPage() {

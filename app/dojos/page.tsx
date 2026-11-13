@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { DOJO_TAGS, type DojoTag, areasOf, filterDojos, sortDojos } from "@/lib/dojos";
 import { DOJOS } from "@/lib/dojoData";
+import { useFavorites } from "@/components/FavoriteButton";
 import { PageShell } from "@/components/PageShell";
 import { DojoCard } from "@/components/dojos/DojoCard";
 import { useMyPosition } from "@/components/dojos/useMyPosition";
@@ -22,7 +23,7 @@ function TagToggles({ selected, onToggle }: { selected: DojoTag[]; onToggle: (t:
           type="button"
           aria-pressed={selected.includes(t)}
           onClick={() => onToggle(t)}
-          className={cn("rounded-full border px-3 py-1 text-sm", selected.includes(t) ? "border-foreground bg-foreground text-background" : "text-muted-foreground")}
+          className={cn("min-h-10 rounded-full border px-3.5 text-sm", selected.includes(t) ? "border-foreground bg-foreground text-background" : "text-muted-foreground")}
         >
           {t}
         </button>
@@ -46,9 +47,9 @@ function AreaSelect({ value, onChange }: { value: string; onChange: (v: string) 
 }
 
 function NearbyButton({ location }: { location: ReturnType<typeof useMyPosition> }) {
-  if (location.position) return <Button variant="outline" size="sm" onClick={location.clear}>가까운 순 해제</Button>;
+  if (location.position) return <Button variant="outline" className="min-h-10 shrink-0" onClick={location.clear}>가까운 순 해제</Button>;
   return (
-    <Button variant="outline" size="sm" onClick={location.request} disabled={location.status === "loading"}>
+    <Button variant="outline" className="min-h-10 shrink-0" onClick={location.request} disabled={location.status === "loading"}>
       {location.status === "loading" ? "위치 확인 중…" : "내 주변 가까운 순"}
     </Button>
   );
@@ -60,7 +61,10 @@ export default function DojosPage() {
   const [tags, setTags] = useState<DojoTag[]>([]);
   const location = useMyPosition();
   const toggleTag = (t: DojoTag) => setTags((prev) => (prev.includes(t) ? prev.filter((x) => x !== t) : [...prev, t]));
-  const dojos = sortDojos(filterDojos(DOJOS, { query, area, tags }), location.position);
+  const [onlyFavorites, setOnlyFavorites] = useState(false);
+  const favorites = useFavorites("favoriteDojos") ?? [];
+  const pool = onlyFavorites ? DOJOS.filter((d) => favorites.includes(d.id)) : DOJOS;
+  const dojos = sortDojos(filterDojos(pool, { query, area, tags }), location.position);
 
   return (
     <PageShell title="도장 찾기">
@@ -71,6 +75,10 @@ export default function DojosPage() {
           <NearbyButton location={location} />
         </div>
         <TagToggles selected={tags} onToggle={toggleTag} />
+        <button type="button" aria-pressed={onlyFavorites} onClick={() => setOnlyFavorites((v) => !v)}
+          className={cn("min-h-10 rounded-full border px-3.5 text-sm", onlyFavorites ? "border-foreground bg-foreground text-background" : "text-muted-foreground")}>
+          ★ 즐겨찾기한 도장 {favorites.length}
+        </button>
         {location.status === "error" && (
           <p className="text-sm text-destructive">위치를 확인하지 못했습니다. 폰 설정에서 위치 권한을 허용했는지 확인해 주세요.</p>
         )}
@@ -79,7 +87,11 @@ export default function DojosPage() {
       <p className="mb-2 text-sm text-muted-foreground">{dojos.length}곳 · 전국 17개 시·도의 도장이 등록되어 있습니다</p>
       <div className="space-y-2 pb-4">
         {dojos.map((d) => <DojoCard key={d.id} dojo={d} from={location.position} />)}
-        {dojos.length === 0 && <p className="py-8 text-center text-sm text-muted-foreground">조건에 맞는 도장이 없습니다.</p>}
+        {dojos.length === 0 && (
+          <p className="py-8 text-center text-sm text-muted-foreground">
+            {onlyFavorites && favorites.length === 0 ? "아직 즐겨찾기한 도장이 없습니다. 도장 정보 화면의 ☆를 누르면 여기에 모입니다." : "조건에 맞는 도장이 없습니다."}
+          </p>
+        )}
       </div>
     </PageShell>
   );

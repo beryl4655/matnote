@@ -47,3 +47,8 @@ DATA.forEach((d) => {
 });
 
 console.log(`dojos.check OK (데이터 ${DATA.length}곳)`);
+
+// 도장 초성 검색: "ㄱㄹㅇㅅ" → 그레이시
+assert.ok(filterDojos([{ ...base, id: "x", name: "그레이시 주짓수 강남", district: "강남구" }], { query: "ㄱㄹㅇㅅ", area: "", tags: [] }).length === 1);
+assert.ok(filterDojos([{ ...base, id: "x", name: "그레이시 주짓수 강남", district: "강남구" }], { query: "ㅂㅅ", area: "", tags: [] }).length === 0);
+console.log("dojos: choseong OK");

@@ -2,7 +2,7 @@
 // (기록은 기술 id로, 업데이트·복원 때 보충은 이름으로 연결되므로 이름이 바뀌면 같은 기술이 둘로 갈라진다).
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { TECHNIQUE_POSITIONS, groupTechniques, missingDefaults, toDefaultTechniques } from "./techniques.ts";
+import { TECHNIQUE_POSITIONS, groupTechniques, matchesTechnique, missingDefaults, pickDailyTechnique, siblingTechniques, toChoseong, toDefaultTechniques } from "./techniques.ts";
 import { GI_OPTIONS, LEVELS, START_POSITIONS, TECHNIQUE_TYPES, type TechniqueGuide } from "./techniqueGuide.ts";
 
 const MIN_TECHNIQUES = 150;
@@ -12,7 +12,7 @@ const LEGACY_NAMES = ["더블 레그 테이크다운", "싱글 레그 테이크�
 const guides = JSON.parse(readFileSync(new URL("../data/techniques.json", import.meta.url), "utf8")) as TechniqueGuide[];
 const names = guides.map((g) => g.nameKo);
 const index = JSON.parse(readFileSync(new URL("../data/techniqueIndex.json", import.meta.url), "utf8"));
-assert.deepEqual(index, guides.map(({ nameKo, nameEn, position, startPosition, type, level }) => ({ nameKo, nameEn, position, startPosition, type, level })), "techniqueIndex.json이 교본과 다릅니다 (merge 스크립트로 다시 생성)");
+assert.deepEqual(index, guides.map(({ nameKo, nameEn, position, startPosition, type, level, image }) => ({ nameKo, nameEn, position, startPosition, type, level, ...(image ? { image } : {}) })), "techniqueIndex.json이 교본과 다릅니다 (merge 스크립트로 다시 생성)");
 
 assert.ok(guides.length >= MIN_TECHNIQUES, `교본 ${guides.length}개`);
 assert.equal(new Set(names).size, names.length, "중복된 기술 이름이 있습니다");
@@ -49,4 +49,25 @@ for (const g of guides.filter((x) => x.image)) {
 for (const key of Object.keys(START_POSITIONS)) {
   assert.ok(existsSync(new URL(`../public/positions/${key}.webp`, import.meta.url)), `자세 그림 없음: ${key}`);
 }
+// 초성·띄어쓰기 무시 검색
+assert.equal(toChoseong("암바"), "ㅇㅂ");
+assert.ok(matchesTechnique({ nameKo: "암바" }, "ㅇㅂ"));
+assert.ok(matchesTechnique({ nameKo: "트라이앵글 초크" }, "ㅌㄹㅇㅇㄱㅊㅋ"));
+assert.ok(matchesTechnique({ nameKo: "리어 네이키드 초크" }, "네이키드초크"));
+assert.ok(matchesTechnique({ nameKo: "암바", nameEn: "Armbar" }, "arm bar"));
+assert.ok(!matchesTechnique({ nameKo: "기무라" }, "ㅇㅂ"));
+// 이전·다음 기술은 같은 포지션 안에서만
+const firstGuard = guides.find((g) => g.position === "가드")!;
+const sib = siblingTechniques(guides, firstGuard.nameKo);
+assert.equal(sib.prev, undefined);
+assert.equal(sib.next?.position, "가드");
+assert.equal(siblingTechniques(guides, sib.next!.nameKo).prev, firstGuard);
+assert.deepEqual(siblingTechniques(guides, "없는 기술"), {});
+// 오늘의 기술: 같은 날은 같은 기술, 흰띠에게는 흰띠 기술만, 그림 있는 기술만
+const daily = pickDailyTechnique(guides, "2026-11-13", "white");
+assert.ok(daily && daily.level === "흰띠" && daily.image);
+assert.equal(pickDailyTechnique(guides, "2026-11-13", "white"), daily);
+assert.notEqual(pickDailyTechnique(guides, "2026-11-14", "white"), daily);
+assert.ok(pickDailyTechnique(guides, "2026-11-13", "black"));
+assert.equal(pickDailyTechnique([], "2026-11-13", "white"), undefined);
 console.log(`techniques: all checks passed (교본 ${guides.length}개)`);

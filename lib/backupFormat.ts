@@ -8,6 +8,8 @@ export const BACKUP_REMINDER_DAYS = 14;
 const MS_PER_DAY = 86_400_000;
 
 const id = z.number().int().positive();
+const MAX_FAVORITES = 1000;
+const MAX_FAVORITE_LENGTH = 100;
 
 // 외부 파일은 신뢰 경계다. 스키마에 없는 필드는 zod가 버리므로 백업 파일에 다른 정보가 섞여 있어도 저장되지 않는다.
 const backupSchema = z.object({
@@ -21,6 +23,9 @@ const backupSchema = z.object({
       stripes: z.number().int().min(0).max(MAX_STRIPES),
       promotedAt: z.string().optional(),
       lastBackupAt: z.string().optional(),
+      // 즐겨찾기(기술 이름·도장 id). 예전 백업에는 없으므로 선택 항목.
+      favoriteTechniques: z.array(z.string().min(1).max(MAX_FAVORITE_LENGTH)).max(MAX_FAVORITES).optional(),
+      favoriteDojos: z.array(z.string().min(1).max(MAX_FAVORITE_LENGTH)).max(MAX_FAVORITES).optional(),
     })).max(1),
     sessions: z.array(z.object({
       id, date: z.iso.date(), type: z.enum(SESSION_TYPES), durationMin: z.number().int().positive(),

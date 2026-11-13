@@ -1,6 +1,7 @@
 // 실행: npm test. 실패 시 예외로 종료한다.
 import assert from "node:assert/strict";
 import { isBackupDue, parseBackup } from "./backupFormat.ts";
+import { toggleFavorite } from "./favorites.ts";
 
 const valid = {
   app: "matnote",
@@ -36,3 +37,13 @@ assert.equal(isBackupDue("2026-11-01T03:00:00.000Z", now, true), false); // 11�
 assert.equal(isBackupDue("2026-10-29T03:00:00.000Z", now, true), true); // 14일
 
 console.log("backupFormat: all checks passed");
+
+// 즐겨찾기: 예전 백업(없음)도 열리고, 있으면 그대로 복원된다.
+assert.equal(parseBackup(JSON.stringify(valid)).data.settings[0].favoriteTechniques, undefined);
+const withFavorites = structuredClone(valid) as typeof valid & { data: { settings: Record<string, unknown>[] } };
+withFavorites.data.settings[0].favoriteTechniques = ["암바"];
+withFavorites.data.settings[0].favoriteDojos = ["seoul-001"];
+assert.deepEqual(parseBackup(JSON.stringify(withFavorites)).data.settings[0].favoriteDojos, ["seoul-001"]);
+assert.deepEqual(toggleFavorite(undefined, "암바"), ["암바"]);
+assert.deepEqual(toggleFavorite(["암바", "기무라"], "암바"), ["기무라"]);
+console.log("backupFormat: favorites OK");

@@ -1,3 +1,5 @@
+import { matchesText } from "./hangul.ts";
+
 // 도장 정보 처리 로직. 데이터(data/dojos.json)는 앱에 함께 묶어 배포하며 서버에서 받아오지 않는다.
 
 // 앞 4개는 수업 종류, 뒤 4개는 이용 조건·편의시설. 확인된 것만 넣고, 없으면 "확인 안 됨"으로 본다.
@@ -52,11 +54,10 @@ export interface DojoFilter {
 
 // area는 "서울"(시·도 전체) 또는 "서울 마포구"(구 단위). 검색어는 이름·지역·계열에서 찾고, 고른 태그는 모두 가진 도장만 남긴다.
 export function filterDojos(dojos: Dojo[], { query, area, tags }: DojoFilter): Dojo[] {
-  const q = query.trim().toLowerCase();
   return dojos.filter((d) =>
     (!area || d.region === area || `${d.region} ${d.district}` === area) &&
     tags.every((t) => d.tags.includes(t)) &&
-    (!q || [d.name, d.region, d.district, d.affiliation ?? ""].some((s) => s.toLowerCase().includes(q))),
+    [d.name, d.region, d.district, d.affiliation ?? ""].some((s) => matchesText(s, query)), // 초성 검색 포함
   );
 }
 

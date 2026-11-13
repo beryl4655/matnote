@@ -33,13 +33,15 @@ export type RecordInput = z.infer<typeof recordSchema>;
 export type SparringInput = RecordInput["sparring"][number];
 
 // F-02: 날짜는 오늘, 유형·시간은 직전 기록을 그대로 이어받는다.
-export async function loadRecordDefaults(): Promise<RecordInput> {
+// 기술 화면의 "이 기술로 기록하기"에서 오면 그 기술을 미리 골라 둔다.
+export async function loadRecordDefaults(techniqueName?: string): Promise<RecordInput> {
   const last = await db.sessions.orderBy("id").last();
+  const preset = techniqueName ? await db.techniques.where("nameKo").equals(techniqueName).first() : undefined;
   return {
     date: localIsoDate(),
     type: last?.type ?? "class",
     durationMin: last?.durationMin ?? DEFAULT_DURATION_MIN,
-    techniqueIds: [],
+    techniqueIds: preset?.id ? [preset.id] : [],
     note: "",
     sparring: [],
   };

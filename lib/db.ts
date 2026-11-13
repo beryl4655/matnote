@@ -17,6 +17,8 @@ export interface Settings {
   stripes: number;
   promotedAt?: string;
   lastBackupAt?: string;
+  favoriteTechniques?: string[]; // 즐겨찾기한 기술 이름
+  favoriteDojos?: string[]; // 즐겨찾기한 도장 id
 }
 
 export interface TrainingSession {

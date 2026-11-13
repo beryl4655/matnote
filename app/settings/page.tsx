@@ -1,10 +1,23 @@
 "use client";
 
 import { useLiveQuery } from "dexie-react-hooks";
-import { loadSettings } from "@/lib/backup";
+import { loadSettings } from "@/lib/settings";
+import { COMPETITIONS } from "@/lib/competitionData";
+import { TECHNIQUE_INDEX } from "@/lib/techniqueIndex";
 import { PageShell } from "@/components/PageShell";
 import { BackupSection } from "@/components/settings/BackupSection";
 import { ProfileForm } from "@/components/settings/ProfileForm";
+
+const PRIVACY_POINTS = [
+  "회원가입·로그인이 없고 이름·연락처를 묻지 않습니다.",
+  "기록·즐겨찾기는 이 기기 안에만 저장되며 어떤 서버로도 보내지 않습니다.",
+  "'내 주변 가까운 순'의 위치는 거리 계산에만 쓰고 저장하지 않습니다.",
+  "지도·대회 공식 페이지 버튼은 누를 때만 그 사이트로 이동합니다.",
+  "'캘린더에 추가'는 기기 안에서 일정 파일을 만들어 내 캘린더에 넣습니다.",
+  "광고·방문 분석 도구를 쓰지 않습니다.",
+];
+
+const latest = (dates: string[]) => dates.sort().at(-1) ?? "-";
 
 export default function SettingsPage() {
   const settings = useLiveQuery(loadSettings);
@@ -23,9 +36,16 @@ export default function SettingsPage() {
           <BackupSection lastBackupAt={settings?.lastBackupAt} />
         </section>
         <section className="space-y-2 text-sm text-muted-foreground">
-          <h2 className="font-bold text-foreground">데이터 보관 안내</h2>
-          <p>모든 기록은 이 기기의 브라우저 안에만 저장되며, 어떤 서버로도 보내지 않습니다.</p>
+          <h2 className="font-bold text-foreground">개인정보·데이터 안내</h2>
+          <ul className="list-disc space-y-1.5 pl-5">
+            {PRIVACY_POINTS.map((p) => <li key={p}>{p}</li>)}
+          </ul>
           <p>브라우저 데이터를 지우거나 기기를 바꾸면 기록이 사라집니다. 정기적으로 백업 파일을 저장해 두세요.</p>
+        </section>
+        <section className="space-y-1 text-sm text-muted-foreground">
+          <h2 className="font-bold text-foreground">앱에 담긴 정보</h2>
+          <p>기술 교본 {TECHNIQUE_INDEX.length}개 · 대회 일정 {COMPETITIONS.length}개 · 전국 도장 정보 (도장 찾기)</p>
+          <p>대회 일정 최종 확인 {latest(COMPETITIONS.map((c) => c.verifiedAt))} · 도장 정보 확인일은 각 도장 화면에 있습니다.</p>
         </section>
       </div>
     </PageShell>

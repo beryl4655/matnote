@@ -2,19 +2,15 @@
 
 import { useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
-import { db, type Technique } from "@/lib/db";
+import { db } from "@/lib/db";
 import { addCustomTechnique, loadQuickTechniqueIds } from "@/lib/record";
+import { matchesTechnique } from "@/lib/techniques";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 interface TechniquePickerProps {
   selectedIds: number[];
   onToggle: (id: number) => void;
-}
-
-function matches(technique: Technique, query: string) {
-  const q = query.toLowerCase();
-  return technique.nameKo.toLowerCase().includes(q) || (technique.nameEn?.toLowerCase().includes(q) ?? false);
 }
 
 export function TechniquePicker({ selectedIds, onToggle }: TechniquePickerProps) {
@@ -24,7 +20,7 @@ export function TechniquePicker({ selectedIds, onToggle }: TechniquePickerProps)
   const trimmed = query.trim();
 
   const visible = trimmed
-    ? techniques.filter((t) => matches(t, trimmed))
+    ? techniques.filter((t) => matchesTechnique(t, trimmed)) // 초성 검색 포함 (ㅇㅂ → 암바)
     : techniques.filter((t) => quickIds.includes(t.id!) || selectedIds.includes(t.id!));
   const canAdd = trimmed !== "" && !techniques.some((t) => t.nameKo === trimmed);
 

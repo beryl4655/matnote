@@ -1,0 +1,276 @@
+[
+ {
+  "id": "comp-001",
+  "name": "제19회 전국무예대제전",
+  "startDate": "2026-11-13",
+  "endDate": "2026-11-15",
+  "city": "경북 구미",
+  "venue": "구미코(GUMICO)",
+  "note": "여러 무예 종목의 종합대회이며 주짓수는 그중 한 종목입니다.",
+  "tentative": false,
+  "sources": [
+   "https://v.daum.net/v/20261113070159502",
+   "https://search.daum.net/search?w=news&q=%EC%A3%BC%EC%A7%93%EC%88%98+%EB%8C%80%ED%9A%8C&sort=recency"
+  ],
+  "verifiedAt": "2026-11-13"
+ },
+ {
+  "id": "comp-002",
+  "name": "IRIS CHAMPIONSHIP IN 천하제일대전",
+  "startDate": "2026-11-14",
+  "city": "대전 서구",
+  "venue": "도솔체육관",
+  "registrationDeadline": "2026-11-12",
+  "url": "https://www.flowcomp.co.kr/championship/84",
+  "tentative": false,
+  "sources": [
+   "https://www.flowcomp.co.kr/championship/84",
+   "https://www.flowcomp.co.kr/jiujitsu/upcoming"
+  ],
+  "verifiedAt": "2026-11-13"
+ },
+ {
+  "id": "comp-003",
+  "name": "2027 주짓수국가대표선발대회 및 청소년대표선발대회",
+  "organizer": "대한주짓수회",
+  "startDate": "2026-11-21",
+  "endDate": "2026-11-22",
+  "city": "경기 평택",
+  "venue": "국제대학교 체육관",
+  "divisions": "성인(국가대표), 청소년 U10·U12·U14·U16·U18·U21, 남녀·체급별",
+  "registrationDeadline": "2026-11-09",
+  "url": "https://www.jjak.or.kr/bbs/board.php?bo_table=domestic_info&wr_id=161",
+  "note": "시·도 대표 선수만 출전하는 선발전입니다 (일반 참가 불가).",
+  "tentative": false,
+  "sources": [
+   "https://www.jjak.or.kr/bbs/board.php?bo_table=domestic_info",
+   "https://www.jjak.or.kr/bbs/board.php?bo_table=domestic_info&wr_id=161",
+   "https://www.jjak.or.kr/bbs/board.php?bo_table=domestic_info&wr_id=164",
+   "https://result.sports.or.kr/JJ/INF101.do",
+   "https://v.daum.net/v/20261112180600264"
+  ],
+  "verifiedAt": "2026-11-13"
+ },
+ {
+  "id": "comp-004",
+  "name": "IRIS CHAMPIONSHIP IN 광주",
+  "startDate": "2026-11-22",
+  "city": "광주 북구",
+  "venue": "동림다목적체육관",
+  "registrationDeadline": "2026-11-15",
+  "url": "https://www.flowcomp.co.kr/championship/98",
+  "tentative": false,
+  "sources": [
+   "https://www.flowcomp.co.kr/championship/98",
+   "https://www.flowcomp.co.kr/jiujitsu/upcoming"
+  ],
+  "verifiedAt": "2026-11-13"
+ },
+ {
+  "id": "comp-005",
+  "name": "제3회 고양시 BEAST CUP 주짓수 대회",
+  "organizer": "비스트컵 주짓수",
+  "startDate": "2026-11-28",
+  "city": "경기 고양",
+  "venue": "고양국민체육센터",
+  "registrationDeadline": "2026-11-22",
+  "url": "https://www.flowcomp.co.kr/championship/104",
+  "note": "요강과 위치 정보의 장소가 달라 공식 페이지에서 장소를 꼭 확인하세요.",
+  "tentative": false,
+  "sources": [
+   "https://www.flowcomp.co.kr/championship/104",
+   "https://www.flowcomp.co.kr/jiujitsu/upcoming"
+  ],
+  "verifiedAt": "2026-11-13"
+ },
+ {
+  "id": "comp-006",
+  "name": "2026 26th KOREA OPEN KBJJF JIU-JITSU CHAMPIONSHIP",
+  "organizer": "대한브라질리언주짓수연맹(KBJJF)",
+  "startDate": "2026-11-29",
+  "city": "서울 성북",
+  "venue": "국민대학교 실내체육관",
+  "format": "도복·노기",
+  "divisions": "기·노기 각각 체급/오픈클래스(선수당 최대 4부문)",
+  "registrationDeadline": "2026-11-22",
+  "url": "https://www.flowcomp.co.kr/championship/109",
+  "tentative": false,
+  "sources": [
+   "https://www.flowcomp.co.kr/championship/109",
+   "https://www.flowcomp.co.kr/jiujitsu/upcoming"
+  ],
+  "verifiedAt": "2026-11-13"
+ },
+ {
+  "id": "comp-007",
+  "name": "마왕족발배 주짓수 챔피언십 2026",
+  "startDate": "2026-12-05",
+  "city": "경기 부천 소사",
+  "venue": "경인로120번길 45 (부천)",
+  "registrationDeadline": "2026-11-27",
+  "url": "https://www.flowcomp.co.kr/championship/116",
+  "tentative": false,
+  "sources": [
+   "https://www.flowcomp.co.kr/championship/116",
+   "https://www.flowcomp.co.kr/jiujitsu/upcoming"
+  ],
+  "verifiedAt": "2026-11-13"
+ },
+ {
+  "id": "comp-008",
+  "name": "에이스컵2 : PLAY YOUR ACE",
+  "startDate": "2026-12-06",
+  "city": "울산 남구",
+  "venue": "울산 문수 체육관",
+  "registrationDeadline": "2026-11-28",
+  "url": "https://www.flowcomp.co.kr/championship/97",
+  "tentative": false,
+  "sources": [
+   "https://www.flowcomp.co.kr/championship/97",
+   "https://www.flowcomp.co.kr/jiujitsu/upcoming"
+  ],
+  "verifiedAt": "2026-11-13"
+ },
+ {
+  "id": "comp-009",
+  "name": "제3회 미추홀구청장배 주짓수대회",
+  "startDate": "2026-12-12",
+  "city": "인천 미추홀",
+  "venue": "미추홀구 다목적체육관",
+  "registrationDeadline": "2026-12-08",
+  "url": "https://www.flowcomp.co.kr/championship/123",
+  "tentative": false,
+  "sources": [
+   "https://www.flowcomp.co.kr/championship/123",
+   "https://www.flowcomp.co.kr/jiujitsu/upcoming"
+  ],
+  "verifiedAt": "2026-11-13"
+ },
+ {
+  "id": "comp-010",
+  "name": "안산시 주짓수 협회장배 마스터즈 주짓수 챔피언쉽",
+  "organizer": "안산시 주짓수협회",
+  "startDate": "2026-12-12",
+  "city": "경기 안산 상록",
+  "venue": "상록수김연경체육관",
+  "divisions": "마스터즈(대회명 기준)",
+  "registrationDeadline": "2026-12-06",
+  "url": "https://www.flowcomp.co.kr/championship/111",
+  "tentative": false,
+  "sources": [
+   "https://www.flowcomp.co.kr/championship/111",
+   "https://www.flowcomp.co.kr/jiujitsu/upcoming"
+  ],
+  "verifiedAt": "2026-11-13"
+ },
+ {
+  "id": "comp-011",
+  "name": "THE BRIDGE : 2026 JIU-JITSU CHAMPLONSHIP",
+  "startDate": "2026-12-19",
+  "city": "경기 안산 단원",
+  "venue": "신안산대학로 135 (안산)",
+  "divisions": "학생~성인, 초보~블랙벨트",
+  "registrationDeadline": "2026-12-12",
+  "url": "https://www.flowcomp.co.kr/championship/92",
+  "tentative": false,
+  "sources": [
+   "https://www.flowcomp.co.kr/championship/92",
+   "https://www.flowcomp.co.kr/jiujitsu/upcoming"
+  ],
+  "verifiedAt": "2026-11-13"
+ },
+ {
+  "id": "comp-012",
+  "name": "The 2nd GKOJ X 제4회 완주군수배 전국 주짓수대회",
+  "organizer": "완주군체육회(주최), GKOJ·완주군 주짓수회(주관)",
+  "startDate": "2026-12-19",
+  "city": "전북 완주",
+  "venue": "완주군문화체육센터",
+  "registrationDeadline": "2026-12-13",
+  "url": "https://www.flowcomp.co.kr/championship/117",
+  "tentative": false,
+  "sources": [
+   "https://www.flowcomp.co.kr/championship/117",
+   "https://www.flowcomp.co.kr/jiujitsu/upcoming"
+  ],
+  "verifiedAt": "2026-11-13"
+ },
+ {
+  "id": "comp-013",
+  "name": "제2회 SUBMISSION LEAGUE 2026",
+  "startDate": "2026-12-19",
+  "city": "서울 도봉",
+  "venue": "창동문화체육센터",
+  "registrationDeadline": "2026-12-11",
+  "url": "https://www.flowcomp.co.kr/championship/108",
+  "tentative": false,
+  "sources": [
+   "https://www.flowcomp.co.kr/championship/108",
+   "https://www.flowcomp.co.kr/jiujitsu/upcoming"
+  ],
+  "verifiedAt": "2026-11-13"
+ },
+ {
+  "id": "comp-014",
+  "name": "THE 7th COS BJJ KOREA CUP in 김해",
+  "organizer": "COS",
+  "startDate": "2026-12-20",
+  "city": "경남 김해",
+  "venue": "김해운동장 실내체육관",
+  "registrationDeadline": "2026-12-14",
+  "url": "https://www.flowcomp.co.kr/championship/100",
+  "tentative": false,
+  "sources": [
+   "https://www.flowcomp.co.kr/championship/100",
+   "https://www.flowcomp.co.kr/jiujitsu/upcoming"
+  ],
+  "verifiedAt": "2026-11-13"
+ },
+ {
+  "id": "comp-015",
+  "name": "IRIS CHAMPIONSHIP 26 SEASON ENDGAME",
+  "startDate": "2026-12-26",
+  "city": "경기 이천",
+  "venue": "서희청소년문화센터 체육관",
+  "registrationDeadline": "2026-12-20",
+  "url": "https://www.flowcomp.co.kr/championship/122",
+  "tentative": false,
+  "sources": [
+   "https://www.flowcomp.co.kr/championship/122",
+   "https://www.flowcomp.co.kr/jiujitsu/upcoming"
+  ],
+  "verifiedAt": "2026-11-13"
+ },
+ {
+  "id": "comp-016",
+  "name": "FIRST JIU-JITSU CHAMPIONSHIP 2027 (제1회 FIRST CUP)",
+  "startDate": "2027-01-10",
+  "city": "경남 김해",
+  "venue": "S&K 스포츠클럽",
+  "divisions": "전 벨트(ALL BELTS)",
+  "registrationDeadline": "2027-01-04",
+  "url": "https://www.flowcomp.co.kr/championship/115",
+  "tentative": false,
+  "sources": [
+   "https://www.flowcomp.co.kr/championship/115",
+   "https://www.flowcomp.co.kr/jiujitsu/upcoming"
+  ],
+  "verifiedAt": "2026-11-13"
+ },
+ {
+  "id": "comp-017",
+  "name": "THE 4th 연제구주짓수회장기 THE 1st S.R.C GRAND SLAM JIU-JITSU CHAMPIONSHIP",
+  "organizer": "연제구주짓수회(대회명 기준)",
+  "startDate": "2027-02-20",
+  "divisions": "유소년~성인",
+  "registrationDeadline": "2027-02-16",
+  "url": "https://www.flowcomp.co.kr/championship/124",
+  "note": "장소가 아직 공지되지 않았습니다.",
+  "tentative": false,
+  "sources": [
+   "https://www.flowcomp.co.kr/championship/124",
+   "https://www.flowcomp.co.kr/jiujitsu/upcoming"
+  ],
+  "verifiedAt": "2026-11-13"
+ }
+]

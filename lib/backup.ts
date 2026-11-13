@@ -1,10 +1,9 @@
 import { SETTINGS_ID, addMissingDefaultTechniques, db, type Belt } from "@/lib/db";
 import { localIsoDate } from "@/lib/date";
 import { BACKUP_APP_ID, BACKUP_VERSION, type BackupFile } from "@/lib/backupFormat";
+import { loadSettings } from "@/lib/settings";
 
-export async function loadSettings() {
-  return (await db.settings.get(SETTINGS_ID)) ?? null;
-}
+export { loadSettings };
 
 export async function saveProfile(belt: Belt, stripes: number) {
   const existing = await loadSettings();

@@ -7,6 +7,8 @@ import { useSearchParams } from "next/navigation";
 import { type TechniqueGuide, guideByName } from "@/lib/techniqueGuide";
 import { TECHNIQUE_GUIDES } from "@/lib/techniqueGuideData";
 import { techniqueHref } from "@/lib/techniqueIndex";
+import { siblingTechniques } from "@/lib/techniques";
+import { FavoriteButton } from "@/components/FavoriteButton";
 import { PageShell } from "@/components/PageShell";
 import { PositionCard } from "@/components/learn/PositionCard";
 
@@ -80,18 +82,38 @@ function KeyMoment({ guide }: { guide: TechniqueGuide }) {
   );
 }
 
+// 같은 포지션의 앞뒤 기술로 넘어가며 이어서 공부할 수 있게 한다.
+function PrevNext({ guide }: { guide: TechniqueGuide }) {
+  const { prev, next } = siblingTechniques(TECHNIQUE_GUIDES, guide.nameKo);
+  if (!prev && !next) return null;
+  const cell = "flex min-h-14 flex-col justify-center rounded-lg border px-3 py-2 active:bg-muted";
+  return (
+    <nav aria-label={`${guide.position} 기술 이어 보기`} className="mt-6 grid grid-cols-2 gap-2">
+      {prev ? <Link href={techniqueHref(prev.nameKo)} className={cell}><span className="text-xs text-muted-foreground">‹ 이전 {guide.position}</span><span className="truncate text-sm font-medium">{prev.nameKo}</span></Link> : <span />}
+      {next ? <Link href={techniqueHref(next.nameKo)} className={`${cell} text-right`}><span className="text-xs text-muted-foreground">다음 {guide.position} ›</span><span className="truncate text-sm font-medium">{next.nameKo}</span></Link> : <span />}
+    </nav>
+  );
+}
+
 function GuideView({ guide }: { guide: TechniqueGuide }) {
   return (
     <PageShell title={guide.nameKo}>
-      <p className="-mt-3 mb-3 text-sm text-muted-foreground">{guide.nameEn}</p>
+      <div className="-mt-4 mb-2 flex items-center justify-between gap-2">
+        <p className="text-sm text-muted-foreground">{guide.nameEn}</p>
+        <FavoriteButton kind="favoriteTechniques" value={guide.nameKo} label={guide.nameKo} />
+      </div>
       <Badges guide={guide} />
       <p className="mb-4 leading-relaxed">{guide.summary}</p>
       {guide.image && <KeyMoment guide={guide} />}
       <PositionCard position={guide.startPosition} />
+      <Link href={`/record/?technique=${encodeURIComponent(guide.nameKo)}`} className="mt-3 flex min-h-12 items-center justify-center rounded-lg bg-foreground text-sm font-semibold text-background active:opacity-80">
+        + 오늘 이 기술 수련 기록하기
+      </Link>
       <Section title="순서대로 따라 하기"><Steps steps={guide.steps} /></Section>
       <Section title="핵심 포인트"><Bullets items={guide.keyPoints} /></Section>
       <Section title="자주 하는 실수"><Bullets items={guide.mistakes} /></Section>
       {guide.related.length > 0 && <Section title="이어서 배울 기술"><RelatedLinks names={guide.related} /></Section>}
+      <PrevNext guide={guide} />
       <div className="pb-6"><Sources urls={guide.sources} /></div>
     </PageShell>
   );

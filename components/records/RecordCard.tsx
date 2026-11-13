@@ -1,8 +1,12 @@
 import Link from "next/link";
 import type { SparringEvent, TrainingSession } from "@/lib/db";
 import { SESSION_TYPE_LABELS } from "@/lib/record";
+import { TECHNIQUE_INDEX, techniqueHref } from "@/lib/techniqueIndex";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+
+// 교본이 있는 기술은 눌러서 설명으로 간다. 직접 추가한 기술은 글자만 보여 준다.
+const GUIDE_NAMES = new Set(TECHNIQUE_INDEX.map((t) => t.nameKo));
 
 interface RecordCardProps {
   session: TrainingSession;
@@ -21,7 +25,15 @@ export function RecordCard({ session, events, techniqueNames, onDelete }: Record
         <p className="font-medium">
           {session.date} · {SESSION_TYPE_LABELS[session.type]} · {session.durationMin}분
         </p>
-        {names.length > 0 && <p className="text-sm">{names.join(", ")}</p>}
+        {names.length > 0 && (
+          <div className="flex flex-wrap gap-1.5">
+            {names.map((name, i) =>
+              GUIDE_NAMES.has(name)
+                ? <Link key={`${name}-${i}`} href={techniqueHref(name)} className="flex min-h-10 items-center rounded-full border px-3 text-sm active:bg-muted">{name} ›</Link>
+                : <span key={`${name}-${i}`} className="rounded-full border px-2.5 py-1 text-sm text-muted-foreground">{name}</span>,
+            )}
+          </div>
+        )}
         {events.length > 0 && (
           <p className="text-sm text-muted-foreground">스파링 성공 {tapped} · 허용 {events.length - tapped}</p>
         )}

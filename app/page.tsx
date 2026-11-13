@@ -8,6 +8,7 @@ import { loadSettings } from "@/lib/backup";
 import { BACKUP_REMINDER_DAYS, isBackupDue } from "@/lib/backupFormat";
 import { BELT_LABELS } from "@/lib/record";
 import { PageShell } from "@/components/PageShell";
+import { DailyTechniqueCard, ExploreCard, UpcomingCompetitionsCard } from "@/components/home/HomeCards";
 import { ProfileForm } from "@/components/settings/ProfileForm";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -67,6 +68,11 @@ export default function HomePage() {
       <Button asChild size="lg" className="w-full">
         <Link href="/record/">+ 기록하기</Link>
       </Button>
+      <div className="mt-6">
+        {sessionCount === 0 && <ExploreCard />}
+        <DailyTechniqueCard belt={settings.belt} today={localIsoDate()} />
+        <UpcomingCompetitionsCard today={localIsoDate()} />
+      </div>
     </PageShell>
   );
 }

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { type Dojo, mapLinks } from "@/lib/dojos";
 import { DOJOS } from "@/lib/dojoData";
+import { FavoriteButton } from "@/components/FavoriteButton";
 import { PageShell } from "@/components/PageShell";
 import { TagList } from "@/components/dojos/DojoCard";
 import { Button } from "@/components/ui/button";
@@ -24,7 +25,10 @@ function DojoDetail({ dojo }: { dojo: Dojo }) {
   const maps = mapLinks(dojo);
   return (
     <PageShell title={dojo.name}>
-      <p className="mb-3 text-sm text-muted-foreground">{dojo.region} {dojo.district}</p>
+      <div className="-mt-2 mb-2 flex items-center justify-between gap-2">
+        <p className="text-sm text-muted-foreground">{dojo.region} {dojo.district}</p>
+        <FavoriteButton kind="favoriteDojos" value={dojo.id} label={dojo.name} />
+      </div>
       <TagList tags={dojo.tags} />
       <dl className="my-4">
         <InfoRow label="주소">{dojo.address ?? "확인 필요"}</InfoRow>
