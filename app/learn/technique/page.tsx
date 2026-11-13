@@ -11,6 +11,7 @@ import { siblingTechniques } from "@/lib/techniques";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { PageShell } from "@/components/PageShell";
 import { PositionCard } from "@/components/learn/PositionCard";
+import { MyTechniqueStats } from "@/components/learn/MyTechniqueStats";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -109,6 +110,7 @@ function GuideView({ guide }: { guide: TechniqueGuide }) {
       <Link href={`/record/?technique=${encodeURIComponent(guide.nameKo)}`} className="mt-3 flex min-h-12 items-center justify-center rounded-lg bg-foreground text-sm font-semibold text-background active:opacity-80">
         + 오늘 이 기술 수련 기록하기
       </Link>
+      <MyTechniqueStats nameKo={guide.nameKo} />
       <Section title="순서대로 따라 하기"><Steps steps={guide.steps} /></Section>
       <Section title="핵심 포인트"><Bullets items={guide.keyPoints} /></Section>
       <Section title="자주 하는 실수"><Bullets items={guide.mistakes} /></Section>
