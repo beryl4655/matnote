@@ -326,6 +326,9 @@
   "name": "수유코어존플랭크주짓수",
   "region": "서울",
   "district": "강북구",
+  "address": "서울 강북구 오패산로 411",
+  "lat": 37.63729,
+  "lng": 127.026453,
   "hours": "18:00~22:00",
   "tags": [
    "샤워실"
@@ -1438,7 +1441,9 @@
   "name": "Body & Seoul Martial Arts and Fitness Center",
   "region": "서울",
   "district": "용산구",
-  "address": "Itaewon-dong 225-1 #201, Yongsan-gu",
+  "address": "서울 용산구 회나무로13길 5 서울빌딩 201호",
+  "lat": 37.539561,
+  "lng": 126.989283,
   "phone": "02-749-2485",
   "website": "https://seoulmartialarts.com/",
   "tags": [
@@ -3998,7 +4003,9 @@
   "name": "존프랭클주짓수 라텔옐로우(평촌 범계)",
   "region": "경기",
   "district": "안양시",
-  "address": "안양시 동안구 신민대로 171 금강벤처텔 210호",
+  "address": "경기 안양시 동안구 시민대로 171 금강벤처텔 210호",
+  "lat": 37.39114,
+  "lng": 126.950022,
   "affiliation": "존프랭클주짓수",
   "tags": [],
   "verifiedAt": "2026-11-12",
@@ -4315,6 +4322,8 @@
   "region": "경기",
   "district": "평택시",
   "address": "경기도 평택시 잔다리2길 3",
+  "lat": 37.003726,
+  "lng": 127.079495,
   "affiliation": "본주짓수",
   "hours": "17:00~22:00(당근 표기)",
   "fee": "1개월 160,000원~, 3+1개월+도복 450,000원~",
@@ -4326,7 +4335,8 @@
   ],
   "verifiedAt": "2026-11-12",
   "sources": [
-   "https://www.daangn.com/kr/local-profile/%EB%B3%B8%EC%A3%BC%EC%A7%93%EC%88%98-%ED%8F%89%ED%83%9D-%EC%84%B8%EA%B5%90%EC%A0%90-ve4xhefr3hf6/"
+   "https://www.daangn.com/kr/local-profile/%EB%B3%B8%EC%A3%BC%EC%A7%93%EC%88%98-%ED%8F%89%ED%83%9D-%EC%84%B8%EA%B5%90%EC%A0%90-ve4xhefr3hf6/",
+   "http://place.map.kakao.com/219991023"
   ]
  },
  {
