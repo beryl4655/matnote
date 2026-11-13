@@ -1,4 +1,4 @@
-import { SETTINGS_ID, db, type Belt } from "@/lib/db";
+import { SETTINGS_ID, addMissingDefaultTechniques, db, type Belt } from "@/lib/db";
 import { localIsoDate } from "@/lib/date";
 import { BACKUP_APP_ID, BACKUP_VERSION, type BackupFile } from "@/lib/backupFormat";
 
@@ -47,6 +47,7 @@ export async function restoreBackup({ data, exportedAt }: BackupFile) {
     await db.settings.bulkAdd(data.settings.map((s) => ({ ...s, lastBackupAt: exportedAt })));
     await db.sessions.bulkAdd(data.sessions);
     await db.techniques.bulkAdd(data.techniques);
+    await addMissingDefaultTechniques(db.techniques); // 예전 백업에는 새로 늘어난 기본 기술이 없으므로 채운다
     await db.sparringEvents.bulkAdd(data.sparringEvents);
   });
 }

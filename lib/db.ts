@@ -1,5 +1,6 @@
 import Dexie, { type EntityTable } from "dexie";
-import { DEFAULT_TECHNIQUES } from "@/lib/techniques";
+import { missingDefaults, toDefaultTechniques } from "@/lib/techniques";
+import { TECHNIQUE_INDEX } from "@/lib/techniqueIndex";
 import { BELTS, SESSION_TYPES, SPARRING_RESULTS } from "@/lib/constants";
 
 export { BELTS, SESSION_TYPES, SPARRING_RESULTS };
@@ -60,6 +61,16 @@ db.version(1).stores({
   techniques: "++id, nameKo, position",
   sparringEvents: "++id, sessionId, date, result, techniqueId",
 });
+
+export const DEFAULT_TECHNIQUES = toDefaultTechniques(TECHNIQUE_INDEX);
+
+export async function addMissingDefaultTechniques(table: EntityTable<Technique, "id">) {
+  const missing = missingDefaults(await table.toArray(), DEFAULT_TECHNIQUES);
+  if (missing.length > 0) await table.bulkAdd(missing);
+}
+
+// v2: 기본 기술 60개 → 교본 기술 전체. 스키마는 그대로이고, 기존 기술·기록 연결은 두고 없는 기본 기술만 더한다.
+db.version(2).stores({}).upgrade((tx) => addMissingDefaultTechniques(tx.table("techniques")));
 
 db.on("populate", (tx) => {
   tx.table("techniques").bulkAdd(DEFAULT_TECHNIQUES);

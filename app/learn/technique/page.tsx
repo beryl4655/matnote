@@ -1,0 +1,99 @@
+"use client";
+
+import { Suspense } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { type TechniqueGuide, guideByName } from "@/lib/techniqueGuide";
+import { TECHNIQUE_GUIDES } from "@/lib/techniqueGuideData";
+import { techniqueHref } from "@/lib/techniqueIndex";
+import { PageShell } from "@/components/PageShell";
+import { PositionDiagram } from "@/components/learn/PositionDiagram";
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="mt-5">
+      <h2 className="mb-2 text-base font-semibold">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+function Badges({ guide }: { guide: TechniqueGuide }) {
+  return (
+    <div className="mb-3 flex flex-wrap gap-1.5 text-xs">
+      {[guide.position, guide.type, `${guide.level} 추천`, guide.gi === "둘 다" ? "도복·노기" : guide.gi].map((b) => (
+        <span key={b} className="rounded-full border px-2.5 py-1 text-muted-foreground">{b}</span>
+      ))}
+    </div>
+  );
+}
+
+function Steps({ steps }: { steps: string[] }) {
+  return (
+    <ol className="space-y-3">
+      {steps.map((s, i) => (
+        <li key={i} className="flex gap-3">
+          <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-foreground text-sm font-bold text-background">{i + 1}</span>
+          <span className="pt-0.5 leading-relaxed">{s}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function Bullets({ items }: { items: string[] }) {
+  return <ul className="list-disc space-y-1.5 pl-5 leading-relaxed">{items.map((t) => <li key={t}>{t}</li>)}</ul>;
+}
+
+function RelatedLinks({ names }: { names: string[] }) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {names.map((n) => guideByName(TECHNIQUE_GUIDES, n)
+        ? <Link key={n} href={techniqueHref(n)} className="rounded-full border px-3 py-2 text-sm underline-offset-2 hover:underline">{n} →</Link>
+        : <span key={n} className="rounded-full border px-3 py-2 text-sm text-muted-foreground">{n}</span>)}
+    </div>
+  );
+}
+
+function Sources({ urls }: { urls: string[] }) {
+  return (
+    <Section title="참고 자료">
+      <ul className="space-y-1 text-xs text-muted-foreground">
+        {urls.map((u) => <li key={u} className="break-all"><a href={u} target="_blank" rel="noopener noreferrer" className="underline">{u}</a></li>)}
+      </ul>
+      <p className="mt-3 text-xs text-muted-foreground">공개 자료를 참고해 쉬운 말로 다시 정리한 글입니다. 처음 연습할 때는 관장님·코치 지도 아래 천천히, 상대가 탭하면 즉시 풀어 주세요.</p>
+    </Section>
+  );
+}
+
+function GuideView({ guide }: { guide: TechniqueGuide }) {
+  return (
+    <PageShell title={guide.nameKo}>
+      <p className="-mt-3 mb-3 text-sm text-muted-foreground">{guide.nameEn}</p>
+      <Badges guide={guide} />
+      <p className="mb-4 leading-relaxed">{guide.summary}</p>
+      <PositionDiagram position={guide.startPosition} />
+      <Section title="순서대로 따라 하기"><Steps steps={guide.steps} /></Section>
+      <Section title="핵심 포인트"><Bullets items={guide.keyPoints} /></Section>
+      <Section title="자주 하는 실수"><Bullets items={guide.mistakes} /></Section>
+      {guide.related.length > 0 && <Section title="이어서 배울 기술"><RelatedLinks names={guide.related} /></Section>}
+      <div className="pb-6"><Sources urls={guide.sources} /></div>
+    </PageShell>
+  );
+}
+
+function TechniqueContent() {
+  const name = useSearchParams().get("name") ?? "";
+  const guide = guideByName(TECHNIQUE_GUIDES, name);
+  if (guide) return <GuideView guide={guide} />;
+  return (
+    <PageShell title={name || "기술"}>
+      <p className="text-sm text-muted-foreground">이 기술은 아직 설명이 없습니다. 직접 추가한 기술이면 기록 화면에서만 쓰입니다.</p>
+      <Link href="/learn/" className="mt-4 inline-block underline">기술 사전으로 돌아가기</Link>
+    </PageShell>
+  );
+}
+
+export default function TechniquePage() {
+  return <Suspense><TechniqueContent /></Suspense>;
+}
