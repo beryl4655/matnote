@@ -1,7 +1,7 @@
 // 실행: node lib/insights.check.ts (Node 22.18+ 타입 제거 실행). 실패 시 예외로 종료한다.
 import assert from "node:assert/strict";
 import type { SparringEvent, TrainingSession } from "./db";
-import { formatMinutes, shiftDays, summarize, topTechniques, trainingWeekStreak, weekStart } from "./insights.ts";
+import { formatMinutes, shiftDays, summarize, topPracticed, topTechniques, trainingWeekStreak, weekStart } from "./insights.ts";
 
 // 2026-11-12는 목요일 → 그 주 월요일은 11-09. 월초·연말 경계도 확인.
 assert.equal(weekStart("2026-11-12"), "2026-11-09");
@@ -31,6 +31,13 @@ const events = [event(1, "tapped"), event(2, "tapped"), event(2, "tapped"), even
 assert.deepEqual(topTechniques(events, "tapped"), [{ techniqueId: 2, count: 2 }, { techniqueId: 1, count: 1 }]);
 assert.deepEqual(topTechniques(events, "got_tapped"), [{ techniqueId: 3, count: 1 }]);
 assert.equal(topTechniques(events, "tapped", 1).length, 1);
+
+const practiced: TrainingSession[] = [
+  { date: "2026-11-10", type: "class", durationMin: 60, techniqueIds: [5, 7] },
+  { date: "2026-11-11", type: "drill", durationMin: 30, techniqueIds: [7] },
+];
+assert.deepEqual(topPracticed(practiced), [{ techniqueId: 7, count: 2 }, { techniqueId: 5, count: 1 }]);
+assert.deepEqual(topPracticed([]), []);
 
 assert.equal(formatMinutes(45), "45분");
 assert.equal(formatMinutes(120), "2시간");

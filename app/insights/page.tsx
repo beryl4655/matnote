@@ -1,23 +1,28 @@
 "use client";
 
+import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/db";
 import { localIsoDate } from "@/lib/date";
 import {
   MIN_SPARRING_FOR_PATTERN, PATTERN_WINDOW_DAYS, TOP_TECHNIQUE_LIMIT,
-  formatMinutes, shiftDays, summarize, topTechniques, trainingWeekStreak, weekStart,
+  formatMinutes, shiftDays, summarize, topPracticed, topTechniques, trainingWeekStreak, weekStart,
 } from "@/lib/insights";
+import { TECHNIQUE_INDEX, techniqueHref } from "@/lib/techniqueIndex";
 import { PageShell } from "@/components/PageShell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+const GUIDE_NAMES = new Set(TECHNIQUE_INDEX.map((t) => t.nameKo));
+type Ranked = { techniqueId: number; count: number }[];
 
 function useInsightData(today: string) {
   const thisWeek = weekStart(today);
   const thisMonth = `${today.slice(0, 7)}-01`;
   const patternFrom = shiftDays(today, -(PATTERN_WINDOW_DAYS - 1));
-  const statsFrom = thisWeek < thisMonth ? thisWeek : thisMonth;
+  const from = [thisWeek, thisMonth, patternFrom].sort()[0];
   return {
-    thisWeek, thisMonth,
-    sessions: useLiveQuery(() => db.sessions.where("date").aboveOrEqual(statsFrom).toArray(), [statsFrom]),
+    thisWeek, thisMonth, patternFrom,
+    sessions: useLiveQuery(() => db.sessions.where("date").aboveOrEqual(from).toArray(), [from]),
     allDates: useLiveQuery(() => db.sessions.orderBy("date").keys() as Promise<string[]>),
     events: useLiveQuery(() => db.sparringEvents.where("date").aboveOrEqual(patternFrom).toArray(), [patternFrom]),
     techniques: useLiveQuery(() => db.techniques.toArray()),
@@ -36,17 +41,28 @@ function StatCard({ title, value, sub }: { title: string; value: string; sub?: s
   );
 }
 
-function RankList({ title, items, names }: { title: string; items: { techniqueId: number; count: number }[]; names: Map<number, string> }) {
+// 교본이 있는 기술은 눌러서 바로 배우기로 간다 (허용한 기술 → 막는 법 복습).
+function RankRow({ rank, name, count }: { rank: number; name: string; count: number }) {
+  const body = (
+    <>
+      <span>{rank}. {name}{GUIDE_NAMES.has(name) && <span className="text-muted-foreground"> ›</span>}</span>
+      <span className="font-medium">{count}회</span>
+    </>
+  );
+  const cls = "flex min-h-11 items-center justify-between rounded-md bg-muted px-3 text-sm";
+  return GUIDE_NAMES.has(name)
+    ? <Link href={techniqueHref(name)} className={`${cls} active:opacity-70`}>{body}</Link>
+    : <div className={cls}>{body}</div>;
+}
+
+function RankList({ title, items, names, empty = "아직 없음" }: { title: string; items: Ranked; names: Map<number, string>; empty?: string }) {
   return (
     <section className="space-y-2">
       <h2 className="text-sm font-medium">{title}</h2>
-      {items.length === 0 && <p className="text-sm text-muted-foreground">아직 없음</p>}
+      {items.length === 0 && <p className="text-sm text-muted-foreground">{empty}</p>}
       <ol className="space-y-1">
         {items.map((item, i) => (
-          <li key={item.techniqueId} className="flex justify-between rounded-md bg-muted px-3 py-2 text-sm">
-            <span>{i + 1}. {names.get(item.techniqueId) ?? "삭제된 기술"}</span>
-            <span className="font-medium">{item.count}회</span>
-          </li>
+          <li key={item.techniqueId}><RankRow rank={i + 1} name={names.get(item.techniqueId) ?? "삭제된 기술"} count={item.count} /></li>
         ))}
       </ol>
     </section>
@@ -61,22 +77,25 @@ function PatternSection({ events, names }: { events: Parameters<typeof topTechni
       </p>
     );
   }
+  const won = events.filter((e) => e.result === "tapped").length;
   return (
     <div className="space-y-4">
+      <p className="text-sm">탭 성공 <b>{won}회</b> · 탭 당함 <b>{events.length - won}회</b></p>
       <RankList title={`자주 성공한 기술 Top ${TOP_TECHNIQUE_LIMIT}`} items={topTechniques(events, "tapped")} names={names} />
-      <RankList title={`자주 허용한 기술 Top ${TOP_TECHNIQUE_LIMIT}`} items={topTechniques(events, "got_tapped")} names={names} />
+      <RankList title={`자주 허용한 기술 Top ${TOP_TECHNIQUE_LIMIT} (눌러서 막는 법 복습)`} items={topTechniques(events, "got_tapped")} names={names} />
     </div>
   );
 }
 
 export default function InsightsPage() {
   const today = localIsoDate();
-  const { thisWeek, thisMonth, sessions, allDates, events, techniques } = useInsightData(today);
+  const { thisWeek, thisMonth, patternFrom, sessions, allDates, events, techniques } = useInsightData(today);
   if (!sessions || !allDates || !events || !techniques) return <PageShell title="인사이트"><p className="text-muted-foreground">불러오는 중…</p></PageShell>;
 
   const week = summarize(sessions, thisWeek);
   const month = summarize(sessions, thisMonth);
   const names = new Map(techniques.map((t) => [t.id!, t.nameKo]));
+  const practiced = topPracticed(sessions.filter((s) => s.date >= patternFrom));
 
   return (
     <PageShell title="인사이트">
@@ -84,6 +103,9 @@ export default function InsightsPage() {
         <StatCard title="이번 주" value={`${week.count}회`} sub={formatMinutes(week.minutes)} />
         <StatCard title="이번 달" value={`${month.count}회`} sub={formatMinutes(month.minutes)} />
         <div className="col-span-2"><StatCard title="연속 수련" value={`${trainingWeekStreak(allDates, today)}주`} sub="주 1회 이상 수련한 주가 이어진 기간" /></div>
+      </div>
+      <div className="mb-6">
+        <RankList title={`최근 ${PATTERN_WINDOW_DAYS}일 많이 연습한 기술`} items={practiced} names={names} empty="수련 기록에 기술을 체크하면 여기에 모입니다." />
       </div>
       <h2 className="mb-3 font-bold">최근 {PATTERN_WINDOW_DAYS}일 스파링 패턴</h2>
       <PatternSection events={events} names={names} />

@@ -37,8 +37,17 @@ export function trainingWeekStreak(sessionDates: string[], today: string) {
 }
 
 export function topTechniques(events: SparringEvent[], result: SparringResult, limit = TOP_TECHNIQUE_LIMIT) {
+  return rankIds(events.filter((e) => e.result === result).map((e) => e.techniqueId), limit);
+}
+
+// 수련 기록에 체크한 기술을 많이 연습한 순으로.
+export function topPracticed(sessions: TrainingSession[], limit = TOP_TECHNIQUE_LIMIT) {
+  return rankIds(sessions.flatMap((s) => s.techniqueIds), limit);
+}
+
+function rankIds(ids: number[], limit: number) {
   const counts = new Map<number, number>();
-  events.filter((e) => e.result === result).forEach((e) => counts.set(e.techniqueId, (counts.get(e.techniqueId) ?? 0) + 1));
+  ids.forEach((id) => counts.set(id, (counts.get(id) ?? 0) + 1));
   return [...counts.entries()]
     .sort((a, b) => b[1] - a[1])
     .slice(0, limit)
