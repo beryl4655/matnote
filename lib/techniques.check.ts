@@ -1,7 +1,7 @@
 // 실행: npm test. 교본 데이터(data/techniques.json)가 형식에 맞고, 예전 기본 기술 60개 이름이 그대로 남아 있는지 확인한다
 // (기록은 기술 id로, 업데이트·복원 때 보충은 이름으로 연결되므로 이름이 바뀌면 같은 기술이 둘로 갈라진다).
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { TECHNIQUE_POSITIONS, groupTechniques, missingDefaults, toDefaultTechniques } from "./techniques.ts";
 import { GI_OPTIONS, LEVELS, START_POSITIONS, TECHNIQUE_TYPES, type TechniqueGuide } from "./techniqueGuide.ts";
 
@@ -41,4 +41,8 @@ assert.deepEqual(groupTechniques(defaults, "  "), groupTechniques(defaults, ""))
 const legacyRows = defaults.filter((t) => LEGACY_NAMES.includes(t.nameKo)).map((t, i) => ({ ...t, id: i + 1 }));
 assert.equal(missingDefaults(legacyRows, defaults).length, defaults.length - LEGACY_NAMES.length);
 assert.equal(missingDefaults([...defaults, custom], defaults).length, 0);
+// 시작 자세마다 앱 그림이 있어야 한다 (없으면 화면에 깨진 그림이 보임)
+for (const key of Object.keys(START_POSITIONS)) {
+  assert.ok(existsSync(new URL(`../public/positions/${key}.webp`, import.meta.url)), `자세 그림 없음: ${key}`);
+}
 console.log(`techniques: all checks passed (교본 ${guides.length}개)`);

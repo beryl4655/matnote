@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { START_POSITIONS, type StartPosition } from "@/lib/techniqueGuide";
 
 interface PositionDetail { me: string; opp: string; key: string }
@@ -29,16 +30,25 @@ function Row({ label, text, accent }: { label: string; text: string; accent?: bo
   );
 }
 
+// 앱에 함께 들어가는 그림(public/positions, 파란 도복 = 나). 외부에서 불러오지 않는다.
+const IMAGE_WIDTH = 960;
+const IMAGE_HEIGHT = 640;
+export const positionImage = (position: StartPosition) => `/positions/${position}.webp`;
+
 export function PositionCard({ position }: { position: StartPosition }) {
   const d = DETAILS[position];
+  const label = START_POSITIONS[position].label;
   return (
-    <section className="rounded-lg border bg-muted/40 p-3 text-sm">
-      <h2 className="text-sm font-semibold">시작 자세 · {START_POSITIONS[position].label}</h2>
-      <dl className="mt-1 divide-y">
-        <Row label="나" text={d.me} accent />
-        <Row label="상대" text={d.opp} />
-        <Row label="핵심" text={d.key} />
-      </dl>
+    <section className="overflow-hidden rounded-lg border bg-muted/40 text-sm">
+      <Image src={positionImage(position)} alt={`${label} 자세 그림: 파란 도복이 나, 흰 도복이 상대`} width={IMAGE_WIDTH} height={IMAGE_HEIGHT} className="h-auto w-full bg-white" />
+      <div className="p-3">
+        <h2 className="text-sm font-semibold">시작 자세 · {label} <span className="font-normal text-muted-foreground">(파란 도복 = 나)</span></h2>
+        <dl className="mt-1 divide-y">
+          <Row label="나" text={d.me} accent />
+          <Row label="상대" text={d.opp} />
+          <Row label="핵심" text={d.key} />
+        </dl>
+      </div>
     </section>
   );
 }
