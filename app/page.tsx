@@ -23,7 +23,7 @@ function weekStartIso() {
 // F-01: 첫 실행 시 벨트·그랄만 받는다.
 function FirstRunSetup() {
   return (
-    <PageShell title="매트노트" action={<SettingsLink />}>
+    <PageShell title="매트노트">
       <Card>
         <CardHeader><CardTitle>벨트를 알려 주세요</CardTitle></CardHeader>
         <CardContent className="space-y-3">
@@ -44,15 +44,6 @@ function BackupReminder({ neverBackedUp }: { neverBackedUp: boolean }) {
   );
 }
 
-// 설정은 자주 쓰지 않아 아래 메뉴 대신 홈 오른쪽 위에 둔다.
-function SettingsLink() {
-  return (
-    <Link href="/settings/" aria-label="설정" className="flex size-11 items-center justify-center rounded-full text-2xl text-muted-foreground hover:bg-muted">
-      ⚙
-    </Link>
-  );
-}
-
 export default function HomePage() {
   const settings = useLiveQuery(loadSettings);
   const weekCount = useLiveQuery(() => db.sessions.where("date").aboveOrEqual(weekStartIso()).count());
@@ -62,7 +53,7 @@ export default function HomePage() {
   if (settings === null) return <FirstRunSetup />;
 
   return (
-    <PageShell title="매트노트" action={<SettingsLink />}>
+    <PageShell title="매트노트">
       {isBackupDue(settings.lastBackupAt, new Date(), (sessionCount ?? 0) > 0) && <BackupReminder neverBackedUp={!settings.lastBackupAt} />}
       <Card className="mb-4">
         <CardHeader>

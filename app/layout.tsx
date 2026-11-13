@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { AppInit } from "@/components/AppInit";
-import { BottomNav } from "@/components/BottomNav";
+import { TopNav } from "@/components/TopNav";
 import "./globals.css";
 
 // 개인정보 미수집 원칙의 강제 장치: 같은 출처(self) 외의 모든 네트워크 요청을 브라우저가 차단한다.
@@ -37,9 +37,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <meta httpEquiv="Content-Security-Policy" content={CONTENT_SECURITY_POLICY} />
         )}
       </head>
-      <body className="min-h-dvh pb-20 antialiased">
+      <body className="min-h-dvh pb-[calc(2rem+env(safe-area-inset-bottom))] antialiased">
+        <TopNav />
         <main>{children}</main>
-        <BottomNav />
         <AppInit />
       </body>
     </html>
