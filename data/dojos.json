@@ -11955,14 +11955,17 @@
   "name": "존프랭클주짓수 청주금천아카데미",
   "region": "충북",
   "district": "청주시",
-  "address": "충북 청주 상당구 신성로112번길 32 3층",
+  "address": "충북 청주시 상당구 산성로112번길 32 3층",
   "affiliation": "존프랭클 주짓수",
   "instagram": "challenger_team_bjj",
   "tags": [],
   "verifiedAt": "2026-11-13",
   "sources": [
-   "https://www.jfbjj.com/academy-1-1"
-  ]
+   "https://www.jfbjj.com/academy-1-1",
+   "http://place.map.kakao.com/1678803588"
+  ],
+  "lat": 36.631677,
+  "lng": 127.506179
  },
  {
   "id": "chungbuk-039",
@@ -12543,8 +12546,11 @@
   "tags": [],
   "verifiedAt": "2026-11-13",
   "sources": [
-   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=2"
-  ]
+   "https://jjak.or.kr/app/map/?sc_field=mb_bizname&sc_word=&mb_user_region=경남&page=2",
+   "http://place.map.kakao.com/1917487378"
+  ],
+  "lat": 34.86497,
+  "lng": 128.639785
  },
  {
   "id": "gyeongnam-019",
