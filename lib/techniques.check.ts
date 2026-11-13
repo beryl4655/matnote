@@ -12,7 +12,7 @@ const LEGACY_NAMES = ["더블 레그 테이크다운", "싱글 레그 테이크�
 const guides = JSON.parse(readFileSync(new URL("../data/techniques.json", import.meta.url), "utf8")) as TechniqueGuide[];
 const names = guides.map((g) => g.nameKo);
 const index = JSON.parse(readFileSync(new URL("../data/techniqueIndex.json", import.meta.url), "utf8"));
-assert.deepEqual(index, guides.map(({ nameKo, nameEn, position, type, level }) => ({ nameKo, nameEn, position, type, level })), "techniqueIndex.json이 교본과 다릅니다 (merge 스크립트로 다시 생성)");
+assert.deepEqual(index, guides.map(({ nameKo, nameEn, position, startPosition, type, level }) => ({ nameKo, nameEn, position, startPosition, type, level })), "techniqueIndex.json이 교본과 다릅니다 (merge 스크립트로 다시 생성)");
 
 assert.ok(guides.length >= MIN_TECHNIQUES, `교본 ${guides.length}개`);
 assert.equal(new Set(names).size, names.length, "중복된 기술 이름이 있습니다");
