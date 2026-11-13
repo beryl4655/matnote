@@ -1,7 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
-import { db } from "@/lib/db";
+import { SESSION_TYPE_LABELS } from "@/lib/constants";
+import { type TrainingSession, db } from "@/lib/db";
+
+const RECENT_LIMIT = 3;
 
 async function loadStats(nameKo: string) {
   const technique = await db.techniques.where("nameKo").equals(nameKo).first();
@@ -9,11 +13,30 @@ async function loadStats(nameKo: string) {
   const sessions = await db.sessions.where("techniqueIds").equals(technique.id).toArray();
   const events = await db.sparringEvents.where("techniqueId").equals(technique.id).toArray();
   const won = events.filter((e) => e.result === "tapped").length;
-  const lastDate = sessions.map((s) => s.date).sort().at(-1);
-  return { practiced: sessions.length, lastDate, won, lost: events.length - won };
+  const recent = [...sessions].sort((a, b) => b.date.localeCompare(a.date)).slice(0, RECENT_LIMIT);
+  return { practiced: sessions.length, lastDate: recent[0]?.date, won, lost: events.length - won, recent };
 }
 
 const formatDay = (iso: string) => `${Number(iso.slice(5, 7))}월 ${Number(iso.slice(8, 10))}일`;
+
+// 최근 이 기술을 연습한 날: 그날 메모를 다시 보고, 누르면 그 기록을 연다.
+function RecentPractice({ sessions }: { sessions: TrainingSession[] }) {
+  if (sessions.length === 0) return null;
+  return (
+    <ul className="mt-2 divide-y divide-background border-t border-background">
+      {sessions.map((s) => (
+        <li key={s.id}>
+          <Link href={`/record/?id=${s.id}`} className="flex min-h-11 items-center gap-2 py-1.5 text-sm active:opacity-70">
+            <span className="shrink-0 font-medium">{formatDay(s.date)}</span>
+            <span className="shrink-0 text-muted-foreground">{SESSION_TYPE_LABELS[s.type]}</span>
+            <span className="min-w-0 flex-1 truncate text-muted-foreground">{s.note ?? ""}</span>
+            <span className="shrink-0 text-muted-foreground">›</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 // 기술 화면의 "내 기록": 이 기기에 저장된 수련·스파링 기록에서만 계산한다.
 export function MyTechniqueStats({ nameKo }: { nameKo: string }) {
@@ -36,6 +59,7 @@ export function MyTechniqueStats({ nameKo }: { nameKo: string }) {
           </div>
         ))}
       </dl>
+      <RecentPractice sessions={stats.recent} />
     </section>
   );
 }

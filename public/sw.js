@@ -3,6 +3,10 @@
 const BUILD_ID = "dev";
 const PRECACHE = ["/"];
 const CACHE = `matnote-${BUILD_ID}`;
+// 기술 그림은 업데이트해도 지우지 않는 별도 저장소에 둔다 (설정의 "미리 받기"로 받은 그림이 남도록).
+// 이름을 바꾸면 lib/offlineImages.ts의 IMAGE_CACHE도 같이 바꾼다.
+const IMAGE_CACHE = "matnote-images";
+const cacheFor = (url) => (new URL(url).pathname.startsWith("/techniques/") ? IMAGE_CACHE : CACHE);
 
 // 설치 시 모든 화면·JS·CSS를 미리 받아, 한 번도 열지 않은 화면도 오프라인에서 열리게 한다.
 self.addEventListener("install", (event) => {
@@ -14,7 +18,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE && key !== IMAGE_CACHE).map((key) => caches.delete(key))))
       .then(() => self.clients.claim()),
   );
 });
@@ -28,9 +32,30 @@ async function fromCache(request) {
   return Response.error();
 }
 
+// 기술 그림: 저장본이 있으면 바로 보여 주고(신호가 약해도 기다리지 않음), 뒤에서 새로 받아 저장본을 바꿔 둔다.
+async function imageFirst(event) {
+  const cache = await caches.open(IMAGE_CACHE);
+  const cached = await cache.match(event.request);
+  const refresh = fetch(event.request)
+    .then((response) => {
+      if (response.ok) return cache.put(event.request, response.clone()).then(() => response);
+      return response;
+    })
+    .catch(() => cached ?? Response.error());
+  if (cached) {
+    event.waitUntil(refresh.catch(() => undefined));
+    return cached;
+  }
+  return refresh;
+}
+
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
+  if (cacheFor(request.url) === IMAGE_CACHE) {
+    event.respondWith(imageFirst(event));
+    return;
+  }
 
   // 새 배포 직후 HTTP 캐시의 옛 HTML이 지워진 CSS·JS를 가리키지 않도록 화면 이동은 항상 서버에 재검증한다.
   const networkRequest = request.mode === "navigate" ? fetch(request, { cache: "no-cache" }) : fetch(request);
@@ -39,7 +64,7 @@ self.addEventListener("fetch", (event) => {
       .then((response) => {
         if (response.ok) {
           const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put(request, copy));
+          caches.open(cacheFor(request.url)).then((cache) => cache.put(request, copy));
         }
         return response;
       })

@@ -16,7 +16,7 @@ export function OfflineNotice() {
   const online = useSyncExternalStore(subscribe, () => navigator.onLine, () => true);
   if (online) return null;
   return (
-    <p role="status" className="bg-amber-50 px-4 py-2 text-center text-xs text-amber-900">
+    <p role="status" className="bg-amber-50 dark:bg-amber-950/60 px-4 py-2 text-center text-xs text-amber-900 dark:text-amber-200">
       오프라인입니다. 기록은 이 기기에 그대로 저장됩니다. 열어 본 적 없는 기술 그림은 연결되면 보입니다.
     </p>
   );

@@ -1,9 +1,11 @@
-import type { SparringEvent, SparringResult, TrainingSession } from "./db";
+import type { Belt, SessionType, SparringEvent, SparringResult, TrainingSession } from "./db";
+import { BELTS, SESSION_TYPES } from "./constants.ts";
 
 // 런타임 import 없이 순수 함수만 둔다 (node로 insights.check.ts를 바로 실행하기 위함).
 // 날짜는 YYYY-MM-DD 문자열을 UTC 자정으로 해석해 계산하므로 기기 시간대와 무관하다.
 const MS_PER_DAY = 86_400_000;
 const DAYS_PER_WEEK = 7;
+const MONTHS_PER_YEAR = 12;
 export const PATTERN_WINDOW_DAYS = 30;
 export const MIN_SPARRING_FOR_PATTERN = 5;
 export const TOP_TECHNIQUE_LIMIT = 5;
@@ -52,6 +54,69 @@ function rankIds(ids: number[], limit: number) {
     .sort((a, b) => b[1] - a[1])
     .slice(0, limit)
     .map(([techniqueId, count]) => ({ techniqueId, count }));
+}
+
+// 수련 유형(수업·오픈매트·드릴)별 횟수와 시간. 기록이 있는 유형만.
+export function typeBreakdown(sessions: TrainingSession[]): { type: SessionType; count: number; minutes: number }[] {
+  return SESSION_TYPES.map((type) => {
+    const mine = sessions.filter((s) => s.type === type);
+    return { type, count: mine.length, minutes: mine.reduce((sum, s) => sum + s.durationMin, 0) };
+  }).filter((r) => r.count > 0);
+}
+
+// 상대 벨트별 스파링 성공·당함. 기록이 있는 벨트만, 화이트→블랙 순.
+export function resultsByBelt(events: SparringEvent[]): { belt: Belt; won: number; lost: number }[] {
+  return BELTS.map((belt) => {
+    const mine = events.filter((e) => e.partnerBelt === belt);
+    const won = mine.filter((e) => e.result === "tapped").length;
+    return { belt, won, lost: mine.length - won };
+  }).filter((r) => r.won + r.lost > 0);
+}
+
+export const CHART_MONTHS = 6;
+
+// 최근 N개월(이번 달 포함) 달마다 수련 횟수. 기록이 없는 달도 0으로 채운다.
+export function monthlyCounts(sessionDates: string[], todayIso: string, months = CHART_MONTHS) {
+  const [y, m] = todayIso.split("-").map(Number);
+  const keys = Array.from({ length: months }, (_, i) => {
+    const total = y * MONTHS_PER_YEAR + (m - 1) - (months - 1 - i);
+    return `${Math.floor(total / MONTHS_PER_YEAR)}-${String((total % MONTHS_PER_YEAR) + 1).padStart(2, "0")}`;
+  });
+  const counts = new Map(keys.map((k) => [k, 0]));
+  sessionDates.forEach((d) => {
+    const k = d.slice(0, 7);
+    if (counts.has(k)) counts.set(k, counts.get(k)! + 1);
+  });
+  return keys.map((month) => ({ month, count: counts.get(month)! }));
+}
+
+// 두 날짜 사이 꽉 찬 개월 수 (날짜가 덜 지났으면 그달은 세지 않는다). 미래 날짜는 0.
+export function monthsBetween(fromIso: string, todayIso: string) {
+  const [fy, fm, fd] = fromIso.split("-").map(Number);
+  const [ty, tm, td] = todayIso.split("-").map(Number);
+  // 1월 31일 → 2월 28일(말일)처럼 이번 달에 그 날짜가 없으면 말일에 한 달을 채운 것으로 본다.
+  const lastDayOfMonth = new Date(Date.UTC(ty, tm, 0)).getUTCDate();
+  const notYet = td < fd && td !== lastDayOfMonth;
+  return Math.max(0, (ty - fy) * MONTHS_PER_YEAR + (tm - fm) - (notYet ? 1 : 0));
+}
+
+function monthsLabel(months: number) {
+  if (months < MONTHS_PER_YEAR) return `${months}개월`;
+  const rest = months % MONTHS_PER_YEAR;
+  return `${Math.floor(months / MONTHS_PER_YEAR)}년${rest ? ` ${rest}개월` : ""}`;
+}
+
+// 승급 후 경과: 한 달 미만은 일, 1년 미만은 개월, 그 이상은 년·개월.
+export function elapsedLabel(fromIso: string, todayIso: string) {
+  const months = monthsBetween(fromIso, todayIso);
+  if (months >= 1) return monthsLabel(months);
+  return `${Math.max(0, Math.round((Date.parse(todayIso) - Date.parse(fromIso)) / MS_PER_DAY))}일`;
+}
+
+// 다음 띠 최소 기준(IBJJF)까지 남은 기간 안내.
+export function untilNextBeltLabel(fromIso: string, todayIso: string, minMonths: number) {
+  const left = minMonths - monthsBetween(fromIso, todayIso);
+  return left <= 0 ? "최소 기간을 채웠어요" : `최소 기간까지 약 ${monthsLabel(left)} 남음`;
 }
 
 export function formatMinutes(total: number) {

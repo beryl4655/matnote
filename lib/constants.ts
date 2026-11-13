@@ -3,3 +3,7 @@ export const BELTS = ["white", "blue", "purple", "brown", "black"] as const;
 export const SESSION_TYPES = ["class", "open_mat", "drill"] as const;
 export const SPARRING_RESULTS = ["tapped", "got_tapped"] as const;
 export const MAX_STRIPES = 4;
+export const SESSION_TYPE_LABELS: Record<(typeof SESSION_TYPES)[number], string> = { class: "수업", open_mat: "오픈매트", drill: "드릴" };
+export const BELT_LABELS: Record<(typeof BELTS)[number], string> = { white: "화이트", blue: "블루", purple: "퍼플", brown: "브라운", black: "블랙" };
+export const MAX_WEEKLY_GOAL = 7;
+export const TECHNIQUE_NOTE_MAX_LENGTH = 2000;

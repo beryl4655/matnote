@@ -5,6 +5,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { db, type SparringEvent, type TrainingSession } from "@/lib/db";
 import { localIsoDate } from "@/lib/date";
 import { matchesText } from "@/lib/hangul";
+import { formatMinutes } from "@/lib/insights";
 import { deleteRecord } from "@/lib/record";
 import { PageShell } from "@/components/PageShell";
 import { MonthCalendar } from "@/components/records/MonthCalendar";
@@ -70,7 +71,12 @@ function MonthView({ names }: { names: Map<number, string> }) {
     <>
       <div className="mb-3 flex items-center justify-between">
         <Button variant="ghost" size="sm" aria-label="이전 달" onClick={() => changeMonth(-1)}>‹</Button>
-        <span className="font-medium">{month.replace("-", "년 ")}월</span>
+        <span className="text-center">
+          <span className="block font-medium">{month.replace("-", "년 ")}월</span>
+          {sessions && sessions.length > 0 && (
+            <span className="block text-xs text-muted-foreground">{sessions.length}회 · {formatMinutes(sessions.reduce((sum, s) => sum + s.durationMin, 0))}</span>
+          )}
+        </span>
         <Button variant="ghost" size="sm" aria-label="다음 달" onClick={() => changeMonth(1)}>›</Button>
       </div>
       <MonthCalendar month={month} activeDates={new Set(sessions?.map((s) => s.date))}

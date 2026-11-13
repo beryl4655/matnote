@@ -19,6 +19,8 @@ export interface Settings {
   lastBackupAt?: string;
   favoriteTechniques?: string[]; // 즐겨찾기한 기술 이름
   favoriteDojos?: string[]; // 즐겨찾기한 도장 id
+  favoriteCompetitions?: string[]; // 관심 대회 id
+  weeklyGoal?: number; // 주간 수련 목표 횟수 (1~7)
 }
 
 export interface TrainingSession {
@@ -49,12 +51,20 @@ export interface SparringEvent {
   techniqueId: number;
 }
 
+// 기술별 내 메모 (교본에 없는 나만의 디테일). 기술 이름으로 하나씩.
+export interface TechniqueNote {
+  nameKo: string;
+  text: string;
+  updatedAt: string;
+}
+
 // 모든 데이터는 이 기기의 IndexedDB에만 저장되며 외부로 전송하지 않는다.
 export const db = new Dexie("matnote") as Dexie & {
   settings: EntityTable<Settings, "id">;
   sessions: EntityTable<TrainingSession, "id">;
   techniques: EntityTable<Technique, "id">;
   sparringEvents: EntityTable<SparringEvent, "id">;
+  techniqueNotes: EntityTable<TechniqueNote, "nameKo">;
 };
 
 db.version(1).stores({
@@ -73,6 +83,9 @@ export async function addMissingDefaultTechniques(table: EntityTable<Technique, 
 
 // v2: 기본 기술 60개 → 교본 기술 전체. 스키마는 그대로이고, 기존 기술·기록 연결은 두고 없는 기본 기술만 더한다.
 db.version(2).stores({}).upgrade((tx) => addMissingDefaultTechniques(tx.table("techniques")));
+
+// v3: 기술별 내 메모 테이블 추가 (기존 데이터는 그대로).
+db.version(3).stores({ techniqueNotes: "nameKo" });
 
 db.on("populate", (tx) => {
   tx.table("techniques").bulkAdd(DEFAULT_TECHNIQUES);

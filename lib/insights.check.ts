@@ -1,7 +1,7 @@
 // 실행: node lib/insights.check.ts (Node 22.18+ 타입 제거 실행). 실패 시 예외로 종료한다.
 import assert from "node:assert/strict";
 import type { SparringEvent, TrainingSession } from "./db";
-import { formatMinutes, shiftDays, summarize, topPracticed, topTechniques, trainingWeekStreak, weekStart } from "./insights.ts";
+import { elapsedLabel, formatMinutes, monthlyCounts, resultsByBelt, typeBreakdown, untilNextBeltLabel, shiftDays, summarize, topPracticed, topTechniques, trainingWeekStreak, weekStart } from "./insights.ts";
 
 // 2026-11-12는 목요일 → 그 주 월요일은 11-09. 월초·연말 경계도 확인.
 assert.equal(weekStart("2026-11-12"), "2026-11-09");
@@ -38,6 +38,41 @@ const practiced: TrainingSession[] = [
 ];
 assert.deepEqual(topPracticed(practiced), [{ techniqueId: 7, count: 2 }, { techniqueId: 5, count: 1 }]);
 assert.deepEqual(topPracticed([]), []);
+
+assert.equal(elapsedLabel("2026-11-01", "2026-11-13"), "12일");
+assert.equal(elapsedLabel("2026-10-14", "2026-11-13"), "30일"); // 아직 한 달이 안 됨
+assert.equal(elapsedLabel("2026-10-13", "2026-11-13"), "1개월");
+assert.equal(elapsedLabel("2025-11-13", "2026-11-13"), "1년");
+assert.equal(elapsedLabel("2024-08-20", "2026-11-13"), "2년 2개월");
+assert.equal(elapsedLabel("2026-11-20", "2026-11-13"), "0일"); // 미래 날짜는 0으로
+
+// 월별 횟수: 연도가 바뀌는 구간과 범위 밖 기록 무시
+assert.deepEqual(monthlyCounts(["2026-01-05", "2026-01-20", "2025-12-31", "2025-07-01"], "2026-02-10", 3), [
+  { month: "2025-12", count: 1 }, { month: "2026-01", count: 2 }, { month: "2026-02", count: 0 },
+]);
+assert.equal(monthlyCounts([], "2026-11-13").length, 6);
+
+// 상대 벨트별: 기록 있는 벨트만, 벨트 순서대로
+const beltEvents = [event(1, "tapped"), { ...event(2, "got_tapped"), partnerBelt: "purple" as const }, event(3, "got_tapped"), { ...event(4, "tapped"), partnerBelt: "white" as const }];
+assert.deepEqual(resultsByBelt(beltEvents), [
+  { belt: "white", won: 1, lost: 0 }, { belt: "blue", won: 1, lost: 1 }, { belt: "purple", won: 0, lost: 1 },
+]);
+assert.deepEqual(resultsByBelt([]), []);
+
+// 다음 띠 최소 기간까지
+assert.equal(untilNextBeltLabel("2026-07-10", "2026-11-13", 24), "최소 기간까지 약 1년 8개월 남음");
+assert.equal(untilNextBeltLabel("2026-10-14", "2026-11-13", 18), "최소 기간까지 약 1년 6개월 남음"); // 아직 한 달 미만
+assert.equal(untilNextBeltLabel("2024-01-01", "2026-11-13", 24), "최소 기간을 채웠어요");
+
+// 수련 유형별
+assert.deepEqual(typeBreakdown([...sessions, { date: "2026-11-11", type: "class", durationMin: 90, techniqueIds: [] }]), [
+  { type: "class", count: 2, minutes: 150 }, { type: "drill", count: 1, minutes: 30 },
+]);
+
+// 말일 보정: 1/31 승급 → 2/28(말일)은 1개월, 2/27은 아직 0개월
+assert.equal(elapsedLabel("2027-01-31", "2027-02-28"), "1개월");
+assert.equal(elapsedLabel("2027-01-31", "2027-02-27"), "27일");
+assert.equal(elapsedLabel("2026-08-31", "2026-09-30"), "1개월");
 
 assert.equal(formatMinutes(45), "45분");
 assert.equal(formatMinutes(120), "2시간");

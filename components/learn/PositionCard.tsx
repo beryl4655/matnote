@@ -24,7 +24,7 @@ const DETAILS: Record<StartPosition, PositionDetail> = {
 function Row({ label, text, accent }: { label: string; text: string; accent?: boolean }) {
   return (
     <div className="flex gap-3 py-2">
-      <dt className={accent ? "w-10 shrink-0 font-semibold text-blue-600" : "w-10 shrink-0 font-semibold text-muted-foreground"}>{label}</dt>
+      <dt className={accent ? "w-10 shrink-0 font-semibold text-blue-600 dark:text-blue-400" : "w-10 shrink-0 font-semibold text-muted-foreground"}>{label}</dt>
       <dd className="leading-relaxed">{text}</dd>
     </div>
   );

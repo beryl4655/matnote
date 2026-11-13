@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { AppInit } from "@/components/AppInit";
 import { TopNav } from "@/components/TopNav";
 import { OfflineNotice } from "@/components/OfflineNotice";
+import { THEME_BOOT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 // 개인정보 미수집 원칙의 강제 장치: 같은 출처(self) 외의 모든 네트워크 요청을 브라우저가 차단한다.
@@ -32,8 +33,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ko">
+    <html lang="ko" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
         {process.env.NODE_ENV === "production" && (
           <meta httpEquiv="Content-Security-Policy" content={CONTENT_SECURITY_POLICY} />
         )}

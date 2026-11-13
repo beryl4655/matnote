@@ -7,6 +7,9 @@ import { TECHNIQUE_INDEX } from "@/lib/techniqueIndex";
 import { PageShell } from "@/components/PageShell";
 import { BackupSection } from "@/components/settings/BackupSection";
 import { ProfileForm } from "@/components/settings/ProfileForm";
+import { GoalForm } from "@/components/settings/GoalForm";
+import { OfflineSection } from "@/components/settings/OfflineSection";
+import { ThemeSelect } from "@/components/settings/ThemeSelect";
 
 const PRIVACY_POINTS = [
   "회원가입·로그인이 없고 이름·연락처를 묻지 않습니다.",
@@ -31,9 +34,24 @@ export default function SettingsPage() {
           {/* 복원으로 벨트가 바뀌면 폼 초기값도 다시 읽도록 값 기준으로 key를 준다. */}
           <ProfileForm key={`${settings?.belt}-${settings?.stripes}`} initial={settings ?? undefined} />
         </section>
+        {settings && (
+          <section className="space-y-3">
+            <h2 className="font-bold">수련 목표</h2>
+            <GoalForm value={{ promotedAt: settings.promotedAt, weeklyGoal: settings.weeklyGoal }} />
+            <p className="text-xs text-muted-foreground">정해 두면 홈에서 이번 주 달성도와 승급 후 수련 횟수를 보여 줍니다.</p>
+          </section>
+        )}
         <section className="space-y-3">
           <h2 className="font-bold">백업·복원</h2>
           <BackupSection lastBackupAt={settings?.lastBackupAt} />
+        </section>
+        <section className="space-y-3">
+          <h2 className="font-bold">화면 테마</h2>
+          <ThemeSelect />
+        </section>
+        <section className="space-y-3">
+          <h2 className="font-bold">오프라인 준비</h2>
+          <OfflineSection />
         </section>
         <section className="space-y-2 text-sm text-muted-foreground">
           <h2 className="font-bold text-foreground">개인정보·데이터 안내</h2>

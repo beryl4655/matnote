@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { BELTS, MAX_STRIPES, SESSION_TYPES, SPARRING_RESULTS } from "./constants.ts";
+import { BELTS, MAX_STRIPES, MAX_WEEKLY_GOAL, SESSION_TYPES, SPARRING_RESULTS, TECHNIQUE_NOTE_MAX_LENGTH } from "./constants.ts";
 
 // DB 없이 실행되는 순수 로직 (backupFormat.check.ts에서 node로 점검).
 export const BACKUP_APP_ID = "matnote";
@@ -26,6 +26,8 @@ const backupSchema = z.object({
       // 즐겨찾기(기술 이름·도장 id). 예전 백업에는 없으므로 선택 항목.
       favoriteTechniques: z.array(z.string().min(1).max(MAX_FAVORITE_LENGTH)).max(MAX_FAVORITES).optional(),
       favoriteDojos: z.array(z.string().min(1).max(MAX_FAVORITE_LENGTH)).max(MAX_FAVORITES).optional(),
+      favoriteCompetitions: z.array(z.string().min(1).max(MAX_FAVORITE_LENGTH)).max(MAX_FAVORITES).optional(),
+      weeklyGoal: z.number().int().min(1).max(MAX_WEEKLY_GOAL).optional(),
     })).max(1),
     sessions: z.array(z.object({
       id, date: z.iso.date(), type: z.enum(SESSION_TYPES), durationMin: z.number().int().positive(),
@@ -38,6 +40,10 @@ const backupSchema = z.object({
       id, sessionId: id, date: z.iso.date(), roundNo: z.number().int().min(1),
       partnerBelt: z.enum(BELTS), result: z.enum(SPARRING_RESULTS), techniqueId: id,
     })),
+    // 기술별 내 메모. 예전 백업에는 없으므로 선택 항목.
+    techniqueNotes: z.array(z.object({
+      nameKo: z.string().min(1).max(MAX_FAVORITE_LENGTH), text: z.string().min(1).max(TECHNIQUE_NOTE_MAX_LENGTH), updatedAt: z.iso.datetime(),
+    })).optional(),
   }),
 });
 

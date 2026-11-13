@@ -5,14 +5,15 @@ export interface BeltStep {
   belt: string;
   minAge: string;
   minTime: string;
+  minMonthsToNext?: number; // 다음 띠까지 최소 개월 (IBJJF)
 }
 
 // 성인 띠 순서와 최소 나이·다음 띠까지 최소 수련 기간 (IBJJF 승급 기준)
 export const ADULT_BELTS: BeltStep[] = [
   { belt: "흰띠", minAge: "나이 제한 없음", minTime: "기간 기준 없음 (관장님 판단)" },
-  { belt: "파란띠", minAge: "만 16세 이상", minTime: "2년 이상" },
-  { belt: "보라띠", minAge: "만 16세 이상", minTime: "1년 6개월 이상" },
-  { belt: "갈색띠", minAge: "만 18세 이상", minTime: "1년 이상" },
+  { belt: "파란띠", minAge: "만 16세 이상", minTime: "2년 이상", minMonthsToNext: 24 },
+  { belt: "보라띠", minAge: "만 16세 이상", minTime: "1년 6개월 이상", minMonthsToNext: 18 },
+  { belt: "갈색띠", minAge: "만 18세 이상", minTime: "1년 이상", minMonthsToNext: 12 },
   { belt: "검은띠", minAge: "만 19세 이상", minTime: "검은띠 이후는 단(디그리)으로 올라갑니다" },
 ];
 

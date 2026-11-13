@@ -36,6 +36,9 @@ assert.equal(groups[0].position, "스탠딩");
 assert.equal(groups.at(-1)?.position, "내 포지션");
 assert.ok(groupTechniques(defaults, "armbar").flatMap((g) => g.items).some((t) => t.nameKo === "암바"));
 assert.deepEqual(groupTechniques(defaults, "  "), groupTechniques(defaults, ""));
+// 내 메모 내용으로도 찾는다
+const noteHit = groupTechniques(defaults, "관장님", new Map([["기무라", "관장님 팁: 손목 먼저"]])).flatMap((g) => g.items).map((t) => t.nameKo);
+assert.deepEqual(noteHit, ["기무라"]);
 
 // 예전 60개만 있던 기기에 업데이트하면 나머지만 더해진다
 const legacyRows = defaults.filter((t) => LEGACY_NAMES.includes(t.nameKo)).map((t, i) => ({ ...t, id: i + 1 }));

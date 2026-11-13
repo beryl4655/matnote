@@ -22,9 +22,9 @@ export function matchesTechnique(t: Pick<Technique, "nameKo" | "nameEn">, query:
   return matchesText(t.nameKo, query) || matchesText(t.nameEn ?? "", query);
 }
 
-// 배우기 > 기술 사전: 이름·초성으로 찾고 포지션별로 묶는다. 사용자가 만든 포지션은 기본 포지션 뒤에 붙인다.
-export function groupTechniques(techniques: Technique[], query: string): { position: string; items: Technique[] }[] {
-  const hit = (t: Technique) => matchesTechnique(t, query);
+// 배우기 > 기술 사전: 이름·초성(그리고 내 메모 내용)으로 찾고 포지션별로 묶는다. 사용자가 만든 포지션은 기본 포지션 뒤에 붙인다.
+export function groupTechniques(techniques: Technique[], query: string, notes?: Map<string, string>): { position: string; items: Technique[] }[] {
+  const hit = (t: Technique) => matchesTechnique(t, query) || matchesText(notes?.get(t.nameKo) ?? "", query);
   const positions = [...new Set([...TECHNIQUE_POSITIONS, ...techniques.map((t) => t.position)])];
   return positions
     .map((position) => ({ position, items: techniques.filter((t) => t.position === position && hit(t)) }))

@@ -1,12 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Belt } from "@/lib/db";
-import { dDayLabel, formatDateRange, upcomingCompetitions } from "@/lib/competitions";
+import { type Competition, daysBetween, dDayLabel, deadlineLabel, formatDateRange, homeCompetitions } from "@/lib/competitions";
 import { COMPETITIONS } from "@/lib/competitionData";
 import { pickDailyTechnique } from "@/lib/techniques";
 import { TECHNIQUE_INDEX, techniqueHref } from "@/lib/techniqueIndex";
 
 const UPCOMING_ON_HOME = 2;
+const DEADLINE_SOON_DAYS = 7;
+
+// 접수 마감이 일주일 안이면 굵게 강조한다 (이미 마감됐으면 흐리게).
+function Deadline({ c, today }: { c: Competition; today: string }) {
+  const label = deadlineLabel(c, today);
+  if (!label || !c.registrationDeadline) return null;
+  const days = daysBetween(today, c.registrationDeadline);
+  const soon = days >= 0 && days <= DEADLINE_SOON_DAYS;
+  return <span className={soon ? "block text-xs font-semibold text-amber-800 dark:text-amber-300" : "block text-xs text-muted-foreground"}>{label}</span>;
+}
 const THUMB_WIDTH = 960;
 const THUMB_HEIGHT = 640;
 
@@ -40,12 +50,12 @@ export function DailyTechniqueCard({ belt, today }: { belt: Belt; today: string 
   );
 }
 
-export function UpcomingCompetitionsCard({ today }: { today: string }) {
-  const next = upcomingCompetitions(COMPETITIONS, today).slice(0, UPCOMING_ON_HOME);
+export function UpcomingCompetitionsCard({ today, starredIds = [] }: { today: string; starredIds?: string[] }) {
+  const { starred, items: next } = homeCompetitions(COMPETITIONS, today, starredIds, UPCOMING_ON_HOME);
   if (next.length === 0) return null;
   return (
     <section className="mb-4 rounded-xl border p-4">
-      <CardTitleRow title="다가오는 대회" href="/competitions/" more="전체 일정" />
+      <CardTitleRow title={starred ? "★ 내 관심 대회" : "다가오는 대회"} href="/competitions/" more="전체 일정" />
       <ul className="divide-y">
         {next.map((c) => (
           <li key={c.id}>
@@ -53,6 +63,7 @@ export function UpcomingCompetitionsCard({ today }: { today: string }) {
               <span className="min-w-0">
                 <span className="block truncate font-medium">{c.name}</span>
                 <span className="block text-xs text-muted-foreground">{formatDateRange(c)}{c.city ? ` · ${c.city}` : ""}</span>
+                <Deadline c={c} today={today} />
               </span>
               <span className="shrink-0 text-sm font-semibold">{dDayLabel(c, today)}</span>
             </Link>

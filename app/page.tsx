@@ -6,21 +6,14 @@ import { db } from "@/lib/db";
 import { localIsoDate } from "@/lib/date";
 import { loadSettings } from "@/lib/backup";
 import { BACKUP_REMINDER_DAYS, isBackupDue } from "@/lib/backupFormat";
-import { BELT_LABELS } from "@/lib/record";
 import { PageShell } from "@/components/PageShell";
 import { DailyTechniqueCard, ExploreCard, UpcomingCompetitionsCard } from "@/components/home/HomeCards";
 import { InstallCard } from "@/components/home/InstallCard";
+import { TrainingCard } from "@/components/home/TrainingCard";
+import { QuickLog } from "@/components/home/QuickLog";
 import { ProfileForm } from "@/components/settings/ProfileForm";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-
-const DAYS_PER_WEEK = 7;
-
-function weekStartIso() {
-  const start = new Date();
-  start.setDate(start.getDate() - DAYS_PER_WEEK);
-  return localIsoDate(start);
-}
 
 // F-01: 첫 실행 시 벨트·그랄만 받는다.
 function FirstRunSetup() {
@@ -39,7 +32,7 @@ function FirstRunSetup() {
 
 function BackupReminder({ neverBackedUp }: { neverBackedUp: boolean }) {
   return (
-    <Link href="/settings/" className="mb-4 block rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+    <Link href="/settings/" className="mb-4 block rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/60 p-3 text-sm text-amber-900 dark:text-amber-200">
       {neverBackedUp ? "아직 백업하지 않았습니다." : `백업한 지 ${BACKUP_REMINDER_DAYS}일이 넘었습니다.`}{" "}
       기기를 잃어버리면 기록도 사라지니 설정에서 백업 파일을 저장하세요. →
     </Link>
@@ -48,7 +41,6 @@ function BackupReminder({ neverBackedUp }: { neverBackedUp: boolean }) {
 
 export default function HomePage() {
   const settings = useLiveQuery(loadSettings);
-  const weekCount = useLiveQuery(() => db.sessions.where("date").aboveOrEqual(weekStartIso()).count());
   const sessionCount = useLiveQuery(() => db.sessions.count());
 
   if (settings === undefined) return null;
@@ -57,23 +49,16 @@ export default function HomePage() {
   return (
     <PageShell title="매트노트">
       {isBackupDue(settings.lastBackupAt, new Date(), (sessionCount ?? 0) > 0) && <BackupReminder neverBackedUp={!settings.lastBackupAt} />}
-      <Card className="mb-4">
-        <CardHeader>
-          <CardTitle>최근 7일 수련</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p className="text-3xl font-bold">{weekCount ?? "-"}회</p>
-          <p className="text-sm text-muted-foreground">{BELT_LABELS[settings.belt]} 벨트 · {settings.stripes}그랄</p>
-        </CardContent>
-      </Card>
+      <TrainingCard settings={settings} today={localIsoDate()} />
       <Button asChild size="lg" className="w-full">
         <Link href="/record/">+ 기록하기</Link>
       </Button>
+      <QuickLog />
       <div className="mt-6">
         <InstallCard />
         {sessionCount === 0 && <ExploreCard />}
         <DailyTechniqueCard belt={settings.belt} today={localIsoDate()} />
-        <UpcomingCompetitionsCard today={localIsoDate()} />
+        <UpcomingCompetitionsCard today={localIsoDate()} starredIds={settings.favoriteCompetitions} />
       </div>
     </PageShell>
   );

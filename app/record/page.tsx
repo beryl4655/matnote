@@ -25,8 +25,9 @@ function Field({ label, error, children }: { label: string; error?: string; chil
 
 function SessionFields({ form }: { form: UseFormReturn<RecordInput> }) {
   const { register, formState: { errors } } = form;
+  // 날짜(2026-11-13 + 달력 아이콘)가 잘리지 않게 날짜 칸을 가장 넓게 둔다.
   return (
-    <div className="grid grid-cols-3 gap-2">
+    <div className="grid grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)_minmax(0,0.75fr)] gap-2">
       <Field label="날짜" error={errors.date?.message}><Input type="date" {...register("date")} /></Field>
       <Field label="유형">
         <select className={SELECT_CLASS} {...register("type")}>

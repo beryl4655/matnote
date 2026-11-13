@@ -37,6 +37,13 @@ export function upcomingCompetitions(list: Competition[], todayIso: string, form
     .sort((a, b) => a.startDate.localeCompare(b.startDate) || a.name.localeCompare(b.name, "ko"));
 }
 
+// 홈 카드: 관심 대회가 다가오고 있으면 그것만(최대 limit개), 없으면 가장 가까운 대회 limit개.
+export function homeCompetitions(list: Competition[], todayIso: string, starred: string[], limit: number) {
+  const upcoming = upcomingCompetitions(list, todayIso);
+  const mine = upcoming.filter((c) => starred.includes(c.id));
+  return { starred: mine.length > 0, items: (mine.length > 0 ? mine : upcoming).slice(0, limit) };
+}
+
 export function groupByMonth(list: Competition[]): { month: string; items: Competition[] }[] {
   const groups = new Map<string, Competition[]>();
   list.forEach((c) => {

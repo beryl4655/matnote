@@ -1,7 +1,7 @@
 // 실행: npm test. 대회 일정 정렬·필터·날짜 표기와 실제 데이터 형식을 확인한다.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { COMPETITION_FORMATS, type Competition, buildIcs, dDayLabel, deadlineLabel, formatDateRange, groupByMonth, upcomingCompetitions } from "./competitions.ts";
+import { COMPETITION_FORMATS, type Competition, buildIcs, dDayLabel, deadlineLabel, formatDateRange, groupByMonth, homeCompetitions, upcomingCompetitions } from "./competitions.ts";
 
 const base = { tentative: false, sources: ["https://example.com"], verifiedAt: "2026-11-13" };
 const FIXTURE: Competition[] = [
@@ -14,6 +14,10 @@ const TODAY = "2026-11-13";
 
 assert.deepEqual(upcomingCompetitions(FIXTURE, TODAY).map((c) => c.id), ["b", "d", "c"]);
 assert.deepEqual(upcomingCompetitions(FIXTURE, TODAY, "노기").map((c) => c.id), ["b", "c"]);
+// 홈: 관심 대회(지난 대회 제외)가 있으면 그것만, 없으면 가까운 순
+assert.deepEqual(homeCompetitions(FIXTURE, TODAY, ["c"], 2), { starred: true, items: [FIXTURE.find((c) => c.id === "c")] });
+assert.deepEqual(homeCompetitions(FIXTURE, TODAY, [], 2).items.map((c) => c.id), ["b", "d"]);
+assert.equal(homeCompetitions(FIXTURE, TODAY, ["a"], 2).starred, false); // a는 이미 끝난 대회
 assert.deepEqual(upcomingCompetitions(FIXTURE, TODAY, "도복").map((c) => c.id), ["b", "d"]);
 assert.deepEqual(groupByMonth(upcomingCompetitions(FIXTURE, TODAY)).map((g) => g.month), ["2026년 11월", "2026년 12월", "2027년 1월"]);
 assert.equal(formatDateRange(FIXTURE[2]), "11월 12일(목) ~ 11월 14일(토)");

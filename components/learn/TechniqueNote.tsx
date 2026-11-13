@@ -1,0 +1,49 @@
+"use client";
+
+import { useState } from "react";
+import { useLiveQuery } from "dexie-react-hooks";
+import { db } from "@/lib/db";
+import { TECHNIQUE_NOTE_MAX_LENGTH } from "@/lib/constants";
+import { saveTechniqueNote } from "@/lib/techniqueNotes";
+import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+
+const SAVED_MESSAGE_MS = 2000;
+
+function NoteEditor({ nameKo, initial }: { nameKo: string; initial: string }) {
+  const [text, setText] = useState(initial);
+  const [saved, setSaved] = useState(false);
+  const dirty = text.trim() !== initial;
+
+  async function save() {
+    await saveTechniqueNote(nameKo, text);
+    setSaved(true);
+    setTimeout(() => setSaved(false), SAVED_MESSAGE_MS);
+  }
+
+  return (
+    <div className="space-y-2">
+      <Textarea value={text} maxLength={TECHNIQUE_NOTE_MAX_LENGTH} onChange={(e) => setText(e.target.value)}
+        placeholder="관장님 팁, 내가 자주 놓치는 부분 등 나만의 디테일을 적어 두세요." aria-label={`${nameKo} 내 메모`} />
+      <div className="flex items-center justify-end gap-2">
+        {saved && <span className="text-sm text-emerald-700 dark:text-emerald-400">저장됨</span>}
+        <Button size="sm" variant="outline" disabled={!dirty} onClick={save}>메모 저장</Button>
+      </div>
+    </div>
+  );
+}
+
+// 기술 화면의 "내 메모": 이 기기에만 저장되고 백업 파일에 함께 들어간다.
+export function TechniqueNote({ nameKo }: { nameKo: string }) {
+  // 기술을 바꾼 직후 잠깐 이전 기술의 결과가 남을 수 있어, 이름이 맞을 때만 입력칸을 만든다.
+  const result = useLiveQuery(async () => ({ nameKo, note: await db.techniqueNotes.get(nameKo) }), [nameKo]);
+  if (!result || result.nameKo !== nameKo) return null;
+  const { note } = result;
+  return (
+    <section className="mt-5">
+      <h2 className="mb-2 text-base font-semibold">내 메모</h2>
+      {/* 이전·다음 기술로 넘어가면(같은 화면, 다른 이름) 입력칸을 새로 만든다. 저장 직후에는 다시 그리지 않아 "저장됨"이 보인다. */}
+      <NoteEditor key={nameKo} nameKo={nameKo} initial={note?.text ?? ""} />
+    </section>
+  );
+}

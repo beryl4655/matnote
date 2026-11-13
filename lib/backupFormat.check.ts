@@ -46,4 +46,22 @@ withFavorites.data.settings[0].favoriteDojos = ["seoul-001"];
 assert.deepEqual(parseBackup(JSON.stringify(withFavorites)).data.settings[0].favoriteDojos, ["seoul-001"]);
 assert.deepEqual(toggleFavorite(undefined, "암바"), ["암바"]);
 assert.deepEqual(toggleFavorite(["암바", "기무라"], "암바"), ["기무라"]);
+withFavorites.data.settings[0].favoriteCompetitions = ["comp-001"];
+assert.deepEqual(parseBackup(JSON.stringify(withFavorites)).data.settings[0].favoriteCompetitions, ["comp-001"]);
 console.log("backupFormat: favorites OK");
+
+// 주간 목표: 1~7회만 허용, 예전 백업(없음)도 열린다.
+withFavorites.data.settings[0].weeklyGoal = 3;
+assert.equal(parseBackup(JSON.stringify(withFavorites)).data.settings[0].weeklyGoal, 3);
+withFavorites.data.settings[0].weeklyGoal = 9;
+assert.throws(() => parseBackup(JSON.stringify(withFavorites)));
+console.log("backupFormat: weeklyGoal OK");
+
+// 기술 메모: 예전 백업(없음)도 열리고, 있으면 복원된다. 빈 메모는 거부.
+const withNotes = structuredClone(valid) as typeof valid & { data: Record<string, unknown> };
+assert.equal(parseBackup(JSON.stringify(withNotes)).data.techniqueNotes, undefined);
+withNotes.data.techniqueNotes = [{ nameKo: "암바", text: "엉덩이를 높게", updatedAt: "2026-11-13T12:00:00.000Z" }];
+assert.equal(parseBackup(JSON.stringify(withNotes)).data.techniqueNotes?.[0].text, "엉덩이를 높게");
+withNotes.data.techniqueNotes = [{ nameKo: "암바", text: "", updatedAt: "2026-11-13T12:00:00.000Z" }];
+assert.throws(() => parseBackup(JSON.stringify(withNotes)));
+console.log("backupFormat: techniqueNotes OK");

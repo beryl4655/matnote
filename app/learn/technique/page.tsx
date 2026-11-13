@@ -12,6 +12,7 @@ import { FavoriteButton } from "@/components/FavoriteButton";
 import { PageShell } from "@/components/PageShell";
 import { PositionCard } from "@/components/learn/PositionCard";
 import { MyTechniqueStats } from "@/components/learn/MyTechniqueStats";
+import { TechniqueNote } from "@/components/learn/TechniqueNote";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -114,6 +115,7 @@ function GuideView({ guide }: { guide: TechniqueGuide }) {
       <Section title="순서대로 따라 하기"><Steps steps={guide.steps} /></Section>
       <Section title="핵심 포인트"><Bullets items={guide.keyPoints} /></Section>
       <Section title="자주 하는 실수"><Bullets items={guide.mistakes} /></Section>
+      <TechniqueNote nameKo={guide.nameKo} />
       {guide.related.length > 0 && <Section title="이어서 배울 기술"><RelatedLinks names={guide.related} /></Section>}
       <PrevNext guide={guide} />
       <div className="pb-6"><Sources urls={guide.sources} /></div>

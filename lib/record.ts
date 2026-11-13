@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { BELTS, SESSION_TYPES, SPARRING_RESULTS, db, type Belt, type SessionType, type SparringResult } from "@/lib/db";
+import { BELTS, SESSION_TYPES, SPARRING_RESULTS, db, type SparringResult } from "@/lib/db";
 import { localIsoDate } from "@/lib/date";
 
 export const NOTE_MAX_LENGTH = 1000;
@@ -9,8 +9,7 @@ const DURATION_MAX = 600;
 const DEFAULT_DURATION_MIN = 60;
 const RECENT_SESSION_WINDOW = 30;
 
-export const SESSION_TYPE_LABELS: Record<SessionType, string> = { class: "수업", open_mat: "오픈매트", drill: "드릴" };
-export const BELT_LABELS: Record<Belt, string> = { white: "화이트", blue: "블루", purple: "퍼플", brown: "브라운", black: "블랙" };
+export { BELT_LABELS, SESSION_TYPE_LABELS } from "@/lib/constants";
 export const RESULT_LABELS: Record<SparringResult, string> = { tapped: "내가 성공", got_tapped: "내가 허용" };
 
 const sparringSchema = z.object({

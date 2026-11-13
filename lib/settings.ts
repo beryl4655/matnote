@@ -6,7 +6,15 @@ export async function loadSettings() {
   return (await db.settings.get(SETTINGS_ID)) ?? null;
 }
 
-export type FavoriteKind = "favoriteTechniques" | "favoriteDojos";
+export type Goals = { promotedAt?: string; weeklyGoal?: number };
+
+// 승급일·주간 목표 중 넘긴 항목만 바꾼다. 값이 undefined면 그 항목을 지운다.
+// update는 그 항목만 바꿔서, 즐겨찾기·백업 시각 저장과 겹쳐도 서로 덮어쓰지 않는다.
+export async function saveGoals(goals: Goals) {
+  await db.settings.update(SETTINGS_ID, goals);
+}
+
+export type FavoriteKind = "favoriteTechniques" | "favoriteDojos" | "favoriteCompetitions";
 
 // 즐겨찾기는 이 기기에만 저장되고 백업 파일에 함께 들어간다. 프로필(벨트)을 아직 안 정했으면 저장할 곳이 없어 무시한다.
 export async function toggleFavoriteItem(kind: FavoriteKind, value: string) {
