@@ -2,17 +2,24 @@
 
 import { useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
-import { db } from "@/lib/db";
+import { db, type SparringEvent, type TrainingSession } from "@/lib/db";
 import { localIsoDate } from "@/lib/date";
+import { matchesText } from "@/lib/hangul";
 import { deleteRecord } from "@/lib/record";
 import { PageShell } from "@/components/PageShell";
 import { MonthCalendar } from "@/components/records/MonthCalendar";
 import { RecordCard } from "@/components/records/RecordCard";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 function shiftMonth(month: string, delta: number) {
   const [year, monthNo] = month.split("-").map(Number);
   return localIsoDate(new Date(year, monthNo - 1 + delta, 1)).slice(0, 7);
+}
+
+function useTechniqueNames() {
+  const techniques = useLiveQuery(() => db.techniques.toArray()) ?? [];
+  return new Map(techniques.map((t) => [t.id!, t.nameKo]));
 }
 
 // 날짜는 YYYY-MM-DD 문자열이라 "-31"을 상한으로 두면 30일·28일 달도 문자열 비교로 정확히 걸린다.
@@ -20,20 +27,39 @@ function useMonthRecords(month: string) {
   const [from, to] = [`${month}-01`, `${month}-31`];
   const sessions = useLiveQuery(() => db.sessions.where("date").between(from, to, true, true).reverse().sortBy("date"), [month]);
   const events = useLiveQuery(() => db.sparringEvents.where("date").between(from, to, true, true).toArray(), [month]) ?? [];
-  const techniques = useLiveQuery(() => db.techniques.toArray()) ?? [];
-  const techniqueNames = new Map(techniques.map((t) => [t.id!, t.nameKo]));
-  return { sessions, events, techniqueNames };
+  return { sessions, events };
+}
+
+// 검색은 달과 상관없이 전체 기록에서 메모·기술 이름으로 찾는다 (초성 검색 포함).
+function useSearchResults(query: string, names: Map<number, string>) {
+  const active = query.trim().length > 0;
+  const all = useLiveQuery(() => (active ? db.sessions.orderBy("date").reverse().toArray() : []), [active]);
+  const events = useLiveQuery(() => (active ? db.sparringEvents.toArray() : []), [active]) ?? [];
+  const hit = (s: TrainingSession) => matchesText(s.note ?? "", query) || s.techniqueIds.some((id) => matchesText(names.get(id) ?? "", query));
+  return { sessions: all?.filter(hit), events };
 }
 
 async function confirmAndDelete(id: number) {
   if (window.confirm("이 기록을 삭제할까요? 스파링 기록도 함께 지워지며 되돌릴 수 없습니다.")) await deleteRecord(id);
 }
 
-export default function RecordsPage() {
+function RecordList({ sessions, events, names, empty }: { sessions?: TrainingSession[]; events: SparringEvent[]; names: Map<number, string>; empty: string }) {
+  return (
+    <div className="mt-4 space-y-3">
+      {sessions && sessions.length === 0 && <p className="text-sm text-muted-foreground">{empty}</p>}
+      {sessions?.map((s) => (
+        <RecordCard key={s.id} session={s} techniqueNames={names}
+          events={events.filter((e) => e.sessionId === s.id)} onDelete={confirmAndDelete} />
+      ))}
+    </div>
+  );
+}
+
+function MonthView({ names }: { names: Map<number, string> }) {
   const [month, setMonth] = useState(() => localIsoDate().slice(0, 7));
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
-  const { sessions, events, techniqueNames } = useMonthRecords(month);
-  const visible = (sessions ?? []).filter((s) => !selectedDate || s.date === selectedDate);
+  const { sessions, events } = useMonthRecords(month);
+  const visible = sessions?.filter((s) => !selectedDate || s.date === selectedDate);
 
   function changeMonth(delta: number) {
     setMonth(shiftMonth(month, delta));
@@ -41,7 +67,7 @@ export default function RecordsPage() {
   }
 
   return (
-    <PageShell title="기록">
+    <>
       <div className="mb-3 flex items-center justify-between">
         <Button variant="ghost" size="sm" aria-label="이전 달" onClick={() => changeMonth(-1)}>‹</Button>
         <span className="font-medium">{month.replace("-", "년 ")}월</span>
@@ -49,13 +75,25 @@ export default function RecordsPage() {
       </div>
       <MonthCalendar month={month} activeDates={new Set(sessions?.map((s) => s.date))}
         selectedDate={selectedDate} onSelect={setSelectedDate} />
-      <div className="mt-4 space-y-3">
-        {sessions && visible.length === 0 && <p className="text-sm text-muted-foreground">이 달에는 기록이 없습니다.</p>}
-        {visible.map((s) => (
-          <RecordCard key={s.id} session={s} techniqueNames={techniqueNames}
-            events={events.filter((e) => e.sessionId === s.id)} onDelete={confirmAndDelete} />
-        ))}
-      </div>
+      <RecordList sessions={visible} events={events} names={names} empty="이 달에는 기록이 없습니다." />
+    </>
+  );
+}
+
+export default function RecordsPage() {
+  const [query, setQuery] = useState("");
+  const names = useTechniqueNames();
+  const results = useSearchResults(query, names);
+
+  return (
+    <PageShell title="기록">
+      <Input type="search" className="mb-3" placeholder="메모·기술 이름으로 전체 기록 검색" value={query} onChange={(e) => setQuery(e.target.value)} />
+      {query.trim()
+        ? <>
+            <p className="text-sm text-muted-foreground">{results.sessions ? `${results.sessions.length}개 기록` : "찾는 중…"}</p>
+            <RecordList sessions={results.sessions} events={results.events} names={names} empty="맞는 기록이 없습니다." />
+          </>
+        : <MonthView names={names} />}
     </PageShell>
   );
 }
