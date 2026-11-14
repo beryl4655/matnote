@@ -31,22 +31,6 @@ export function groupTechniques(techniques: Technique[], query: string, notes?: 
     .filter((g) => g.items.length > 0);
 }
 
-const MS_PER_DAY = 86_400_000;
-// 벨트별로 보여 줄 교본 수준: 흰띠는 흰띠 기술만, 파란띠는 파란띠까지, 그 위는 전부.
-const LEVELS_FOR_BELT: Record<string, string[]> = {
-  white: ["흰띠"],
-  blue: ["흰띠", "파란띠"],
-};
-
-// 홈 "오늘의 기술": 날짜만으로 정해서 하루 동안 같은 기술이 나오고, 다음 날 바뀐다 (기록·서버 없이).
-export function pickDailyTechnique<T extends { level: string; image?: string }>(entries: T[], dateIso: string, belt: string): T | undefined {
-  const levels = LEVELS_FOR_BELT[belt];
-  const candidates = entries.filter((e) => e.image && (!levels || levels.includes(e.level)));
-  if (candidates.length === 0) return undefined;
-  const day = Math.floor(Date.parse(dateIso) / MS_PER_DAY);
-  return candidates[day % candidates.length];
-}
-
 // 기술 화면의 이전·다음: 같은 포지션 안에서 교본 순서대로 이어 본다.
 export function siblingTechniques<T extends { nameKo: string; position: string }>(entries: T[], nameKo: string): { prev?: T; next?: T } {
   const current = entries.find((e) => e.nameKo === nameKo);

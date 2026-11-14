@@ -1,33 +1,22 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/db";
 import { localIsoDate } from "@/lib/date";
-import { loadSettings } from "@/lib/backup";
 import { BACKUP_REMINDER_DAYS, isBackupDue } from "@/lib/backupFormat";
+import { ensureSettings, loadSettings } from "@/lib/settings";
 import { PageShell } from "@/components/PageShell";
-import { DailyTechniqueCard, ExploreCard, UpcomingCompetitionsCard } from "@/components/home/HomeCards";
-import { InstallCard } from "@/components/home/InstallCard";
-import { TrainingCard } from "@/components/home/TrainingCard";
+import { FirstAction } from "@/components/home/FirstAction";
+import { QuizCard } from "@/components/home/QuizCard";
+import { ReminderPrompt } from "@/components/home/ReminderPrompt";
 import { QuickLog } from "@/components/home/QuickLog";
-import { ReviewCard } from "@/components/home/ReviewCard";
-import { ProfileForm } from "@/components/settings/ProfileForm";
-import { Intro, IntroFinal } from "@/components/intro/Intro";
+import { TrainingCard } from "@/components/home/TrainingCard";
 import { Button } from "@/components/ui/button";
 
-// F-01: 첫 실행 시 앱 소개(인트로) 뒤 벨트·그랄만 받는다. 저장되면 홈이 바로 그려지며 인트로가 사라진다.
-function FirstRunSetup() {
-  return (
-    <Intro
-      final={
-        <IntroFinal title="벨트를 알려 주세요" desc="이름·이메일은 받지 않아요. 고른 내용은 이 폰에만 저장돼요.">
-          <ProfileForm submitLabel="시작하기" stacked />
-        </IntroFinal>
-      }
-    />
-  );
-}
+// 첫 기록 직후엔 홈을 단순하게 두고, 잃을 만한 기록이 쌓이면(3회~) 백업을 권한다.
+const BACKUP_NUDGE_MIN_RECORDS = 3;
 
 function BackupReminder({ neverBackedUp }: { neverBackedUp: boolean }) {
   return (
@@ -38,28 +27,29 @@ function BackupReminder({ neverBackedUp }: { neverBackedUp: boolean }) {
   );
 }
 
+// 홈은 "기록"에만 집중한다: 이번 주 수련 → 기록하기 → 오늘 할 것(퀴즈) 하나. 대회·추천 등은 각 메뉴에 있다.
 export default function HomePage() {
   const settings = useLiveQuery(loadSettings);
   const sessionCount = useLiveQuery(() => db.sessions.count());
 
-  if (settings === undefined) return null;
-  if (settings === null) return <FirstRunSetup />;
+  useEffect(() => {
+    if (settings === null) ensureSettings();
+  }, [settings]);
 
+  if (!settings || sessionCount === undefined) return null;
+  if (sessionCount === 0) return <FirstAction />;
+
+  const today = localIsoDate();
   return (
     <PageShell title="매트노트">
-      {isBackupDue(settings.lastBackupAt, new Date(), (sessionCount ?? 0) > 0) && <BackupReminder neverBackedUp={!settings.lastBackupAt} />}
-      <TrainingCard settings={settings} today={localIsoDate()} />
+      {isBackupDue(settings.lastBackupAt, new Date(), sessionCount >= BACKUP_NUDGE_MIN_RECORDS) && <BackupReminder neverBackedUp={!settings.lastBackupAt} />}
+      <TrainingCard settings={settings} today={today} />
       <Button asChild size="lg" className="w-full">
         <Link href="/record/">+ 기록하기</Link>
       </Button>
       <QuickLog />
-      <div className="mt-6">
-        <InstallCard />
-        {sessionCount === 0 && <ExploreCard />}
-        <ReviewCard favorites={settings.favoriteTechniques ?? []} today={localIsoDate()} />
-        <DailyTechniqueCard belt={settings.belt} today={localIsoDate()} />
-        <UpcomingCompetitionsCard today={localIsoDate()} starredIds={settings.favoriteCompetitions} />
-      </div>
+      <ReminderPrompt />
+      <QuizCard today={today} />
     </PageShell>
   );
 }

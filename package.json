@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node lib/insights.check.ts && node lib/backupFormat.check.ts && node lib/techniques.check.ts && node lib/dojos.check.ts && node lib/competitions.check.ts && node lib/csv.check.ts",
+    "test": "node lib/insights.check.ts && node lib/backupFormat.check.ts && node lib/techniques.check.ts && node lib/dojos.check.ts && node lib/competitions.check.ts && node lib/csv.check.ts && node lib/quiz.check.ts && node lib/reminders.check.ts",
     "postbuild": "node scripts/precache.mjs"
   },
   "dependencies": {

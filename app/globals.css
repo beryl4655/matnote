@@ -119,12 +119,22 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+/* 앱 진입 화면: 로고 띠가 가운데에서 펼쳐진다. 이미 본 탭(splash-seen)은 처음부터 숨긴다. */
+@keyframes splash-belt {
+  from { transform: scaleX(0.2); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+html.splash-seen #splash { display: none; }
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground;
+    /* 한글은 단어 중간에서 줄바꿈하지 않는다. 아주 긴 단어(주소 등)는 넘치지 않게 끊는다. */
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
   html {
     @apply font-sans;

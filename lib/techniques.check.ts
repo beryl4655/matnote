@@ -2,7 +2,7 @@
 // (기록은 기술 id로, 업데이트·복원 때 보충은 이름으로 연결되므로 이름이 바뀌면 같은 기술이 둘로 갈라진다).
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
-import { TECHNIQUE_POSITIONS, groupTechniques, matchesTechnique, missingDefaults, pickDailyTechnique, siblingTechniques, toChoseong, toDefaultTechniques } from "./techniques.ts";
+import { TECHNIQUE_POSITIONS, groupTechniques, matchesTechnique, missingDefaults, siblingTechniques, toChoseong, toDefaultTechniques } from "./techniques.ts";
 import { GI_OPTIONS, LEVELS, START_POSITIONS, TECHNIQUE_TYPES, type TechniqueGuide } from "./techniqueGuide.ts";
 
 const MIN_TECHNIQUES = 150;
@@ -66,11 +66,4 @@ assert.equal(sib.prev, undefined);
 assert.equal(sib.next?.position, "가드");
 assert.equal(siblingTechniques(guides, sib.next!.nameKo).prev, firstGuard);
 assert.deepEqual(siblingTechniques(guides, "없는 기술"), {});
-// 오늘의 기술: 같은 날은 같은 기술, 흰띠에게는 흰띠 기술만, 그림 있는 기술만
-const daily = pickDailyTechnique(guides, "2026-11-13", "white");
-assert.ok(daily && daily.level === "흰띠" && daily.image);
-assert.equal(pickDailyTechnique(guides, "2026-11-13", "white"), daily);
-assert.notEqual(pickDailyTechnique(guides, "2026-11-14", "white"), daily);
-assert.ok(pickDailyTechnique(guides, "2026-11-13", "black"));
-assert.equal(pickDailyTechnique([], "2026-11-13", "white"), undefined);
 console.log(`techniques: all checks passed (교본 ${guides.length}개)`);

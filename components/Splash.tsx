@@ -1,0 +1,54 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { SPLASH_SEEN_KEY } from "@/lib/theme";
+import { cn } from "@/lib/utils";
+
+const SHOW_MS = 1400;
+const FADE_MS = 300;
+type Phase = "show" | "leaving" | "gone";
+
+// 앱 진입 화면: 앱을 열 때 로고·이름을 잠깐(2초 미만) 보여 주고 저절로 홈으로 넘어간다. 화면을 누르면 바로 넘어간다.
+// 글은 이름과 한 줄(15자 이내)만, 소리·권한 요청 없음.
+// 한 번 실행(탭) 동안 한 번만 보인다. 이미 본 경우 <head>의 스크립트가 처음부터 숨겨 깜빡이지 않는다.
+export function Splash() {
+  const [phase, setPhase] = useState<Phase>("show");
+
+  useEffect(() => {
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem(SPLASH_SEEN_KEY) === "1";
+      sessionStorage.setItem(SPLASH_SEEN_KEY, "1");
+    } catch {
+      // 저장소를 못 쓰면 매번 보여 준다.
+    }
+    if (seen) {
+      setPhase("gone");
+      return;
+    }
+    const leave = setTimeout(() => setPhase("leaving"), SHOW_MS);
+    return () => clearTimeout(leave);
+  }, []);
+
+  useEffect(() => {
+    if (phase !== "leaving") return;
+    const done = setTimeout(() => setPhase("gone"), FADE_MS);
+    return () => clearTimeout(done);
+  }, [phase]);
+
+  if (phase === "gone") return null;
+  return (
+    <div id="splash" aria-hidden onClick={() => setPhase("leaving")}
+      className={cn("fixed inset-0 z-[60] flex flex-col items-center justify-center bg-[#171717] text-white transition-opacity duration-300", phase === "leaving" && "pointer-events-none opacity-0")}>
+      <div className="flex flex-col items-center">
+        {/* 로고: 흰 띠에 검은 단 표시 (앱 아이콘과 같은 모양) */}
+        <svg viewBox="0 0 320 48" className="w-44 motion-safe:animate-[splash-belt_600ms_ease-out_both]" role="presentation">
+          <rect width="320" height="48" rx="6" fill="#ffffff" />
+          <rect x="204" width="56" height="48" fill="#171717" />
+        </svg>
+        <p className="mt-8 text-4xl font-bold tracking-tight motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-500 motion-safe:delay-200 motion-safe:fill-mode-both">매트노트</p>
+        <p className="mt-3 text-base text-white/60 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500 motion-safe:delay-300 motion-safe:fill-mode-both">주짓수 수련 노트</p>
+      </div>
+    </div>
+  );
+}

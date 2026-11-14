@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { AppInit } from "@/components/AppInit";
 import { TopNav } from "@/components/TopNav";
 import { OfflineNotice } from "@/components/OfflineNotice";
+import { Splash } from "@/components/Splash";
 import { THEME_BOOT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         )}
       </head>
       <body className="min-h-dvh pb-[calc(2rem+env(safe-area-inset-bottom))] antialiased">
+        <Splash />
         <TopNav />
         <OfflineNotice />
         <main>{children}</main>

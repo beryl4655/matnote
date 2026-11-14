@@ -12,6 +12,7 @@ import { GoalForm } from "@/components/settings/GoalForm";
 import { OfflineSection } from "@/components/settings/OfflineSection";
 import { ThemeSelect } from "@/components/settings/ThemeSelect";
 import { WipeSection } from "@/components/settings/WipeSection";
+import { InstallCard } from "@/components/home/InstallCard";
 
 const PRIVACY_POINTS = [
   "회원가입·로그인이 없고 이름·연락처를 묻지 않습니다.",
@@ -51,6 +52,11 @@ export default function SettingsPage() {
           <h2 className="font-bold">화면 테마</h2>
           <ThemeSelect />
         </section>
+        <section className="space-y-2">
+          <h2 className="font-bold">수련 알림</h2>
+          <Link href="/reminders/" className="flex min-h-11 items-center justify-between rounded-lg border px-3 text-sm">휴대폰 캘린더로 수련 알림 받기 <span className="text-muted-foreground">›</span></Link>
+        </section>
+        <InstallCard />
         <section className="space-y-3">
           <h2 className="font-bold">오프라인 준비</h2>
           <OfflineSection />
@@ -66,7 +72,7 @@ export default function SettingsPage() {
           <h2 className="font-bold text-foreground">앱에 담긴 정보</h2>
           <p>기술 교본 {TECHNIQUE_INDEX.length}개 · 대회 일정 {COMPETITIONS.length}개 · 전국 도장 정보 (도장 찾기)</p>
           <p>대회 일정 최종 확인 {latest(COMPETITIONS.map((c) => c.verifiedAt))} · 도장 정보 확인일은 각 도장 화면에 있습니다.</p>
-          <Link href="/intro/" className="-ml-1 flex min-h-10 items-center px-1 font-medium text-foreground underline-offset-2 hover:underline">앱 소개 다시 보기 ›</Link>
+          <Link href="/intro/" className="-ml-1 flex min-h-10 items-center px-1 font-medium text-foreground underline-offset-2 hover:underline">앱 소개 보기 ›</Link>
         </section>
         <section className="space-y-3 pb-4">
           <h2 className="font-bold">데이터 지우기</h2>

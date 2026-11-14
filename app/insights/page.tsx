@@ -12,6 +12,8 @@ import { TECHNIQUE_INDEX, techniqueHref } from "@/lib/techniqueIndex";
 import { BELT_LABELS, SESSION_TYPE_LABELS } from "@/lib/constants";
 import { PageShell } from "@/components/PageShell";
 import { MonthlyChart } from "@/components/insights/MonthlyChart";
+import { ReviewCard } from "@/components/home/ReviewCard";
+import { loadSettings } from "@/lib/settings";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const GUIDE_NAMES = new Set(TECHNIQUE_INDEX.map((t) => t.nameKo));
@@ -130,6 +132,11 @@ function PatternSection({ events, names }: { events: Parameters<typeof topTechni
   );
 }
 
+function ReviewSection({ today }: { today: string }) {
+  const settings = useLiveQuery(loadSettings);
+  return <ReviewCard favorites={settings?.favoriteTechniques ?? []} today={today} />;
+}
+
 export default function InsightsPage() {
   const today = localIsoDate();
   const { thisWeek, thisMonth, patternFrom, sessions, allDates, events, techniques } = useInsightData(today);
@@ -148,6 +155,7 @@ export default function InsightsPage() {
         <div className="col-span-2"><StatCard title="연속 수련" value={`${trainingWeekStreak(allDates, today)}주`} sub="주 1회 이상 수련한 주가 이어진 기간" /></div>
       </div>
       <MonthlyChart dates={allDates} today={today} />
+      <ReviewSection today={today} />
       <TypeBreakdown sessions={sessions.filter((s) => s.date >= patternFrom)} />
       <div className="mb-6">
         <RankList title={`최근 ${PATTERN_WINDOW_DAYS}일 많이 연습한 기술`} items={practiced} names={names} empty="수련 기록에 기술을 체크하면 여기에 모입니다." />

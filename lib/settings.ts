@@ -6,6 +6,12 @@ export async function loadSettings() {
   return (await db.settings.get(SETTINGS_ID)) ?? null;
 }
 
+// 첫 행동(기록하기)을 막지 않도록 벨트를 묻지 않고 기본값(화이트 0그랄)으로 시작한다. 설정에서 바꿀 수 있다.
+export async function ensureSettings() {
+  if (await db.settings.get(SETTINGS_ID)) return;
+  await db.settings.add({ id: SETTINGS_ID, belt: "white", stripes: 0 }).catch(() => undefined); // 동시에 두 번 불려도 하나만 남는다
+}
+
 export type Goals = { promotedAt?: string; weeklyGoal?: number };
 
 // 승급일·주간 목표 중 넘긴 항목만 바꾼다. 값이 undefined면 그 항목을 지운다.

@@ -37,13 +37,6 @@ export function upcomingCompetitions(list: Competition[], todayIso: string, form
     .sort((a, b) => a.startDate.localeCompare(b.startDate) || a.name.localeCompare(b.name, "ko"));
 }
 
-// 홈 카드: 관심 대회가 다가오고 있으면 그것만(최대 limit개), 없으면 가장 가까운 대회 limit개.
-export function homeCompetitions(list: Competition[], todayIso: string, starred: string[], limit: number) {
-  const upcoming = upcomingCompetitions(list, todayIso);
-  const mine = upcoming.filter((c) => starred.includes(c.id));
-  return { starred: mine.length > 0, items: (mine.length > 0 ? mine : upcoming).slice(0, limit) };
-}
-
 export function groupByMonth(list: Competition[]): { month: string; items: Competition[] }[] {
   const groups = new Map<string, Competition[]>();
   list.forEach((c) => {
@@ -78,25 +71,33 @@ export function deadlineLabel(c: Competition, todayIso: string): string | null {
 }
 
 // "내 캘린더에 추가": 기기 안에서 .ics 파일을 만든다 (하루 종일 일정, 종료일은 다음 날로 적는 것이 표준).
-const icsDate = (iso: string) => iso.replace(/-/g, "");
-const icsText = (s: string) => s.replace(/\\/g, "\\\\").replace(/[,;]/g, (m) => `\\${m}`).replace(/\n/g, "\\n");
+export const icsDate = (iso: string) => iso.replace(/-/g, "");
+export const icsText = (s: string) => s.replace(/\\/g, "\\\\").replace(/[,;]/g, (m) => `\\${m}`).replace(/\n/g, "\\n");
+export const icsStamp = (nowIso: string) => `${nowIso.replace(/[-:]/g, "").slice(0, 15)}Z`;
 const nextDay = (iso: string) => new Date(Date.parse(iso) + MS_PER_DAY).toISOString().slice(0, 10);
+// 하루 종일 일정은 그날 0시에 시작하므로 15시간 전 = 전날 오전 9시에 휴대폰 캘린더가 알려 준다.
+const DAY_BEFORE_9AM = "-PT15H";
 
+export function icsAlarm(trigger: string, message: string) {
+  return ["BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${icsText(message)}`, `TRIGGER:${trigger}`, "END:VALARM"];
+}
+
+function allDayEvent(uid: string, nowIso: string, start: string, end: string, summary: string, extra: string[]) {
+  return ["BEGIN:VEVENT", `UID:${uid}`, `DTSTAMP:${icsStamp(nowIso)}`, `DTSTART;VALUE=DATE:${icsDate(start)}`,
+    `DTEND;VALUE=DATE:${icsDate(nextDay(end))}`, `SUMMARY:${icsText(summary)}`, ...extra, "END:VEVENT"];
+}
+
+// 대회 일정(전날 알림) + 아직 접수 중이면 접수 마감일(전날 알림)도 함께 넣는다.
 export function buildIcs(c: Competition, nowIso: string): string {
   const description = [c.divisions && `부문: ${c.divisions}`, c.note, c.url].filter(Boolean).join("\n");
-  return [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//matnote//competitions//KO",
-    "BEGIN:VEVENT",
-    `UID:${c.id}@matnote`,
-    `DTSTAMP:${nowIso.replace(/[-:]/g, "").slice(0, 15)}Z`,
-    `DTSTART;VALUE=DATE:${icsDate(c.startDate)}`,
-    `DTEND;VALUE=DATE:${icsDate(nextDay(c.endDate ?? c.startDate))}`,
-    `SUMMARY:${icsText(c.name)}`,
+  const event = allDayEvent(`${c.id}@matnote`, nowIso, c.startDate, c.endDate ?? c.startDate, c.name, [
     ...(c.venue || c.city ? [`LOCATION:${icsText([c.city, c.venue].filter(Boolean).join(" "))}`] : []),
     ...(description ? [`DESCRIPTION:${icsText(description)}`] : []),
-    "END:VEVENT",
-    "END:VCALENDAR",
-  ].join("\r\n");
+    ...icsAlarm(DAY_BEFORE_9AM, `내일 ${c.name}`),
+  ]);
+  const deadline = c.registrationDeadline && c.registrationDeadline >= nowIso.slice(0, 10)
+    ? allDayEvent(`${c.id}-deadline@matnote`, nowIso, c.registrationDeadline, c.registrationDeadline, `접수 마감: ${c.name}`,
+      icsAlarm(DAY_BEFORE_9AM, `내일 ${c.name} 접수 마감`))
+    : [];
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//matnote//competitions//KO", ...event, ...deadline, "END:VCALENDAR"].join("\r\n");
 }

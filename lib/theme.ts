@@ -1,5 +1,6 @@
 // 화면 테마는 이 기기의 보기 설정일 뿐이라 기록·백업과 따로 브라우저 저장소(localStorage)에 둔다.
 export const THEME_KEY = "matnote.theme";
+export const SPLASH_SEEN_KEY = "matnote.splashSeen"; // sessionStorage: 이번 실행에서 진입 화면을 봤는지
 export const THEMES = [
   { value: "light", label: "밝게 (기본)" },
   { value: "dark", label: "어둡게" },
@@ -37,4 +38,4 @@ export function saveTheme(theme: Theme) {
 
 // 첫 화면이 그려지기 전에 <head>에서 바로 실행하는 스크립트 (밝은 화면이 번쩍이지 않게).
 // "휴대폰 설정 따라가기"일 때는 휴대폰 테마가 바뀌면 따라 바꾼다.
-export const THEME_BOOT_SCRIPT = `(function(){try{var k=${JSON.stringify(THEME_KEY)},q=matchMedia(${JSON.stringify(DARK_QUERY)});var f=function(){var t=localStorage.getItem(k);document.documentElement.classList.toggle("dark",t==="dark"||(t==="system"&&q.matches));};f();q.addEventListener("change",f);}catch(e){}})();`;
+export const THEME_BOOT_SCRIPT = `(function(){try{if(sessionStorage.getItem(${JSON.stringify(SPLASH_SEEN_KEY)})==="1")document.documentElement.classList.add("splash-seen");}catch(e){}try{var k=${JSON.stringify(THEME_KEY)},q=matchMedia(${JSON.stringify(DARK_QUERY)});var f=function(){var t=localStorage.getItem(k);document.documentElement.classList.toggle("dark",t==="dark"||(t==="system"&&q.matches));};f();q.addEventListener("change",f);}catch(e){}})();`;
