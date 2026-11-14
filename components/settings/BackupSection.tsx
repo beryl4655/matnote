@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ChangeEvent } from "react";
-import { exportBackup, restoreBackup } from "@/lib/backup";
+import { exportBackup, exportCsv, restoreBackup } from "@/lib/backup";
 import { daysSince, parseBackup } from "@/lib/backupFormat";
 import { Button } from "@/components/ui/button";
 
@@ -13,6 +13,11 @@ function lastBackupText(lastBackupAt?: string) {
 
 export function BackupSection({ lastBackupAt }: { lastBackupAt?: string }) {
   const [message, setMessage] = useState("");
+
+  async function handleCsv() {
+    const count = await exportCsv();
+    setMessage(`기록 ${count}건을 표 파일(CSV)로 저장했습니다.`);
+  }
 
   async function handleExport() {
     await exportBackup();
@@ -48,6 +53,8 @@ export function BackupSection({ lastBackupAt }: { lastBackupAt?: string }) {
           </label>
         </Button>
       </div>
+      <Button type="button" variant="ghost" className="w-full" onClick={handleCsv}>기록 표(CSV)로 내보내기</Button>
+      <p className="text-xs text-muted-foreground">CSV는 엑셀·구글 시트에서 보는 용도이고, 복원은 백업 파일로만 됩니다.</p>
       {message && <p role="status" className="text-sm">{message}</p>}
     </div>
   );

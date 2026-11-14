@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLiveQuery } from "dexie-react-hooks";
+import { db } from "@/lib/db";
 import { type RecordInput, SESSION_TYPE_LABELS, deleteRecord, loadRecordDefaults, saveRecord } from "@/lib/record";
 import { localIsoDate } from "@/lib/date";
 import { Button } from "@/components/ui/button";
@@ -13,6 +15,8 @@ export function QuickLog() {
   const [savedId, setSavedId] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  // 같은 날 두 번 누르는 실수를 줄이려고 오늘 이미 쓴 기록 수를 알려 준다 (하루 두 번 수련은 그대로 가능).
+  const todayCount = useLiveQuery(() => db.sessions.where("date").equals(localIsoDate()).count());
 
   useEffect(() => {
     loadRecordDefaults().then(setDefaults);
@@ -47,8 +51,11 @@ export function QuickLog() {
     );
   }
   return (
-    <Button variant="outline" className="mt-2 w-full" disabled={busy} onClick={save}>
-      ⚡ 빠른 기록: 오늘 {SESSION_TYPE_LABELS[defaults.type]} {defaults.durationMin}분
-    </Button>
+    <>
+      <Button variant="outline" className="mt-2 w-full" disabled={busy} onClick={save}>
+        ⚡ 빠른 기록: 오늘 {SESSION_TYPE_LABELS[defaults.type]} {defaults.durationMin}분
+      </Button>
+      {!!todayCount && <p className="mt-1 text-center text-xs text-muted-foreground">오늘 이미 {todayCount}건 기록했어요.</p>}
+    </>
   );
 }

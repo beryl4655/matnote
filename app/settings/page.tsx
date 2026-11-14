@@ -10,6 +10,7 @@ import { ProfileForm } from "@/components/settings/ProfileForm";
 import { GoalForm } from "@/components/settings/GoalForm";
 import { OfflineSection } from "@/components/settings/OfflineSection";
 import { ThemeSelect } from "@/components/settings/ThemeSelect";
+import { WipeSection } from "@/components/settings/WipeSection";
 
 const PRIVACY_POINTS = [
   "회원가입·로그인이 없고 이름·연락처를 묻지 않습니다.",
@@ -64,6 +65,10 @@ export default function SettingsPage() {
           <h2 className="font-bold text-foreground">앱에 담긴 정보</h2>
           <p>기술 교본 {TECHNIQUE_INDEX.length}개 · 대회 일정 {COMPETITIONS.length}개 · 전국 도장 정보 (도장 찾기)</p>
           <p>대회 일정 최종 확인 {latest(COMPETITIONS.map((c) => c.verifiedAt))} · 도장 정보 확인일은 각 도장 화면에 있습니다.</p>
+        </section>
+        <section className="space-y-3 pb-4">
+          <h2 className="font-bold">데이터 지우기</h2>
+          <WipeSection />
         </section>
       </div>
     </PageShell>

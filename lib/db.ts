@@ -87,6 +87,14 @@ db.version(2).stores({}).upgrade((tx) => addMissingDefaultTechniques(tx.table("t
 // v3: 기술별 내 메모 테이블 추가 (기존 데이터는 그대로).
 db.version(3).stores({ techniqueNotes: "nameKo" });
 
+// 다른 탭·앱 창에서 데이터를 모두 지우거나 앱이 새 구조로 바뀌면, 이 창은 옛 화면을 보여 주지 않도록 새로 고친다.
+// (지운 데이터베이스에 반쯤 쓴 기록이 다시 저장되는 것도 막는다.)
+db.on("versionchange", () => {
+  db.close();
+  if (typeof window !== "undefined") window.location.reload();
+  return false;
+});
+
 db.on("populate", (tx) => {
   tx.table("techniques").bulkAdd(DEFAULT_TECHNIQUES);
 });

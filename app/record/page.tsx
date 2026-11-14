@@ -12,6 +12,7 @@ import { TechniquePicker } from "@/components/record/TechniquePicker";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
 
 function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
   return (
@@ -23,20 +24,42 @@ function Field({ label, error, children }: { label: string; error?: string; chil
   );
 }
 
+// 수련 시간은 대부분 이 중 하나라, 숫자 키보드 없이 한 번에 고르게 한다.
+const QUICK_DURATIONS = [60, 90, 120];
+
+function DurationChips({ form }: { form: UseFormReturn<RecordInput> }) {
+  const current = form.watch("durationMin");
+  return (
+    <div className="mt-2 flex items-center gap-1.5">
+      <span className="text-xs text-muted-foreground">빠른 선택</span>
+      {QUICK_DURATIONS.map((m) => (
+        <button key={m} type="button" aria-pressed={current === m}
+          onClick={() => form.setValue("durationMin", m, { shouldValidate: true })}
+          className={cn("min-h-10 rounded-full border px-3 text-sm", current === m ? "border-foreground bg-foreground text-background" : "text-muted-foreground")}>
+          {m}분
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function SessionFields({ form }: { form: UseFormReturn<RecordInput> }) {
   const { register, formState: { errors } } = form;
   // 날짜(2026-11-13 + 달력 아이콘)가 잘리지 않게 날짜 칸을 가장 넓게 둔다.
   return (
-    <div className="grid grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)_minmax(0,0.75fr)] gap-2">
-      <Field label="날짜" error={errors.date?.message}><Input type="date" {...register("date")} /></Field>
-      <Field label="유형">
-        <select className={SELECT_CLASS} {...register("type")}>
-          {SESSION_TYPES.map((t) => <option key={t} value={t}>{SESSION_TYPE_LABELS[t]}</option>)}
-        </select>
-      </Field>
-      <Field label="시간(분)" error={errors.durationMin?.message}>
-        <Input type="number" inputMode="numeric" {...register("durationMin", { valueAsNumber: true })} />
-      </Field>
+    <div>
+      <div className="grid grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)_minmax(0,0.75fr)] gap-2">
+        <Field label="날짜" error={errors.date?.message}><Input type="date" {...register("date")} /></Field>
+        <Field label="유형">
+          <select className={SELECT_CLASS} {...register("type")}>
+            {SESSION_TYPES.map((t) => <option key={t} value={t}>{SESSION_TYPE_LABELS[t]}</option>)}
+          </select>
+        </Field>
+        <Field label="시간(분)" error={errors.durationMin?.message}>
+          <Input type="number" inputMode="numeric" {...register("durationMin", { valueAsNumber: true })} />
+        </Field>
+      </div>
+      <DurationChips form={form} />
     </div>
   );
 }

@@ -38,6 +38,37 @@ export function trainingWeekStreak(sessionDates: string[], today: string) {
   return streak;
 }
 
+// 주간 목표를 채운 주가 몇 주 이어졌는지. 이번 주는 이미 채웠을 때만 센다(아직 진행 중이므로).
+// ponytail: 지난 주들도 지금 목표로 판단한다. 목표 변경 이력이 필요해지면 주별 목표를 따로 저장.
+export function goalWeekStreak(sessionDates: string[], today: string, goal: number) {
+  const perWeek = new Map<string, number>();
+  sessionDates.forEach((d) => perWeek.set(weekStart(d), (perWeek.get(weekStart(d)) ?? 0) + 1));
+  const met = (week: string) => (perWeek.get(week) ?? 0) >= goal;
+  let cursor = weekStart(today);
+  if (!met(cursor)) cursor = shiftDays(cursor, -DAYS_PER_WEEK);
+  let streak = 0;
+  while (met(cursor)) {
+    streak += 1;
+    cursor = shiftDays(cursor, -DAYS_PER_WEEK);
+  }
+  return streak;
+}
+
+export const REVIEW_AFTER_DAYS = 14;
+
+// 즐겨찾기 중 오래 안 한 기술: 한 번도 안 한 것 먼저, 그다음 오래된 순. lastPracticed는 기술 이름 → 마지막 연습일.
+export function techniquesToReview(favorites: string[], lastPracticed: Map<string, string>, today: string, limit: number) {
+  return favorites
+    .map((name) => {
+      const last = lastPracticed.get(name);
+      const daysAgo = last ? Math.round((Date.parse(today) - Date.parse(last)) / MS_PER_DAY) : null;
+      return { name, daysAgo };
+    })
+    .filter((t) => t.daysAgo === null || t.daysAgo >= REVIEW_AFTER_DAYS)
+    .sort((a, b) => (b.daysAgo ?? Infinity) - (a.daysAgo ?? Infinity))
+    .slice(0, limit);
+}
+
 export function topTechniques(events: SparringEvent[], result: SparringResult, limit = TOP_TECHNIQUE_LIMIT) {
   return rankIds(events.filter((e) => e.result === result).map((e) => e.techniqueId), limit);
 }

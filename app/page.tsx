@@ -11,6 +11,7 @@ import { DailyTechniqueCard, ExploreCard, UpcomingCompetitionsCard } from "@/com
 import { InstallCard } from "@/components/home/InstallCard";
 import { TrainingCard } from "@/components/home/TrainingCard";
 import { QuickLog } from "@/components/home/QuickLog";
+import { ReviewCard } from "@/components/home/ReviewCard";
 import { ProfileForm } from "@/components/settings/ProfileForm";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -57,6 +58,7 @@ export default function HomePage() {
       <div className="mt-6">
         <InstallCard />
         {sessionCount === 0 && <ExploreCard />}
+        <ReviewCard favorites={settings.favoriteTechniques ?? []} today={localIsoDate()} />
         <DailyTechniqueCard belt={settings.belt} today={localIsoDate()} />
         <UpcomingCompetitionsCard today={localIsoDate()} starredIds={settings.favoriteCompetitions} />
       </div>

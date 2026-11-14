@@ -1,7 +1,7 @@
 // 실행: node lib/insights.check.ts (Node 22.18+ 타입 제거 실행). 실패 시 예외로 종료한다.
 import assert from "node:assert/strict";
 import type { SparringEvent, TrainingSession } from "./db";
-import { elapsedLabel, formatMinutes, monthlyCounts, resultsByBelt, typeBreakdown, untilNextBeltLabel, shiftDays, summarize, topPracticed, topTechniques, trainingWeekStreak, weekStart } from "./insights.ts";
+import { elapsedLabel, formatMinutes, goalWeekStreak, techniquesToReview, monthlyCounts, resultsByBelt, typeBreakdown, untilNextBeltLabel, shiftDays, summarize, topPracticed, topTechniques, trainingWeekStreak, weekStart } from "./insights.ts";
 
 // 2026-11-12는 목요일 → 그 주 월요일은 11-09. 월초·연말 경계도 확인.
 assert.equal(weekStart("2026-11-12"), "2026-11-09");
@@ -73,6 +73,19 @@ assert.deepEqual(typeBreakdown([...sessions, { date: "2026-11-11", type: "class"
 assert.equal(elapsedLabel("2027-01-31", "2027-02-28"), "1개월");
 assert.equal(elapsedLabel("2027-01-31", "2027-02-27"), "27일");
 assert.equal(elapsedLabel("2026-08-31", "2026-09-30"), "1개월");
+
+// 목표 연속 주: 오늘 2026-11-12(목), 목표 2회
+const goalDates = ["2026-11-10", "2026-11-11", "2026-11-03", "2026-11-05", "2026-10-27", "2026-10-21", "2026-10-22"];
+assert.equal(goalWeekStreak(goalDates, "2026-11-12", 2), 2); // 이번 주·지난주 달성, 10-26 주는 1회라 끊김 (10-19 주 2회는 세지 않음)
+assert.equal(goalWeekStreak(["2026-11-10", "2026-11-03", "2026-11-04"], "2026-11-12", 2), 1); // 이번 주 미달 → 지난주부터
+assert.equal(goalWeekStreak([], "2026-11-12", 3), 0);
+
+// 다시 연습할 기술: 안 해 본 것 → 오래된 순, 최근(14일 미만)은 제외
+const last = new Map([["암바", "2026-11-10"], ["기무라", "2026-10-01"], ["오모플라타", "2026-10-25"]]);
+assert.deepEqual(techniquesToReview(["암바", "기무라", "트라이앵글 초크", "오모플라타"], last, "2026-11-12", 3), [
+  { name: "트라이앵글 초크", daysAgo: null }, { name: "기무라", daysAgo: 42 }, { name: "오모플라타", daysAgo: 18 },
+]);
+assert.deepEqual(techniquesToReview([], last, "2026-11-12", 3), []);
 
 assert.equal(formatMinutes(45), "45분");
 assert.equal(formatMinutes(120), "2시간");
