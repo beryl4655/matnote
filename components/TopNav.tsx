@@ -27,8 +27,8 @@ function isActive(pathname: string, href: string) {
 function MenuPanel({ pathname, onClose }: { pathname: string; onClose: () => void }) {
   return (
     <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="메뉴">
-      <button type="button" aria-label="메뉴 닫기" className="absolute inset-0 bg-black/40 dark:bg-black/70" onClick={onClose} />
-      <nav className="absolute inset-y-0 left-0 w-72 max-w-[80%] border-r bg-background pt-[env(safe-area-inset-top)] shadow-xl dark:bg-card">
+      <button type="button" aria-label="메뉴 닫기" className="fade-in-only absolute inset-0 bg-black/40 dark:bg-black/70" onClick={onClose} />
+      <nav className="menu-slide absolute inset-y-0 left-0 w-72 max-w-[80%] border-r bg-background pt-[env(safe-area-inset-top)] shadow-xl dark:bg-card">
         <p className="px-5 py-4 text-lg font-bold">매트노트</p>
         <ul>
           {MENU_ITEMS.map((item) => (
