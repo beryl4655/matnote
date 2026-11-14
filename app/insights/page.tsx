@@ -162,6 +162,10 @@ function SummaryTab({ today, sessions, allDates, thisWeek, thisMonth, patternFro
       </div>
       <MonthlyChart dates={allDates} today={today} />
       <TypeBreakdown sessions={sessions.filter((s) => s.date >= patternFrom)} />
+      <Link href="/share/" className="flex min-h-12 items-center justify-between rounded-xl border px-4 active:bg-muted">
+        <span className="font-medium">📤 이번 달 기록 공유하기</span>
+        <span className="text-muted-foreground">›</span>
+      </Link>
     </>
   );
 }
