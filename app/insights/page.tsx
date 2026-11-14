@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/db";
@@ -16,6 +17,13 @@ import { BadgesLink } from "@/components/insights/BadgesLink";
 import { ReviewCard } from "@/components/home/ReviewCard";
 import { loadSettings } from "@/lib/settings";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { SegmentTabs, useActiveTab } from "@/components/SegmentTabs";
+
+const TABS = [
+  { key: "summary", label: "요약" },
+  { key: "techniques", label: "기술" },
+  { key: "sparring", label: "스파링" },
+] as const;
 
 const GUIDE_NAMES = new Set(TECHNIQUE_INDEX.map((t) => t.nameKo));
 type Ranked = { techniqueId: number; count: number }[];
@@ -138,18 +146,14 @@ function ReviewSection({ today }: { today: string }) {
   return <ReviewCard favorites={settings?.favoriteTechniques ?? []} today={today} />;
 }
 
-export default function InsightsPage() {
-  const today = localIsoDate();
-  const { thisWeek, thisMonth, patternFrom, sessions, allDates, events, techniques } = useInsightData(today);
-  if (!sessions || !allDates || !events || !techniques) return <PageShell title="인사이트"><p className="text-muted-foreground">불러오는 중…</p></PageShell>;
+type InsightData = NonNullable<ReturnType<typeof useInsightData>["sessions"]>;
 
+// 요약 탭: 업적 · 이번 주/달/연속 · 6개월 그래프 · 수련 유형
+function SummaryTab({ today, sessions, allDates, thisWeek, thisMonth, patternFrom }: { today: string; sessions: InsightData; allDates: string[]; thisWeek: string; thisMonth: string; patternFrom: string }) {
   const week = summarize(sessions, thisWeek);
   const month = summarize(sessions, thisMonth);
-  const names = new Map(techniques.map((t) => [t.id!, t.nameKo]));
-  const practiced = topPracticed(sessions.filter((s) => s.date >= patternFrom));
-
   return (
-    <PageShell title="인사이트">
+    <>
       <BadgesLink />
       <div className="mb-6 grid grid-cols-2 gap-2">
         <StatCard title="이번 주" value={`${week.count}회`} sub={formatMinutes(week.minutes)} />
@@ -157,13 +161,40 @@ export default function InsightsPage() {
         <div className="col-span-2"><StatCard title="연속 수련" value={`${trainingWeekStreak(allDates, today)}주`} sub="주 1회 이상 수련한 주가 이어진 기간" /></div>
       </div>
       <MonthlyChart dates={allDates} today={today} />
-      <ReviewSection today={today} />
       <TypeBreakdown sessions={sessions.filter((s) => s.date >= patternFrom)} />
-      <div className="mb-6">
-        <RankList title={`최근 ${PATTERN_WINDOW_DAYS}일 많이 연습한 기술`} items={practiced} names={names} empty="수련 기록에 기술을 체크하면 여기에 모입니다." />
-      </div>
-      <h2 className="mb-3 font-bold">최근 {PATTERN_WINDOW_DAYS}일 스파링 패턴</h2>
-      <PatternSection events={events} names={names} />
+    </>
+  );
+}
+
+function InsightsContent() {
+  const today = localIsoDate();
+  const tab = useActiveTab(TABS);
+  const { thisWeek, thisMonth, patternFrom, sessions, allDates, events, techniques } = useInsightData(today);
+  const ready = sessions && allDates && events && techniques;
+  const names = new Map((techniques ?? []).map((t) => [t.id!, t.nameKo]));
+
+  return (
+    <PageShell title="인사이트">
+      <SegmentTabs tabs={TABS} active={tab} basePath="/insights/" />
+      {!ready && <p className="text-muted-foreground">불러오는 중…</p>}
+      {ready && tab === "summary" && <SummaryTab today={today} sessions={sessions} allDates={allDates} thisWeek={thisWeek} thisMonth={thisMonth} patternFrom={patternFrom} />}
+      {ready && tab === "techniques" && (
+        <>
+          <ReviewSection today={today} />
+          <RankList title={`최근 ${PATTERN_WINDOW_DAYS}일 많이 연습한 기술`} items={topPracticed(sessions.filter((s) => s.date >= patternFrom))} names={names} empty="수련 기록에 기술을 체크하면 여기에 모입니다." />
+        </>
+      )}
+      {ready && tab === "sparring" && (
+        <>
+          <h2 className="mb-3 font-bold">최근 {PATTERN_WINDOW_DAYS}일 스파링</h2>
+          <PatternSection events={events} names={names} />
+        </>
+      )}
+      <div className="pb-6" />
     </PageShell>
   );
+}
+
+export default function InsightsPage() {
+  return <Suspense><InsightsContent /></Suspense>;
 }
