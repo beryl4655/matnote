@@ -1,8 +1,7 @@
 "use client";
 
 import { useFieldArray, type UseFormReturn } from "react-hook-form";
-import { useLiveQuery } from "dexie-react-hooks";
-import { BELTS, SPARRING_RESULTS, db } from "@/lib/db";
+import { BELTS, SPARRING_RESULTS, type Technique } from "@/lib/db";
 import { BELT_LABELS, RESULT_LABELS, type RecordInput, type SparringInput } from "@/lib/record";
 import { Button } from "@/components/ui/button";
 
@@ -11,10 +10,10 @@ import { SELECT_CLASS } from "@/components/ui/select-class";
 export { SELECT_CLASS };
 
 // F-04: 한 줄 = 서브미션 1건. 상대는 벨트만 기록하고 이름은 받지 않는다.
-export function SparringFields({ form }: { form: UseFormReturn<RecordInput> }) {
+// techniques: 이름순 기술 목록 (기록 화면이 폼 값과 함께 한 번에 읽어 넘긴다).
+export function SparringFields({ form, techniques }: { form: UseFormReturn<RecordInput>; techniques: Technique[] }) {
   const { control, register, getValues, formState } = form;
   const { fields, append, remove } = useFieldArray({ control, name: "sparring" });
-  const techniques = useLiveQuery(() => db.techniques.orderBy("nameKo").toArray());
 
   function addRow() {
     const prev = getValues("sparring").at(-1);
@@ -23,9 +22,6 @@ export function SparringFields({ form }: { form: UseFormReturn<RecordInput> }) {
       : { roundNo: 1, partnerBelt: "white", result: "tapped", techniqueId: 0 };
     append(next);
   }
-
-  // 기술 옵션이 없을 때 select가 마운트되면 저장된 기술 값을 표시하지 못하므로 목록 로드 후 그린다.
-  if (!techniques) return null;
 
   return (
     <div className="space-y-3">

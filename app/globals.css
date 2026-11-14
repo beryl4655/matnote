@@ -130,6 +130,10 @@ html.splash-seen #splash { display: none; }
 @keyframes splash-failsafe { to { visibility: hidden; pointer-events: none; opacity: 0; } }
 #splash { animation: splash-failsafe 0s 2.5s forwards; }
 
+/* "불러오는 중…"은 금방 끝나면 보이지 않게 0.4초 뒤에만 나타난다 (짧게 번쩍이면 화면이 끊겨 보인다). */
+@keyframes loading-delayed { to { opacity: 1; } }
+.loading-delayed { opacity: 0; animation: loading-delayed 0.2s 0.4s forwards; }
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

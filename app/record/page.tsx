@@ -4,7 +4,9 @@ import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm, type UseFormReturn } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { SESSION_TYPES } from "@/lib/db";
+import { useLiveQuery } from "dexie-react-hooks";
+import { SESSION_TYPES, db } from "@/lib/db";
+import { loadQuickTechniqueIds } from "@/lib/recordStore";
 import { NOTE_MAX_LENGTH, SESSION_TYPE_LABELS, loadRecordDefaults, loadRecordForEdit, recordSchema, saveRecord, type RecordInput } from "@/lib/record";
 import { PageShell } from "@/components/PageShell";
 import { SELECT_CLASS, SparringFields } from "@/components/record/SparringFields";
@@ -64,6 +66,13 @@ function SessionFields({ form }: { form: UseFormReturn<RecordInput> }) {
   );
 }
 
+// 기술 칩·스파링 기술 목록을 한 번에 읽는다. 따로 읽으면 칩이 늦게 끼어들어 아래 입력칸이 밀린다.
+async function loadTechniqueLists() {
+  const [all, quickIds] = await Promise.all([db.techniques.toArray(), loadQuickTechniqueIds()]);
+  const byName = [...all].sort((a, b) => (a.nameKo < b.nameKo ? -1 : a.nameKo > b.nameKo ? 1 : 0));
+  return { all, byName, quickIds };
+}
+
 async function loadInitialValues(editId?: number, techniqueName?: string) {
   const existing = editId ? await loadRecordForEdit(editId) : undefined;
   return existing ?? loadRecordDefaults(techniqueName);
@@ -76,6 +85,7 @@ function RecordForm({ editId, techniqueName }: { editId?: number; techniqueName?
   const form = useForm<RecordInput>({ resolver: zodResolver(recordSchema), defaultValues: () => loadInitialValues(editId, techniqueName) });
   const { register, handleSubmit, watch, setValue, formState: { errors, isLoading, isSubmitting } } = form;
   const techniqueIds = watch("techniqueIds") ?? [];
+  const lists = useLiveQuery(loadTechniqueLists);
 
   function toggleTechnique(id: number) {
     const next = techniqueIds.includes(id) ? techniqueIds.filter((x) => x !== id) : [...techniqueIds, id];
@@ -91,7 +101,8 @@ function RecordForm({ editId, techniqueName }: { editId?: number; techniqueName?
     }
   }
 
-  if (isLoading) return <PageShell title={title}><p className="text-muted-foreground">불러오는 중…</p></PageShell>;
+  // 스파링 기술 select는 목록이 있어야 저장된 값을 표시하므로, 목록까지 읽은 뒤 폼을 그린다.
+  if (isLoading || !lists) return <PageShell title={title}><p className="loading-delayed text-muted-foreground">불러오는 중…</p></PageShell>;
 
   return (
     <PageShell title={title}>
@@ -99,11 +110,11 @@ function RecordForm({ editId, techniqueName }: { editId?: number; techniqueName?
         <SessionFields form={form} />
         <section className="space-y-2">
           <h2 className="text-sm font-medium">배운 기술</h2>
-          <TechniquePicker selectedIds={techniqueIds} onToggle={toggleTechnique} />
+          <TechniquePicker techniques={lists.all} quickIds={lists.quickIds} selectedIds={techniqueIds} onToggle={toggleTechnique} />
         </section>
         <section className="space-y-2">
           <h2 className="text-sm font-medium">스파링</h2>
-          <SparringFields form={form} />
+          <SparringFields form={form} techniques={lists.byName} />
         </section>
         <Field label={`메모 (${NOTE_MAX_LENGTH}자 이내)`} error={errors.note?.message}>
           <Textarea rows={4} maxLength={NOTE_MAX_LENGTH} {...register("note")} />

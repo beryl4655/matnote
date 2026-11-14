@@ -180,12 +180,13 @@ function InsightsContent() {
   return (
     <PageShell title="인사이트">
       <SegmentTabs tabs={TABS} active={tab} basePath="/insights/" />
-      {!ready && <p className="text-muted-foreground">불러오는 중…</p>}
+      {!ready && <p className="loading-delayed text-muted-foreground">불러오는 중…</p>}
       {ready && tab === "summary" && <SummaryTab today={today} sessions={sessions} allDates={allDates} thisWeek={thisWeek} thisMonth={thisMonth} patternFrom={patternFrom} />}
       {ready && tab === "techniques" && (
         <>
-          <ReviewSection today={today} />
           <RankList title={`최근 ${PATTERN_WINDOW_DAYS}일 많이 연습한 기술`} items={topPracticed(sessions.filter((s) => s.date >= patternFrom))} names={names} empty="수련 기록에 기술을 체크하면 여기에 모입니다." />
+          {/* 따로 읽는 카드라 맨 아래에 둔다 — 늦게 나타나도 위 목록을 밀지 않는다. */}
+          <ReviewSection today={today} />
         </>
       )}
       {ready && tab === "sparring" && (

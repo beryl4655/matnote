@@ -127,7 +127,7 @@ function TechniqueContent() {
   const name = useSearchParams().get("name") ?? "";
   const state = useGuide(name);
   if (state.status === "ready") return <GuideView guide={state.guide} />;
-  if (state.status === "loading") return <PageShell title={name}><p className="text-muted-foreground">불러오는 중…</p></PageShell>;
+  if (state.status === "loading") return <PageShell title={name}><p className="loading-delayed text-muted-foreground">불러오는 중…</p></PageShell>;
   if (state.status === "failed") {
     return (
       <PageShell title={name}>

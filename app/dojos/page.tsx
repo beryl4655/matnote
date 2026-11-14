@@ -55,6 +55,9 @@ function NearbyButton({ location }: { location: ReturnType<typeof useMyPosition>
   );
 }
 
+// 824곳을 한 번에 그리면 화면이 열릴 때·검색 글자를 칠 때마다 버벅인다. 먼저 일부만 보이고 "더 보기"로 늘린다.
+const PAGE_SIZE = 30;
+
 export default function DojosPage() {
   const [query, setQuery] = useState("");
   const [area, setArea] = useState("");
@@ -65,6 +68,10 @@ export default function DojosPage() {
   const favorites = useFavorites("favoriteDojos") ?? [];
   const pool = onlyFavorites ? DOJOS.filter((d) => favorites.includes(d.id)) : DOJOS;
   const dojos = sortDojos(filterDojos(pool, { query, area, tags }), location.position);
+  // 검색·필터가 바뀌면 다시 처음 30곳부터 보여 준다.
+  const filterKey = JSON.stringify([query, area, tags, onlyFavorites, !!location.position]);
+  const [more, setMore] = useState({ key: "", count: PAGE_SIZE });
+  const shown = more.key === filterKey ? more.count : PAGE_SIZE;
 
   return (
     <PageShell title="도장 찾기">
@@ -86,7 +93,12 @@ export default function DojosPage() {
       </div>
       <p className="mb-2 text-sm text-muted-foreground">{dojos.length}곳 · 전국 17개 시·도의 도장이 등록되어 있습니다</p>
       <div className="space-y-2 pb-4">
-        {dojos.map((d) => <DojoCard key={d.id} dojo={d} from={location.position} />)}
+        {dojos.slice(0, shown).map((d) => <DojoCard key={d.id} dojo={d} from={location.position} />)}
+        {dojos.length > shown && (
+          <Button variant="outline" className="min-h-12 w-full" onClick={() => setMore({ key: filterKey, count: shown + PAGE_SIZE })}>
+            더 보기 (남은 {dojos.length - shown}곳)
+          </Button>
+        )}
         {dojos.length === 0 && (
           <p className="py-8 text-center text-sm text-muted-foreground">
             {onlyFavorites && favorites.length === 0 ? "아직 즐겨찾기한 도장이 없습니다. 도장 정보 화면의 ☆를 누르면 여기에 모입니다." : "조건에 맞는 도장이 없습니다."}

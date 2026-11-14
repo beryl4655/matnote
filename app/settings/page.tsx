@@ -27,7 +27,7 @@ const latest = (dates: string[]) => dates.sort().at(-1) ?? "-";
 
 export default function SettingsPage() {
   const settings = useLiveQuery(loadSettings);
-  if (settings === undefined) return <PageShell title="설정"><p className="text-muted-foreground">불러오는 중…</p></PageShell>;
+  if (settings === undefined) return <PageShell title="설정"><p className="loading-delayed text-muted-foreground">불러오는 중…</p></PageShell>;
 
   return (
     <PageShell title="설정">

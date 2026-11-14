@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { newBadges } from "@/lib/badges";
-import { useBadgeProgress, useSeenBadges } from "@/lib/badgeStats";
+import { type RecordStats, useProgressFrom, useSeenBadges } from "@/lib/badgeStats";
 
 // 새로 받은 배지가 있으면 홈에서 한 줄로 축하한다 (업적 화면을 보면 사라짐).
-export function NewBadge() {
-  const progress = useBadgeProgress();
+export function NewBadge({ stats }: { stats: RecordStats }) {
+  const progress = useProgressFrom(stats);
   const seen = useSeenBadges();
   if (!progress) return null;
   const fresh = newBadges(progress, seen);

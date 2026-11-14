@@ -1,7 +1,7 @@
 // 실행: node lib/insights.check.ts (Node 22.18+ 타입 제거 실행). 실패 시 예외로 종료한다.
 import assert from "node:assert/strict";
 import type { SparringEvent, TrainingSession } from "./db";
-import { elapsedLabel, formatMinutes, goalWeekStreak, techniquesToReview, monthlyCounts, resultsByBelt, typeBreakdown, untilNextBeltLabel, shiftDays, summarize, topPracticed, topTechniques, trainingWeekStreak, weekStart } from "./insights.ts";
+import { elapsedLabel, formatMinutes, isRecapDay, lastWeekSummary, goalWeekStreak, techniquesToReview, monthlyCounts, resultsByBelt, typeBreakdown, untilNextBeltLabel, shiftDays, summarize, topPracticed, topTechniques, trainingWeekStreak, weekStart } from "./insights.ts";
 
 // 2026-11-12는 목요일 → 그 주 월요일은 11-09. 월초·연말 경계도 확인.
 assert.equal(weekStart("2026-11-12"), "2026-11-09");
@@ -86,6 +86,19 @@ assert.deepEqual(techniquesToReview(["암바", "기무라", "트라이앵글 초
   { name: "트라이앵글 초크", daysAgo: null }, { name: "기무라", daysAgo: 42 }, { name: "오모플라타", daysAgo: 18 },
 ]);
 assert.deepEqual(techniquesToReview([], last, "2026-11-12", 3), []);
+
+// 지난주 요약: 2026-11-16(월) 기준 지난주 = 11-09~11-15
+const recapSessions: TrainingSession[] = [
+  { date: "2026-11-09", type: "class", durationMin: 60, techniqueIds: [3] },
+  { date: "2026-11-15", type: "drill", durationMin: 30, techniqueIds: [3, 4] },
+  { date: "2026-11-16", type: "class", durationMin: 90, techniqueIds: [9] }, // 이번 주 → 제외
+  { date: "2026-11-08", type: "class", durationMin: 90, techniqueIds: [9] }, // 지지난주 → 제외
+];
+assert.deepEqual(lastWeekSummary(recapSessions, "2026-11-16"), { from: "2026-11-09", count: 2, minutes: 90, topTechniqueId: 3 });
+assert.deepEqual(lastWeekSummary([], "2026-11-16"), { from: "2026-11-09", count: 0, minutes: 0, topTechniqueId: undefined });
+assert.equal(isRecapDay("2026-11-16"), true); // 월
+assert.equal(isRecapDay("2026-11-17"), true); // 화
+assert.equal(isRecapDay("2026-11-18"), false); // 수
 
 assert.equal(formatMinutes(45), "45분");
 assert.equal(formatMinutes(120), "2시간");

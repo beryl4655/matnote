@@ -66,7 +66,7 @@ export default function SharePage() {
     setMessage("이미지를 저장했어요. 사진첩이나 파일에서 골라 공유하세요.");
   }
 
-  if (card === undefined) return <PageShell title="기록 공유"><p className="text-muted-foreground">불러오는 중…</p></PageShell>;
+  if (card === undefined) return <PageShell title="기록 공유"><p className="loading-delayed text-muted-foreground">불러오는 중…</p></PageShell>;
   if (card === null) {
     return (
       <PageShell title="기록 공유">

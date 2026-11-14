@@ -4,7 +4,7 @@ import { BELTS, SESSION_TYPES } from "./constants.ts";
 // 런타임 import 없이 순수 함수만 둔다 (node로 insights.check.ts를 바로 실행하기 위함).
 // 날짜는 YYYY-MM-DD 문자열을 UTC 자정으로 해석해 계산하므로 기기 시간대와 무관하다.
 const MS_PER_DAY = 86_400_000;
-const DAYS_PER_WEEK = 7;
+export const DAYS_PER_WEEK = 7;
 const MONTHS_PER_YEAR = 12;
 export const PATTERN_WINDOW_DAYS = 30;
 export const MIN_SPARRING_FOR_PATTERN = 5;
@@ -52,6 +52,18 @@ export function goalWeekStreak(sessionDates: string[], today: string, goal: numb
     cursor = shiftDays(cursor, -DAYS_PER_WEEK);
   }
   return streak;
+}
+
+// 지난주(월~일) 요약: 홈 "지난주 요약" 카드용. 주 초(월·화)에만 보여 준다.
+const RECAP_WEEKDAYS = [1, 2]; // 월, 화
+export const isRecapDay = (todayIso: string) => RECAP_WEEKDAYS.includes(new Date(Date.parse(todayIso)).getUTCDay());
+
+export function lastWeekSummary(sessions: TrainingSession[], todayIso: string) {
+  const from = shiftDays(weekStart(todayIso), -DAYS_PER_WEEK);
+  const to = shiftDays(from, DAYS_PER_WEEK - 1);
+  const inWeek = sessions.filter((s) => s.date >= from && s.date <= to);
+  const top = topPracticed(inWeek, 1)[0];
+  return { from, count: inWeek.length, minutes: inWeek.reduce((sum, s) => sum + s.durationMin, 0), topTechniqueId: top?.techniqueId };
 }
 
 export const REVIEW_AFTER_DAYS = 14;

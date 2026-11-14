@@ -13,10 +13,13 @@ async function loadPracticedNames() {
 
 // 기술 목록에 붙일 표시: 즐겨찾기, 연습한 기술, 내 메모가 있는 기술.
 export function useTechniqueMarks() {
-  const favorites = useFavorites("favoriteTechniques") ?? [];
-  const practicedNames = new Set(useLiveQuery(loadPracticedNames) ?? []);
-  const notes = new Map((useLiveQuery(() => db.techniqueNotes.toArray()) ?? []).map((n) => [n.nameKo, n.text]));
-  return { favorites, practicedNames, notedNames: new Set(notes.keys()), notes };
+  const favoriteList = useFavorites("favoriteTechniques");
+  const practiced = useLiveQuery(loadPracticedNames);
+  const noteRows = useLiveQuery(() => db.techniqueNotes.toArray());
+  const notes = new Map((noteRows ?? []).map((n) => [n.nameKo, n.text]));
+  // ready: 세 가지를 다 읽었는지. 목록이 숫자·표시를 한 번에 그리도록(나눠 그리면 깜빡임) 쓴다.
+  const ready = favoriteList !== undefined && practiced !== undefined && noteRows !== undefined;
+  return { ready, favorites: favoriteList ?? [], practicedNames: new Set(practiced ?? []), notedNames: new Set(notes.keys()), notes };
 }
 
 const BADGE = "ml-1.5 inline-block whitespace-nowrap text-xs font-medium";

@@ -1,22 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import { useLiveQuery } from "dexie-react-hooks";
-import { db } from "@/lib/db";
-import { addCustomTechnique, loadQuickTechniqueIds } from "@/lib/record";
+import type { Technique } from "@/lib/db";
+import { addCustomTechnique } from "@/lib/record";
 import { matchesTechnique } from "@/lib/techniques";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 interface TechniquePickerProps {
+  techniques: Technique[];
+  quickIds: number[];
   selectedIds: number[];
   onToggle: (id: number) => void;
 }
 
-export function TechniquePicker({ selectedIds, onToggle }: TechniquePickerProps) {
+export function TechniquePicker({ techniques, quickIds, selectedIds, onToggle }: TechniquePickerProps) {
   const [query, setQuery] = useState("");
-  const techniques = useLiveQuery(() => db.techniques.toArray()) ?? [];
-  const quickIds = useLiveQuery(loadQuickTechniqueIds) ?? [];
   const trimmed = query.trim();
 
   const visible = trimmed

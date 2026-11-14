@@ -3,10 +3,13 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
-import { db } from "@/lib/db";
 import { localIsoDate } from "@/lib/date";
 import { BACKUP_REMINDER_DAYS, isBackupDue } from "@/lib/backupDue";
 import { ensureSettings, loadSettings } from "@/lib/settings";
+import { loadRecordStats } from "@/lib/badgeStats";
+import { loadRecordDefaults } from "@/lib/recordStore";
+import { db } from "@/lib/db";
+import { DAYS_PER_WEEK, isRecapDay, lastWeekSummary, shiftDays, weekStart } from "@/lib/insights";
 import { PageShell } from "@/components/PageShell";
 import { FirstAction } from "@/components/home/FirstAction";
 import { QuizCard } from "@/components/home/QuizCard";
@@ -14,6 +17,7 @@ import { NewBadge } from "@/components/home/NewBadge";
 import { ReminderPrompt } from "@/components/home/ReminderPrompt";
 import { QuickLog } from "@/components/home/QuickLog";
 import { TrainingCard } from "@/components/home/TrainingCard";
+import { type Recap, WeeklyRecap } from "@/components/home/WeeklyRecap";
 import { Button } from "@/components/ui/button";
 
 // 첫 기록 직후엔 홈을 단순하게 두고, 잃을 만한 기록이 쌓이면(3회~) 백업을 권한다.
@@ -29,27 +33,45 @@ function BackupReminder({ neverBackedUp }: { neverBackedUp: boolean }) {
 }
 
 // 홈은 "기록"에만 집중한다: 이번 주 수련 → 기록하기 → 오늘 할 것(퀴즈) 하나. 대회·추천 등은 각 메뉴에 있다.
+// 홈 카드들이 쓸 기록을 한 번에 읽는다. 카드마다 따로 읽으면 몇 번에 나눠 그려져 화면이 튀어 보인다.
+async function loadHome() {
+  const [settings, stats, defaults, recap] = await Promise.all([loadSettings(), loadRecordStats(), loadRecordDefaults(), loadRecap(localIsoDate())]);
+  return { settings, stats, defaults, recap };
+}
+
+// 월·화요일에만 지난주 요약을 만든다 (그 외 요일은 null).
+async function loadRecap(today: string): Promise<Recap | null> {
+  if (!isRecapDay(today)) return null;
+  const recent = await db.sessions.where("date").aboveOrEqual(shiftDays(weekStart(today), -DAYS_PER_WEEK)).toArray();
+  const last = lastWeekSummary(recent, today);
+  const top = last.topTechniqueId === undefined ? undefined : await db.techniques.get(last.topTechniqueId);
+  return { count: last.count, minutes: last.minutes, topName: top?.nameKo, hasThisWeek: recent.some((s) => s.date >= weekStart(today)) };
+}
+
 export default function HomePage() {
-  const settings = useLiveQuery(loadSettings);
-  const sessionCount = useLiveQuery(() => db.sessions.count());
+  const data = useLiveQuery(loadHome);
+  const settings = data?.settings;
 
   useEffect(() => {
     if (settings === null) ensureSettings();
   }, [settings]);
 
-  if (!settings || sessionCount === undefined) return null;
+  if (!data || !settings) return null;
+  const { stats, defaults, recap } = data;
+  const sessionCount = stats.sessions;
   if (sessionCount === 0) return <FirstAction />;
 
   const today = localIsoDate();
   return (
     <PageShell title="매트노트">
       {isBackupDue(settings.lastBackupAt, new Date(), sessionCount >= BACKUP_NUDGE_MIN_RECORDS) && <BackupReminder neverBackedUp={!settings.lastBackupAt} />}
-      <NewBadge />
-      <TrainingCard settings={settings} today={today} />
+      <NewBadge stats={stats} />
+      {recap && <WeeklyRecap recap={recap} today={today} />}
+      <TrainingCard settings={settings} today={today} dates={stats.dates} />
       <Button asChild size="lg" className="w-full">
         <Link href="/record/">+ 기록하기</Link>
       </Button>
-      <QuickLog />
+      <QuickLog defaults={defaults} todayCount={stats.dates.filter((d) => d === today).length} />
       <ReminderPrompt />
       <QuizCard today={today} />
     </PageShell>

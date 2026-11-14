@@ -26,7 +26,7 @@ export default function BadgesPage() {
     if (earnedIds) markBadgesSeen(earnedIds.split(","));
   }, [earnedIds]);
 
-  if (!progress) return <PageShell title="업적"><p className="text-muted-foreground">불러오는 중…</p></PageShell>;
+  if (!progress) return <PageShell title="업적"><p className="loading-delayed text-muted-foreground">불러오는 중…</p></PageShell>;
   const earned = progress.filter((p) => p.earned).length;
   const sorted = [...progress].sort((a, b) => Number(b.earned) - Number(a.earned));
   return (

@@ -71,11 +71,13 @@ export function TechniqueGuide() {
   const [onlyNew, setOnlyNew] = useState(false);
   const [onlyNoted, setOnlyNoted] = useState(false);
   const techniques = useLiveQuery(() => db.techniques.toArray());
-  const { favorites, practicedNames, notedNames, notes } = useTechniqueMarks();
+  const { ready, favorites, practicedNames, notedNames, notes } = useTechniqueMarks();
   const isPracticed = (t: Technique) => practicedNames.has(t.nameKo);
   const inLevel = (techniques ?? []).filter((t) => !level || levelOf(t.nameKo) === level);
   const visible = inLevel.filter((t) => (!onlyFavorites || favorites.includes(t.nameKo)) && (!onlyNew || !isPracticed(t)) && (!onlyNoted || notedNames.has(t.nameKo)));
   const groups = groupTechniques(visible, query, notes);
+  // 기기 저장소를 다 읽기 전엔 빈 자리만 둔다 — 개수·✓ 표시가 0에서 바뀌며 깜빡이지 않게.
+  if (!techniques || !ready) return <div className="min-h-screen" />;
 
   return (
     <div className="space-y-4">

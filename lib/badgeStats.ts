@@ -5,21 +5,28 @@ import { badgeProgress, bestWeekStreak } from "@/lib/badges";
 import { useQuizProgress } from "@/lib/quizProgress";
 
 // 업적 계산에 필요한 숫자를 기기 안의 기록에서 모은다.
-async function loadRecordStats() {
+// dates(날짜순)는 홈이 같은 한 번의 읽기로 주간 횟수·연속 기록을 계산하는 데 쓴다.
+export async function loadRecordStats() {
   const [sessions, taps] = await Promise.all([db.sessions.toArray(), db.sparringEvents.where("result").equals("tapped").count()]);
+  const dates = sessions.map((s) => s.date).sort();
   return {
+    dates,
     sessions: sessions.length,
-    bestWeekStreak: bestWeekStreak(sessions.map((s) => s.date)),
+    bestWeekStreak: bestWeekStreak(dates),
     techniques: new Set(sessions.flatMap((s) => s.techniqueIds)).size,
     taps,
   };
 }
 
-export function useBadgeProgress() {
-  const stats = useLiveQuery(loadRecordStats);
+export type RecordStats = Awaited<ReturnType<typeof loadRecordStats>>;
+
+// 이미 읽어 둔 기록 숫자로 업적 진행도를 계산한다 (홈처럼 한 번에 읽은 화면용).
+export function useProgressFrom(stats: RecordStats | undefined) {
   const quiz = useQuizProgress();
   return stats ? badgeProgress({ ...stats, bestQuizStreak: quiz.best }) : undefined;
 }
+
+export const useBadgeProgress = () => useProgressFrom(useLiveQuery(loadRecordStats));
 
 // 이미 축하를 본 배지 (이 기기 브라우저 저장소, "데이터 모두 지우기" 때 함께 지워짐).
 const SEEN_KEY = "matnote.badgesSeen";
