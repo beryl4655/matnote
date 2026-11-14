@@ -13,21 +13,19 @@ import { TrainingCard } from "@/components/home/TrainingCard";
 import { QuickLog } from "@/components/home/QuickLog";
 import { ReviewCard } from "@/components/home/ReviewCard";
 import { ProfileForm } from "@/components/settings/ProfileForm";
+import { Intro, IntroFinal } from "@/components/intro/Intro";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-// F-01: 첫 실행 시 벨트·그랄만 받는다.
+// F-01: 첫 실행 시 앱 소개(인트로) 뒤 벨트·그랄만 받는다. 저장되면 홈이 바로 그려지며 인트로가 사라진다.
 function FirstRunSetup() {
   return (
-    <PageShell title="매트노트">
-      <Card>
-        <CardHeader><CardTitle>벨트를 알려 주세요</CardTitle></CardHeader>
-        <CardContent className="space-y-3">
-          <p className="text-sm text-muted-foreground">이름·이메일은 받지 않습니다. 입력한 내용은 이 기기에만 저장됩니다.</p>
-          <ProfileForm submitLabel="시작" />
-        </CardContent>
-      </Card>
-    </PageShell>
+    <Intro
+      final={
+        <IntroFinal title="벨트를 알려 주세요" desc="이름·이메일은 받지 않아요. 고른 내용은 이 폰에만 저장돼요.">
+          <ProfileForm submitLabel="시작하기" stacked />
+        </IntroFinal>
+      }
+    />
   );
 }
 

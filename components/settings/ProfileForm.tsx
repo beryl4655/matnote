@@ -16,7 +16,8 @@ const STRIPE_OPTIONS = Array.from({ length: MAX_STRIPES + 1 }, (_, i) => i);
 const SAVED_MESSAGE_MS = 2000;
 
 // F-01: 벨트·그랄만 받는다. 이름·이메일 등은 입력란 자체가 없다.
-export function ProfileForm({ initial, submitLabel = "저장" }: { initial?: ProfileInput; submitLabel?: string }) {
+// stacked: 인트로처럼 버튼을 아래에 크게 두는 배치 (설정 화면은 한 줄 배치).
+export function ProfileForm({ initial, submitLabel = "저장", stacked = false }: { initial?: ProfileInput; submitLabel?: string; stacked?: boolean }) {
   const [saved, setSaved] = useState(false);
   const { register, handleSubmit, formState: { isSubmitting } } = useForm<ProfileInput>({
     resolver: zodResolver(profileSchema),
@@ -30,7 +31,7 @@ export function ProfileForm({ initial, submitLabel = "저장" }: { initial?: Pro
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-[1fr_1fr_auto] items-end gap-2">
+    <form onSubmit={handleSubmit(onSubmit)} className={stacked ? "grid grid-cols-2 gap-2" : "grid grid-cols-[1fr_1fr_auto] items-end gap-2"}>
       <label className="space-y-1 text-sm">
         <span className="font-medium">벨트</span>
         <select className={SELECT_CLASS} {...register("belt")}>
@@ -43,7 +44,7 @@ export function ProfileForm({ initial, submitLabel = "저장" }: { initial?: Pro
           {STRIPE_OPTIONS.map((n) => <option key={n} value={n}>{n}개</option>)}
         </select>
       </label>
-      <Button type="submit" disabled={isSubmitting}>{saved ? "저장됨" : submitLabel}</Button>
+      <Button type="submit" size={stacked ? "lg" : "default"} className={stacked ? "col-span-2 mt-4" : undefined} disabled={isSubmitting}>{saved ? "저장됨" : submitLabel}</Button>
     </form>
   );
 }
