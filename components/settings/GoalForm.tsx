@@ -3,7 +3,7 @@
 import { MAX_WEEKLY_GOAL } from "@/lib/constants";
 import { localIsoDate } from "@/lib/date";
 import { type Goals, saveGoals } from "@/lib/settings";
-import { SELECT_CLASS } from "@/components/record/SparringFields";
+import { SELECT_CLASS } from "@/components/ui/select-class";
 import { Input } from "@/components/ui/input";
 
 const GOAL_OPTIONS = Array.from({ length: MAX_WEEKLY_GOAL }, (_, i) => i + 1);

@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# 빌드 때 data/techniques.json에서 자동으로 만드는 기술별 교본 파일
+/public/guides/
+
 # production
 /build
 

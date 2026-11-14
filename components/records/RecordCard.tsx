@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import type { SparringEvent, TrainingSession } from "@/lib/db";
-import { SESSION_TYPE_LABELS } from "@/lib/record";
+import { SESSION_TYPE_LABELS } from "@/lib/constants";
 import { TECHNIQUE_INDEX, techniqueHref } from "@/lib/techniqueIndex";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";

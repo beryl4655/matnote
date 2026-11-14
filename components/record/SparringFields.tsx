@@ -6,7 +6,9 @@ import { BELTS, SPARRING_RESULTS, db } from "@/lib/db";
 import { BELT_LABELS, RESULT_LABELS, type RecordInput, type SparringInput } from "@/lib/record";
 import { Button } from "@/components/ui/button";
 
-export const SELECT_CLASS = "h-10 w-full rounded-md border border-input bg-transparent px-2 text-base";
+import { SELECT_CLASS } from "@/components/ui/select-class";
+
+export { SELECT_CLASS };
 
 // F-04: 한 줄 = 서브미션 1건. 상대는 벨트만 기록하고 이름은 받지 않는다.
 export function SparringFields({ form }: { form: UseFormReturn<RecordInput> }) {

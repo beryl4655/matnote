@@ -6,7 +6,7 @@ import { db, type SparringEvent, type TrainingSession } from "@/lib/db";
 import { localIsoDate } from "@/lib/date";
 import { matchesText } from "@/lib/hangul";
 import { formatMinutes } from "@/lib/insights";
-import { deleteRecord } from "@/lib/record";
+import { deleteRecord } from "@/lib/recordStore";
 import { PageShell } from "@/components/PageShell";
 import { MonthCalendar } from "@/components/records/MonthCalendar";
 import { RecordCard } from "@/components/records/RecordCard";

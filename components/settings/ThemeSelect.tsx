@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { THEMES, type Theme, readTheme, saveTheme } from "@/lib/theme";
-import { SELECT_CLASS } from "@/components/record/SparringFields";
+import { SELECT_CLASS } from "@/components/ui/select-class";
 
 const CHANGE_EVENT = "matnote-theme";
 const subscribe = (onChange: () => void) => {

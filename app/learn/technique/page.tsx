@@ -4,9 +4,9 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { type TechniqueGuide, guideByName } from "@/lib/techniqueGuide";
-import { TECHNIQUE_GUIDES } from "@/lib/techniqueGuideData";
-import { techniqueHref } from "@/lib/techniqueIndex";
+import type { TechniqueGuide } from "@/lib/techniqueGuide";
+import { hasGuide, useGuide } from "@/lib/guideFile";
+import { TECHNIQUE_INDEX, techniqueHref } from "@/lib/techniqueIndex";
 import { siblingTechniques } from "@/lib/techniques";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { PageShell } from "@/components/PageShell";
@@ -53,7 +53,7 @@ function Bullets({ items }: { items: string[] }) {
 function RelatedLinks({ names }: { names: string[] }) {
   return (
     <div className="flex flex-wrap gap-2">
-      {names.map((n) => guideByName(TECHNIQUE_GUIDES, n)
+      {names.map((n) => hasGuide(n)
         ? <Link key={n} href={techniqueHref(n)} className="flex min-h-10 items-center rounded-full border px-3 text-sm underline-offset-2 hover:underline">{n} →</Link>
         : <span key={n} className="rounded-full border px-3 py-2 text-sm text-muted-foreground">{n}</span>)}
     </div>
@@ -86,7 +86,7 @@ function KeyMoment({ guide }: { guide: TechniqueGuide }) {
 
 // 같은 포지션의 앞뒤 기술로 넘어가며 이어서 공부할 수 있게 한다.
 function PrevNext({ guide }: { guide: TechniqueGuide }) {
-  const { prev, next } = siblingTechniques(TECHNIQUE_GUIDES, guide.nameKo);
+  const { prev, next } = siblingTechniques(TECHNIQUE_INDEX, guide.nameKo);
   if (!prev && !next) return null;
   const cell = "flex min-h-14 flex-col justify-center rounded-lg border px-3 py-2 active:bg-muted";
   return (
@@ -125,8 +125,17 @@ function GuideView({ guide }: { guide: TechniqueGuide }) {
 
 function TechniqueContent() {
   const name = useSearchParams().get("name") ?? "";
-  const guide = guideByName(TECHNIQUE_GUIDES, name);
-  if (guide) return <GuideView guide={guide} />;
+  const state = useGuide(name);
+  if (state.status === "ready") return <GuideView guide={state.guide} />;
+  if (state.status === "loading") return <PageShell title={name}><p className="text-muted-foreground">불러오는 중…</p></PageShell>;
+  if (state.status === "failed") {
+    return (
+      <PageShell title={name}>
+        <p className="text-sm text-muted-foreground">교본을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요. (한 번 연 기술은 다음부터 오프라인에서도 열려요)</p>
+        <Link href="/learn/" className="mt-4 inline-block underline">기술 사전으로 돌아가기</Link>
+      </PageShell>
+    );
+  }
   return (
     <PageShell title={name || "기술"}>
       <p className="text-sm text-muted-foreground">이 기술은 아직 설명이 없습니다. 직접 추가한 기술이면 기록 화면에서만 쓰입니다.</p>

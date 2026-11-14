@@ -6,8 +6,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { BELTS, MAX_STRIPES } from "@/lib/constants";
 import { saveProfile } from "@/lib/backup";
-import { BELT_LABELS } from "@/lib/record";
-import { SELECT_CLASS } from "@/components/record/SparringFields";
+import { BELT_LABELS } from "@/lib/constants";
+import { SELECT_CLASS } from "@/components/ui/select-class";
 import { Button } from "@/components/ui/button";
 
 const profileSchema = z.object({ belt: z.enum(BELTS), stripes: z.number().int().min(0).max(MAX_STRIPES) });

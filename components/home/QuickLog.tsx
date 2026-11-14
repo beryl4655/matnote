@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/db";
-import { type RecordInput, SESSION_TYPE_LABELS, deleteRecord, loadRecordDefaults, saveRecord } from "@/lib/record";
+import type { RecordInput } from "@/lib/record";
+import { SESSION_TYPE_LABELS } from "@/lib/constants";
+import { deleteRecord, loadRecordDefaults, saveRecord } from "@/lib/recordStore";
 import { localIsoDate } from "@/lib/date";
 import { Button } from "@/components/ui/button";
 

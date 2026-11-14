@@ -60,7 +60,8 @@
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
+  /* 보조 글자: 연회색 바탕(muted) 위에서도 읽기 기준(4.5:1)을 넘도록 0.556 → 0.5 (흰 바탕 6.0:1, 연회색 5.5:1) */
+  --muted-foreground: oklch(0.5 0 0);
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);

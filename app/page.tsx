@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/db";
 import { localIsoDate } from "@/lib/date";
-import { BACKUP_REMINDER_DAYS, isBackupDue } from "@/lib/backupFormat";
+import { BACKUP_REMINDER_DAYS, isBackupDue } from "@/lib/backupDue";
 import { ensureSettings, loadSettings } from "@/lib/settings";
 import { PageShell } from "@/components/PageShell";
 import { FirstAction } from "@/components/home/FirstAction";

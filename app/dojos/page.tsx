@@ -7,7 +7,7 @@ import { useFavorites } from "@/components/FavoriteButton";
 import { PageShell } from "@/components/PageShell";
 import { DojoCard } from "@/components/dojos/DojoCard";
 import { useMyPosition } from "@/components/dojos/useMyPosition";
-import { SELECT_CLASS } from "@/components/record/SparringFields";
+import { SELECT_CLASS } from "@/components/ui/select-class";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";

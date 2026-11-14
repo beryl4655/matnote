@@ -7,7 +7,7 @@ import { localIsoDate } from "@/lib/date";
 import { WEEKDAY_LABELS, buildPracticeReminderIcs, googleCalendarUrl } from "@/lib/reminders";
 import { downloadIcsFile } from "@/lib/download";
 import { markReminderAdded } from "@/lib/reminderPrompt";
-import { SELECT_CLASS } from "@/components/record/SparringFields";
+import { SELECT_CLASS } from "@/components/ui/select-class";
 import { PageShell } from "@/components/PageShell";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";

@@ -4,8 +4,6 @@ import { BELTS, MAX_STRIPES, MAX_WEEKLY_GOAL, SESSION_TYPES, SPARRING_RESULTS, T
 // DB 없이 실행되는 순수 로직 (backupFormat.check.ts에서 node로 점검).
 export const BACKUP_APP_ID = "matnote";
 export const BACKUP_VERSION = 1;
-export const BACKUP_REMINDER_DAYS = 14;
-const MS_PER_DAY = 86_400_000;
 
 const id = z.number().int().positive();
 const MAX_FAVORITES = 1000;
@@ -61,12 +59,4 @@ export function parseBackup(text: string): BackupFile {
   return result.data;
 }
 
-export function daysSince(isoDateTime: string, now: Date) {
-  return Math.floor((now.getTime() - Date.parse(isoDateTime)) / MS_PER_DAY);
-}
-
-// 기록이 하나도 없으면 백업할 것도 없으므로 안내하지 않는다.
-export function isBackupDue(lastBackupAt: string | undefined, now: Date, hasRecords: boolean) {
-  if (!hasRecords) return false;
-  return !lastBackupAt || daysSince(lastBackupAt, now) >= BACKUP_REMINDER_DAYS;
-}
+export { BACKUP_REMINDER_DAYS, daysSince, isBackupDue } from "./backupDue.ts";
