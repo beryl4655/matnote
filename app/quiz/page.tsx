@@ -43,13 +43,14 @@ export default function QuizPage() {
   if (settings === undefined) return null;
   const quiz = dailyQuiz(TECHNIQUE_INDEX, today, settings?.belt ?? "white");
   if (!quiz) return <PageShell title="오늘의 퀴즈"><p className="text-muted-foreground">문제를 준비하지 못했어요.</p></PageShell>;
-  const doneToday = progress.lastDate === today;
+  // 오늘 푼 문제가 지금 문제와 같을 때만 "푼 상태"로 본다 (푼 뒤 벨트를 바꾸면 문제가 달라질 수 있음).
+  const doneToday = progress.lastDate === today && (!progress.lastAnswer || progress.lastAnswer === quiz.answer.nameKo);
   const shown = picked ?? (doneToday ? (progress.lastCorrect ? quiz.answer.nameKo : "") : null);
 
   function choose(name: string) {
     if (shown !== null) return;
     setPicked(name);
-    saveQuizAnswer(today, name === quiz!.answer.nameKo);
+    saveQuizAnswer(today, name === quiz!.answer.nameKo, quiz!.answer.nameKo);
   }
 
   return (

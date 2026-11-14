@@ -9,7 +9,12 @@ export async function loadSettings() {
 // 첫 행동(기록하기)을 막지 않도록 벨트를 묻지 않고 기본값(화이트 0그랄)으로 시작한다. 설정에서 바꿀 수 있다.
 export async function ensureSettings() {
   if (await db.settings.get(SETTINGS_ID)) return;
-  await db.settings.add({ id: SETTINGS_ID, belt: "white", stripes: 0 }).catch(() => undefined); // 동시에 두 번 불려도 하나만 남는다
+  try {
+    await db.settings.add({ id: SETTINGS_ID, belt: "white", stripes: 0 });
+  } catch (error) {
+    // 동시에 두 번 불려 이미 있으면(ConstraintError) 괜찮다. 저장 공간 부족 등 다른 오류는 그대로 알린다.
+    if ((error as { name?: string }).name !== "ConstraintError") throw error;
+  }
 }
 
 export type Goals = { promotedAt?: string; weeklyGoal?: number };

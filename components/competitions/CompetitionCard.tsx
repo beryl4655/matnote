@@ -1,4 +1,6 @@
 import { type Competition, buildIcs, dDayLabel, deadlineLabel, formatDateRange } from "@/lib/competitions";
+import { localIsoDate } from "@/lib/date";
+import { downloadIcsFile } from "@/lib/download";
 import { cn } from "@/lib/utils";
 import { FavoriteButton } from "@/components/FavoriteButton";
 
@@ -10,13 +12,7 @@ const ACTION_CLASS = "flex min-h-11 items-center justify-center rounded-md borde
 
 // 캘린더 파일은 기기 안에서 만들어 바로 내려받는다. 폰이 캘린더 앱으로 열어 일정에 넣는다.
 function downloadIcs(c: Competition) {
-  const blob = new Blob([buildIcs(c, new Date().toISOString())], { type: "text/calendar;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `${c.id}.ics`;
-  a.click();
-  URL.revokeObjectURL(url);
+  downloadIcsFile(buildIcs(c, new Date().toISOString(), localIsoDate()), `${c.id}.ics`);
 }
 
 // 대회 페이지 버튼은 누른 사람만 그 사이트로 넘어간다 (앱은 아무것도 보내지 않음).

@@ -42,16 +42,17 @@ export function dailyQuiz<T extends QuizEntry>(entries: T[], dateIso: string, be
   return { answer, choices: shuffle([answer, ...distractors], rand) };
 }
 
-export interface QuizProgress { lastDate?: string; lastCorrect?: boolean; streak: number; best: number; played: number; correct: number }
+export interface QuizProgress { lastDate?: string; lastCorrect?: boolean; lastAnswer?: string; streak: number; best: number; played: number; correct: number }
 export const EMPTY_PROGRESS: QuizProgress = { streak: 0, best: 0, played: 0, correct: 0 };
 
 const prevDay = (iso: string) => new Date(Date.parse(iso) - MS_PER_DAY).toISOString().slice(0, 10);
 
 // 하루 한 번만 기록한다. 어제도 풀었으면 연속 일수가 늘고, 하루라도 건너뛰면 1부터 다시 센다(맞혔는지와 무관하게 '푼 날' 기준).
-export function recordAnswer(p: QuizProgress, dateIso: string, isCorrect: boolean): QuizProgress {
+// answer: 그날 문제의 정답 기술 이름 (나중에 다시 열었을 때 같은 문제인지 확인용).
+export function recordAnswer(p: QuizProgress, dateIso: string, isCorrect: boolean, answer?: string): QuizProgress {
   if (p.lastDate === dateIso) return p;
   const streak = p.lastDate === prevDay(dateIso) ? p.streak + 1 : 1;
-  return { lastDate: dateIso, lastCorrect: isCorrect, streak, best: Math.max(p.best, streak), played: p.played + 1, correct: p.correct + (isCorrect ? 1 : 0) };
+  return { lastDate: dateIso, lastCorrect: isCorrect, lastAnswer: answer, streak, best: Math.max(p.best, streak), played: p.played + 1, correct: p.correct + (isCorrect ? 1 : 0) };
 }
 
 // 오늘 화면에 보여 줄 연속 일수: 어제나 오늘 풀었으면 이어지는 중, 그 전이면 끊김(0).

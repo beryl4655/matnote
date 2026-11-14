@@ -15,8 +15,8 @@ const days = ["2026-11-15", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-1
 assert.ok(new Set(days).size > 1); // 날짜가 바뀌면 문제도 바뀐다
 assert.equal(dailyQuiz([], "2026-11-14", "white"), undefined);
 
-let p = recordAnswer(EMPTY_PROGRESS, "2026-11-12", true);
-assert.deepEqual(p, { lastDate: "2026-11-12", lastCorrect: true, streak: 1, best: 1, played: 1, correct: 1 });
+let p = recordAnswer(EMPTY_PROGRESS, "2026-11-12", true, "암바");
+assert.deepEqual(p, { lastDate: "2026-11-12", lastCorrect: true, lastAnswer: "암바", streak: 1, best: 1, played: 1, correct: 1 });
 assert.equal(recordAnswer(p, "2026-11-12", false), p); // 하루 한 번만
 p = recordAnswer(p, "2026-11-13", false);
 assert.equal(p.streak, 2); assert.equal(p.correct, 1); // 틀려도 푼 날은 이어진다
@@ -25,6 +25,7 @@ assert.equal(p.streak, 1); assert.equal(p.best, 2); // 하루 건너뛰면 다�
 assert.equal(currentStreak(p, "2026-11-16"), 1); // 어제 풀었으면 이어지는 중
 assert.equal(currentStreak(p, "2026-11-17"), 0); // 이틀 전이면 끊김
 assert.equal(recordAnswer(p, "2027-01-01", true).streak, 1);
+assert.equal(recordAnswer(EMPTY_PROGRESS, "2026-11-20", true, "암바").lastAnswer, "암바");
 assert.equal(recordAnswer({ ...p, lastDate: "2026-12-31" }, "2027-01-01", true).streak, 2); // 연말 경계
 
 console.log("quiz: all checks passed");

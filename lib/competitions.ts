@@ -78,6 +78,33 @@ const nextDay = (iso: string) => new Date(Date.parse(iso) + MS_PER_DAY).toISOStr
 // 하루 종일 일정은 그날 0시에 시작하므로 15시간 전 = 전날 오전 9시에 휴대폰 캘린더가 알려 준다.
 const DAY_BEFORE_9AM = "-PT15H";
 
+const ICS_LINE_OCTETS = 75;
+const utf8 = new TextEncoder();
+
+// 캘린더 파일 표준(RFC 5545): 한 줄은 75바이트까지, 넘으면 글자 경계에서 줄을 나누고 다음 줄을 공백으로 시작한다.
+export function icsFold(line: string) {
+  if (utf8.encode(line).length <= ICS_LINE_OCTETS) return line;
+  const parts: string[] = [];
+  let current = "";
+  let bytes = 0;
+  let limit = ICS_LINE_OCTETS;
+  for (const ch of line) {
+    const size = utf8.encode(ch).length;
+    if (bytes + size > limit) {
+      parts.push(current);
+      current = "";
+      bytes = 0;
+      limit = ICS_LINE_OCTETS - 1; // 이어지는 줄 맨 앞 공백 1바이트
+    }
+    current += ch;
+    bytes += size;
+  }
+  parts.push(current);
+  return parts.join("\r\n ");
+}
+
+export const icsJoin = (lines: string[]) => lines.map(icsFold).join("\r\n");
+
 export function icsAlarm(trigger: string, message: string) {
   return ["BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${icsText(message)}`, `TRIGGER:${trigger}`, "END:VALARM"];
 }
@@ -88,16 +115,17 @@ function allDayEvent(uid: string, nowIso: string, start: string, end: string, su
 }
 
 // 대회 일정(전날 알림) + 아직 접수 중이면 접수 마감일(전날 알림)도 함께 넣는다.
-export function buildIcs(c: Competition, nowIso: string): string {
+// todayIso: 기기 시간대 기준 오늘(한국 새벽에도 이미 지난 마감일을 넣지 않도록). 생략하면 UTC 날짜.
+export function buildIcs(c: Competition, nowIso: string, todayIso = nowIso.slice(0, 10)): string {
   const description = [c.divisions && `부문: ${c.divisions}`, c.note, c.url].filter(Boolean).join("\n");
   const event = allDayEvent(`${c.id}@matnote`, nowIso, c.startDate, c.endDate ?? c.startDate, c.name, [
     ...(c.venue || c.city ? [`LOCATION:${icsText([c.city, c.venue].filter(Boolean).join(" "))}`] : []),
     ...(description ? [`DESCRIPTION:${icsText(description)}`] : []),
     ...icsAlarm(DAY_BEFORE_9AM, `내일 ${c.name}`),
   ]);
-  const deadline = c.registrationDeadline && c.registrationDeadline >= nowIso.slice(0, 10)
+  const deadline = c.registrationDeadline && c.registrationDeadline >= todayIso
     ? allDayEvent(`${c.id}-deadline@matnote`, nowIso, c.registrationDeadline, c.registrationDeadline, `접수 마감: ${c.name}`,
       icsAlarm(DAY_BEFORE_9AM, `내일 ${c.name} 접수 마감`))
     : [];
-  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//matnote//competitions//KO", ...event, ...deadline, "END:VCALENDAR"].join("\r\n");
+  return icsJoin(["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//matnote//competitions//KO", ...event, ...deadline, "END:VCALENDAR"]);
 }

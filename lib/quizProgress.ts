@@ -33,9 +33,9 @@ export function useQuizProgress() {
   return useSyncExternalStore(subscribe, read, () => EMPTY_PROGRESS);
 }
 
-export function saveQuizAnswer(dateIso: string, isCorrect: boolean) {
+export function saveQuizAnswer(dateIso: string, isCorrect: boolean, answer: string) {
   try {
-    localStorage.setItem(KEY, JSON.stringify(recordAnswer(read(), dateIso, isCorrect)));
+    localStorage.setItem(KEY, JSON.stringify(recordAnswer(read(), dateIso, isCorrect, answer)));
   } catch {
     // 저장이 막힌 환경: 이번 화면에서만 결과를 보여 준다.
   }

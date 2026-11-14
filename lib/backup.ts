@@ -1,6 +1,7 @@
 import { SETTINGS_ID, addMissingDefaultTechniques, db, type Belt } from "@/lib/db";
 import { sessionRows, toCsv } from "@/lib/csv";
 import { localIsoDate } from "@/lib/date";
+import { downloadBlob } from "@/lib/download";
 import { BACKUP_APP_ID, BACKUP_VERSION, type BackupFile } from "@/lib/backupFormat";
 import { loadSettings } from "@/lib/settings";
 
@@ -23,18 +24,9 @@ async function buildBackup(): Promise<BackupFile> {
   };
 }
 
-// 서버를 거치지 않고 브라우저 안에서 파일을 만들어 기기에 저장한다.
-function downloadFile(blob: Blob, filename: string) {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  link.click();
-  URL.revokeObjectURL(url);
-}
 
 function downloadJson(file: BackupFile) {
-  downloadFile(new Blob([JSON.stringify(file)], { type: "application/json" }), `matnote-backup-${localIsoDate()}.json`);
+  downloadBlob(new Blob([JSON.stringify(file)], { type: "application/json" }), `matnote-backup-${localIsoDate()}.json`);
 }
 
 // 엑셀·구글 시트에서 보는 기록 표. 복원에는 쓰지 않는다(복원은 백업 파일로).
@@ -42,7 +34,7 @@ export async function exportCsv() {
   const [sessions, events, techniques] = await Promise.all([db.sessions.toArray(), db.sparringEvents.toArray(), db.techniques.toArray()]);
   const names = new Map(techniques.map((t) => [t.id!, t.nameKo]));
   const csv = toCsv(sessionRows(sessions, events, names));
-  downloadFile(new Blob([csv], { type: "text/csv;charset=utf-8" }), `matnote-records-${localIsoDate()}.csv`);
+  downloadBlob(new Blob([csv], { type: "text/csv;charset=utf-8" }), `matnote-records-${localIsoDate()}.csv`);
   return sessions.length;
 }
 
