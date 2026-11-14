@@ -95,6 +95,10 @@ db.on("versionchange", () => {
   return false;
 });
 
+// 앱 업데이트로 교본 기술이 늘면, DB 구조를 바꾸지 않아도 열 때마다 빠진 기본 기술을 채운다.
+// 쓰기 트랜잭션 안에서 읽고 더하므로 탭 여러 개가 동시에 열어도 두 번 들어가지 않는다.
+db.on("ready", (vip) => vip.transaction("rw", vip.table("techniques"), () => addMissingDefaultTechniques(vip.table("techniques"))));
+
 db.on("populate", (tx) => {
   tx.table("techniques").bulkAdd(DEFAULT_TECHNIQUES);
 });

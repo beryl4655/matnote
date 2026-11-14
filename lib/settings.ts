@@ -29,7 +29,10 @@ export type FavoriteKind = "favoriteTechniques" | "favoriteDojos" | "favoriteCom
 
 // 즐겨찾기는 이 기기에만 저장되고 백업 파일에 함께 들어간다. 프로필(벨트)을 아직 안 정했으면 저장할 곳이 없어 무시한다.
 export async function toggleFavoriteItem(kind: FavoriteKind, value: string) {
-  const existing = await loadSettings();
-  if (!existing) return;
-  await db.settings.put({ ...existing, [kind]: toggleFavorite(existing[kind], value) });
+  // 읽고 쓰기를 한 트랜잭션으로: ★를 빠르게 두 번 눌러도, 다른 설정 저장과 겹쳐도 값을 덮어쓰지 않는다.
+  await db.transaction("rw", db.settings, async () => {
+    const existing = await loadSettings();
+    if (!existing) return;
+    await db.settings.put({ ...existing, [kind]: toggleFavorite(existing[kind], value) });
+  });
 }

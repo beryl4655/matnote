@@ -8,8 +8,10 @@ import { loadSettings } from "@/lib/settings";
 export { loadSettings };
 
 export async function saveProfile(belt: Belt, stripes: number) {
-  const existing = await loadSettings();
-  await db.settings.put({ ...existing, id: SETTINGS_ID, belt, stripes });
+  await db.transaction("rw", db.settings, async () => {
+    const existing = await loadSettings();
+    await db.settings.put({ ...existing, id: SETTINGS_ID, belt, stripes });
+  });
 }
 
 async function buildBackup(): Promise<BackupFile> {

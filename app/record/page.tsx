@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useState } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm, type UseFormReturn } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -67,10 +68,15 @@ function SessionFields({ form }: { form: UseFormReturn<RecordInput> }) {
 }
 
 // 기술 칩·스파링 기술 목록을 한 번에 읽는다. 따로 읽으면 칩이 늦게 끼어들어 아래 입력칸이 밀린다.
-async function loadTechniqueLists() {
-  const [all, quickIds] = await Promise.all([db.techniques.toArray(), loadQuickTechniqueIds()]);
+// editMissing: 수정하려던 기록이 이미 지워졌는지 (지운 뒤 뒤로 가기로 돌아온 경우 등) — 저장하면 지운 기록이 되살아나므로 막는다.
+async function loadTechniqueLists(editId?: number) {
+  const [all, quickIds, editMissing] = await Promise.all([
+    db.techniques.toArray(),
+    loadQuickTechniqueIds(),
+    editId ? db.sessions.get(editId).then((s) => !s) : false,
+  ]);
   const byName = [...all].sort((a, b) => (a.nameKo < b.nameKo ? -1 : a.nameKo > b.nameKo ? 1 : 0));
-  return { all, byName, quickIds };
+  return { all, byName, quickIds, editMissing };
 }
 
 async function loadInitialValues(editId?: number, techniqueName?: string) {
@@ -82,10 +88,11 @@ function RecordForm({ editId, techniqueName }: { editId?: number; techniqueName?
   const router = useRouter();
   const title = editId ? "기록 수정" : "기록 작성";
   const [saveError, setSaveError] = useState("");
+  const [saved, setSaved] = useState(false); // 저장 후 화면이 넘어가는 동안 다시 눌러 기록이 2건 생기지 않게
   const form = useForm<RecordInput>({ resolver: zodResolver(recordSchema), defaultValues: () => loadInitialValues(editId, techniqueName) });
   const { register, handleSubmit, watch, setValue, formState: { errors, isLoading, isSubmitting } } = form;
   const techniqueIds = watch("techniqueIds") ?? [];
-  const lists = useLiveQuery(loadTechniqueLists);
+  const lists = useLiveQuery(() => loadTechniqueLists(editId), [editId]);
 
   function toggleTechnique(id: number) {
     const next = techniqueIds.includes(id) ? techniqueIds.filter((x) => x !== id) : [...techniqueIds, id];
@@ -95,6 +102,7 @@ function RecordForm({ editId, techniqueName }: { editId?: number; techniqueName?
   async function onSubmit(values: RecordInput) {
     try {
       await saveRecord(values, editId);
+      setSaved(true);
       router.push(editId ? "/records/" : "/");
     } catch {
       setSaveError("저장하지 못했습니다. 입력 내용은 그대로 있으니 다시 시도하세요.");
@@ -103,6 +111,15 @@ function RecordForm({ editId, techniqueName }: { editId?: number; techniqueName?
 
   // 스파링 기술 select는 목록이 있어야 저장된 값을 표시하므로, 목록까지 읽은 뒤 폼을 그린다.
   if (isLoading || !lists) return <PageShell title={title}><p className="loading-delayed text-muted-foreground">불러오는 중…</p></PageShell>;
+
+  if (lists.editMissing) {
+    return (
+      <PageShell title={title}>
+        <p className="text-muted-foreground">이 기록은 지워졌거나 찾을 수 없어요.</p>
+        <Button asChild size="lg" className="mt-4 w-full"><Link href="/records/">기록 목록으로</Link></Button>
+      </PageShell>
+    );
+  }
 
   return (
     <PageShell title={title}>
@@ -120,7 +137,7 @@ function RecordForm({ editId, techniqueName }: { editId?: number; techniqueName?
           <Textarea rows={4} maxLength={NOTE_MAX_LENGTH} {...register("note")} />
         </Field>
         {saveError && <p className="text-sm text-destructive">{saveError}</p>}
-        <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>저장</Button>
+        <Button type="submit" size="lg" className="w-full" disabled={isSubmitting || saved}>저장</Button>
       </form>
     </PageShell>
   );

@@ -58,8 +58,10 @@ function RecordList({ sessions, events, names, empty }: { sessions?: TrainingSes
 
 function MonthView({ names }: { names: Map<number, string> }) {
   const [month, setMonth] = useState(() => localIsoDate().slice(0, 7));
-  const [selectedDate, setSelectedDate] = useState<string | null>(null);
+  const [picked, setSelectedDate] = useState<string | null>(null);
   const { sessions, events } = useMonthRecords(month);
+  // 고른 날의 마지막 기록을 지우면 선택을 풀어 준다 (안 그러면 "기록 없음"만 보이고 그 칸은 눌리지 않는다).
+  const selectedDate = picked && sessions?.some((s) => s.date === picked) ? picked : null;
   const visible = sessions?.filter((s) => !selectedDate || s.date === selectedDate);
 
   function changeMonth(delta: number) {

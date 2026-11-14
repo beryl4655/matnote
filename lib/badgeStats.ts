@@ -38,7 +38,7 @@ function readSeen(): string[] {
   try {
     raw = localStorage.getItem(SEEN_KEY);
   } catch {
-    return [];
+    return EMPTY; // 매번 같은 배열 (새 배열이면 화면이 끝없이 다시 그려진다)
   }
   if (cache?.raw === raw) return cache.value; // 같은 값이면 같은 배열(화면 무한 갱신 방지)
   let value: string[] = [];

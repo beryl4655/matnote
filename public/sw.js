@@ -49,6 +49,30 @@ async function imageFirst(event) {
   return refresh;
 }
 
+// 신호가 아주 약하면 fetch가 수십 초 걸린다. 3초 안에 답이 없고 저장본이 있으면 저장본을 보여 준다.
+const NETWORK_TIMEOUT_MS = 3000;
+// 저장 열쇠는 주소 뒤 ?값을 뺀 경로로 한다 (?id=·?_rsc= 마다 항목이 쌓이지 않게. 찾을 때도 ?값을 무시한다).
+const cacheKey = (url) => {
+  const u = new URL(url);
+  return u.origin + u.pathname;
+};
+
+function networkFirst(event) {
+  const { request } = event;
+  // 새 배포 직후 HTTP 캐시의 옛 HTML이 지워진 CSS·JS를 가리키지 않도록 화면 이동은 항상 서버에 재검증한다.
+  const network = (request.mode === "navigate" ? fetch(request, { cache: "no-cache" }) : fetch(request)).then((response) => {
+    if (response.ok) {
+      const copy = response.clone();
+      event.waitUntil(caches.open(CACHE).then((cache) => cache.put(cacheKey(request.url), copy)));
+    }
+    return response;
+  });
+  const slow = new Promise((resolve) => setTimeout(resolve, NETWORK_TIMEOUT_MS))
+    .then(() => caches.match(request, { ignoreSearch: true }))
+    .then((cached) => cached ?? network);
+  return Promise.race([network, slow]).catch(() => fromCache(request));
+}
+
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
@@ -57,17 +81,10 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // 새 배포 직후 HTTP 캐시의 옛 HTML이 지워진 CSS·JS를 가리키지 않도록 화면 이동은 항상 서버에 재검증한다.
-  const networkRequest = request.mode === "navigate" ? fetch(request, { cache: "no-cache" }) : fetch(request);
-  event.respondWith(
-    networkRequest
-      .then((response) => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(cacheFor(request.url)).then((cache) => cache.put(request, copy));
-        }
-        return response;
-      })
-      .catch(() => fromCache(request)),
-  );
+  // Next의 JS·CSS(/_next/static/)는 이름에 내용 해시가 붙어 절대 바뀌지 않으므로 저장본을 먼저 쓴다.
+  if (new URL(request.url).pathname.startsWith("/_next/static/")) {
+    event.respondWith(caches.match(request).then((cached) => cached ?? networkFirst(event)));
+    return;
+  }
+  event.respondWith(networkFirst(event));
 });

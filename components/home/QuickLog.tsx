@@ -14,14 +14,23 @@ const UNDO_MS = 5000;
 export function QuickLog({ defaults, todayCount }: { defaults: RecordInput; todayCount: number }) {
   const [savedId, setSavedId] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
   async function save() {
     setBusy(true);
-    // 화면을 띄워 둔 채 날짜가 바뀌어도 누른 날로 저장한다.
-    const id = await saveRecord({ ...defaults, date: localIsoDate() });
-    setBusy(false);
+    setFailed(false);
+    let id: number;
+    try {
+      // 화면을 띄워 둔 채 날짜가 바뀌어도 누른 날로 저장한다.
+      id = await saveRecord({ ...defaults, date: localIsoDate() });
+    } catch {
+      setFailed(true); // 저장 공간 부족 등: 버튼은 다시 누를 수 있게 두고 알린다
+      return;
+    } finally {
+      setBusy(false);
+    }
     setSavedId(id);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setSavedId(null), UNDO_MS);
@@ -48,6 +57,7 @@ export function QuickLog({ defaults, todayCount }: { defaults: RecordInput; toda
         ⚡ 빠른 기록: 오늘 {SESSION_TYPE_LABELS[defaults.type]} {defaults.durationMin}분
       </Button>
       {/* 같은 날 두 번 누르는 실수를 줄이려고 오늘 이미 쓴 기록 수를 알려 준다 (하루 두 번 수련은 그대로 가능). */}
+      {failed && <p role="alert" className="mt-1 text-center text-xs text-destructive">저장하지 못했어요. 폰 저장 공간을 확인하고 다시 눌러 주세요.</p>}
       {todayCount > 0 && <p className="mt-1 text-center text-xs text-muted-foreground">오늘 이미 {todayCount}건 기록했어요.</p>}
     </>
   );

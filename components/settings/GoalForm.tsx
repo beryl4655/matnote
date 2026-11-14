@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { MAX_WEEKLY_GOAL } from "@/lib/constants";
 import { localIsoDate } from "@/lib/date";
 import { type Goals, saveGoals } from "@/lib/settings";
@@ -7,6 +8,23 @@ import { SELECT_CLASS } from "@/components/ui/select-class";
 import { Input } from "@/components/ui/input";
 
 const GOAL_OPTIONS = Array.from({ length: MAX_WEEKLY_GOAL }, (_, i) => i + 1);
+const MIN_YEAR = "1900";
+
+// 컴퓨터 키보드로 연도를 한 자리씩 칠 때 "0002-…" 같은 중간 값이 저장되지 않게, 비우거나 완성된 날짜일 때만 저장한다.
+function DateField({ saved, onSave }: { saved?: string; onSave: (v?: string) => void }) {
+  const [draft, setDraft] = useState<string | null>(null);
+  return (
+    <Input type="date" min={`${MIN_YEAR}-01-01`} max={localIsoDate()} value={draft ?? saved ?? ""}
+      onChange={(e) => {
+        const v = e.target.value;
+        if (v === "" || v.slice(0, 4) >= MIN_YEAR) {
+          setDraft(null);
+          onSave(v || undefined);
+        } else setDraft(v);
+      }}
+      onBlur={() => setDraft(null)} />
+  );
+}
 
 // 승급일·주간 목표는 바꾸는 즉시 그 항목만 저장한다 (둘 다 비워 둘 수 있다).
 // 입력칸은 저장된 값을 그대로 보여 주므로, 백업 복원 뒤에도 화면과 저장값이 어긋나지 않는다.
@@ -15,8 +33,7 @@ export function GoalForm({ value }: { value: Goals }) {
     <div className="grid grid-cols-2 gap-2">
       <label className="space-y-1 text-sm">
         <span className="font-medium">마지막 승급일</span>
-        <Input type="date" max={localIsoDate()} value={value.promotedAt ?? ""}
-          onChange={(e) => saveGoals({ promotedAt: e.target.value || undefined })} />
+        <DateField saved={value.promotedAt} onSave={(promotedAt) => saveGoals({ promotedAt })} />
       </label>
       <label className="space-y-1 text-sm">
         <span className="font-medium">주간 목표</span>
