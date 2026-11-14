@@ -12,6 +12,7 @@ import { TECHNIQUE_INDEX, techniqueHref } from "@/lib/techniqueIndex";
 import { BELT_LABELS, SESSION_TYPE_LABELS } from "@/lib/constants";
 import { PageShell } from "@/components/PageShell";
 import { MonthlyChart } from "@/components/insights/MonthlyChart";
+import { BadgesLink } from "@/components/insights/BadgesLink";
 import { ReviewCard } from "@/components/home/ReviewCard";
 import { loadSettings } from "@/lib/settings";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -149,6 +150,7 @@ export default function InsightsPage() {
 
   return (
     <PageShell title="인사이트">
+      <BadgesLink />
       <div className="mb-6 grid grid-cols-2 gap-2">
         <StatCard title="이번 주" value={`${week.count}회`} sub={formatMinutes(week.minutes)} />
         <StatCard title="이번 달" value={`${month.count}회`} sub={formatMinutes(month.minutes)} />

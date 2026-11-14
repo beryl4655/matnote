@@ -10,6 +10,7 @@ import { ensureSettings, loadSettings } from "@/lib/settings";
 import { PageShell } from "@/components/PageShell";
 import { FirstAction } from "@/components/home/FirstAction";
 import { QuizCard } from "@/components/home/QuizCard";
+import { NewBadge } from "@/components/home/NewBadge";
 import { ReminderPrompt } from "@/components/home/ReminderPrompt";
 import { QuickLog } from "@/components/home/QuickLog";
 import { TrainingCard } from "@/components/home/TrainingCard";
@@ -43,6 +44,7 @@ export default function HomePage() {
   return (
     <PageShell title="매트노트">
       {isBackupDue(settings.lastBackupAt, new Date(), sessionCount >= BACKUP_NUDGE_MIN_RECORDS) && <BackupReminder neverBackedUp={!settings.lastBackupAt} />}
+      <NewBadge />
       <TrainingCard settings={settings} today={today} />
       <Button asChild size="lg" className="w-full">
         <Link href="/record/">+ 기록하기</Link>
