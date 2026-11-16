@@ -11,10 +11,10 @@ const HERO_HEIGHT = 640;
 const SWIPE_MIN_PX = 50;
 
 const FEATURES = [
-  { icon: "📝", title: "수련 기록", desc: "배운 기술과 스파링 결과를 남기고, 인사이트로 돌아봐요." },
+  { icon: "📝", title: "1분 기록", desc: "배운 것, 막힌 장면, 다음에 해 볼 것을 짧게 남겨요." },
+  { icon: "🔁", title: "다시 보기", desc: "지난주 배운 기술을 내 메모·영상 링크와 함께 다시 보여 줘요." },
   { icon: "📚", title: "기술 배우기", desc: `기술 ${TECHNIQUE_INDEX.length}개를 단계별 설명과 그림으로.` },
-  { icon: "📍", title: "도장 찾기", desc: "지도 앱으로 내 주변 도장을 찾고, 내 도장을 적어 둬요." },
-  { icon: "🏆", title: "대회 일정", desc: "국내 대회 날짜와 접수 마감을 한눈에." },
+  { icon: "🏆", title: "도장·대회", desc: "지도 앱으로 도장을 찾고, 국내 대회 일정을 한눈에." },
 ];
 
 const PROMISES = ["회원가입·로그인이 없어요.", "기록은 이 폰 안에만 저장돼요.", "광고와 방문 분석 도구가 없어요.", "인터넷이 없어도 쓸 수 있어요."];
@@ -25,7 +25,7 @@ function Welcome() {
       <Image src="/positions/standing.webp" alt="주짓수 두 사람이 서서 깃을 잡고 겨루는 그림" width={HERO_WIDTH} height={HERO_HEIGHT} priority
         className="mx-auto mb-6 h-auto w-full max-w-sm rounded-2xl bg-white" />
       <h1 className="text-3xl font-bold">매트노트</h1>
-      <p className="mt-3 text-lg leading-relaxed text-muted-foreground">주짓수 수련을 기록하고,<br />배우고, 찾는 나만의 노트</p>
+      <p className="mt-3 text-lg leading-relaxed text-muted-foreground">배운 기술을 적어 두고,<br />잊기 전에 다시 보는 주짓수 노트</p>
     </div>
   );
 }

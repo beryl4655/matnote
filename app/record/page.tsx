@@ -91,13 +91,16 @@ const NOTE_TEMPLATE_MARK = "막힌 장면:";
 function NoteField({ form }: { form: UseFormReturn<RecordInput> }) {
   const { register, watch, setValue, formState: { errors } } = form;
   const note = watch("note") ?? "";
-  const insertTemplate = () => setValue("note", note.trim() ? `${note.trimEnd()}\n${NOTE_TEMPLATE}` : NOTE_TEMPLATE, { shouldDirty: true });
+  const withTemplate = note.trim() ? `${note.trimEnd()}\n${NOTE_TEMPLATE}` : NOTE_TEMPLATE;
+  // 틀을 넣으면 글자 수 제한을 넘는 경우엔 버튼을 보여 주지 않는다 (넣은 뒤 저장 오류가 나지 않게).
+  const canInsert = !note.includes(NOTE_TEMPLATE_MARK) && withTemplate.length <= NOTE_MAX_LENGTH;
+  const insertTemplate = () => setValue("note", withTemplate, { shouldDirty: true });
 
   return (
     <div className="space-y-1">
       <div className="flex items-center justify-between gap-2">
         <label htmlFor="record-note" className="text-sm font-medium">메모 ({NOTE_MAX_LENGTH}자 이내)</label>
-        {!note.includes(NOTE_TEMPLATE_MARK) && <Button type="button" size="sm" variant="outline" onClick={insertTemplate}>3줄 틀 넣기</Button>}
+        {canInsert && <Button type="button" size="sm" variant="outline" onClick={insertTemplate}>3줄 틀 넣기</Button>}
       </div>
       <Textarea id="record-note" rows={4} maxLength={NOTE_MAX_LENGTH} placeholder="오늘 배운 것, 막힌 장면, 다음에 해 볼 것을 한 줄씩 적어 보세요." {...register("note")} />
       {errors.note?.message && <span className="block text-sm text-destructive">{errors.note.message}</span>}

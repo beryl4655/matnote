@@ -40,10 +40,13 @@ export async function addMyDojo(name: string, memo: string) {
   });
 }
 
-export async function removeMyDojo(index: number) {
+// 번호가 아니라 내용으로 지운다: 삭제를 빠르게 두 번 눌러도 다음 도장이 대신 지워지지 않게.
+export async function removeMyDojo(target: { name: string; memo?: string }) {
   await db.transaction("rw", db.settings, async () => {
     const existing = await loadSettings();
     if (!existing?.myDojos) return;
+    const index = existing.myDojos.findIndex((d) => d.name === target.name && d.memo === target.memo);
+    if (index < 0) return;
     await db.settings.put({ ...existing, myDojos: existing.myDojos.filter((_, i) => i !== index) });
   });
 }

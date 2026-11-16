@@ -44,7 +44,8 @@ function PositionContent() {
   if (!key || !(key in START_POSITIONS)) {
     return (
       <PageShell title="자세">
-        <Link href="/learn/" className="underline">배우기로 돌아가기</Link>
+        <p className="text-muted-foreground">찾는 자세가 없어요.</p>
+        <Link href="/learn/?tab=positions" className="-ml-1 mt-2 flex min-h-10 items-center px-1 font-medium underline-offset-2 hover:underline">자세 목록으로 돌아가기 ›</Link>
       </PageShell>
     );
   }

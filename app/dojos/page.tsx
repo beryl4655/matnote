@@ -32,15 +32,19 @@ function AddForm({ full }: { full: boolean }) {
   const [name, setName] = useState("");
   const [memo, setMemo] = useState("");
   const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!name.trim() || busy) return;
     setBusy(true);
+    setFailed(false);
     try {
       await addMyDojo(name, memo);
       setName("");
       setMemo("");
+    } catch {
+      setFailed(true); // 저장 공간 부족 등: 입력은 그대로 두고 알린다
     } finally {
       setBusy(false);
     }
@@ -58,6 +62,7 @@ function AddForm({ full }: { full: boolean }) {
         <Input id="my-dojo-memo" value={memo} maxLength={MY_DOJO_MEMO_MAX} onChange={(e) => setMemo(e.target.value)} placeholder="예: 토요일 오전 오픈매트" />
       </label>
       <Button type="submit" className="w-full" disabled={!name.trim() || busy}>저장</Button>
+      {failed && <p role="alert" className="text-sm text-destructive">저장하지 못했어요. 폰 저장 공간을 확인하고 다시 눌러 주세요.</p>}
     </form>
   );
 }
@@ -81,7 +86,7 @@ function MyDojos() {
                 {d.memo && <p className="text-sm text-muted-foreground">{d.memo}</p>}
               </div>
               <Button asChild size="sm" variant="outline"><a href={kakaoSearch(d.name)} target="_blank" rel="noopener noreferrer" aria-label={`${d.name} 지도에서 보기`}>지도</a></Button>
-              <Button size="sm" variant="ghost" onClick={() => removeMyDojo(i)} aria-label={`${d.name} 지우기`}>삭제</Button>
+              <Button size="sm" variant="ghost" onClick={() => window.confirm(`${d.name}을(를) 지울까요?`) && removeMyDojo(d)} aria-label={`${d.name} 지우기`}>삭제</Button>
             </li>
           ))}
         </ul>
