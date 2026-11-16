@@ -5,6 +5,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/db";
 import { TECHNIQUE_NOTE_MAX_LENGTH } from "@/lib/constants";
 import { saveTechniqueNote } from "@/lib/techniqueNotes";
+import { extractLinks } from "@/lib/links";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 
@@ -14,6 +15,7 @@ function NoteEditor({ nameKo, initial }: { nameKo: string; initial: string }) {
   const [text, setText] = useState(initial);
   const [saved, setSaved] = useState(false);
   const dirty = text.trim() !== initial;
+  const links = extractLinks(text);
 
   async function save() {
     await saveTechniqueNote(nameKo, text);
@@ -24,7 +26,16 @@ function NoteEditor({ nameKo, initial }: { nameKo: string; initial: string }) {
   return (
     <div className="space-y-2">
       <Textarea value={text} maxLength={TECHNIQUE_NOTE_MAX_LENGTH} onChange={(e) => setText(e.target.value)}
-        placeholder="관장님 팁, 내가 자주 놓치는 부분 등 나만의 디테일을 적어 두세요." aria-label={`${nameKo} 내 메모`} />
+        placeholder="관장님 팁, 내가 자주 놓치는 부분을 적어 두세요. 저장해 둔 유튜브·인스타 영상 주소를 붙여 넣으면 누르는 링크가 돼요." aria-label={`${nameKo} 내 메모`} />
+      {links.length > 0 && (
+        <ul className="flex flex-wrap gap-1.5" aria-label="메모 속 링크">
+          {links.map((l) => (
+            <li key={l.href}>
+              <a href={l.href} target="_blank" rel="noopener noreferrer" className="flex min-h-10 items-center rounded-full border px-3 text-sm active:bg-muted">▶ {l.label}</a>
+            </li>
+          ))}
+        </ul>
+      )}
       <div className="flex items-center justify-end gap-2">
         {saved && <span className="text-sm text-emerald-700 dark:text-emerald-400">저장됨</span>}
         <Button size="sm" variant="outline" disabled={!dirty} onClick={save}>메모 저장</Button>

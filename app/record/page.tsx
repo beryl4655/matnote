@@ -84,13 +84,34 @@ async function loadInitialValues(editId?: number, techniqueName?: string) {
   return existing ?? loadRecordDefaults(techniqueName);
 }
 
+// "무엇을 적을지 모르겠다"는 수련생이 많아, 누르면 3줄 틀을 넣어 준다. 메모 글자 그대로 저장돼 예전 기록·백업과 호환된다.
+const NOTE_TEMPLATE = "배운 것: \n막힌 장면: \n다음에 해 볼 것: ";
+const NOTE_TEMPLATE_MARK = "막힌 장면:";
+
+function NoteField({ form }: { form: UseFormReturn<RecordInput> }) {
+  const { register, watch, setValue, formState: { errors } } = form;
+  const note = watch("note") ?? "";
+  const insertTemplate = () => setValue("note", note.trim() ? `${note.trimEnd()}\n${NOTE_TEMPLATE}` : NOTE_TEMPLATE, { shouldDirty: true });
+
+  return (
+    <div className="space-y-1">
+      <div className="flex items-center justify-between gap-2">
+        <label htmlFor="record-note" className="text-sm font-medium">메모 ({NOTE_MAX_LENGTH}자 이내)</label>
+        {!note.includes(NOTE_TEMPLATE_MARK) && <Button type="button" size="sm" variant="outline" onClick={insertTemplate}>3줄 틀 넣기</Button>}
+      </div>
+      <Textarea id="record-note" rows={4} maxLength={NOTE_MAX_LENGTH} placeholder="오늘 배운 것, 막힌 장면, 다음에 해 볼 것을 한 줄씩 적어 보세요." {...register("note")} />
+      {errors.note?.message && <span className="block text-sm text-destructive">{errors.note.message}</span>}
+    </div>
+  );
+}
+
 function RecordForm({ editId, techniqueName }: { editId?: number; techniqueName?: string }) {
   const router = useRouter();
   const title = editId ? "기록 수정" : "기록 작성";
   const [saveError, setSaveError] = useState("");
   const [saved, setSaved] = useState(false); // 저장 후 화면이 넘어가는 동안 다시 눌러 기록이 2건 생기지 않게
   const form = useForm<RecordInput>({ resolver: zodResolver(recordSchema), defaultValues: () => loadInitialValues(editId, techniqueName) });
-  const { register, handleSubmit, watch, setValue, formState: { errors, isLoading, isSubmitting } } = form;
+  const { handleSubmit, watch, setValue, formState: { isLoading, isSubmitting } } = form;
   const techniqueIds = watch("techniqueIds") ?? [];
   const lists = useLiveQuery(() => loadTechniqueLists(editId), [editId]);
 
@@ -133,9 +154,7 @@ function RecordForm({ editId, techniqueName }: { editId?: number; techniqueName?
           <h2 className="text-sm font-medium">스파링</h2>
           <SparringFields form={form} techniques={lists.byName} />
         </section>
-        <Field label={`메모 (${NOTE_MAX_LENGTH}자 이내)`} error={errors.note?.message}>
-          <Textarea rows={4} maxLength={NOTE_MAX_LENGTH} {...register("note")} />
-        </Field>
+        <NoteField form={form} />
         {saveError && <p className="text-sm text-destructive">{saveError}</p>}
         <Button type="submit" size="lg" className="w-full" disabled={isSubmitting || saved}>저장</Button>
       </form>

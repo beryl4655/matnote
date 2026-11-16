@@ -58,12 +58,15 @@ export function goalWeekStreak(sessionDates: string[], today: string, goal: numb
 const RECAP_WEEKDAYS = [1, 2]; // 월, 화
 export const isRecapDay = (todayIso: string) => RECAP_WEEKDAYS.includes(new Date(Date.parse(todayIso)).getUTCDay());
 
+const RECAP_TECHNIQUE_LIMIT = 6;
+
 export function lastWeekSummary(sessions: TrainingSession[], todayIso: string) {
   const from = shiftDays(weekStart(todayIso), -DAYS_PER_WEEK);
   const to = shiftDays(from, DAYS_PER_WEEK - 1);
   const inWeek = sessions.filter((s) => s.date >= from && s.date <= to);
-  const top = topPracticed(inWeek, 1)[0];
-  return { from, count: inWeek.length, minutes: inWeek.reduce((sum, s) => sum + s.durationMin, 0), topTechniqueId: top?.techniqueId };
+  // 지난주 체크한 기술 (많이 한 순, 최대 6개) — 월요일 복습 목록에 쓴다.
+  const techniqueIds = topPracticed(inWeek, RECAP_TECHNIQUE_LIMIT).map((t) => t.techniqueId);
+  return { from, count: inWeek.length, minutes: inWeek.reduce((sum, s) => sum + s.durationMin, 0), techniqueIds };
 }
 
 export const REVIEW_AFTER_DAYS = 14;

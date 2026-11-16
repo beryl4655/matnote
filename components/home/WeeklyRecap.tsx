@@ -3,11 +3,12 @@
 import { useState } from "react";
 import Link from "next/link";
 import { formatMinutes, weekStart } from "@/lib/insights";
+import { ReviewChips } from "@/components/learn/ReviewChips";
 
 // 닫은 주(그 주 월요일 날짜). 이 기기 브라우저 저장소, "데이터 모두 지우기" 때 함께 지워짐.
 const SEEN_KEY = "matnote.recapSeen";
 
-export type Recap = { count: number; minutes: number; topName?: string; hasThisWeek: boolean };
+export type Recap = { count: number; minutes: number; learned: string[]; hasThisWeek: boolean };
 
 function readSeen() {
   try {
@@ -40,7 +41,12 @@ export function WeeklyRecap({ recap, today }: { recap: Recap; today: string }) {
         {recap.count > 0 ? (
           <>
             <p className="mt-1 text-lg font-bold">{recap.count}회 · {formatMinutes(recap.minutes)}</p>
-            {recap.topName && <p className="text-sm text-muted-foreground">가장 많이 한 기술: {recap.topName}</p>}
+            {recap.learned.length > 0 && (
+              <div className="mt-2 space-y-1.5">
+                <p className="text-sm text-muted-foreground">지난주 배운 기술, 기억나는지 눌러서 다시 보세요</p>
+                <ReviewChips names={recap.learned} />
+              </div>
+            )}
             <Link href="/insights/" className="-ml-1 mt-1 flex min-h-10 items-center px-1 text-sm font-medium">인사이트 보기 ›</Link>
           </>
         ) : (

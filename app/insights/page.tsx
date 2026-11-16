@@ -15,6 +15,7 @@ import { PageShell } from "@/components/PageShell";
 import { MonthlyChart } from "@/components/insights/MonthlyChart";
 import { BadgesLink } from "@/components/insights/BadgesLink";
 import { ReviewCard } from "@/components/home/ReviewCard";
+import { ReviewChips } from "@/components/learn/ReviewChips";
 import { loadSettings } from "@/lib/settings";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { SegmentTabs, useActiveTab } from "@/components/SegmentTabs";
@@ -170,6 +171,21 @@ function SummaryTab({ today, sessions, allDates, thisWeek, thisMonth, patternFro
   );
 }
 
+const RECENT_REVIEW_DAYS = 7;
+const RECENT_REVIEW_LIMIT = 6;
+
+// 기술 탭 맨 위: 최근 7일 체크한 기술을 다시 보게 한다 ("배운 걸 금방 잊는다"는 수련생 불편 1순위에 대한 답).
+function RecentReview({ names }: { names: string[] }) {
+  if (names.length === 0) return null;
+  return (
+    <section className="mb-6 space-y-2">
+      <h2 className="font-bold">최근 {RECENT_REVIEW_DAYS}일 배운 기술 다시 보기</h2>
+      <p className="text-sm text-muted-foreground">눌러서 설명과 내 메모를 다시 읽어 보세요.</p>
+      <ReviewChips names={names} />
+    </section>
+  );
+}
+
 function InsightsContent() {
   const today = localIsoDate();
   const tab = useActiveTab(TABS);
@@ -184,6 +200,7 @@ function InsightsContent() {
       {ready && tab === "summary" && <SummaryTab today={today} sessions={sessions} allDates={allDates} thisWeek={thisWeek} thisMonth={thisMonth} patternFrom={patternFrom} />}
       {ready && tab === "techniques" && (
         <>
+          <RecentReview names={topPracticed(sessions.filter((s) => s.date >= shiftDays(today, -(RECENT_REVIEW_DAYS - 1))), RECENT_REVIEW_LIMIT).flatMap((t) => names.get(t.techniqueId) ?? [])} />
           <RankList title={`최근 ${PATTERN_WINDOW_DAYS}일 많이 연습한 기술`} items={topPracticed(sessions.filter((s) => s.date >= patternFrom))} names={names} empty="수련 기록에 기술을 체크하면 여기에 모입니다." />
           {/* 따로 읽는 카드라 맨 아래에 둔다 — 늦게 나타나도 위 목록을 밀지 않는다. */}
           <ReviewSection today={today} />

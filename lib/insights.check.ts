@@ -94,8 +94,8 @@ const recapSessions: TrainingSession[] = [
   { date: "2026-11-16", type: "class", durationMin: 90, techniqueIds: [9] }, // 이번 주 → 제외
   { date: "2026-11-08", type: "class", durationMin: 90, techniqueIds: [9] }, // 지지난주 → 제외
 ];
-assert.deepEqual(lastWeekSummary(recapSessions, "2026-11-16"), { from: "2026-11-09", count: 2, minutes: 90, topTechniqueId: 3 });
-assert.deepEqual(lastWeekSummary([], "2026-11-16"), { from: "2026-11-09", count: 0, minutes: 0, topTechniqueId: undefined });
+assert.deepEqual(lastWeekSummary(recapSessions, "2026-11-16"), { from: "2026-11-09", count: 2, minutes: 90, techniqueIds: [3, 4] });
+assert.deepEqual(lastWeekSummary([], "2026-11-16"), { from: "2026-11-09", count: 0, minutes: 0, techniqueIds: [] });
 assert.equal(isRecapDay("2026-11-16"), true); // 월
 assert.equal(isRecapDay("2026-11-17"), true); // 화
 assert.equal(isRecapDay("2026-11-18"), false); // 수

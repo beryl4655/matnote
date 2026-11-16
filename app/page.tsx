@@ -44,8 +44,8 @@ async function loadRecap(today: string): Promise<Recap | null> {
   if (!isRecapDay(today)) return null;
   const recent = await db.sessions.where("date").aboveOrEqual(shiftDays(weekStart(today), -DAYS_PER_WEEK)).toArray();
   const last = lastWeekSummary(recent, today);
-  const top = last.topTechniqueId === undefined ? undefined : await db.techniques.get(last.topTechniqueId);
-  return { count: last.count, minutes: last.minutes, topName: top?.nameKo, hasThisWeek: recent.some((s) => s.date >= weekStart(today)) };
+  const learned = (await db.techniques.bulkGet(last.techniqueIds)).flatMap((t) => (t ? [t.nameKo] : []));
+  return { count: last.count, minutes: last.minutes, learned, hasThisWeek: recent.some((s) => s.date >= weekStart(today)) };
 }
 
 export default function HomePage() {
