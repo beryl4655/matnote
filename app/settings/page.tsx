@@ -70,8 +70,8 @@ export default function SettingsPage() {
         </section>
         <section className="space-y-1 text-sm text-muted-foreground">
           <h2 className="font-bold text-foreground">앱에 담긴 정보</h2>
-          <p>기술 교본 {TECHNIQUE_INDEX.length}개 · 대회 일정 {COMPETITIONS.length}개 · 전국 도장 정보 (도장 찾기)</p>
-          <p>대회 일정 최종 확인 {latest(COMPETITIONS.map((c) => c.verifiedAt))} · 도장 정보 확인일은 각 도장 화면에 있습니다.</p>
+          <p>기술 교본 {TECHNIQUE_INDEX.length}개 · 대회 일정 {COMPETITIONS.length}개</p>
+          <p>대회 일정 최종 확인 {latest(COMPETITIONS.map((c) => c.verifiedAt))} · 도장 찾기는 지도 앱으로 연결합니다.</p>
           <Link href="/intro/" className="-ml-1 flex min-h-10 items-center px-1 font-medium text-foreground underline-offset-2 hover:underline">앱 소개 보기 ›</Link>
         </section>
         <section className="space-y-3 pb-4">

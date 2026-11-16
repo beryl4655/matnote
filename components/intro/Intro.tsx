@@ -13,7 +13,7 @@ const SWIPE_MIN_PX = 50;
 const FEATURES = [
   { icon: "📝", title: "수련 기록", desc: "배운 기술과 스파링 결과를 남기고, 인사이트로 돌아봐요." },
   { icon: "📚", title: "기술 배우기", desc: `기술 ${TECHNIQUE_INDEX.length}개를 단계별 설명과 그림으로.` },
-  { icon: "📍", title: "도장 찾기", desc: "전국 주짓수 도장을 내 주변 가까운 순으로." },
+  { icon: "📍", title: "도장 찾기", desc: "지도 앱으로 내 주변 도장을 찾고, 내 도장을 적어 둬요." },
   { icon: "🏆", title: "대회 일정", desc: "국내 대회 날짜와 접수 마감을 한눈에." },
 ];
 

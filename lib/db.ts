@@ -11,6 +11,11 @@ export type SparringResult = (typeof SPARRING_RESULTS)[number];
 
 export const SETTINGS_ID = 1;
 
+export interface MyDojo {
+  name: string;
+  memo?: string;
+}
+
 export interface Settings {
   id: typeof SETTINGS_ID;
   belt: Belt;
@@ -18,7 +23,8 @@ export interface Settings {
   promotedAt?: string;
   lastBackupAt?: string;
   favoriteTechniques?: string[]; // 즐겨찾기한 기술 이름
-  favoriteDojos?: string[]; // 즐겨찾기한 도장 id
+  favoriteDojos?: string[]; // 예전 도장 목록의 즐겨찾기 (목록을 내린 뒤로 쓰지 않음, 옛 백업 호환용)
+  myDojos?: MyDojo[]; // 사용자가 직접 적어 둔 도장 (이름·메모만, 이 기기에만)
   favoriteCompetitions?: string[]; // 관심 대회 id
   weeklyGoal?: number; // 주간 수련 목표 횟수 (1~7)
 }

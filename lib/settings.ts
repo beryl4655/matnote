@@ -1,5 +1,6 @@
 import { SETTINGS_ID, db } from "@/lib/db";
 import { toggleFavorite } from "@/lib/favorites";
+import { MY_DOJO_MAX, MY_DOJO_MEMO_MAX, MY_DOJO_NAME_MAX } from "@/lib/constants";
 
 // 설정 읽기·즐겨찾기 저장. 백업 검증(zod)과 분리해 기술·도장 화면이 무거워지지 않게 한다.
 export async function loadSettings() {
@@ -25,7 +26,29 @@ export async function saveGoals(goals: Goals) {
   await db.settings.update(SETTINGS_ID, goals);
 }
 
-export type FavoriteKind = "favoriteTechniques" | "favoriteDojos" | "favoriteCompetitions";
+// 내 도장: 사용자가 직접 적은 이름·메모만 이 기기에 저장한다.
+// 앱은 도장 목록을 갖지 않는다 — 남이 만든 목록을 옮기면 권리 문제가 생길 수 있어서.
+export async function addMyDojo(name: string, memo: string) {
+  await ensureSettings();
+  await db.transaction("rw", db.settings, async () => {
+    const existing = await loadSettings();
+    if (!existing) return;
+    const list = existing.myDojos ?? [];
+    if (list.length >= MY_DOJO_MAX) return;
+    const entry = { name: name.trim().slice(0, MY_DOJO_NAME_MAX), memo: memo.trim().slice(0, MY_DOJO_MEMO_MAX) || undefined };
+    await db.settings.put({ ...existing, myDojos: [...list, entry] });
+  });
+}
+
+export async function removeMyDojo(index: number) {
+  await db.transaction("rw", db.settings, async () => {
+    const existing = await loadSettings();
+    if (!existing?.myDojos) return;
+    await db.settings.put({ ...existing, myDojos: existing.myDojos.filter((_, i) => i !== index) });
+  });
+}
+
+export type FavoriteKind ="favoriteTechniques" | "favoriteDojos" | "favoriteCompetitions";
 
 // 즐겨찾기는 이 기기에만 저장되고 백업 파일에 함께 들어간다. 프로필(벨트)을 아직 안 정했으면 저장할 곳이 없어 무시한다.
 export async function toggleFavoriteItem(kind: FavoriteKind, value: string) {

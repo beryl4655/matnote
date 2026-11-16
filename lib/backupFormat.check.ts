@@ -65,3 +65,11 @@ assert.equal(parseBackup(JSON.stringify(withNotes)).data.techniqueNotes?.[0].tex
 withNotes.data.techniqueNotes = [{ nameKo: "암바", text: "", updatedAt: "2026-11-13T12:00:00.000Z" }];
 assert.throws(() => parseBackup(JSON.stringify(withNotes)));
 console.log("backupFormat: techniqueNotes OK");
+
+// 내 도장(직접 적은 이름·메모)도 백업에 들어가고, 너무 긴 이름은 거부한다.
+const dojoSettings: { id: number; belt: string; stripes: number; myDojos: { name: string; memo?: string }[] } = { id: 1, belt: "white", stripes: 0, myDojos: [{ name: "우리동네 주짓수", memo: "토요일 오픈매트" }] };
+const withDojos = { ...valid, data: { ...valid.data, settings: [dojoSettings] } };
+assert.equal(parseBackup(JSON.stringify(withDojos)).data.settings[0].myDojos?.[0].name, "우리동네 주짓수");
+dojoSettings.myDojos = [{ name: "가".repeat(41) }];
+assert.throws(() => parseBackup(JSON.stringify(withDojos)));
+console.log("backupFormat: myDojos OK");

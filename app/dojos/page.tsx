@@ -1,109 +1,102 @@
 "use client";
 
 import { useState } from "react";
-import { DOJO_TAGS, type DojoTag, areasOf, filterDojos, sortDojos } from "@/lib/dojos";
-import { DOJOS } from "@/lib/dojoData";
-import { useFavorites } from "@/components/FavoriteButton";
+import { useLiveQuery } from "dexie-react-hooks";
+import { MY_DOJO_MAX, MY_DOJO_MEMO_MAX, MY_DOJO_NAME_MAX } from "@/lib/constants";
+import { addMyDojo, loadSettings, removeMyDojo } from "@/lib/settings";
 import { PageShell } from "@/components/PageShell";
-import { DojoCard } from "@/components/dojos/DojoCard";
-import { useMyPosition } from "@/components/dojos/useMyPosition";
-import { SELECT_CLASS } from "@/components/ui/select-class";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
 
-const AREAS = areasOf(DOJOS);
+// 도장 찾기는 지도 앱에 맡긴다. 앱은 도장 목록을 갖지 않고(남의 목록을 옮기면 권리 문제), 위치도 다루지 않는다.
+// 버튼을 누를 때만 지도 앱(웹)으로 넘어가며, 그 전에는 어떤 요청도 보내지 않는다.
+const kakaoSearch = (q: string) => `https://map.kakao.com/link/search/${encodeURIComponent(q)}`;
+const naverSearch = (q: string) => `https://map.naver.com/p/search/${encodeURIComponent(q)}`;
+const SEARCH_WORD = "주짓수";
 
-function TagToggles({ selected, onToggle }: { selected: DojoTag[]; onToggle: (t: DojoTag) => void }) {
+function MapButtons() {
   return (
-    <div className="flex flex-wrap gap-1.5">
-      {DOJO_TAGS.map((t) => (
-        <button
-          key={t}
-          type="button"
-          aria-pressed={selected.includes(t)}
-          onClick={() => onToggle(t)}
-          className={cn("min-h-10 rounded-full border px-3.5 text-sm", selected.includes(t) ? "border-foreground bg-foreground text-background" : "text-muted-foreground")}
-        >
-          {t}
-        </button>
-      ))}
-    </div>
+    <section className="space-y-2">
+      <h2 className="font-semibold">내 주변 주짓수 도장 찾기</h2>
+      <div className="grid grid-cols-2 gap-2">
+        <Button asChild size="lg" variant="outline"><a href={kakaoSearch(SEARCH_WORD)} target="_blank" rel="noopener noreferrer">카카오맵에서</a></Button>
+        <Button asChild size="lg" variant="outline"><a href={naverSearch(SEARCH_WORD)} target="_blank" rel="noopener noreferrer">네이버지도에서</a></Button>
+      </div>
+      <p className="text-sm text-muted-foreground">지도 앱이 내 위치 주변의 주짓수 도장을 찾아 줘요. 매트노트는 위치를 받지 않아요.</p>
+      <p className="text-sm text-muted-foreground">다른 도장 오픈매트에 갈 때는 다니는 도장 관장님께 먼저 말씀드리는 게 예의예요.</p>
+    </section>
   );
 }
 
-function AreaSelect({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+function AddForm({ full }: { full: boolean }) {
+  const [name, setName] = useState("");
+  const [memo, setMemo] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!name.trim() || busy) return;
+    setBusy(true);
+    try {
+      await addMyDojo(name, memo);
+      setName("");
+      setMemo("");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (full) return <p className="text-sm text-muted-foreground">도장은 {MY_DOJO_MAX}곳까지 적어 둘 수 있어요.</p>;
   return (
-    <select aria-label="지역" className={SELECT_CLASS} value={value} onChange={(e) => onChange(e.target.value)}>
-      <option value="">전체 지역</option>
-      {AREAS.map(({ region, districts }) => (
-        <optgroup key={region} label={region}>
-          <option value={region}>{region} 전체</option>
-          {districts.map((d) => <option key={d} value={`${region} ${d}`}>{d}</option>)}
-        </optgroup>
-      ))}
-    </select>
+    <form onSubmit={submit} className="space-y-2 rounded-lg border p-3">
+      <label className="block space-y-1 text-sm">
+        <span className="font-medium">도장 이름</span>
+        <Input id="my-dojo-name" value={name} maxLength={MY_DOJO_NAME_MAX} onChange={(e) => setName(e.target.value)} placeholder="예: 우리동네 주짓수" />
+      </label>
+      <label className="block space-y-1 text-sm">
+        <span className="font-medium">메모 (선택)</span>
+        <Input id="my-dojo-memo" value={memo} maxLength={MY_DOJO_MEMO_MAX} onChange={(e) => setMemo(e.target.value)} placeholder="예: 토요일 오전 오픈매트" />
+      </label>
+      <Button type="submit" className="w-full" disabled={!name.trim() || busy}>저장</Button>
+    </form>
   );
 }
 
-function NearbyButton({ location }: { location: ReturnType<typeof useMyPosition> }) {
-  if (location.position) return <Button variant="outline" className="min-h-10 shrink-0" onClick={location.clear}>가까운 순 해제</Button>;
+// 내가 다니거나 가 보고 싶은 도장을 직접 적어 둔다. 이 기기에만 저장되고 백업 파일에 함께 들어간다.
+function MyDojos() {
+  const settings = useLiveQuery(loadSettings);
+  if (settings === undefined) return <div className="min-h-40" />;
+  const list = settings?.myDojos ?? [];
+
   return (
-    <Button variant="outline" className="min-h-10 shrink-0" onClick={location.request} disabled={location.status === "loading"}>
-      {location.status === "loading" ? "위치 확인 중…" : "내 주변 가까운 순"}
-    </Button>
+    <section className="space-y-2">
+      <h2 className="font-semibold">내 도장</h2>
+      <p className="text-sm text-muted-foreground">다니는 도장이나 가 보고 싶은 도장을 적어 두세요. 이 폰에만 저장돼요.</p>
+      {list.length > 0 && (
+        <ul className="divide-y rounded-lg border">
+          {list.map((d, i) => (
+            <li key={`${d.name}-${i}`} className="flex items-center gap-2 py-2 pl-3 pr-1">
+              <div className="min-w-0 flex-1">
+                <p className="font-medium">{d.name}</p>
+                {d.memo && <p className="text-sm text-muted-foreground">{d.memo}</p>}
+              </div>
+              <Button asChild size="sm" variant="outline"><a href={kakaoSearch(d.name)} target="_blank" rel="noopener noreferrer" aria-label={`${d.name} 지도에서 보기`}>지도</a></Button>
+              <Button size="sm" variant="ghost" onClick={() => removeMyDojo(i)} aria-label={`${d.name} 지우기`}>삭제</Button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <AddForm full={list.length >= MY_DOJO_MAX} />
+    </section>
   );
 }
-
-// 824곳을 한 번에 그리면 화면이 열릴 때·검색 글자를 칠 때마다 버벅인다. 먼저 일부만 보이고 "더 보기"로 늘린다.
-const PAGE_SIZE = 30;
 
 export default function DojosPage() {
-  const [query, setQuery] = useState("");
-  const [area, setArea] = useState("");
-  const [tags, setTags] = useState<DojoTag[]>([]);
-  const location = useMyPosition();
-  const toggleTag = (t: DojoTag) => setTags((prev) => (prev.includes(t) ? prev.filter((x) => x !== t) : [...prev, t]));
-  const [onlyFavorites, setOnlyFavorites] = useState(false);
-  const favorites = useFavorites("favoriteDojos") ?? [];
-  const pool = onlyFavorites ? DOJOS.filter((d) => favorites.includes(d.id)) : DOJOS;
-  const dojos = sortDojos(filterDojos(pool, { query, area, tags }), location.position);
-  // 검색·필터가 바뀌면 다시 처음 30곳부터 보여 준다.
-  const filterKey = JSON.stringify([query, area, tags, onlyFavorites, !!location.position]);
-  const [more, setMore] = useState({ key: "", count: PAGE_SIZE });
-  const shown = more.key === filterKey ? more.count : PAGE_SIZE;
-
   return (
     <PageShell title="도장 찾기">
-      <div className="mb-4 space-y-3">
-        <Input type="search" placeholder="도장 이름·지역·계열 검색" value={query} onChange={(e) => setQuery(e.target.value)} />
-        <div className="flex gap-2">
-          <AreaSelect value={area} onChange={setArea} />
-          <NearbyButton location={location} />
-        </div>
-        <TagToggles selected={tags} onToggle={toggleTag} />
-        <button type="button" aria-pressed={onlyFavorites} onClick={() => setOnlyFavorites((v) => !v)}
-          className={cn("min-h-10 rounded-full border px-3.5 text-sm", onlyFavorites ? "border-foreground bg-foreground text-background" : "text-muted-foreground")}>
-          ★ 즐겨찾기한 도장 {favorites.length}
-        </button>
-        {location.status === "error" && (
-          <p className="text-sm text-destructive">위치를 확인하지 못했습니다. 폰 설정에서 위치 권한을 허용했는지 확인해 주세요.</p>
-        )}
-        {location.position && <p className="text-xs text-muted-foreground">내 위치는 거리 계산에만 쓰고, 저장하거나 어디에도 보내지 않습니다.</p>}
-      </div>
-      <p className="mb-2 text-sm text-muted-foreground">{dojos.length}곳 · 전국 17개 시·도의 도장이 등록되어 있습니다</p>
-      <div className="space-y-2 pb-4">
-        {dojos.slice(0, shown).map((d) => <DojoCard key={d.id} dojo={d} from={location.position} />)}
-        {dojos.length > shown && (
-          <Button variant="outline" className="min-h-12 w-full" onClick={() => setMore({ key: filterKey, count: shown + PAGE_SIZE })}>
-            더 보기 (남은 {dojos.length - shown}곳)
-          </Button>
-        )}
-        {dojos.length === 0 && (
-          <p className="py-8 text-center text-sm text-muted-foreground">
-            {onlyFavorites && favorites.length === 0 ? "아직 즐겨찾기한 도장이 없습니다. 도장 정보 화면의 ☆를 누르면 여기에 모입니다." : "조건에 맞는 도장이 없습니다."}
-          </p>
-        )}
+      <div className="space-y-8 pb-6">
+        <MapButtons />
+        <MyDojos />
       </div>
     </PageShell>
   );
