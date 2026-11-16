@@ -1,7 +1,7 @@
 // 실행: npm test. 대회 일정 정렬·필터·날짜 표기와 실제 데이터 형식을 확인한다.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { COMPETITION_FORMATS, type Competition, buildIcs, dDayLabel, deadlineLabel, formatDateRange, groupByMonth, upcomingCompetitions } from "./competitions.ts";
+import { COMPETITION_FORMATS, type Competition, UNKNOWN_REGION, buildIcs, dDayLabel, deadlineDays, deadlineLabel, formatDateRange, groupByMonth, regionOf, upcomingCompetitions } from "./competitions.ts";
 
 const base = { tentative: false, sources: ["https://example.com"], verifiedAt: "2026-11-13" };
 const FIXTURE: Competition[] = [
@@ -47,3 +47,11 @@ assert.equal(withDeadline.match(/BEGIN:VEVENT/g)?.length, 2, "접수 중이면 �
 assert.ok(withDeadline.includes("SUMMARY:접수 마감: 라 대회") && withDeadline.includes("DTSTART;VALUE=DATE:20261120"));
 assert.equal(buildIcs(FIXTURE.find((c) => c.id === "d")!, "2026-11-21T09:30:00.000Z").match(/BEGIN:VEVENT/g)?.length, 1, "마감 지나면 대회만");
 console.log("competitions: ics OK");
+
+// 지역(시·도)과 마감까지 남은 날
+const regionBase: Competition = { id: "r", name: "지역 대회", startDate: "2026-12-01", tentative: false, sources: [], verifiedAt: "2026-11-16" };
+assert.equal(regionOf({ ...regionBase, city: "경기 평택" }), "경기");
+assert.equal(regionOf(regionBase), UNKNOWN_REGION);
+assert.equal(deadlineDays({ ...regionBase, registrationDeadline: "2026-11-20" }, "2026-11-16"), 4);
+assert.equal(deadlineDays(regionBase, "2026-11-16"), null);
+console.log("competitions: region·deadline OK");

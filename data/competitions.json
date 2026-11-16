@@ -49,7 +49,7 @@
    "https://result.sports.or.kr/JJ/INF101.do",
    "https://v.daum.net/v/20261112180600264"
   ],
-  "verifiedAt": "2026-11-13"
+  "verifiedAt": "2026-11-16"
  },
  {
   "id": "comp-004",
@@ -64,7 +64,7 @@
    "https://www.flowcomp.co.kr/championship/98",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-13"
+  "verifiedAt": "2026-11-16"
  },
  {
   "id": "comp-005",
@@ -81,7 +81,7 @@
    "https://www.flowcomp.co.kr/championship/104",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-13"
+  "verifiedAt": "2026-11-16"
  },
  {
   "id": "comp-006",
@@ -99,7 +99,7 @@
    "https://www.flowcomp.co.kr/championship/109",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-13"
+  "verifiedAt": "2026-11-16"
  },
  {
   "id": "comp-007",
@@ -114,7 +114,7 @@
    "https://www.flowcomp.co.kr/championship/116",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-13"
+  "verifiedAt": "2026-11-16"
  },
  {
   "id": "comp-008",
@@ -129,7 +129,7 @@
    "https://www.flowcomp.co.kr/championship/97",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-13"
+  "verifiedAt": "2026-11-16"
  },
  {
   "id": "comp-009",
@@ -144,7 +144,7 @@
    "https://www.flowcomp.co.kr/championship/123",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-13"
+  "verifiedAt": "2026-11-16"
  },
  {
   "id": "comp-010",
@@ -161,7 +161,7 @@
    "https://www.flowcomp.co.kr/championship/111",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-13"
+  "verifiedAt": "2026-11-16"
  },
  {
   "id": "comp-011",
@@ -177,7 +177,7 @@
    "https://www.flowcomp.co.kr/championship/92",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-13"
+  "verifiedAt": "2026-11-16"
  },
  {
   "id": "comp-012",
@@ -193,7 +193,7 @@
    "https://www.flowcomp.co.kr/championship/117",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-13"
+  "verifiedAt": "2026-11-16"
  },
  {
   "id": "comp-013",
@@ -208,7 +208,7 @@
    "https://www.flowcomp.co.kr/championship/108",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-13"
+  "verifiedAt": "2026-11-16"
  },
  {
   "id": "comp-014",
@@ -224,7 +224,7 @@
    "https://www.flowcomp.co.kr/championship/100",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-13"
+  "verifiedAt": "2026-11-16"
  },
  {
   "id": "comp-015",
@@ -239,7 +239,7 @@
    "https://www.flowcomp.co.kr/championship/122",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-13"
+  "verifiedAt": "2026-11-16"
  },
  {
   "id": "comp-016",
@@ -255,7 +255,7 @@
    "https://www.flowcomp.co.kr/championship/115",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-13"
+  "verifiedAt": "2026-11-16"
  },
  {
   "id": "comp-017",
@@ -271,6 +271,110 @@
    "https://www.flowcomp.co.kr/championship/124",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-13"
+  "verifiedAt": "2026-11-16"
+ },
+ {
+  "id": "comp-018",
+  "name": "스트릿 주짓수 191 성남 오픈",
+  "organizer": "스트릿 주짓수",
+  "startDate": "2026-11-21",
+  "city": "경기 성남시 중원구",
+  "venue": "성남종합스포츠센터",
+  "format": "도복·노기",
+  "registrationDeadline": "2026-11-13",
+  "url": "https://www.street-jiujitsu.com/복제-스트릿-190-시흥-오픈",
+  "tentative": false,
+  "sources": [
+   "https://www.street-jiujitsu.com/복제-스트릿-190-시흥-오픈",
+   "https://www.street-jiujitsu.com/"
+  ],
+  "verifiedAt": "2026-11-16"
+ },
+ {
+  "id": "comp-019",
+  "name": "스트릿 주짓수 192 서울 오픈",
+  "organizer": "스트릿 주짓수",
+  "startDate": "2026-11-29",
+  "city": "서울 강남구",
+  "venue": "SETEC 2전시장",
+  "format": "도복·노기",
+  "divisions": "도복: 유소년~시니어 연령·벨트별 체급, 앱솔루트 / 노기: 초급·중급·프로 3단계",
+  "registrationDeadline": "2026-11-20",
+  "url": "https://www.street-jiujitsu.com/복제-스트릿-189-창원-오픈",
+  "tentative": false,
+  "sources": [
+   "https://www.street-jiujitsu.com/복제-스트릿-189-창원-오픈",
+   "https://www.street-jiujitsu.com/"
+  ],
+  "verifiedAt": "2026-11-16"
+ },
+ {
+  "id": "comp-020",
+  "name": "제2회 서초구청장배 주짓수대회",
+  "organizer": "주최 서초구체육회 / 주관 서초구주짓수회",
+  "startDate": "2026-12-05",
+  "city": "서울 서초구",
+  "venue": "양재 서초종합체육관",
+  "format": "도복",
+  "divisions": "초등부(3구분)·중등부·고등부·어덜트·마스터1~4",
+  "url": "https://jiudaepl.com/tournament_detail.php?id=7",
+  "tentative": false,
+  "sources": [
+   "https://jiudaepl.com/tournament_detail.php?id=7",
+   "https://jiudaepl.com/"
+  ],
+  "verifiedAt": "2026-11-16",
+  "note": "접수 기간은 11월 30일까지로 나오지만 같은 페이지에 다른 날짜도 있어 마감일은 비워 둠"
+ },
+ {
+  "id": "comp-021",
+  "name": "스트릿 주짓수 193 대전 오픈",
+  "organizer": "스트릿 주짓수",
+  "startDate": "2026-12-13",
+  "city": "대전 서구",
+  "venue": "도솔다목적체육관",
+  "format": "도복·노기",
+  "url": "https://www.street-jiujitsu.com/복제-스트릿-194-부산-오픈",
+  "tentative": false,
+  "sources": [
+   "https://www.street-jiujitsu.com/복제-스트릿-194-부산-오픈",
+   "https://www.street-jiujitsu.com/"
+  ],
+  "verifiedAt": "2026-11-16",
+  "note": "마감일이 페이지 안에서 12월 4일·5일로 엇갈려 비워 둠"
+ },
+ {
+  "id": "comp-022",
+  "name": "스트릿 주짓수 194 부산 오픈",
+  "organizer": "스트릿 주짓수",
+  "startDate": "2026-12-26",
+  "city": "부산 금정구",
+  "venue": "스포원파크 금정실내체육관",
+  "format": "도복·노기",
+  "registrationDeadline": "2026-12-18",
+  "url": "https://www.street-jiujitsu.com/복제-스트릿-192-서울-오픈",
+  "tentative": false,
+  "sources": [
+   "https://www.street-jiujitsu.com/복제-스트릿-192-서울-오픈",
+   "https://www.street-jiujitsu.com/"
+  ],
+  "verifiedAt": "2026-11-16"
+ },
+ {
+  "id": "comp-023",
+  "name": "스트릿 주짓수 195 청주 오픈",
+  "organizer": "스트릿 주짓수",
+  "startDate": "2027-01-09",
+  "city": "충북 청주시 청원구",
+  "venue": "청주장애인스포츠센터",
+  "format": "도복·노기",
+  "registrationDeadline": "2027-01-01",
+  "url": "https://www.street-jiujitsu.com/복제-스트릿-194-부산-오픈-1",
+  "tentative": false,
+  "sources": [
+   "https://www.street-jiujitsu.com/복제-스트릿-194-부산-오픈-1",
+   "https://www.street-jiujitsu.com/"
+  ],
+  "verifiedAt": "2026-11-16"
  }
 ]

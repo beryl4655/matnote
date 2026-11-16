@@ -13,6 +13,7 @@ import { OfflineSection } from "@/components/settings/OfflineSection";
 import { ThemeSelect } from "@/components/settings/ThemeSelect";
 import { WipeSection } from "@/components/settings/WipeSection";
 import { InstallCard } from "@/components/home/InstallCard";
+import { ShareAppSection } from "@/components/settings/ShareAppSection";
 
 const PRIVACY_POINTS = [
   "회원가입·로그인이 없고 이름·연락처를 묻지 않습니다.",
@@ -56,6 +57,10 @@ export default function SettingsPage() {
         <section className="space-y-2">
           <h2 className="font-bold">수련 알림</h2>
           <Link href="/reminders/" className="flex min-h-11 items-center justify-between rounded-lg border px-3 text-sm">휴대폰 캘린더로 수련 알림 받기 <span className="text-muted-foreground">›</span></Link>
+        </section>
+        <section className="space-y-3">
+          <h2 className="font-bold">친구에게 알리기</h2>
+          <ShareAppSection />
         </section>
         <InstallCard />
         <section className="space-y-3">

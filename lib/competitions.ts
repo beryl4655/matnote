@@ -59,9 +59,18 @@ export function dDayLabel(c: Competition, todayIso: string): string {
 }
 
 // 접수 마감 안내: 마감일을 모르면 null.
+// 접수 마감까지 남은 날 (마감일이 없으면 null, 지났으면 음수).
+export function deadlineDays(c: Competition, todayIso: string): number | null {
+  return c.registrationDeadline ? daysBetween(todayIso, c.registrationDeadline) : null;
+}
+
+// 시·도 단위 지역 ("경기 평택" → "경기"). 장소가 아직 없으면 "장소 미정".
+export const UNKNOWN_REGION = "장소 미정";
+export const regionOf = (c: Competition) => c.city?.split(" ")[0] || UNKNOWN_REGION;
+
 export function deadlineLabel(c: Competition, todayIso: string): string | null {
-  if (!c.registrationDeadline) return null;
-  const days = daysBetween(todayIso, c.registrationDeadline);
+  const days = deadlineDays(c, todayIso);
+  if (days === null) return null;
   if (days < 0) return "접수 마감";
   if (days === 0) return "오늘 접수 마감";
   return `접수 마감 D-${days}`;

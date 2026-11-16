@@ -1,4 +1,4 @@
-import { type Competition, buildIcs, dDayLabel, deadlineLabel, formatDateRange } from "@/lib/competitions";
+import { type Competition, buildIcs, dDayLabel, deadlineDays, deadlineLabel, formatDateRange } from "@/lib/competitions";
 import { localIsoDate } from "@/lib/date";
 import { downloadIcsFile } from "@/lib/download";
 import { cn } from "@/lib/utils";
@@ -6,6 +6,18 @@ import { FavoriteButton } from "@/components/FavoriteButton";
 
 function Chip({ children, strong }: { children: React.ReactNode; strong?: boolean }) {
   return <span className={cn("rounded-full border px-2 py-0.5 text-xs", strong ? "border-foreground font-semibold" : "text-muted-foreground")}>{children}</span>;
+}
+
+// 접수 마감이 일주일 안이면 눈에 띄게, 이미 지났으면 흐리게 (지난 마감이 다른 표시와 똑같이 보이지 않게).
+const URGENT_DEADLINE_DAYS = 7;
+
+function DeadlineChip({ c, today }: { c: Competition; today: string }) {
+  const days = deadlineDays(c, today);
+  const label = deadlineLabel(c, today);
+  if (days === null || !label) return null;
+  if (days < 0) return <span className="rounded-full border border-dashed px-2 py-0.5 text-xs text-muted-foreground/70 line-through">{label}</span>;
+  if (days <= URGENT_DEADLINE_DAYS) return <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900 dark:bg-amber-900/60 dark:text-amber-100">⏰ {label}</span>;
+  return <Chip strong>{label}</Chip>;
 }
 
 const ACTION_CLASS = "flex min-h-11 items-center justify-center rounded-md border text-sm font-medium active:bg-muted";
@@ -17,7 +29,6 @@ function downloadIcs(c: Competition) {
 
 // 대회 페이지 버튼은 누른 사람만 그 사이트로 넘어간다 (앱은 아무것도 보내지 않음).
 export function CompetitionCard({ competition: c, today }: { competition: Competition; today: string }) {
-  const deadline = deadlineLabel(c, today);
   return (
     <article className="rounded-lg border p-3">
       <div className="-mr-2 -mt-2 flex items-center justify-between gap-2">
@@ -31,7 +42,7 @@ export function CompetitionCard({ competition: c, today }: { competition: Compet
       <p className="mt-0.5 text-sm text-muted-foreground">{[c.city, c.venue].filter(Boolean).join(" · ") || "장소 확인 필요"}</p>
       <div className="mt-2 flex flex-wrap gap-1.5">
         {c.tentative && <Chip strong>일정 미확정</Chip>}
-        {deadline && <Chip strong={deadline !== "접수 마감"}>{deadline}</Chip>}
+        <DeadlineChip c={c} today={today} />
         <Chip>{c.format ?? "도복·노기 확인 필요"}</Chip>
         {c.organizer && <Chip>{c.organizer}</Chip>}
       </div>

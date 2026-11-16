@@ -47,7 +47,7 @@ export function Splash() {
           <rect x="204" width="56" height="48" fill="#171717" />
         </svg>
         <p className="mt-8 text-4xl font-bold tracking-tight motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-500 motion-safe:delay-200 motion-safe:fill-mode-both">매트노트</p>
-        <p className="mt-3 text-base text-white/60 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500 motion-safe:delay-300 motion-safe:fill-mode-both">배운 기술, 잊지 않게</p>
+        <p className="mt-3 text-base text-white/60 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500 motion-safe:delay-300 motion-safe:fill-mode-both">기술·대회·기록을 한 곳에</p>
       </div>
     </div>
   );

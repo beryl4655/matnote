@@ -21,7 +21,7 @@ const CONTENT_SECURITY_POLICY = [
 
 export const metadata: Metadata = {
   title: "매트노트",
-  description: "배운 기술을 잊지 않게 해 주는 주짓수 노트",
+  description: "주짓수 기술·대회·내 기록을 한 곳에, 잊지 않게 다시 보는 노트",
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "매트노트" },
   icons: { icon: "/icon.svg", apple: "/apple-touch-icon.png" },
