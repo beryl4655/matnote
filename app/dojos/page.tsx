@@ -42,6 +42,7 @@ function AddForm({ full }: { full: boolean }) {
     try {
       const result = await addMyDojo(name, memo);
       if (result === "duplicate") setMessage("이미 적어 둔 도장이에요.");
+      else if (result === "full") setMessage(`도장은 ${MY_DOJO_MAX}곳까지 적어 둘 수 있어요. 하나를 지우고 다시 저장해 주세요.`); // 다른 탭에서 마지막 자리를 채운 경우, 입력은 그대로 둔다
       else {
         setName("");
         setMemo("");
