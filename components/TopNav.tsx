@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 // 자주 가는 4곳은 아래 탭바에도 있고, ☰ 메뉴에는 전체를 둔다 (탭바와 같은 순서).
@@ -13,6 +14,7 @@ const MENU_ITEMS = [
   { href: "/insights/", label: "인사이트" },
   { href: "/competitions/", label: "대회 일정" },
   { href: "/dojos/", label: "도장 찾기" },
+  { href: "/search/", label: "검색" },
   { href: "/settings/", label: "설정" },
 ];
 
@@ -63,14 +65,20 @@ export function TopNav() {
   return (
     <header className="sticky top-0 z-40 border-b bg-background pt-[env(safe-area-inset-top)]">
       <div className="mx-auto flex h-14 max-w-md items-center justify-between px-2">
-        <button type="button" aria-label="메뉴 열기" aria-expanded={open} onClick={() => setOpen(true)} className="flex size-12 items-center justify-center rounded-full text-2xl hover:bg-muted">
-          ☰
-        </button>
+        {/* 왼쪽: 메뉴 + 통합 검색 (오른쪽 "+ 작성"과 너비를 맞춰 제목이 가운데에 오게) */}
+        <div className="flex items-center">
+          <button type="button" aria-label="메뉴 열기" aria-expanded={open} onClick={() => setOpen(true)} className="flex size-12 items-center justify-center rounded-full text-2xl hover:bg-muted">
+            ☰
+          </button>
+          <Link href="/search/" aria-label="기술·대회·내 기록 검색" className="flex size-11 items-center justify-center rounded-full hover:bg-muted">
+            <Search aria-hidden className="size-5" />
+          </Link>
+        </div>
         <Link href="/" className="flex min-h-10 items-center px-2 text-base font-bold">매트노트</Link>
         {/* 기록 작성 화면에서는 같은 곳으로 가는 버튼이라 숨기되, 제목이 가운데 있도록 자리는 둔다 */}
         {pathname === "/record"
-          ? <span aria-hidden className="w-[76px]" />
-          : <Link href="/record/" className="flex h-10 items-center rounded-full bg-foreground px-4 text-sm font-semibold text-background">+ 작성</Link>}
+          ? <span aria-hidden className="w-[92px]" />
+          : <Link href="/record/" className="flex h-10 w-[92px] items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background">+ 작성</Link>}
       </div>
       {open && <MenuPanel pathname={pathname} onClose={() => setOpen(false)} />}
     </header>
