@@ -48,11 +48,11 @@ function DurationChips({ form }: { form: UseFormReturn<RecordInput> }) {
 
 function SessionFields({ form }: { form: UseFormReturn<RecordInput> }) {
   const { register, formState: { errors } } = form;
-  // 날짜(2026-11-13 + 달력 아이콘)가 잘리지 않게 날짜 칸을 가장 넓게 둔다.
+  // 휴대폰마다 날짜 입력칸의 기본 폭이 달라 좁은 칸에 넣으면 옆 칸을 침범한다. 날짜는 한 줄 전체, 유형·시간은 다음 줄에 둔다.
   return (
-    <div>
-      <div className="grid grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)_minmax(0,0.75fr)] gap-2">
-        <Field label="날짜" error={errors.date?.message}><Input type="date" {...register("date")} /></Field>
+    <div className="space-y-2">
+      <Field label="날짜" error={errors.date?.message}><Input type="date" {...register("date")} /></Field>
+      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,0.7fr)] gap-2">
         <Field label="유형">
           <select className={SELECT_CLASS} {...register("type")}>
             {SESSION_TYPES.map((t) => <option key={t} value={t}>{SESSION_TYPE_LABELS[t]}</option>)}

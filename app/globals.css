@@ -145,6 +145,10 @@ html.splash-seen #splash { display: none; }
   .page-enter, .menu-slide, .fade-in-only { animation: none; }
 }
 
+/* 날짜·시간 입력칸: 휴대폰(특히 iOS)은 기본 최소 폭이 있어 칸 밖으로 튀어나온다. 칸 폭에 맞추고 글자는 왼쪽 정렬. */
+input[type="date"], input[type="time"] { min-width: 0; max-width: 100%; display: block; }
+input[type="date"]::-webkit-date-and-time-value, input[type="time"]::-webkit-date-and-time-value { text-align: left; }
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

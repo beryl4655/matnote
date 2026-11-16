@@ -36,7 +36,8 @@ export function ProfileForm({ belt, stripes }: { belt: Belt; stripes: number }) 
           </select>
         </label>
       </div>
-      <p role="status" className="min-h-5 text-sm text-emerald-700 dark:text-emerald-400">{saved ? "저장됨" : ""}</p>
+      {/* 빈 줄을 미리 잡아 두면 섹션 사이가 벌어져 보여, 저장했을 때만 보인다 (사용자가 바꾼 직후라 화면이 움직여도 어색하지 않음) */}
+      {saved && <p role="status" className="text-sm text-emerald-700 dark:text-emerald-400">저장됨</p>}
     </div>
   );
 }
