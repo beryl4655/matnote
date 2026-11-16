@@ -15,7 +15,7 @@ function DeadlineChip({ c, today }: { c: Competition; today: string }) {
   const days = deadlineDays(c, today);
   const label = deadlineLabel(c, today);
   if (days === null || !label) return null;
-  if (days < 0) return <span className="rounded-full border border-dashed px-2 py-0.5 text-xs text-muted-foreground/70 line-through">{label}</span>;
+  if (days < 0) return <span className="rounded-full border border-dashed px-2 py-0.5 text-xs text-muted-foreground line-through">{label}</span>;
   if (days <= URGENT_DEADLINE_DAYS) return <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900 dark:bg-amber-900/60 dark:text-amber-100">⏰ {label}</span>;
   return <Chip strong>{label}</Chip>;
 }
@@ -30,7 +30,8 @@ function downloadIcs(c: Competition) {
 // 대회 페이지 버튼은 누른 사람만 그 사이트로 넘어간다 (앱은 아무것도 보내지 않음).
 export function CompetitionCard({ competition: c, today }: { competition: Competition; today: string }) {
   return (
-    <article className="rounded-lg border p-3">
+    // 검색 결과에서 이 대회로 바로 이동할 수 있게 id를 단다 (위쪽 고정 바에 가리지 않게 여백)
+    <article id={c.id} className="scroll-mt-20 rounded-lg border p-3">
       <div className="-mr-2 -mt-2 flex items-center justify-between gap-2">
         <p className="text-sm text-muted-foreground">{formatDateRange(c)}</p>
         <span className="flex shrink-0 items-center text-sm font-semibold">

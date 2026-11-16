@@ -30,14 +30,14 @@ function DateField({ saved, onSave }: { saved?: string; onSave: (v?: string) => 
 // 입력칸은 저장된 값을 그대로 보여 주므로, 백업 복원 뒤에도 화면과 저장값이 어긋나지 않는다.
 export function GoalForm({ value }: { value: Goals }) {
   return (
-    // 날짜 입력칸은 휴대폰마다 기본 폭이 달라 두 칸으로 나누면 옆 칸을 침범한다 — 한 줄에 하나씩 둔다
-    <div className="grid gap-3">
-      <label className="space-y-1 text-sm">
-        <span className="font-medium">마지막 승급일</span>
+    // grid로 두면 칸 폭이 날짜 입력칸의 기본 폭(아이폰은 넓음)에 끌려가 영역 밖으로 나간다 — 일반 블록으로 쌓아 부모 폭에 고정
+    <div className="space-y-3">
+      <label className="block space-y-1 text-sm">
+        <span className="block font-medium">마지막 승급일</span>
         <DateField saved={value.promotedAt} onSave={(promotedAt) => saveGoals({ promotedAt })} />
       </label>
-      <label className="space-y-1 text-sm">
-        <span className="font-medium">주간 목표</span>
+      <label className="block space-y-1 text-sm">
+        <span className="block font-medium">주간 목표</span>
         <select className={SELECT_CLASS} value={value.weeklyGoal ?? ""}
           onChange={(e) => saveGoals({ weeklyGoal: Number(e.target.value) || undefined })}>
           <option value="">정하지 않음</option>

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { AppInit } from "@/components/AppInit";
 import { TopNav } from "@/components/TopNav";
 import { BottomTabs } from "@/components/BottomTabs";
+import { ScrollRestorer } from "@/components/ScrollRestorer";
 import { OfflineNotice } from "@/components/OfflineNotice";
 import { Splash } from "@/components/Splash";
 import { THEME_BOOT_SCRIPT } from "@/lib/theme";
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main>{children}</main>
         <BottomTabs />
         <AppInit />
+        <ScrollRestorer />
       </body>
     </html>
   );

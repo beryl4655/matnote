@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/db";
@@ -61,7 +61,7 @@ function Results({ query }: { query: string }) {
       </Group>
       <Group title="국내 대회" count={competitions.length}>
         {competitions.slice(0, LIMIT).map((c) => (
-          <li key={c.id}><Link href="/competitions/" className={ROW}><span>{c.name} ›</span><span className="text-xs text-muted-foreground">{formatDateRange(c)} · {c.city ?? "장소 확인 필요"}</span></Link></li>
+          <li key={c.id}><Link href={`/competitions/#${c.id}`} className={ROW}><span>{c.name} ›</span><span className="text-xs text-muted-foreground">{formatDateRange(c)} · {c.city ?? "장소 확인 필요"}</span></Link></li>
         ))}
       </Group>
       <Group title="내 기록" count={sessions.length}>
@@ -76,13 +76,23 @@ function Results({ query }: { query: string }) {
   );
 }
 
+// 결과를 눌렀다가 뒤로 와도 검색어가 남도록 주소(?q=)에 검색어를 둔다 (주소는 폰 안에만 있고 어디로도 보내지 않음)
+function updateUrl(value: string) {
+  const url = value ? `?q=${encodeURIComponent(value)}` : window.location.pathname;
+  window.history.replaceState(window.history.state, "", url);
+}
+
 export default function SearchPage() {
   const [query, setQuery] = useState("");
+  useEffect(() => {
+    const saved = new URLSearchParams(window.location.search).get("q");
+    if (saved) setQuery(saved);
+  }, []);
   const q = query.trim();
   return (
     <PageShell title="검색">
       <Input type="search" autoFocus enterKeyHint="search" aria-label="기술·대회·내 기록 검색" placeholder="기술·대회·내 기록·메모 검색 (예: 암바, ㅇㅂ, 서울)"
-        value={query} onChange={(e) => setQuery(e.target.value)} className="mb-5" />
+        value={query} onChange={(e) => { setQuery(e.target.value); updateUrl(e.target.value.trim()); }} className="mb-5" />
       {q ? <Results query={q} /> : <p className="text-sm text-muted-foreground">기술 교본, 국내 대회, 내 기술 메모, 내 기록을 한 번에 찾아요. 초성(ㅇㅂ → 암바)으로도 찾을 수 있어요. 검색은 이 폰 안에서만 해요.</p>}
       <div className="pb-6" />
     </PageShell>

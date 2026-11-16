@@ -29,7 +29,7 @@ export function SparringFields({ form, techniques }: { form: UseFormReturn<Recor
         const rowError = formState.errors.sparring?.[index];
         const message = rowError?.techniqueId?.message ?? rowError?.roundNo?.message;
         return (
-        <div key={field.id} className="grid grid-cols-[3.5rem_1fr_1fr] gap-2 rounded-lg border p-3">
+        <div key={field.id} className="grid grid-cols-[3.5rem_minmax(0,1fr)_minmax(0,1fr)] gap-2 rounded-lg border p-3">
           <input type="number" min={1} aria-label="라운드" className={SELECT_CLASS}
             {...register(`sparring.${index}.roundNo`, { valueAsNumber: true })} />
           <select aria-label="상대 벨트" className={SELECT_CLASS} {...register(`sparring.${index}.partnerBelt`)}>

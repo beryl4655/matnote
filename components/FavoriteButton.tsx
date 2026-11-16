@@ -21,7 +21,7 @@ export function FavoriteButton({ kind, value, label }: { kind: FavoriteKind; val
       aria-pressed={on}
       aria-label={on ? `${label} 즐겨찾기 해제` : `${label} 즐겨찾기`}
       onClick={() => toggleFavoriteItem(kind, value)}
-      className={cn("flex size-11 shrink-0 items-center justify-center rounded-full text-2xl", on ? "text-amber-500" : "text-muted-foreground")}
+      className={cn("flex size-11 shrink-0 items-center justify-center rounded-full text-2xl", on ? "text-amber-600 dark:text-amber-400" : "text-muted-foreground")}
     >
       {on ? "★" : "☆"}
     </button>

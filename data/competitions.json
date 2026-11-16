@@ -1,35 +1,5 @@
 [
  {
-  "id": "comp-001",
-  "name": "제19회 전국무예대제전",
-  "startDate": "2026-11-13",
-  "endDate": "2026-11-15",
-  "city": "경북 구미",
-  "venue": "구미코(GUMICO)",
-  "note": "여러 무예 종목의 종합대회이며 주짓수는 그중 한 종목입니다.",
-  "tentative": false,
-  "sources": [
-   "https://v.daum.net/v/20261113070159502",
-   "https://search.daum.net/search?w=news&q=%EC%A3%BC%EC%A7%93%EC%88%98+%EB%8C%80%ED%9A%8C&sort=recency"
-  ],
-  "verifiedAt": "2026-11-13"
- },
- {
-  "id": "comp-002",
-  "name": "IRIS CHAMPIONSHIP IN 천하제일대전",
-  "startDate": "2026-11-14",
-  "city": "대전 서구",
-  "venue": "도솔체육관",
-  "registrationDeadline": "2026-11-12",
-  "url": "https://www.flowcomp.co.kr/championship/84",
-  "tentative": false,
-  "sources": [
-   "https://www.flowcomp.co.kr/championship/84",
-   "https://www.flowcomp.co.kr/jiujitsu/upcoming"
-  ],
-  "verifiedAt": "2026-11-13"
- },
- {
   "id": "comp-003",
   "name": "2027 주짓수국가대표선발대회 및 청소년대표선발대회",
   "organizer": "대한주짓수회",
@@ -122,7 +92,8 @@
   ],
   "verifiedAt": "2026-11-16",
   "rules": "IBJJF 기반",
-  "rulesNote": "IBJJF 룰 기반이고 도복 규정도 IBJJF 기준으로 엄격하게 봐요."
+  "rulesNote": "IBJJF 룰 기반이고 도복 규정도 IBJJF 기준으로 엄격하게 봐요.",
+  "note": "요강은 접수가 11월 27일까지라고 하지만, 신청 페이지는 11월 27일 0시(26일 자정)에 닫혀요. 26일까지 신청하세요."
  },
  {
   "id": "comp-008",
@@ -191,7 +162,8 @@
   ],
   "verifiedAt": "2026-11-16",
   "rules": "IBJJF 기반",
-  "rulesNote": "IBJJF 규정 기반이에요. 고등부 유색벨트는 화이트벨트 룰로 경기해요. 동점이면 IBJJF 기준으로 우세승을 가려요."
+  "rulesNote": "IBJJF 규정 기반이에요. 고등부 유색벨트는 화이트벨트 룰로 경기해요. 동점이면 IBJJF 기준으로 우세승을 가려요.",
+  "note": "요강 제목은 '2026 독립 RETURN 주짓수 챔피언십'이에요."
  },
  {
   "id": "comp-012",
@@ -287,7 +259,7 @@
   "divisions": "유소년~성인",
   "registrationDeadline": "2027-02-16",
   "url": "https://www.flowcomp.co.kr/championship/124",
-  "note": "장소가 아직 공지되지 않았습니다.",
+  "note": "장소는 아직 정해지지 않았어요. 기장실내체육관, 강서실내체육관, 금정구실내체육관 중 한 곳이라고 해요.",
   "tentative": false,
   "sources": [
    "https://www.flowcomp.co.kr/championship/124",
@@ -371,9 +343,10 @@
    "https://www.street-jiujitsu.com/"
   ],
   "verifiedAt": "2026-11-16",
-  "note": "공식 페이지에 접수 마감일이 두 가지(12월 4일, 12월 5일)로 적혀 있어요. 신청 전 공식 페이지에서 꼭 확인하세요.",
+  "note": "홈페이지와 요강의 접수 마감은 12월 4일(금)이에요. 요강 한 줄에만 '12월 5일'로 적혀 있어요. 신청 전 공식 페이지에서 꼭 확인하세요.",
   "rules": "IBJJF 기반",
-  "rulesNote": "IBJJF 룰 기반이에요. 노기는 화이트 4분(화이트 룰), 퍼플까지 5분(퍼플 룰), 모든 벨트 6분(블랙 룰)이에요."
+  "rulesNote": "IBJJF 룰 기반이에요. 노기는 화이트 4분(화이트 룰), 퍼플까지 5분(퍼플 룰), 모든 벨트 6분(블랙 룰)이에요.",
+  "registrationDeadline": "2026-12-04"
  },
  {
   "id": "comp-022",
@@ -410,8 +383,45 @@
    "https://www.street-jiujitsu.com/"
   ],
   "verifiedAt": "2026-11-16",
-  "note": "공식 페이지에 접수 마감이 \"2026년 1월 1일\"로 적혀 있지만 대회가 2027년이라 2027년 1월 1일로 보고 표시했어요. 신청 전 공식 페이지에서 꼭 확인하세요.",
+  "note": "홈페이지에는 접수 마감이 2027년 1월 1일(금)로 나와 있어요. 상세 요강에만 '2026년'으로 잘못 적혀 있어요.",
   "rules": "IBJJF 기반",
   "rulesNote": "IBJJF 룰 기반이에요. 노기는 화이트 4분(화이트 룰), 퍼플까지 5분(퍼플 룰), 모든 벨트 6분(블랙 룰)이에요."
+ },
+ {
+  "id": "comp-024",
+  "name": "2026 히어로즈 오브 주짓수 리그 시즌22 (대구)",
+  "organizer": "히어로즈 오브 스포츠·굿네이버스(공동주관)",
+  "startDate": "2026-12-06",
+  "city": "대구",
+  "venue": "대구 시민체육관",
+  "format": "도복·노기",
+  "divisions": "초등부(저·고학년)·중등부·고등부·어덜트·마스터1~3 / 노기는 어덜트만",
+  "registrationDeadline": "2026-11-27",
+  "url": "https://www.heroesofsports.kr/events/application/325",
+  "note": "모든 체급에서 점핑가드를 하면 실격이에요.",
+  "tentative": false,
+  "sources": [
+   "https://www.heroesofsports.kr/events/application/325",
+   "https://www.heroesofsports.kr/"
+  ],
+  "verifiedAt": "2026-11-16"
+ },
+ {
+  "id": "comp-025",
+  "name": "ADCC KOREA 부산 오픈 2026",
+  "organizer": "ADCC KOREA",
+  "startDate": "2026-12-13",
+  "city": "부산 동구",
+  "venue": "부산항국제전시컨벤션센터(BPEX)",
+  "format": "노기",
+  "divisions": "Professional·Advanced·Intermediate·Beginners(마스터 포함), 유소년 7~17세",
+  "registrationDeadline": "2026-12-06",
+  "url": "https://adcombat.com/adcc-events/adcc-korea-busan-open-2026/",
+  "note": "ADCC 룰로 열리는 노기 대회예요. 참가 신청은 Smoothcomp에서 해요.",
+  "tentative": false,
+  "sources": [
+   "https://adcombat.com/adcc-events/adcc-korea-busan-open-2026/"
+  ],
+  "verifiedAt": "2026-11-16"
  }
 ]
