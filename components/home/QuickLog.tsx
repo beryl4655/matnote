@@ -13,10 +13,16 @@ export type QuickTechnique = { id: number; nameKo: string };
 // 저장 직후: 오늘 배운 기술을 한 번 눌러 더한다. 기술이 있어야 다음 주 "다시 보기"에 나온다.
 function SavedPanel({ savedId, quick, onUndo, onDone }: { savedId: number; quick: QuickTechnique[]; onUndo: () => void; onDone: () => void }) {
   const [picked, setPicked] = useState<number[]>([]);
+  const [failed, setFailed] = useState(false);
 
   async function pick(id: number) {
-    await addTechniqueToRecord(savedId, id);
-    setPicked((prev) => [...prev, id]);
+    setFailed(false);
+    try {
+      await addTechniqueToRecord(savedId, id);
+      setPicked((prev) => [...prev, id]);
+    } catch {
+      setFailed(true); // 기록은 저장돼 있으니 다시 누르거나 수정 화면에서 더할 수 있다
+    }
   }
 
   return (
@@ -35,6 +41,7 @@ function SavedPanel({ savedId, quick, onUndo, onDone }: { savedId: number; quick
         ))}
         <Link href={`/record/?id=${savedId}`} className="flex min-h-10 items-center rounded-full border border-dashed px-3 text-muted-foreground">다른 기술·메모 ›</Link>
       </div>
+      {failed && <p role="alert" className="text-destructive">기술을 더하지 못했어요. 다시 눌러 주세요. 기록은 저장돼 있어요.</p>}
       <Button size="sm" variant="outline" className="w-full" onClick={onDone}>완료</Button>
     </div>
   );

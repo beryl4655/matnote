@@ -32,19 +32,22 @@ function AddForm({ full }: { full: boolean }) {
   const [name, setName] = useState("");
   const [memo, setMemo] = useState("");
   const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [message, setMessage] = useState("");
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!name.trim() || busy) return;
     setBusy(true);
-    setFailed(false);
+    setMessage("");
     try {
-      await addMyDojo(name, memo);
-      setName("");
-      setMemo("");
+      const result = await addMyDojo(name, memo);
+      if (result === "duplicate") setMessage("이미 적어 둔 도장이에요.");
+      else {
+        setName("");
+        setMemo("");
+      }
     } catch {
-      setFailed(true); // 저장 공간 부족 등: 입력은 그대로 두고 알린다
+      setMessage("저장하지 못했어요. 폰 저장 공간을 확인하고 다시 눌러 주세요."); // 입력은 그대로 둔다
     } finally {
       setBusy(false);
     }
@@ -62,7 +65,7 @@ function AddForm({ full }: { full: boolean }) {
         <Input id="my-dojo-memo" value={memo} maxLength={MY_DOJO_MEMO_MAX} onChange={(e) => setMemo(e.target.value)} placeholder="예: 토요일 오전 오픈매트" />
       </label>
       <Button type="submit" className="w-full" disabled={!name.trim() || busy}>저장</Button>
-      {failed && <p role="alert" className="text-sm text-destructive">저장하지 못했어요. 폰 저장 공간을 확인하고 다시 눌러 주세요.</p>}
+      {message && <p role="alert" className="text-sm text-destructive">{message}</p>}
     </form>
   );
 }

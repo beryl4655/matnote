@@ -63,8 +63,8 @@ function RelatedLinks({ names }: { names: string[] }) {
 function Sources({ urls }: { urls: string[] }) {
   return (
     <Section title="참고 자료">
-      <ul className="space-y-1 text-xs text-muted-foreground">
-        {urls.map((u) => <li key={u} className="break-all"><a href={u} target="_blank" rel="noopener noreferrer" className="underline">{u}</a></li>)}
+      <ul className="text-xs text-muted-foreground">
+        {urls.map((u) => <li key={u} className="break-all"><a href={u} target="_blank" rel="noopener noreferrer" className="flex min-h-10 items-center py-1 underline">{u}</a></li>)}
       </ul>
       <p className="mt-3 text-xs text-muted-foreground">공개 자료를 참고해 쉬운 말로 다시 정리한 글입니다. 처음 연습할 때는 관장님·코치 지도 아래 천천히, 상대가 탭하면 즉시 풀어 주세요.</p>
     </Section>
@@ -132,14 +132,14 @@ function TechniqueContent() {
     return (
       <PageShell title={name}>
         <p className="text-sm text-muted-foreground">교본을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요. (한 번 연 기술은 다음부터 오프라인에서도 열려요)</p>
-        <Link href="/learn/" className="mt-4 inline-block underline">기술 사전으로 돌아가기</Link>
+        <Link href="/learn/" className="-ml-1 mt-3 flex min-h-10 items-center px-1 font-medium underline-offset-2 hover:underline">기술 사전으로 돌아가기 ›</Link>
       </PageShell>
     );
   }
   return (
     <PageShell title={name || "기술"}>
       <p className="text-sm text-muted-foreground">이 기술은 아직 설명이 없습니다. 직접 추가한 기술이면 기록 화면에서만 쓰입니다.</p>
-      <Link href="/learn/" className="mt-4 inline-block underline">기술 사전으로 돌아가기</Link>
+      <Link href="/learn/" className="-ml-1 mt-3 flex min-h-10 items-center px-1 font-medium underline-offset-2 hover:underline">기술 사전으로 돌아가기 ›</Link>
     </PageShell>
   );
 }

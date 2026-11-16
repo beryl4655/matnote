@@ -28,15 +28,17 @@ export async function saveGoals(goals: Goals) {
 
 // 내 도장: 사용자가 직접 적은 이름·메모만 이 기기에 저장한다.
 // 앱은 도장 목록을 갖지 않는다 — 남이 만든 목록을 옮기면 권리 문제가 생길 수 있어서.
-export async function addMyDojo(name: string, memo: string) {
+// 같은 이름은 한 번만 적는다 (똑같은 항목이 둘이면 지울 때 함께 지워질 수 있어서).
+export async function addMyDojo(name: string, memo: string): Promise<"added" | "duplicate" | "full"> {
   await ensureSettings();
-  await db.transaction("rw", db.settings, async () => {
+  return db.transaction("rw", db.settings, async () => {
     const existing = await loadSettings();
-    if (!existing) return;
-    const list = existing.myDojos ?? [];
-    if (list.length >= MY_DOJO_MAX) return;
+    const list = existing?.myDojos ?? [];
     const entry = { name: name.trim().slice(0, MY_DOJO_NAME_MAX), memo: memo.trim().slice(0, MY_DOJO_MEMO_MAX) || undefined };
+    if (list.some((d) => d.name === entry.name)) return "duplicate";
+    if (!existing || list.length >= MY_DOJO_MAX) return "full";
     await db.settings.put({ ...existing, myDojos: [...list, entry] });
+    return "added";
   });
 }
 
