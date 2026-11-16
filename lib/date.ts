@@ -4,3 +4,11 @@ const MS_PER_MINUTE = 60_000;
 export function localIsoDate(date: Date = new Date()) {
   return new Date(date.getTime() - date.getTimezoneOffset() * MS_PER_MINUTE).toISOString().slice(0, 10);
 }
+
+const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
+
+// "2026-11-16" → "11월 16일(월)". 기록·대회·홈에서 같은 모양으로 쓴다.
+export function koreanDate(iso: string) {
+  const d = new Date(`${iso}T00:00:00Z`);
+  return `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일(${WEEKDAYS[d.getUTCDay()]})`;
+}

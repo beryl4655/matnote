@@ -36,7 +36,7 @@ export default function SettingsPage() {
         <section className="space-y-3">
           <h2 className="font-bold">내 벨트</h2>
           {/* 복원으로 벨트가 바뀌면 폼 초기값도 다시 읽도록 값 기준으로 key를 준다. */}
-          <ProfileForm key={`${settings?.belt}-${settings?.stripes}`} initial={settings ?? undefined} />
+          <ProfileForm belt={settings?.belt ?? "white"} stripes={settings?.stripes ?? 0} />
         </section>
         {settings && (
           <section className="space-y-3">

@@ -35,7 +35,7 @@ export function WeeklyRecap({ recap, today }: { recap: Recap; today: string }) {
   }
 
   return (
-    <section aria-label="지난주 수련 정리" className="mb-4 flex items-start gap-2 rounded-xl border bg-muted/50 py-3 pl-4 pr-1">
+    <section aria-label="지난주 수련 정리" className="mt-4 flex items-start gap-2 rounded-xl border bg-muted/50 py-3 pl-4 pr-1">
       <div className="flex-1">
         <h2 className="text-sm font-semibold">지난주 수련 정리</h2>
         {recap.count > 0 ? (

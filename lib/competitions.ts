@@ -1,4 +1,6 @@
 // 대회 일정. 공개 자료(공식 홈페이지·공지)를 확인해 앱에 함께 넣는다. 앱은 외부에서 일정을 불러오지 않는다.
+import { koreanDate } from "./date.ts";
+
 export const COMPETITION_FORMATS = ["도복", "노기", "도복·노기"] as const;
 
 export interface Competition {
@@ -22,7 +24,6 @@ export interface Competition {
 export type FormatFilter = "" | "도복" | "노기";
 
 const MS_PER_DAY = 86_400_000;
-const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
 
 // 날짜 문자열(YYYY-MM-DD)끼리 비교한다. 시간대 영향을 받지 않도록 UTC 자정으로 계산한다.
 export function daysBetween(fromIso: string, toIso: string): number {
@@ -48,11 +49,7 @@ export function groupByMonth(list: Competition[]): { month: string; items: Compe
 }
 
 export function formatDateRange(c: Competition): string {
-  const one = (iso: string) => {
-    const d = new Date(`${iso}T00:00:00Z`);
-    return `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일(${WEEKDAYS[d.getUTCDay()]})`;
-  };
-  return c.endDate && c.endDate !== c.startDate ? `${one(c.startDate)} ~ ${one(c.endDate)}` : one(c.startDate);
+  return c.endDate && c.endDate !== c.startDate ? `${koreanDate(c.startDate)} ~ ${koreanDate(c.endDate)}` : koreanDate(c.startDate);
 }
 
 export function dDayLabel(c: Competition, todayIso: string): string {

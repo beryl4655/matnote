@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
-import { localIsoDate } from "@/lib/date";
+import { koreanDate, localIsoDate } from "@/lib/date";
 import { BACKUP_REMINDER_DAYS, isBackupDue } from "@/lib/backupDue";
 import { ensureSettings, loadSettings } from "@/lib/settings";
 import { loadRecordStats } from "@/lib/badgeStats";
@@ -65,15 +65,16 @@ export default function HomePage() {
 
   const today = localIsoDate();
   return (
-    <PageShell title="매트노트">
+    <PageShell title="매트노트" heading={koreanDate(today)}>
       {isBackupDue(settings.lastBackupAt, new Date(), sessionCount >= BACKUP_NUDGE_MIN_RECORDS) && <BackupReminder neverBackedUp={!settings.lastBackupAt} />}
       <NewBadge stats={stats} />
-      {recap && <WeeklyRecap recap={recap} today={today} />}
       <TrainingCard settings={settings} today={today} dates={stats.dates} />
       <Button asChild size="lg" className="w-full">
         <Link href="/record/">+ 기록하기</Link>
       </Button>
       <QuickLog defaults={defaults} todayCount={stats.dates.filter((d) => d === today).length} quick={quick} />
+      {/* 월·화 지난주 정리는 기록하기 버튼 아래에 둔다 — 첫 화면에서 기록하기가 밀려나지 않게 */}
+      {recap && <WeeklyRecap recap={recap} today={today} />}
       <ReminderPrompt />
       <QuizCard today={today} />
     </PageShell>

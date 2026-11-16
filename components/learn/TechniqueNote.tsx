@@ -51,7 +51,7 @@ export function TechniqueNote({ nameKo }: { nameKo: string }) {
   if (!result || result.nameKo !== nameKo) return null;
   const { note } = result;
   return (
-    <section className="mt-5">
+    <section id="my-note" className="mt-5 scroll-mt-20">
       <h2 className="mb-2 text-base font-semibold">내 메모</h2>
       {/* 이전·다음 기술로 넘어가면(같은 화면, 다른 이름) 입력칸을 새로 만든다. 저장 직후에는 다시 그리지 않아 "저장됨"이 보인다. */}
       <NoteEditor key={nameKo} nameKo={nameKo} initial={note?.text ?? ""} />

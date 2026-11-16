@@ -5,14 +5,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
-// 아래 6칸 메뉴는 칸이 좁아 누르기 어려웠다. 위쪽 바 + 햄버거 메뉴로 바꿔 메뉴가 늘어도 칸이 좁아지지 않게 한다.
+// 자주 가는 4곳은 아래 탭바에도 있고, ☰ 메뉴에는 전체를 둔다 (탭바와 같은 순서).
 const MENU_ITEMS = [
   { href: "/", label: "홈" },
   { href: "/records/", label: "기록" },
-  { href: "/insights/", label: "인사이트" },
-  { href: "/dojos/", label: "도장 찾기" },
   { href: "/learn/", label: "배우기" },
+  { href: "/insights/", label: "인사이트" },
   { href: "/competitions/", label: "대회 일정" },
+  { href: "/dojos/", label: "도장 찾기" },
   { href: "/settings/", label: "설정" },
 ];
 
@@ -67,9 +67,10 @@ export function TopNav() {
           ☰
         </button>
         <Link href="/" className="flex min-h-10 items-center px-2 text-base font-bold">매트노트</Link>
-        <Link href="/record/" className="flex h-10 items-center rounded-full bg-foreground px-4 text-sm font-semibold text-background">
-          + 작성
-        </Link>
+        {/* 기록 작성 화면에서는 같은 곳으로 가는 버튼이라 숨기되, 제목이 가운데 있도록 자리는 둔다 */}
+        {pathname === "/record"
+          ? <span aria-hidden className="w-[76px]" />
+          : <Link href="/record/" className="flex h-10 items-center rounded-full bg-foreground px-4 text-sm font-semibold text-background">+ 작성</Link>}
       </div>
       {open && <MenuPanel pathname={pathname} onClose={() => setOpen(false)} />}
     </header>

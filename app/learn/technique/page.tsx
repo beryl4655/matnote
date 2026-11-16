@@ -13,6 +13,9 @@ import { PageShell } from "@/components/PageShell";
 import { PositionCard } from "@/components/learn/PositionCard";
 import { MyTechniqueStats } from "@/components/learn/MyTechniqueStats";
 import { TechniqueNote } from "@/components/learn/TechniqueNote";
+import { useLiveQuery } from "dexie-react-hooks";
+import { db } from "@/lib/db";
+import { extractLinks } from "@/lib/links";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -97,7 +100,29 @@ function PrevNext({ guide }: { guide: TechniqueGuide }) {
   );
 }
 
-function GuideView({ guide }: { guide: TechniqueGuide }) {
+// 설명 바로 아래 "내 메모": 복습하러 왔을 때 내가 적은 디테일·영상부터 보이게 한다. 고치기는 아래 메모 칸에서.
+function MemoPeek({ text }: { text: string }) {
+  if (!text) {
+    return <a href="#my-note" className="-ml-1 mb-3 flex min-h-10 items-center px-1 text-sm font-medium underline-offset-2 hover:underline">✎ 내 메모 쓰기 (관장님 팁·영상 주소) ↓</a>;
+  }
+  const links = extractLinks(text);
+  return (
+    <section aria-label="내 메모" className="mb-4 space-y-2 rounded-lg border border-amber-300 bg-amber-50 p-3 dark:border-amber-700 dark:bg-amber-950/40">
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="text-sm font-semibold">내 메모</h2>
+        <a href="#my-note" className="-my-2 flex min-h-10 items-center text-sm text-muted-foreground underline-offset-2 hover:underline">고치기 ↓</a>
+      </div>
+      <p className="line-clamp-4 whitespace-pre-line text-sm">{text}</p>
+      {links.length > 0 && (
+        <ul className="flex flex-wrap gap-1.5">
+          {links.map((l) => <li key={l.href}><a href={l.href} target="_blank" rel="noopener noreferrer" className="flex min-h-10 items-center rounded-full border bg-background px-3 text-sm">▶ {l.label}</a></li>)}
+        </ul>
+      )}
+    </section>
+  );
+}
+
+function GuideView({ guide, noteText }: { guide: TechniqueGuide; noteText: string }) {
   return (
     <PageShell title={guide.nameKo}>
       <div className="-mt-4 mb-2 flex items-center justify-between gap-2">
@@ -106,6 +131,7 @@ function GuideView({ guide }: { guide: TechniqueGuide }) {
       </div>
       <Badges guide={guide} />
       <p className="mb-4 leading-relaxed">{guide.summary}</p>
+      <MemoPeek text={noteText} />
       {guide.image && <KeyMoment guide={guide} />}
       <PositionCard position={guide.startPosition} />
       <Link href={`/record/?technique=${encodeURIComponent(guide.nameKo)}`} className="mt-3 flex min-h-12 items-center justify-center rounded-lg bg-foreground text-sm font-semibold text-background active:opacity-80">
@@ -126,8 +152,11 @@ function GuideView({ guide }: { guide: TechniqueGuide }) {
 function TechniqueContent() {
   const name = useSearchParams().get("name") ?? "";
   const state = useGuide(name);
-  if (state.status === "ready") return <GuideView guide={state.guide} />;
-  if (state.status === "loading") return <PageShell title={name}><p className="loading-delayed text-muted-foreground">불러오는 중…</p></PageShell>;
+  // 메모도 교본과 함께 읽은 뒤 그린다 — 메모가 늦게 끼어들어 그림·설명이 밀리지 않게.
+  const note = useLiveQuery(async () => ({ name, text: (await db.techniqueNotes.get(name))?.text ?? "" }), [name]);
+  const noteReady = note !== undefined && note.name === name;
+  if (state.status === "ready" && noteReady) return <GuideView guide={state.guide} noteText={note.text} />;
+  if (state.status === "loading" || state.status === "ready") return <PageShell title={name}><p className="loading-delayed text-muted-foreground">불러오는 중…</p></PageShell>;
   if (state.status === "failed") {
     return (
       <PageShell title={name}>

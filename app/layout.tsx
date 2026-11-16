@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { AppInit } from "@/components/AppInit";
 import { TopNav } from "@/components/TopNav";
+import { BottomTabs } from "@/components/BottomTabs";
 import { OfflineNotice } from "@/components/OfflineNotice";
 import { Splash } from "@/components/Splash";
 import { THEME_BOOT_SCRIPT } from "@/lib/theme";
@@ -41,11 +42,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <meta httpEquiv="Content-Security-Policy" content={CONTENT_SECURITY_POLICY} />
         )}
       </head>
-      <body className="min-h-dvh pb-[calc(2rem+env(safe-area-inset-bottom))] antialiased">
+      <body className="min-h-dvh pb-[calc(5.5rem+env(safe-area-inset-bottom))] antialiased">
         <Splash />
         <TopNav />
         <OfflineNotice />
         <main>{children}</main>
+        <BottomTabs />
         <AppInit />
       </body>
     </html>

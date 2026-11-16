@@ -1,0 +1,43 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { BookOpen, ChartColumn, House, NotebookPen } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+// 자주 가는 4곳만 아래에 둔다 (예전 6칸은 칸이 좁아 누르기 어려웠다). 나머지(대회·도장·설정)는 위쪽 ☰ 메뉴에 있다.
+const TABS = [
+  { href: "/", label: "홈", Icon: House },
+  { href: "/records/", label: "기록", Icon: NotebookPen },
+  { href: "/learn/", label: "배우기", Icon: BookOpen },
+  { href: "/insights/", label: "인사이트", Icon: ChartColumn },
+];
+
+const trimSlash = (path: string) => path.replace(/\/$/, "");
+
+function isActive(pathname: string, href: string) {
+  const base = trimSlash(href);
+  return base === "" ? pathname === "" : pathname === base || pathname.startsWith(`${base}/`);
+}
+
+export function BottomTabs() {
+  const pathname = trimSlash(usePathname());
+  return (
+    <nav aria-label="주요 메뉴" className="fixed inset-x-0 bottom-0 z-40 border-t bg-background pb-[env(safe-area-inset-bottom)]">
+      <ul className="mx-auto grid max-w-md grid-cols-4">
+        {TABS.map(({ href, label, Icon }) => {
+          const active = isActive(pathname, href);
+          return (
+            <li key={href}>
+              <Link href={href} aria-current={active ? "page" : undefined}
+                className={cn("flex h-14 flex-col items-center justify-center gap-0.5 text-xs", active ? "font-semibold text-foreground" : "text-muted-foreground")}>
+                <Icon aria-hidden className="size-5" strokeWidth={active ? 2.4 : 1.8} />
+                {label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}

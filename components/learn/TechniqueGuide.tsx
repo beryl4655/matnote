@@ -37,7 +37,7 @@ const levelOf = (nameKo: string) => TECHNIQUE_INDEX.find((g) => g.nameKo === nam
 function FilterChip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button type="button" aria-pressed={on} onClick={onClick}
-      className={cn("min-h-10 rounded-full border px-3.5 text-sm", on ? "border-foreground bg-foreground text-background" : "text-muted-foreground")}>
+      className={cn("min-h-10 shrink-0 whitespace-nowrap rounded-full border px-3.5 text-sm", on ? "border-foreground bg-foreground text-background" : "text-muted-foreground")}>
       {children}
     </button>
   );
@@ -82,7 +82,8 @@ export function TechniqueGuide() {
   return (
     <div className="space-y-4">
       <Input type="search" placeholder={`기술 이름·내 메모 검색 (${techniques?.length ?? 0}개)`} value={query} onChange={(e) => setQuery(e.target.value)} />
-      <div className="flex flex-wrap gap-1.5">
+      {/* 필터 7개를 한 줄에 두고 옆으로 밀어 본다 — 여러 줄을 차지해 기술 목록이 늦게 나오지 않게 */}
+      <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
         {LEVEL_FILTERS.map((l) => <FilterChip key={l || "all"} on={level === l} onClick={() => setLevel(l)}>{l || "전체 띠"}</FilterChip>)}
         <FilterChip on={onlyFavorites} onClick={() => setOnlyFavorites((v) => !v)}>★ 즐겨찾기 {favorites.length}</FilterChip>
         <FilterChip on={onlyNew} onClick={() => setOnlyNew((v) => !v)}>안 해본 기술</FilterChip>
