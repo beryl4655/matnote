@@ -1,5 +1,6 @@
 import { MATCH_MINUTES, RULE_TIPS, SCORES, WIN_ORDER } from "@/lib/learn";
 import { TipList } from "@/components/learn/TipList";
+import { DomesticRules } from "@/components/learn/DomesticRules";
 
 function ScoreTable() {
   return (
@@ -33,6 +34,7 @@ export function RulesGuide() {
         <p className="text-sm">{MATCH_MINUTES.map((m) => `${m.belt} ${m.minutes}분`).join(" · ")}</p>
       </section>
       <TipList tips={RULE_TIPS} />
+      <DomesticRules />
     </div>
   );
 }

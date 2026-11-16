@@ -43,18 +43,21 @@ export function newBadges(progress: BadgeProgress[], seen: string[]) {
 }
 
 // 지금까지 가장 길었던 '주 1회 이상' 연속 주 수 (주는 월요일 시작, 날짜는 YYYY-MM-DD).
-export function bestWeekStreak(sessionDates: string[]) {
+// 쉬는 주(restWeeks)는 연속을 이어 주기만 하고 세지는 않는다.
+export function bestWeekStreak(sessionDates: string[], restWeeks: string[] = []) {
   const MS_PER_WEEK = 7 * 86_400_000;
   const weekIndex = (d: string) => {
     const t = Date.parse(d);
     const mondayOffset = (new Date(t).getUTCDay() + 6) % 7;
     return Math.round((t - mondayOffset * 86_400_000) / MS_PER_WEEK);
   };
-  const weeks = [...new Set(sessionDates.map(weekIndex))].sort((a, b) => a - b);
+  const trained = new Set(sessionDates.map(weekIndex));
+  const all = [...new Set([...trained, ...restWeeks.map(weekIndex)])].sort((a, b) => a - b);
   let best = 0;
   let run = 0;
-  weeks.forEach((w, i) => {
-    run = i > 0 && w === weeks[i - 1] + 1 ? run + 1 : 1;
+  all.forEach((w, i) => {
+    if (i > 0 && w !== all[i - 1] + 1) run = 0;
+    if (trained.has(w)) run += 1;
     best = Math.max(best, run);
   });
   return best;

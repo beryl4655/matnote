@@ -12,3 +12,4 @@ export const TECHNIQUE_NOTE_MAX_LENGTH = 2000;
 export const MY_DOJO_NAME_MAX = 40;
 export const MY_DOJO_MEMO_MAX = 100;
 export const MY_DOJO_MAX = 30;
+export const MAX_REST_WEEKS = 520; // 쉬는 주 기록 최대 (10년)

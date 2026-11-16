@@ -19,7 +19,8 @@ export function MonthlyChart({ dates, today }: { dates: string[]; today: string 
           return (
             <div key={d.month} className="flex flex-1 flex-col items-center gap-1">
               <span className="text-xs font-semibold">{d.count}</span>
-              <div className={current ? "w-full rounded-t bg-emerald-600" : "w-full rounded-t bg-emerald-600/40"} style={{ height }} />
+              {/* 0회인 달은 회색 바닥선만: 기록이 있는 달처럼 보이지 않게 */}
+              <div className={d.count === 0 ? "w-full rounded-t bg-muted" : current ? "w-full rounded-t bg-emerald-600" : "w-full rounded-t bg-emerald-600/40"} style={{ height }} />
               <span className={current ? "text-xs font-semibold" : "text-xs text-muted-foreground"}>{Number(d.month.slice(5))}월</span>
             </div>
           );

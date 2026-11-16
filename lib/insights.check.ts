@@ -105,3 +105,11 @@ assert.equal(formatMinutes(120), "2시간");
 assert.equal(formatMinutes(135), "2시간 15분");
 
 console.log("insights: all checks passed");
+
+// 쉬는 주: 11-02 주에 쉬었으면(부상) 그 주를 건너뛰고 연속이 이어진다. 세지는 않는다.
+const restDates = ["2026-10-20", "2026-10-27", "2026-11-10", "2026-11-12"];
+assert.equal(trainingWeekStreak(restDates, "2026-11-12"), 1, "쉬는 주 표시 없으면 끊김");
+assert.equal(trainingWeekStreak(restDates, "2026-11-12", ["2026-11-02"]), 3, "쉬는 주는 건너뛰고 이어짐");
+assert.equal(trainingWeekStreak([], "2026-11-12", ["2026-11-09"]), 0, "쉬기만 한 주는 0");
+assert.equal(goalWeekStreak(["2026-10-27", "2026-10-28", "2026-11-10", "2026-11-11"], "2026-11-12", 2, ["2026-11-02"]), 2);
+console.log("insights: rest weeks OK");

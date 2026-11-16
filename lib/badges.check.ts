@@ -23,3 +23,8 @@ assert.equal(bestWeekStreak(["2026-12-31", "2027-01-05"]), 2); // 연말을 넘�
 assert.equal(bestWeekStreak([]), 0);
 
 console.log("badges: all checks passed");
+
+// 쉬는 주는 최장 연속을 이어 주기만 한다 (10-20, 10-27, [11-02 쉼], 11-09 → 3주)
+assert.equal(bestWeekStreak(["2026-10-20", "2026-10-27", "2026-11-10"]), 2);
+assert.equal(bestWeekStreak(["2026-10-20", "2026-10-27", "2026-11-10"], ["2026-11-02"]), 3);
+console.log("badges: rest weeks OK");

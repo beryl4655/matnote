@@ -24,6 +24,7 @@ export interface Settings {
   lastBackupAt?: string;
   favoriteTechniques?: string[]; // 즐겨찾기한 기술 이름
   favoriteDojos?: string[]; // 예전 도장 목록의 즐겨찾기 (목록을 내린 뒤로 쓰지 않음, 옛 백업 호환용)
+  restWeeks?: string[]; // 부상·휴식으로 쉰 주 (그 주 월요일 날짜). 연속 기록을 끊지 않는다
   myDojos?: MyDojo[]; // 사용자가 직접 적어 둔 도장 (이름·메모만, 이 기기에만)
   favoriteCompetitions?: string[]; // 관심 대회 id
   weeklyGoal?: number; // 주간 수련 목표 횟수 (1~7)

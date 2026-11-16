@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
-import { db } from "@/lib/db";
+import { SETTINGS_ID, db } from "@/lib/db";
 import { localIsoDate } from "@/lib/date";
 import { downloadBlob } from "@/lib/download";
 import { formatMinutes, topPracticed, trainingWeekStreak } from "@/lib/insights";
@@ -17,16 +17,17 @@ function useCardData(today: string): ShareCardData | null | undefined {
   const month = today.slice(0, 7);
   const badges = useBadgeProgress();
   const data = useLiveQuery(async () => {
-    const [monthSessions, allDates, techniques] = await Promise.all([
+    const [monthSessions, allDates, techniques, settings] = await Promise.all([
       db.sessions.where("date").between(`${month}-01`, `${month}-31`, true, true).toArray(),
       db.sessions.orderBy("date").keys() as Promise<string[]>,
       db.techniques.toArray(),
+      db.settings.get(SETTINGS_ID),
     ]);
     const top = topPracticed(monthSessions, 1)[0];
     return {
       sessions: monthSessions.length,
       minutes: monthSessions.reduce((sum, s) => sum + s.durationMin, 0),
-      streakWeeks: trainingWeekStreak(allDates, today),
+      streakWeeks: trainingWeekStreak(allDates, today, settings?.restWeeks),
       topTechnique: top ? techniques.find((t) => t.id === top.techniqueId)?.nameKo : undefined,
     };
   }, [month, today]);

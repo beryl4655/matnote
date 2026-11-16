@@ -64,7 +64,9 @@
    "https://www.flowcomp.co.kr/championship/98",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-16"
+  "verifiedAt": "2026-11-16",
+  "rules": "IBJJF 기반 · 일부 부문 JJIF",
+  "rulesNote": "일반 부문(아마리그)은 IBJJF 기반 룰, 상금 부문(헬파티)은 JJIF 룰(세계선수권 기준)을 써요. 아마리그는 모든 벨트에서 점핑가드를 하면 실격이에요."
  },
  {
   "id": "comp-005",
@@ -81,7 +83,9 @@
    "https://www.flowcomp.co.kr/championship/104",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-16"
+  "verifiedAt": "2026-11-16",
+  "rules": "IBJJF 기반",
+  "rulesNote": "IBJJF 룰을 기본으로 하고 비스트컵만의 룰을 더해요. 화이트 비기너 규정이 따로 있어요."
  },
  {
   "id": "comp-006",
@@ -99,7 +103,9 @@
    "https://www.flowcomp.co.kr/championship/109",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-16"
+  "verifiedAt": "2026-11-16",
+  "rules": "IBJJF 기반",
+  "rulesNote": "IBJJF 규정이 기본이고 일부는 KBJJF 규정을 써요. 자세한 내용은 KBJJF 홈페이지 룰북을 보라고 안내해요."
  },
  {
   "id": "comp-007",
@@ -114,7 +120,9 @@
    "https://www.flowcomp.co.kr/championship/116",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-16"
+  "verifiedAt": "2026-11-16",
+  "rules": "IBJJF 기반",
+  "rulesNote": "IBJJF 룰 기반이고 도복 규정도 IBJJF 기준으로 엄격하게 봐요."
  },
  {
   "id": "comp-008",
@@ -129,7 +137,9 @@
    "https://www.flowcomp.co.kr/championship/97",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-16"
+  "verifiedAt": "2026-11-16",
+  "rules": "IBJJF 기반",
+  "rulesNote": "IBJJF 룰 기준이에요. 고등부 이하와 성인 블루벨트까지는 점핑가드·점핑 서브미션을 하면 페널티예요. 성인 고급(노기)은 니리핑·힐훅 금지, 니바·토홀드 등은 허용이라고 적혀 있어요."
  },
  {
   "id": "comp-009",
@@ -161,7 +171,9 @@
    "https://www.flowcomp.co.kr/championship/111",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-16"
+  "verifiedAt": "2026-11-16",
+  "rules": "IBJJF 기반",
+  "rulesNote": "IBJJF 규칙에 대회 특별룰을 더해요. 블루벨트부터 점핑가드 허용. 노기는 IBJJF 블랙벨트 룰이지만 힐훅·니 비틀기 등은 금지예요."
  },
  {
   "id": "comp-011",
@@ -177,7 +189,9 @@
    "https://www.flowcomp.co.kr/championship/92",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-16"
+  "verifiedAt": "2026-11-16",
+  "rules": "IBJJF 기반",
+  "rulesNote": "IBJJF 규정 기반이에요. 고등부 유색벨트는 화이트벨트 룰로 경기해요. 동점이면 IBJJF 기준으로 우세승을 가려요."
  },
  {
   "id": "comp-012",
@@ -193,7 +207,9 @@
    "https://www.flowcomp.co.kr/championship/117",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-16"
+  "verifiedAt": "2026-11-16",
+  "rules": "IBJJF 기반 · 일부 부문 JJIF",
+  "rulesNote": "두 대회를 함께 열어요. 완주군수배는 IBJJF 룰 기반, GKOJ는 JJAU/JJIF 룰 기반이고 대한주짓수회 경기규칙 페이지를 안내해요."
  },
  {
   "id": "comp-013",
@@ -208,7 +224,9 @@
    "https://www.flowcomp.co.kr/championship/108",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-16"
+  "verifiedAt": "2026-11-16",
+  "rules": "IBJJF 기반",
+  "rulesNote": "이름은 '서브미션 리그'지만 서브미션 온리가 아니라 IBJJF 룰이에요. 초급은 화이트 룰, 중급은 퍼플 룰, 고급은 블랙 룰을 써요. 학생부와 모든 화이트벨트는 점핑가드를 하면 실격이에요."
  },
  {
   "id": "comp-014",
@@ -239,7 +257,9 @@
    "https://www.flowcomp.co.kr/championship/122",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-16"
+  "verifiedAt": "2026-11-16",
+  "rules": "IBJJF 기반 · 일부 부문 JJIF",
+  "rulesNote": "IRIS 광주 대회와 같은 방식이에요. 일반 부문은 IBJJF 기반, 상금 부문(헬파티)은 JJIF 룰을 써요."
  },
  {
   "id": "comp-016",
@@ -255,7 +275,9 @@
    "https://www.flowcomp.co.kr/championship/115",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-16"
+  "verifiedAt": "2026-11-16",
+  "rules": "IBJJF 기반",
+  "rulesNote": "IBJJF 룰을 기본으로 하고 나이·벨트별 안전 규정을 더해요. 비기너 부문은 더 강한 안전 규정을 써요. 점수 세부 규정은 따로 공지한다고 해요."
  },
  {
   "id": "comp-017",
@@ -271,7 +293,9 @@
    "https://www.flowcomp.co.kr/championship/124",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-16"
+  "verifiedAt": "2026-11-16",
+  "rules": "IBJJF 기반",
+  "rulesNote": "IBJJF 룰 기준이에요. 고등부 이하와 성인 블루벨트까지는 점핑가드·점핑 서브미션을 하면 페널티예요."
  },
  {
   "id": "comp-018",
@@ -288,7 +312,9 @@
    "https://www.street-jiujitsu.com/복제-스트릿-190-시흥-오픈",
    "https://www.street-jiujitsu.com/"
   ],
-  "verifiedAt": "2026-11-16"
+  "verifiedAt": "2026-11-16",
+  "rules": "IBJJF 기반",
+  "rulesNote": "IBJJF 룰 기반이에요. 노기는 화이트 4분(화이트 룰), 퍼플까지 5분(퍼플 룰), 모든 벨트 6분(블랙 룰)이에요."
  },
  {
   "id": "comp-019",
@@ -306,7 +332,9 @@
    "https://www.street-jiujitsu.com/복제-스트릿-189-창원-오픈",
    "https://www.street-jiujitsu.com/"
   ],
-  "verifiedAt": "2026-11-16"
+  "verifiedAt": "2026-11-16",
+  "rules": "IBJJF 기반",
+  "rulesNote": "IBJJF 룰 기반이에요. 노기는 화이트 4분(화이트 룰), 퍼플까지 5분(퍼플 룰), 모든 벨트 6분(블랙 룰)이에요."
  },
  {
   "id": "comp-020",
@@ -324,7 +352,9 @@
    "https://jiudaepl.com/"
   ],
   "verifiedAt": "2026-11-16",
-  "note": "공식 페이지에 접수 마감일이 두 가지(11월 1일, 11월 30일)로 적혀 있어요. 신청 전 공식 페이지에서 꼭 확인하세요."
+  "note": "공식 페이지에 접수 마감일이 두 가지(11월 1일, 11월 30일)로 적혀 있어요. 신청 전 공식 페이지에서 꼭 확인하세요.",
+  "rules": "IBJJF 기반",
+  "rulesNote": "IBJJF 규정을 기반으로 하고 대회 특별 규칙을 따로 둬요. 계체는 도복을 입고 해요."
  },
  {
   "id": "comp-021",
@@ -341,7 +371,9 @@
    "https://www.street-jiujitsu.com/"
   ],
   "verifiedAt": "2026-11-16",
-  "note": "공식 페이지에 접수 마감일이 두 가지(12월 4일, 12월 5일)로 적혀 있어요. 신청 전 공식 페이지에서 꼭 확인하세요."
+  "note": "공식 페이지에 접수 마감일이 두 가지(12월 4일, 12월 5일)로 적혀 있어요. 신청 전 공식 페이지에서 꼭 확인하세요.",
+  "rules": "IBJJF 기반",
+  "rulesNote": "IBJJF 룰 기반이에요. 노기는 화이트 4분(화이트 룰), 퍼플까지 5분(퍼플 룰), 모든 벨트 6분(블랙 룰)이에요."
  },
  {
   "id": "comp-022",
@@ -358,7 +390,9 @@
    "https://www.street-jiujitsu.com/복제-스트릿-192-서울-오픈",
    "https://www.street-jiujitsu.com/"
   ],
-  "verifiedAt": "2026-11-16"
+  "verifiedAt": "2026-11-16",
+  "rules": "IBJJF 기반",
+  "rulesNote": "IBJJF 룰 기반이에요. 노기는 화이트 4분(화이트 룰), 퍼플까지 5분(퍼플 룰), 모든 벨트 6분(블랙 룰)이에요."
  },
  {
   "id": "comp-023",
@@ -376,6 +410,8 @@
    "https://www.street-jiujitsu.com/"
   ],
   "verifiedAt": "2026-11-16",
-  "note": "공식 페이지에 접수 마감이 \"2026년 1월 1일\"로 적혀 있지만 대회가 2027년이라 2027년 1월 1일로 보고 표시했어요. 신청 전 공식 페이지에서 꼭 확인하세요."
+  "note": "공식 페이지에 접수 마감이 \"2026년 1월 1일\"로 적혀 있지만 대회가 2027년이라 2027년 1월 1일로 보고 표시했어요. 신청 전 공식 페이지에서 꼭 확인하세요.",
+  "rules": "IBJJF 기반",
+  "rulesNote": "IBJJF 룰 기반이에요. 노기는 화이트 4분(화이트 룰), 퍼플까지 5분(퍼플 룰), 모든 벨트 6분(블랙 룰)이에요."
  }
 ]

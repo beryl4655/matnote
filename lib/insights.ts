@@ -26,32 +26,34 @@ export function summarize(sessions: TrainingSession[], fromDate: string) {
 }
 
 // 이번 주에 아직 수련하지 않았으면 지난주부터 센다 (주 중간에 연속 기록이 0으로 보이지 않도록).
-export function trainingWeekStreak(sessionDates: string[], today: string) {
-  const weeks = new Set(sessionDates.map(weekStart));
-  let cursor = weekStart(today);
-  if (!weeks.has(cursor)) cursor = shiftDays(cursor, -DAYS_PER_WEEK);
+// 쉬는 주(restWeeks, 그 주 월요일 날짜): 부상·휴식으로 쉰 주는 세지 않되 연속을 끊지도 않는다.
+function countBack(start: string, ok: (week: string) => boolean, rest: Set<string>) {
+  let cursor = start;
   let streak = 0;
-  while (weeks.has(cursor)) {
-    streak += 1;
+  while (ok(cursor) || rest.has(cursor)) {
+    if (ok(cursor)) streak += 1;
     cursor = shiftDays(cursor, -DAYS_PER_WEEK);
   }
   return streak;
 }
 
+export function trainingWeekStreak(sessionDates: string[], today: string, restWeeks: string[] = []) {
+  const weeks = new Set(sessionDates.map(weekStart));
+  const thisWeek = weekStart(today);
+  // 이번 주는 아직 진행 중이라, 수련하지 않았으면 지난주부터 센다.
+  const start = weeks.has(thisWeek) ? thisWeek : shiftDays(thisWeek, -DAYS_PER_WEEK);
+  return countBack(start, (w) => weeks.has(w), new Set(restWeeks));
+}
+
 // 주간 목표를 채운 주가 몇 주 이어졌는지. 이번 주는 이미 채웠을 때만 센다(아직 진행 중이므로).
 // ponytail: 지난 주들도 지금 목표로 판단한다. 목표 변경 이력이 필요해지면 주별 목표를 따로 저장.
-export function goalWeekStreak(sessionDates: string[], today: string, goal: number) {
+export function goalWeekStreak(sessionDates: string[], today: string, goal: number, restWeeks: string[] = []) {
   const perWeek = new Map<string, number>();
   sessionDates.forEach((d) => perWeek.set(weekStart(d), (perWeek.get(weekStart(d)) ?? 0) + 1));
   const met = (week: string) => (perWeek.get(week) ?? 0) >= goal;
-  let cursor = weekStart(today);
-  if (!met(cursor)) cursor = shiftDays(cursor, -DAYS_PER_WEEK);
-  let streak = 0;
-  while (met(cursor)) {
-    streak += 1;
-    cursor = shiftDays(cursor, -DAYS_PER_WEEK);
-  }
-  return streak;
+  const thisWeek = weekStart(today);
+  const start = met(thisWeek) ? thisWeek : shiftDays(thisWeek, -DAYS_PER_WEEK);
+  return countBack(start, met, new Set(restWeeks));
 }
 
 // 지난주(월~일) 요약: 홈 "지난주 요약" 카드용. 주 초(월·화)에만 보여 준다.

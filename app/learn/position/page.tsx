@@ -26,8 +26,8 @@ function TypeSection({ type, items, marks }: { type: string; items: TechniqueInd
           <li key={t.nameKo}>
             <Link href={techniqueHref(t.nameKo)} className="flex min-h-13 items-center justify-between gap-2 px-3 py-2 active:bg-muted">
               <span className="min-w-0">
-                <span className="block">{t.nameKo}<MarkBadges practiced={practicedNames.has(t.nameKo)} noted={notedNames.has(t.nameKo)} /></span>
-                <span className="block text-xs text-muted-foreground">{t.nameEn}</span>
+                <span className="block">{t.nameKo}</span>
+                <span className="block text-xs text-muted-foreground">{t.nameEn}<MarkBadges practiced={practicedNames.has(t.nameKo)} noted={notedNames.has(t.nameKo)} /></span>
               </span>
               <span className="shrink-0 text-xs text-muted-foreground">{t.level} ›</span>
             </Link>

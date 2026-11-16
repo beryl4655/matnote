@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { BELTS, MAX_STRIPES, MAX_WEEKLY_GOAL, MY_DOJO_MAX, MY_DOJO_MEMO_MAX, MY_DOJO_NAME_MAX, SESSION_TYPES, SPARRING_RESULTS, TECHNIQUE_NOTE_MAX_LENGTH } from "./constants.ts";
+import { BELTS, MAX_REST_WEEKS, MAX_STRIPES, MAX_WEEKLY_GOAL, MY_DOJO_MAX, MY_DOJO_MEMO_MAX, MY_DOJO_NAME_MAX, SESSION_TYPES, SPARRING_RESULTS, TECHNIQUE_NOTE_MAX_LENGTH } from "./constants.ts";
 
 // DB 없이 실행되는 순수 로직 (backupFormat.check.ts에서 node로 점검).
 export const BACKUP_APP_ID = "matnote";
@@ -26,6 +26,7 @@ const backupSchema = z.object({
       favoriteDojos: z.array(z.string().min(1).max(MAX_FAVORITE_LENGTH)).max(MAX_FAVORITES).optional(),
       favoriteCompetitions: z.array(z.string().min(1).max(MAX_FAVORITE_LENGTH)).max(MAX_FAVORITES).optional(),
       weeklyGoal: z.number().int().min(1).max(MAX_WEEKLY_GOAL).optional(),
+      restWeeks: z.array(z.iso.date()).max(MAX_REST_WEEKS).optional(),
       myDojos: z.array(z.object({
         name: z.string().min(1).max(MY_DOJO_NAME_MAX),
         memo: z.string().max(MY_DOJO_MEMO_MAX).optional(),

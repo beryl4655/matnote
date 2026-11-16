@@ -1,6 +1,6 @@
 import { SETTINGS_ID, db } from "@/lib/db";
 import { toggleFavorite } from "@/lib/favorites";
-import { MY_DOJO_MAX, MY_DOJO_MEMO_MAX, MY_DOJO_NAME_MAX } from "@/lib/constants";
+import { MAX_REST_WEEKS, MY_DOJO_MAX, MY_DOJO_MEMO_MAX, MY_DOJO_NAME_MAX } from "@/lib/constants";
 
 // 설정 읽기·즐겨찾기 저장. 백업 검증(zod)과 분리해 기술·도장 화면이 무거워지지 않게 한다.
 export async function loadSettings() {
@@ -53,7 +53,19 @@ export async function removeMyDojo(target: { name: string; memo?: string }) {
   });
 }
 
-export type FavoriteKind ="favoriteTechniques" | "favoriteDojos" | "favoriteCompetitions";
+// 이번 주를 쉬는 주로 표시하거나 해제한다 (부상·휴식). 읽고 쓰기를 한 트랜잭션으로.
+export async function toggleRestWeek(week: string) {
+  await ensureSettings();
+  await db.transaction("rw", db.settings, async () => {
+    const existing = await loadSettings();
+    if (!existing) return;
+    const list = existing.restWeeks ?? [];
+    const next = list.includes(week) ? list.filter((w) => w !== week) : [...list, week].slice(-MAX_REST_WEEKS);
+    await db.settings.put({ ...existing, restWeeks: next });
+  });
+}
+
+export type FavoriteKind = "favoriteTechniques" | "favoriteDojos" | "favoriteCompetitions";
 
 // 즐겨찾기는 이 기기에만 저장되고 백업 파일에 함께 들어간다. 프로필(벨트)을 아직 안 정했으면 저장할 곳이 없어 무시한다.
 export async function toggleFavoriteItem(kind: FavoriteKind, value: string) {

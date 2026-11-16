@@ -38,6 +38,8 @@ function useInsightData(today: string) {
     thisWeek, thisMonth, patternFrom,
     sessions: useLiveQuery(() => db.sessions.where("date").aboveOrEqual(from).toArray(), [from]),
     allDates: useLiveQuery(() => db.sessions.orderBy("date").keys() as Promise<string[]>),
+    // 쉬는 주(부상·휴식)는 연속 수련을 끊지 않는다
+    restWeeks: useLiveQuery(async () => (await loadSettings())?.restWeeks ?? []),
     events: useLiveQuery(() => db.sparringEvents.where("date").aboveOrEqual(patternFrom).toArray(), [patternFrom]),
     techniques: useLiveQuery(() => db.techniques.toArray()),
   };
@@ -150,7 +152,7 @@ function ReviewSection({ today }: { today: string }) {
 type InsightData = NonNullable<ReturnType<typeof useInsightData>["sessions"]>;
 
 // 요약 탭: 업적 · 이번 주/달/연속 · 6개월 그래프 · 수련 유형
-function SummaryTab({ today, sessions, allDates, thisWeek, thisMonth, patternFrom }: { today: string; sessions: InsightData; allDates: string[]; thisWeek: string; thisMonth: string; patternFrom: string }) {
+function SummaryTab({ today, sessions, allDates, restWeeks, thisWeek, thisMonth, patternFrom }: { today: string; sessions: InsightData; allDates: string[]; restWeeks: string[]; thisWeek: string; thisMonth: string; patternFrom: string }) {
   const week = summarize(sessions, thisWeek);
   const month = summarize(sessions, thisMonth);
   return (
@@ -159,7 +161,7 @@ function SummaryTab({ today, sessions, allDates, thisWeek, thisMonth, patternFro
       <div className="mb-6 grid grid-cols-2 gap-2">
         <StatCard title="이번 주" value={`${week.count}회`} sub={formatMinutes(week.minutes)} />
         <StatCard title="이번 달" value={`${month.count}회`} sub={formatMinutes(month.minutes)} />
-        <div className="col-span-2"><StatCard title="연속 수련" value={`${trainingWeekStreak(allDates, today)}주`} sub="주 1회 이상 수련한 주가 이어진 기간" /></div>
+        <div className="col-span-2"><StatCard title="연속 수련" value={`${trainingWeekStreak(allDates, today, restWeeks)}주`} sub="주 1회 이상 수련한 주가 이어진 기간" /></div>
       </div>
       <MonthlyChart dates={allDates} today={today} />
       <TypeBreakdown sessions={sessions.filter((s) => s.date >= patternFrom)} />
@@ -189,15 +191,15 @@ function RecentReview({ names }: { names: string[] }) {
 function InsightsContent() {
   const today = localIsoDate();
   const tab = useActiveTab(TABS);
-  const { thisWeek, thisMonth, patternFrom, sessions, allDates, events, techniques } = useInsightData(today);
-  const ready = sessions && allDates && events && techniques;
+  const { thisWeek, thisMonth, patternFrom, sessions, allDates, events, techniques, restWeeks } = useInsightData(today);
+  const ready = sessions && allDates && events && techniques && restWeeks;
   const names = new Map((techniques ?? []).map((t) => [t.id!, t.nameKo]));
 
   return (
     <PageShell title="인사이트">
       <SegmentTabs tabs={TABS} active={tab} basePath="/insights/" />
       {!ready && <p className="loading-delayed text-muted-foreground">불러오는 중…</p>}
-      {ready && tab === "summary" && <SummaryTab today={today} sessions={sessions} allDates={allDates} thisWeek={thisWeek} thisMonth={thisMonth} patternFrom={patternFrom} />}
+      {ready && tab === "summary" && <SummaryTab today={today} sessions={sessions} allDates={allDates} restWeeks={restWeeks} thisWeek={thisWeek} thisMonth={thisMonth} patternFrom={patternFrom} />}
       {ready && tab === "techniques" && (
         <>
           <RecentReview names={topPracticed(sessions.filter((s) => s.date >= shiftDays(today, -(RECENT_REVIEW_DAYS - 1))), RECENT_REVIEW_LIMIT).flatMap((t) => names.get(t.techniqueId) ?? [])} />

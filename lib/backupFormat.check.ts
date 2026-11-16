@@ -73,3 +73,10 @@ assert.equal(parseBackup(JSON.stringify(withDojos)).data.settings[0].myDojos?.[0
 dojoSettings.myDojos = [{ name: "가".repeat(41) }];
 assert.throws(() => parseBackup(JSON.stringify(withDojos)));
 console.log("backupFormat: myDojos OK");
+
+// 쉬는 주도 백업에 들어간다 (날짜 형식만 허용)
+const restSettings: { id: number; belt: string; stripes: number; restWeeks: string[] } = { id: 1, belt: "white", stripes: 0, restWeeks: ["2026-11-09"] };
+assert.deepEqual(parseBackup(JSON.stringify({ ...valid, data: { ...valid.data, settings: [restSettings] } })).data.settings[0].restWeeks, ["2026-11-09"]);
+restSettings.restWeeks = ["지난주"];
+assert.throws(() => parseBackup(JSON.stringify({ ...valid, data: { ...valid.data, settings: [restSettings] } })));
+console.log("backupFormat: restWeeks OK");

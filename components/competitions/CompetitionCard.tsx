@@ -47,6 +47,9 @@ export function CompetitionCard({ competition: c, today }: { competition: Compet
         {c.organizer && <Chip>{c.organizer}</Chip>}
       </div>
       {c.divisions && <p className="mt-2 text-xs text-muted-foreground">부문: {c.divisions}</p>}
+      {c.rules
+        ? <p className="mt-2 text-xs text-muted-foreground"><span className="font-semibold text-foreground">규정: {c.rules}</span>{c.rulesNote && ` — ${c.rulesNote}`}</p>
+        : <p className="mt-2 text-xs text-muted-foreground">규정: 요강에 적혀 있지 않아요. 공식 페이지에서 확인하세요.</p>}
       {c.note && <p className="mt-2 rounded-md bg-amber-50 dark:bg-amber-950/60 px-2 py-1.5 text-xs text-amber-900 dark:text-amber-200">{c.note}</p>}
       <div className="mt-3 grid grid-cols-2 gap-2">
         <button type="button" onClick={() => downloadIcs(c)} className={ACTION_CLASS}>캘린더에 추가</button>

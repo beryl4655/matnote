@@ -17,11 +17,9 @@ function TechniqueRow({ technique, practiced, noted }: { technique: Technique; p
     <li>
       <Link href={techniqueHref(technique.nameKo)} className="flex min-h-13 items-center justify-between gap-2 px-3 py-2 active:bg-muted">
         <span className="min-w-0">
-          <span className="block">
-            {technique.nameKo}
-            <MarkBadges practiced={practiced} noted={noted} />
-          </span>
-          {technique.nameEn && <span className="block text-xs text-muted-foreground">{technique.nameEn}</span>}
+          <span className="block">{technique.nameKo}</span>
+          {/* 표시는 영어 이름 줄에 둔다 — 긴 이름 옆에서 다음 줄로 밀려 줄 높이가 들쭉날쭉해지지 않게 */}
+          <span className="block text-xs text-muted-foreground">{technique.nameEn}<MarkBadges practiced={practiced} noted={noted} /></span>
         </span>
         <span className="shrink-0 text-xs text-muted-foreground">{guide ? `${guide.type} · ${guide.level}` : "직접 추가"} ›</span>
       </Link>

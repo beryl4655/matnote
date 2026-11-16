@@ -4,15 +4,34 @@ import Link from "next/link";
 import type { Settings } from "@/lib/db";
 import { elapsedLabel, goalWeekStreak, shiftDays, weekStart } from "@/lib/insights";
 import { BELT_LABELS } from "@/lib/constants";
+import { toggleRestWeek } from "@/lib/settings";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const RECENT_DAYS = 7;
 
 // 목표를 채운 주가 이어지면 동기 부여용으로 보여 준다.
-function GoalStreak({ goal, today, dates }: { goal: number; today: string; dates: string[] }) {
-  const streak = goalWeekStreak(dates, today, goal);
+function GoalStreak({ goal, today, dates, restWeeks }: { goal: number; today: string; dates: string[]; restWeeks?: string[] }) {
+  const streak = goalWeekStreak(dates, today, goal, restWeeks);
   if (streak === 0) return null;
   return <p className="mt-1 text-sm font-medium text-emerald-700 dark:text-emerald-400">🔥 목표 달성 {streak}주 연속</p>;
+}
+
+// 부상·휴식으로 이번 주를 쉬면 "쉬는 주"로 표시해 연속 기록이 끊기지 않게 한다. 이번 주에 아직 수련 기록이 없을 때만 보인다.
+function RestWeek({ week, isRest, trainedThisWeek }: { week: string; isRest: boolean; trainedThisWeek: boolean }) {
+  if (isRest) {
+    return (
+      <div className="mt-3 flex items-center justify-between gap-2 rounded-lg bg-muted px-3 py-1 text-sm">
+        <span>🩹 이번 주는 쉬는 주예요. 연속 기록은 끊기지 않아요.</span>
+        <button type="button" onClick={() => toggleRestWeek(week)} className="flex min-h-10 shrink-0 items-center px-1 text-muted-foreground underline-offset-2 hover:underline">취소</button>
+      </div>
+    );
+  }
+  if (trainedThisWeek) return null;
+  return (
+    <button type="button" onClick={() => toggleRestWeek(week)} className="-ml-1 mt-2 flex min-h-10 items-center px-1 text-sm text-muted-foreground underline-offset-2 hover:underline">
+      다쳤거나 쉬는 주인가요? 쉬는 주로 표시하기
+    </button>
+  );
 }
 
 function GoalProgress({ done, goal }: { done: number; goal: number }) {
@@ -35,6 +54,9 @@ export function TrainingCard({ settings, today, dates }: { settings: Settings; t
   const count = dates.filter((d) => d >= from).length;
   const promotedAt = settings.promotedAt;
   const sincePromotion = promotedAt ? dates.filter((d) => d >= promotedAt).length : 0;
+  const thisWeek = weekStart(today);
+  const isRest = settings.restWeeks?.includes(thisWeek) ?? false;
+  const trainedThisWeek = dates.some((d) => d >= thisWeek);
 
   return (
     <Card className="mb-4">
@@ -45,7 +67,8 @@ export function TrainingCard({ settings, today, dates }: { settings: Settings; t
       <CardContent>
         <p className="text-3xl font-bold">{count}{goal ? <span className="text-xl text-muted-foreground"> / {goal}회</span> : "회"}</p>
         {goal && <GoalProgress done={count} goal={goal} />}
-        {goal && <GoalStreak goal={goal} today={today} dates={dates} />}
+        {goal && <GoalStreak goal={goal} today={today} dates={dates} restWeeks={settings.restWeeks} />}
+        <RestWeek week={thisWeek} isRest={isRest} trainedThisWeek={trainedThisWeek} />
         <p className="mt-2 text-sm text-muted-foreground">
           {BELT_LABELS[settings.belt]} 벨트 · {settings.stripes}그랄
           {promotedAt && ` · 승급 후 ${elapsedLabel(promotedAt, today)} (그 뒤 ${sincePromotion}회 수련)`}

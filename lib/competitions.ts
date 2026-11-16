@@ -16,6 +16,8 @@ export interface Competition {
   registrationDeadline?: string;
   url?: string;
   note?: string; // 참가 전에 꼭 알아야 할 주의 (예: 일반 참가 불가)
+  rules?: string; // 요강에 적힌 경기 규정 (예: "IBJJF 기반"). 요강에 없으면 비워 둔다
+  rulesNote?: string; // 그 대회만의 특별 규정 요약 (요강을 보고 직접 쓴 짧은 설명)
   tentative: boolean;
   sources: string[];
   verifiedAt: string;
