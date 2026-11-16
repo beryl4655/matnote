@@ -24,11 +24,30 @@ export async function loadRecordDefaults(techniqueName?: string): Promise<Record
 
 // F-03: 최근 세션에서 자주 쓴 기술 순, 부족하면 사전 순으로 채운다.
 // ponytail: 최근 30회만 집계. 오래된 기록까지 가중치가 필요하면 별도 사용 횟수 컬럼으로 교체.
-export async function loadQuickTechniqueIds(): Promise<number[]> {
+async function frequentTechniqueIds(): Promise<number[]> {
   const recent = await db.sessions.orderBy("date").reverse().limit(RECENT_SESSION_WINDOW).toArray();
   const counts = new Map<number, number>();
   recent.flatMap((session) => session.techniqueIds).forEach((id) => counts.set(id, (counts.get(id) ?? 0) + 1));
-  const frequent = [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([id]) => id);
+  return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([id]) => id);
+}
+
+// 홈 빠른 기록 뒤 "오늘 배운 기술" 고르기: 최근에 자주 체크한 기술만 (사전 순 채우기 없음).
+export async function loadFrequentTechniques(limit: number): Promise<{ id: number; nameKo: string }[]> {
+  const ids = (await frequentTechniqueIds()).slice(0, limit);
+  return (await db.techniques.bulkGet(ids)).flatMap((t) => (t?.id ? [{ id: t.id, nameKo: t.nameKo }] : []));
+}
+
+// 빠른 기록으로 저장한 기록에 기술 하나를 더한다 (이미 있으면 그대로).
+export async function addTechniqueToRecord(sessionId: number, techniqueId: number) {
+  await db.transaction("rw", db.sessions, async () => {
+    const session = await db.sessions.get(sessionId);
+    if (!session || session.techniqueIds.includes(techniqueId)) return;
+    await db.sessions.update(sessionId, { techniqueIds: [...session.techniqueIds, techniqueId] });
+  });
+}
+
+export async function loadQuickTechniqueIds(): Promise<number[]> {
+  const frequent = await frequentTechniqueIds();
   const allIds = (await db.techniques.toCollection().primaryKeys()) as number[];
   return [...new Set([...frequent, ...allIds])].slice(0, QUICK_TECHNIQUE_COUNT);
 }

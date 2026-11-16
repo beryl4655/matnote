@@ -7,7 +7,7 @@ import { localIsoDate } from "@/lib/date";
 import { BACKUP_REMINDER_DAYS, isBackupDue } from "@/lib/backupDue";
 import { ensureSettings, loadSettings } from "@/lib/settings";
 import { loadRecordStats } from "@/lib/badgeStats";
-import { loadRecordDefaults } from "@/lib/recordStore";
+import { loadFrequentTechniques, loadRecordDefaults } from "@/lib/recordStore";
 import { db } from "@/lib/db";
 import { DAYS_PER_WEEK, isRecapDay, lastWeekSummary, shiftDays, weekStart } from "@/lib/insights";
 import { PageShell } from "@/components/PageShell";
@@ -34,9 +34,11 @@ function BackupReminder({ neverBackedUp }: { neverBackedUp: boolean }) {
 
 // 홈은 "기록"에만 집중한다: 이번 주 수련 → 기록하기 → 오늘 할 것(퀴즈) 하나. 대회·추천 등은 각 메뉴에 있다.
 // 홈 카드들이 쓸 기록을 한 번에 읽는다. 카드마다 따로 읽으면 몇 번에 나눠 그려져 화면이 튀어 보인다.
+const QUICK_PICK_COUNT = 4;
+
 async function loadHome() {
-  const [settings, stats, defaults, recap] = await Promise.all([loadSettings(), loadRecordStats(), loadRecordDefaults(), loadRecap(localIsoDate())]);
-  return { settings, stats, defaults, recap };
+  const [settings, stats, defaults, recap, quick] = await Promise.all([loadSettings(), loadRecordStats(), loadRecordDefaults(), loadRecap(localIsoDate()), loadFrequentTechniques(QUICK_PICK_COUNT)]);
+  return { settings, stats, defaults, recap, quick };
 }
 
 // 월·화요일에만 지난주 요약을 만든다 (그 외 요일은 null).
@@ -57,7 +59,7 @@ export default function HomePage() {
   }, [settings]);
 
   if (!data || !settings) return null;
-  const { stats, defaults, recap } = data;
+  const { stats, defaults, recap, quick } = data;
   const sessionCount = stats.sessions;
   if (sessionCount === 0) return <FirstAction />;
 
@@ -71,7 +73,7 @@ export default function HomePage() {
       <Button asChild size="lg" className="w-full">
         <Link href="/record/">+ 기록하기</Link>
       </Button>
-      <QuickLog defaults={defaults} todayCount={stats.dates.filter((d) => d === today).length} />
+      <QuickLog defaults={defaults} todayCount={stats.dates.filter((d) => d === today).length} quick={quick} />
       <ReminderPrompt />
       <QuizCard today={today} />
     </PageShell>
