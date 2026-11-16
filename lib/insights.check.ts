@@ -113,3 +113,9 @@ assert.equal(trainingWeekStreak(restDates, "2026-11-12", ["2026-11-02"]), 3, "�
 assert.equal(trainingWeekStreak([], "2026-11-12", ["2026-11-09"]), 0, "쉬기만 한 주는 0");
 assert.equal(goalWeekStreak(["2026-10-27", "2026-10-28", "2026-11-10", "2026-11-11"], "2026-11-12", 2, ["2026-11-02"]), 2);
 console.log("insights: rest weeks OK");
+
+// 쉬는 주가 아주 많아도(520주) 계산이 끝나고, 쉬기만 한 기간은 세지 않는다
+const manyRest = Array.from({ length: 520 }, (_, i) => shiftDays("2026-11-09", -7 * i));
+assert.equal(trainingWeekStreak(["2016-01-04"], "2026-11-12", manyRest), 0);
+assert.equal(trainingWeekStreak(["2026-11-10"], "2026-11-12", manyRest), 1);
+console.log("insights: many rest weeks OK");

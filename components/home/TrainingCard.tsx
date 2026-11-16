@@ -18,6 +18,8 @@ function GoalStreak({ goal, today, dates, restWeeks }: { goal: number; today: st
 
 // 부상·휴식으로 이번 주를 쉬면 "쉬는 주"로 표시해 연속 기록이 끊기지 않게 한다. 이번 주에 아직 수련 기록이 없을 때만 보인다.
 function RestWeek({ week, isRest, trainedThisWeek }: { week: string; isRest: boolean; trainedThisWeek: boolean }) {
+  // 쉬는 주로 표시했어도 그 주에 수련 기록이 생기면 수련한 주로 센다 — 화면도 "쉬는 주" 안내를 내린다 (계산과 표시가 어긋나지 않게).
+  if (trainedThisWeek) return null;
   if (isRest) {
     return (
       <div className="mt-3 flex items-center justify-between gap-2 rounded-lg bg-muted px-3 py-1 text-sm">
@@ -26,7 +28,6 @@ function RestWeek({ week, isRest, trainedThisWeek }: { week: string; isRest: boo
       </div>
     );
   }
-  if (trainedThisWeek) return null;
   return (
     <button type="button" onClick={() => toggleRestWeek(week)} className="-ml-1 mt-2 flex min-h-10 items-center px-1 text-sm text-muted-foreground underline-offset-2 hover:underline">
       다쳤거나 쉬는 주인가요? 쉬는 주로 표시하기

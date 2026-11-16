@@ -1,6 +1,6 @@
 import ruleSets from "@/data/ruleSets.json";
 
-type RuleSet = { key: string; name: string; officialUrl: string; facts: string[] };
+type RuleSet = { key: string; name: string; officialUrl: string; facts: string[]; note?: string; extraLink?: { label: string; url: string } };
 
 // 국내 대회는 대회마다 쓰는 규정이 다르다 (대부분 IBJJF 기반, 일부는 대한주짓수회·JJIF). 공식 규정을 보고 핵심만 짧게 다시 정리했고, 원문은 링크로만 단다.
 export function DomesticRules() {
@@ -12,7 +12,11 @@ export function DomesticRules() {
         <div key={r.key} className="rounded-lg border p-3">
           <h3 className="font-semibold">{r.name}</h3>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{r.facts.map((f) => <li key={f}>{f}</li>)}</ul>
-          <a href={r.officialUrl} target="_blank" rel="noopener noreferrer" className="-ml-1 mt-1 flex min-h-10 items-center px-1 text-sm font-medium underline-offset-2 hover:underline">공식 규정 보기 ↗</a>
+          {r.note && <p className="mt-2 text-xs text-muted-foreground">{r.note}</p>}
+          <div className="mt-1 flex flex-wrap gap-x-3">
+            <a href={r.officialUrl} target="_blank" rel="noopener noreferrer" className="-ml-1 flex min-h-10 items-center px-1 text-sm font-medium underline-offset-2 hover:underline">공식 규정 보기 ↗</a>
+            {r.extraLink && <a href={r.extraLink.url} target="_blank" rel="noopener noreferrer" className="flex min-h-10 items-center px-1 text-sm font-medium underline-offset-2 hover:underline">{r.extraLink.label}</a>}
+          </div>
         </div>
       ))}
       <p className="text-xs text-muted-foreground">규정은 바뀔 수 있어요. 출전 전에는 꼭 대회 요강과 공식 규정을 확인하세요. (2026년 11월 확인)</p>
