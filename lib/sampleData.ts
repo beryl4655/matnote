@@ -29,9 +29,21 @@ const SAMPLES: Sample[] = [
 
 // 지울 때 진짜 기록을 절대 건드리지 않도록, 넣은 예시의 번호와 내용(날짜·유형·시간·기술·메모)을 이 폰에 적어 둔다.
 // 지울 때는 그 목록에 있고 내용이 하나도 안 바뀐 기록만 지운다 — 직접 쓴 기록은 목록에 없고, 고친 예시는 남긴다.
-const STORE_KEY = "matnote-sample-records";
-type Fingerprint = Pick<TrainingSession, "id" | "date" | "type" | "durationMin" | "techniqueIds" | "note">;
-const fingerprint = (s: TrainingSession): string => JSON.stringify({ id: s.id, date: s.date, type: s.type, durationMin: s.durationMin, techniqueIds: s.techniqueIds, note: s.note } satisfies Fingerprint);
+// 키 이름은 "matnote."으로 시작해야 설정의 "데이터 모두 지우기"가 함께 지운다.
+const STORE_KEY = "matnote.sampleRecords";
+type Fingerprint = Pick<TrainingSession, "id" | "date" | "type" | "durationMin" | "techniqueIds" | "note"> & { sparring: string[] };
+
+// 기록과 연결된 스파링까지 비교한다 — 기록을 지우면 스파링도 함께 지워지므로 스파링이 달라졌다면 남겨야 한다.
+async function fingerprint(s: TrainingSession): Promise<string> {
+  const events = await db.sparringEvents.where("sessionId").equals(s.id!).sortBy("roundNo");
+  const sparring = events.map((e) => `${e.roundNo}/${e.partnerBelt}/${e.result}/${e.techniqueId}`);
+  return JSON.stringify({ id: s.id, date: s.date, type: s.type, durationMin: s.durationMin, techniqueIds: s.techniqueIds, note: s.note, sparring } satisfies Fingerprint);
+}
+
+// 백업 복원은 기록 번호를 다시 쓰므로, 복원 뒤에는 목록을 비워 복원한 기록을 모두 진짜 기록으로 본다.
+export function forgetSampleRecords() {
+  writeStored([]);
+}
 
 function readStored(): string[] {
   try {
@@ -66,7 +78,7 @@ export async function addSampleRecords(): Promise<number> {
       sparring: sparring.filter((e) => e.techniqueId),
     });
     const saved = await db.sessions.get(id);
-    if (saved) added.push(fingerprint(saved));
+    if (saved) added.push(await fingerprint(saved));
   }
   writeStored([...readStored(), ...added]);
   return added.length;
@@ -77,8 +89,9 @@ async function untouchedSamples(): Promise<TrainingSession[]> {
   const stored = new Set(readStored());
   const idOf = (f: string) => { try { return (JSON.parse(f) as Fingerprint).id; } catch { return undefined; } };
   const ids = [...stored].map(idOf).filter((id): id is number => typeof id === "number");
-  const rows = await db.sessions.bulkGet(ids);
-  return rows.filter((r): r is TrainingSession => !!r && stored.has(fingerprint(r)));
+  const rows = (await db.sessions.bulkGet(ids)).filter((r): r is TrainingSession => !!r);
+  const prints = await Promise.all(rows.map(fingerprint));
+  return rows.filter((_, i) => stored.has(prints[i]));
 }
 
 export async function removeSampleRecords(): Promise<number> {

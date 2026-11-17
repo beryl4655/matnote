@@ -4,6 +4,7 @@ import { localIsoDate } from "@/lib/date";
 import { downloadBlob } from "@/lib/download";
 import { BACKUP_APP_ID, BACKUP_VERSION, type BackupFile } from "@/lib/backupFormat";
 import { loadSettings } from "@/lib/settings";
+import { forgetSampleRecords } from "@/lib/sampleData";
 
 export { loadSettings };
 
@@ -58,4 +59,5 @@ export async function restoreBackup({ data, exportedAt }: BackupFile) {
     await db.sparringEvents.bulkAdd(data.sparringEvents);
     await db.techniqueNotes.bulkAdd(data.techniqueNotes ?? []);
   });
+  forgetSampleRecords(); // 복원한 기록이 예전 예시와 번호가 겹쳐도 "예시만 지우기"에 걸리지 않게
 }
