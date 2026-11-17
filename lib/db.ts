@@ -28,6 +28,7 @@ export interface Settings {
   myDojos?: MyDojo[]; // 사용자가 직접 적어 둔 도장 (이름·메모만, 이 기기에만)
   favoriteCompetitions?: string[]; // 관심 대회 id
   weeklyGoal?: number; // 주간 수련 목표 횟수 (1~7)
+  sampleRecords?: string[]; // 화면 확인용 예시 기록의 지문 (#demo). 백업 파일에는 넣지 않아 복원하면 함께 사라진다
 }
 
 export interface TrainingSession {

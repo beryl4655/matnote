@@ -1,12 +1,13 @@
-import { db } from "@/lib/db";
+import { SETTINGS_ID, db } from "@/lib/db";
 import { shiftDays } from "@/lib/insights";
 import { localIsoDate } from "@/lib/date";
-import { deleteRecord, saveRecord } from "@/lib/recordStore";
+import { saveRecord } from "@/lib/recordStore";
+import { ensureSettings } from "@/lib/settings";
 import type { RecordInput, SparringInput } from "@/lib/record";
 import type { TrainingSession } from "@/lib/db";
 
 // 화면 확인용 예시 기록 (설정 화면 주소 끝에 #demo 를 붙였을 때만 버튼이 보인다).
-// 메모 앞 표시는 화면에서 예시임을 알아보기 위한 것이고, 지울 대상은 아래 저장 목록으로만 정한다.
+// 메모 앞 표시는 화면에서 예시임을 알아보기 위한 것이고, 지울 대상은 아래 지문 목록으로만 정한다.
 export const SAMPLE_NOTE_PREFIX = "[예시]";
 
 type SparringSample = [SparringInput["partnerBelt"], SparringInput["result"], string];
@@ -27,44 +28,23 @@ const SAMPLES: Sample[] = [
   { daysAgo: 34, type: "class", min: 120, techniques: ["플라워 스윕"], note: "첫 수업. 다 낯설다" },
 ];
 
-// 지울 때 진짜 기록을 절대 건드리지 않도록, 넣은 예시의 번호와 내용(날짜·유형·시간·기술·메모)을 이 폰에 적어 둔다.
-// 지울 때는 그 목록에 있고 내용이 하나도 안 바뀐 기록만 지운다 — 직접 쓴 기록은 목록에 없고, 고친 예시는 남긴다.
-// 키 이름은 "matnote."으로 시작해야 설정의 "데이터 모두 지우기"가 함께 지운다.
-const STORE_KEY = "matnote.sampleRecords";
+// 지울 때 진짜 기록을 절대 건드리지 않도록, 넣은 예시의 지문(번호·날짜·유형·시간·기술·메모·스파링)을 설정에 적어 둔다.
+// 지울 때는 그 목록에 있고 지문이 그대로인 기록만 지운다 — 직접 쓴 기록은 목록에 없고, 고친 예시는 남긴다.
+// 목록을 기록과 같은 DB에 두므로 백업 복원(설정까지 통째로 교체)·데이터 모두 지우기 때 함께 사라지고,
+// 확인과 삭제를 한 트랜잭션으로 묶어 그 사이에 다른 탭의 복원이 끼어들 수 없다.
 type Fingerprint = Pick<TrainingSession, "id" | "date" | "type" | "durationMin" | "techniqueIds" | "note"> & { sparring: string[] };
 
-// 기록과 연결된 스파링까지 비교한다 — 기록을 지우면 스파링도 함께 지워지므로 스파링이 달라졌다면 남겨야 한다.
 async function fingerprint(s: TrainingSession): Promise<string> {
   const events = await db.sparringEvents.where("sessionId").equals(s.id!).sortBy("roundNo");
   const sparring = events.map((e) => `${e.roundNo}/${e.partnerBelt}/${e.result}/${e.techniqueId}`);
   return JSON.stringify({ id: s.id, date: s.date, type: s.type, durationMin: s.durationMin, techniqueIds: s.techniqueIds, note: s.note, sparring } satisfies Fingerprint);
 }
 
-// 백업 복원은 기록 번호를 다시 쓰므로, 복원 뒤에는 목록을 비워 복원한 기록을 모두 진짜 기록으로 본다.
-export function forgetSampleRecords() {
-  writeStored([]);
-}
-
-function readStored(): string[] {
-  try {
-    const parsed: unknown = JSON.parse(localStorage.getItem(STORE_KEY) ?? "[]");
-    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === "string") : [];
-  } catch {
-    return [];
-  }
-}
-
-function writeStored(list: string[]) {
-  try {
-    localStorage.setItem(STORE_KEY, JSON.stringify(list));
-  } catch {
-    // 저장이 안 되면 목록이 비어 아무것도 지우지 않는다 (안전한 쪽).
-  }
-}
-
 const sampleNote = (s: Sample) => `${SAMPLE_NOTE_PREFIX} ${s.note}`.trim();
+const storedList = async () => (await db.settings.get(SETTINGS_ID))?.sampleRecords ?? [];
 
 export async function addSampleRecords(): Promise<number> {
+  await ensureSettings();
   const techniques = await db.techniques.toArray();
   const idOf = (name: string) => techniques.find((t) => t.nameKo === name)?.id ?? 0;
   const today = localIsoDate();
@@ -80,13 +60,15 @@ export async function addSampleRecords(): Promise<number> {
     const saved = await db.sessions.get(id);
     if (saved) added.push(await fingerprint(saved));
   }
-  writeStored([...readStored(), ...added]);
+  await db.transaction("rw", db.settings, async () => {
+    await db.settings.update(SETTINGS_ID, { sampleRecords: [...(await storedList()), ...added] });
+  });
   return added.length;
 }
 
-// 목록에 있고 지금 내용이 넣었을 때와 똑같은 기록만 돌려준다.
+// 목록에 있고 지금 지문이 넣었을 때와 똑같은 기록만 돌려준다.
 async function untouchedSamples(): Promise<TrainingSession[]> {
-  const stored = new Set(readStored());
+  const stored = new Set(await storedList());
   const idOf = (f: string) => { try { return (JSON.parse(f) as Fingerprint).id; } catch { return undefined; } };
   const ids = [...stored].map(idOf).filter((id): id is number => typeof id === "number");
   const rows = (await db.sessions.bulkGet(ids)).filter((r): r is TrainingSession => !!r);
@@ -95,10 +77,14 @@ async function untouchedSamples(): Promise<TrainingSession[]> {
 }
 
 export async function removeSampleRecords(): Promise<number> {
-  const samples = await untouchedSamples();
-  for (const s of samples) await deleteRecord(s.id!);
-  writeStored([]); // 남은 것(고친 예시)은 이제 진짜 기록으로 본다
-  return samples.length;
+  return db.transaction("rw", db.settings, db.sessions, db.sparringEvents, async () => {
+    const samples = await untouchedSamples();
+    const ids = samples.map((s) => s.id!);
+    await db.sparringEvents.where("sessionId").anyOf(ids).delete();
+    await db.sessions.bulkDelete(ids);
+    await db.settings.update(SETTINGS_ID, { sampleRecords: [] }); // 남은 것(고친 예시)은 이제 진짜 기록으로 본다
+    return ids.length;
+  });
 }
 
 export async function countSampleRecords(): Promise<number> {

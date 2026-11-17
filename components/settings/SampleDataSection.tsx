@@ -15,9 +15,7 @@ function subscribe(onChange: () => void) {
 // 화면 확인용: 설정 주소 끝에 #demo 를 붙였을 때만 보인다 (일반 사용자에게는 숨김).
 export function SampleDataSection() {
   const visible = useSyncExternalStore(subscribe, () => window.location.hash === DEMO_HASH, () => false);
-  // 예시 목록은 기기 저장소 밖(localStorage)에 적으므로, 버튼 처리 뒤 version을 올려 개수를 다시 센다
-  const [version, setVersion] = useState(0);
-  const count = useLiveQuery(countSampleRecords, [version]);
+  const count = useLiveQuery(countSampleRecords);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   if (!visible) return null;
@@ -29,7 +27,6 @@ export function SampleDataSection() {
     } catch {
       setMessage("처리하지 못했어요. 다시 눌러 주세요.");
     } finally {
-      setVersion((v) => v + 1);
       setBusy(false);
     }
   }
