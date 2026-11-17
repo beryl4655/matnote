@@ -35,19 +35,25 @@ export async function addSampleRecords(): Promise<number> {
     await saveRecord({
       date: shiftDays(today, -s.daysAgo), type: s.type, durationMin: s.min,
       techniqueIds: s.techniques.map(idOf).filter(Boolean),
-      note: `${SAMPLE_NOTE_PREFIX} ${s.note}`.trim(),
+      note: sampleNote(s),
       sparring: sparring.filter((e) => e.techniqueId),
     });
   }
   return SAMPLES.length;
 }
 
+// 지울 때는 "[예시]로 시작"이 아니라 넣었던 메모와 글자까지 똑같은 기록만 예시로 본다.
+// 사용자가 우연히 [예시]로 시작하는 메모를 썼거나 예시 메모를 고쳤다면 진짜 기록으로 두고 지우지 않는다.
+const sampleNote = (s: Sample) => `${SAMPLE_NOTE_PREFIX} ${s.note}`.trim();
+const SAMPLE_NOTES = new Set(SAMPLES.map(sampleNote));
+export const isSampleRecord = (note: string | undefined) => note !== undefined && SAMPLE_NOTES.has(note);
+
 export async function removeSampleRecords(): Promise<number> {
-  const samples = await db.sessions.filter((s) => s.note?.startsWith(SAMPLE_NOTE_PREFIX) ?? false).toArray();
+  const samples = await db.sessions.filter((s) => isSampleRecord(s.note)).toArray();
   for (const s of samples) await deleteRecord(s.id!);
   return samples.length;
 }
 
 export function countSampleRecords() {
-  return db.sessions.filter((s) => s.note?.startsWith(SAMPLE_NOTE_PREFIX) ?? false).count();
+  return db.sessions.filter((s) => isSampleRecord(s.note)).count();
 }

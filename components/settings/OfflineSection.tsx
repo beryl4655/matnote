@@ -34,7 +34,7 @@ export function OfflineSection() {
   return (
     <div className="space-y-2">
       <p className="text-sm text-muted-foreground">
-        기술 그림은 처음 열 때 받아 둡니다. 신호가 약한 도장에서도 모든 그림을 보려면 와이파이에서 미리 받아 두세요 ({APPROX_SIZE}).
+        기술 그림은 처음 열 때 받아 둬요. 신호가 약한 도장에서도 모든 그림을 보려면 와이파이에서 미리 받아 두세요 ({APPROX_SIZE}).
       </p>
       <p className="text-sm">저장된 기술 그림: <b>{saved ?? "-"}</b> / {TOTAL}장</p>
       <Button type="button" variant="outline" className="w-full" disabled={busy || complete || saved === null} onClick={handleSave}>

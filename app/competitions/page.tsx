@@ -71,7 +71,7 @@ export default function CompetitionsPage() {
         </p>
       )}
       <p className="pb-6 text-xs text-muted-foreground">
-        국내에서 열리는 대회를 공식 홈페이지·공지에서 확인해 정리했어요 (최종 확인 {lastVerified() ?? "-"}). 일정·접수는 바뀔 수 있으니 신청 전에 대회 공식 페이지를 꼭 확인하세요. 도복·노기 구분이 공지되지 않은 대회는 두 목록에 모두 나옵니다.
+        국내에서 열리는 대회를 공식 홈페이지·공지에서 확인해 정리했어요 (최종 확인 {lastVerified() ?? "-"}). 일정·접수는 바뀔 수 있으니 신청 전에 대회 공식 페이지를 꼭 확인하세요. 도복·노기 구분이 공지되지 않은 대회는 두 목록에 모두 나와요.
       </p>
     </PageShell>
   );
