@@ -16,6 +16,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
+import { DateBox } from "@/components/ui/date-box";
+import { koreanDate, localIsoDate } from "@/lib/date";
+import { shiftDays } from "@/lib/insights";
 
 function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
   return (
@@ -46,12 +49,49 @@ function DurationChips({ form }: { form: UseFormReturn<RecordInput> }) {
   );
 }
 
-function SessionFields({ form }: { form: UseFormReturn<RecordInput> }) {
-  const { register, formState: { errors } } = form;
-  // 휴대폰마다 날짜 입력칸의 기본 폭이 달라 좁은 칸에 넣으면 옆 칸을 침범한다. 날짜는 한 줄 전체, 유형·시간은 다음 줄에 둔다.
+// 수련은 대부분 오늘·어제 일을 적으므로 달력을 돌리지 않고 한 번에 고르게 한다.
+const QUICK_DAYS = [{ label: "오늘", delta: 0 }, { label: "어제", delta: -1 }, { label: "그제", delta: -2 }];
+
+// "11월 17일(화)" — 올해가 아니면 연도를 앞에 붙인다
+function recordDateLabel(iso: string) {
+  const year = iso.slice(0, 4);
+  return year === localIsoDate().slice(0, 4) ? koreanDate(iso) : `${year}년 ${koreanDate(iso)}`;
+}
+
+function DateFieldWithChips({ form }: { form: UseFormReturn<RecordInput> }) {
+  const value = form.watch("date");
+  const today = localIsoDate();
+  const set = (v: string) => form.setValue("date", v, { shouldValidate: true, shouldDirty: true });
+  form.register("date");
   return (
     <div className="space-y-2">
-      <Field label="날짜" error={errors.date?.message}><Input type="date" {...register("date")} /></Field>
+      <div className="space-y-1">
+        <span className="text-sm font-medium">날짜</span>
+        {/* 아이폰 날짜 칸이 영역을 벗어나지 않도록 설정의 승급일과 같은 날짜 상자를 쓴다 */}
+        <DateBox ariaLabel="수련 날짜" name="date" value={value ?? ""} onChange={set} max={today} format={recordDateLabel} clearable={false} />
+        {form.formState.errors.date?.message && <span className="block text-sm text-destructive">{form.formState.errors.date.message}</span>}
+      </div>
+      <div className="flex items-center gap-1.5">
+        <span className="text-xs text-muted-foreground">빠른 선택</span>
+        {QUICK_DAYS.map(({ label, delta }) => {
+          const day = shiftDays(today, delta);
+          return (
+            <button key={label} type="button" aria-pressed={value === day} onClick={() => set(day)}
+              className={cn("min-h-10 rounded-full border px-3 text-sm", value === day ? "border-foreground bg-foreground text-background" : "text-muted-foreground")}>
+              {label}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function SessionFields({ form }: { form: UseFormReturn<RecordInput> }) {
+  const { register, formState: { errors } } = form;
+  return (
+    <div className="space-y-3">
+      <DateFieldWithChips form={form} />
       <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,0.7fr)] gap-2">
         <Field label="유형">
           <select className={SELECT_CLASS} {...register("type")}>

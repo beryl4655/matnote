@@ -22,20 +22,24 @@ type Props = {
   ariaLabel: string;
   name?: string;
   className?: string;
+  // 보이는 글자 모양 (기본: "2024년 12월 25일")
+  format?: (iso: string) => string;
+  // 값이 있을 때 "지우기"를 보여 줄지 (꼭 있어야 하는 날짜는 끈다)
+  clearable?: boolean;
 };
 
-export function DateBox({ value, onChange, onBlur, min, max, ariaLabel, name, className }: Props) {
+export function DateBox({ value, onChange, onBlur, min, max, ariaLabel, name, className, format = formatKorean, clearable = true }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   // 컴퓨터 브라우저는 투명 칸을 눌러도 달력이 안 뜰 수 있어 직접 연다 (지원하지 않으면 기본 동작)
   const openPicker = () => { try { inputRef.current?.showPicker(); } catch {} };
 
   return (
     <div className={cn("relative flex h-11 w-full min-w-0 items-center overflow-hidden rounded-lg border border-input px-3 text-base focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 md:text-sm dark:bg-input/30", className)}>
-      <span aria-hidden className={cn("min-w-0 flex-1 truncate", !value && "text-muted-foreground")}>{value ? formatKorean(value) : PLACEHOLDER}</span>
+      <span aria-hidden className={cn("min-w-0 flex-1 truncate", !value && "text-muted-foreground")}>{value ? format(value) : PLACEHOLDER}</span>
       <input ref={inputRef} type="date" name={name} aria-label={ariaLabel} value={value} min={min} max={max}
         onChange={(e) => onChange(e.target.value)} onBlur={onBlur} onClick={openPicker}
         className="absolute inset-0 h-full w-full cursor-pointer opacity-0" />
-      {value && (
+      {value && clearable && (
         <button type="button" onClick={() => onChange("")} className="relative z-10 -mr-2 flex min-h-10 shrink-0 items-center px-2 text-sm text-muted-foreground">
           지우기
         </button>
