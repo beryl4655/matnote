@@ -76,16 +76,19 @@ function Results({ query }: { query: string }) {
   );
 }
 
-// 결과를 눌렀다가 뒤로 와도 검색어가 남도록 주소(?q=)에 검색어를 둔다 (주소는 폰 안에만 있고 어디로도 보내지 않음)
+// 결과를 눌렀다가 뒤로 와도 검색어가 남도록 주소의 # 뒤(#q=)에 둔다.
+// ?q=로 두면 새로고침할 때 검색어가 사이트 서버로 전달되지만, # 뒤는 브라우저가 서버로 보내지 않는다.
+const HASH_KEY = "q";
+
 function updateUrl(value: string) {
-  const url = value ? `?q=${encodeURIComponent(value)}` : window.location.pathname;
+  const url = value ? `#${HASH_KEY}=${encodeURIComponent(value)}` : window.location.pathname;
   window.history.replaceState(window.history.state, "", url);
 }
 
 export default function SearchPage() {
   const [query, setQuery] = useState("");
   useEffect(() => {
-    const saved = new URLSearchParams(window.location.search).get("q");
+    const saved = new URLSearchParams(window.location.hash.slice(1)).get(HASH_KEY);
     if (saved) setQuery(saved);
   }, []);
   const q = query.trim();

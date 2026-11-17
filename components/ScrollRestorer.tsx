@@ -5,7 +5,8 @@ import { useEffect } from "react";
 const KEY_PREFIX = "matnote.scroll:";
 const RESTORE_TIMEOUT_MS = 2000;
 
-const keyOf = () => KEY_PREFIX + window.location.pathname + window.location.search;
+// 같은 화면의 다른 위치(#comp-024, #comp-025)가 섞이지 않게 # 뒤까지 구분한다
+const keyOf = () => KEY_PREFIX + window.location.pathname + window.location.search + window.location.hash;
 
 // 뒤로 가기로 돌아오면 보던 위치를 되살린다.
 // 목록(기술 사전·기록 등)은 폰 저장소에서 데이터를 읽은 뒤에 길어져서, 브라우저 기본 복원은 짧은 화면 기준으로 위쪽에 멈춘다.
@@ -13,13 +14,18 @@ const keyOf = () => KEY_PREFIX + window.location.pathname + window.location.sear
 export function ScrollRestorer() {
   useEffect(() => {
     let frame = 0;
+    let pending: { key: string; y: number } | null = null;
     let cancelRestore = () => {};
 
+    // 스크롤한 그 순간의 주소·위치를 잡아 둔다 (저장 직전에 화면이 바뀌어도 이전 화면 위치가 새 화면에 섞이지 않게)
     const save = () => {
+      pending = { key: keyOf(), y: Math.round(window.scrollY) };
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
-        try { sessionStorage.setItem(keyOf(), String(Math.round(window.scrollY))); } catch {}
+        if (!pending) return;
+        try { sessionStorage.setItem(pending.key, String(pending.y)); } catch {}
+        pending = null;
       });
     };
 
@@ -49,6 +55,7 @@ export function ScrollRestorer() {
     return () => {
       window.removeEventListener("scroll", save);
       window.removeEventListener("popstate", restore);
+      cancelAnimationFrame(frame);
       cancelRestore();
     };
   }, []);
