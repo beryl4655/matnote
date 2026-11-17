@@ -9,17 +9,19 @@
   "venue": "국제대학교 체육관",
   "divisions": "성인(국가대표), 청소년 U10·U12·U14·U16·U18·U21, 남녀·체급별",
   "registrationDeadline": "2026-11-09",
-  "url": "https://www.jjak.or.kr/bbs/board.php?bo_table=domestic_info&wr_id=161",
+  "url": "https://jjak.or.kr/boards/domestic-info/395",
   "note": "시·도 대표 선수만 출전하는 선발전입니다 (일반 참가 불가).",
   "tentative": false,
   "sources": [
-   "https://www.jjak.or.kr/bbs/board.php?bo_table=domestic_info",
-   "https://www.jjak.or.kr/bbs/board.php?bo_table=domestic_info&wr_id=161",
-   "https://www.jjak.or.kr/bbs/board.php?bo_table=domestic_info&wr_id=164",
+   "https://jjak.or.kr/boards/domestic-info",
+   "https://jjak.or.kr/boards/domestic-info/395",
+   "https://jjak.or.kr/boards/domestic-info/398",
    "https://result.sports.or.kr/JJ/INF101.do",
    "https://v.daum.net/v/20261112180600264"
   ],
-  "verifiedAt": "2026-11-16"
+  "verifiedAt": "2026-11-17",
+  "rules": "JJIF·JJAU 규정 (대한주짓수회)",
+  "rulesNote": "국제주짓수연맹·아시안주짓수연맹 규칙으로 치르고, 국가대표 선발전은 흰색 도복만 입을 수 있어요. 경기용 파란띠와 빨간띠를 둘 다 챙겨야 해요."
  },
  {
   "id": "comp-004",
@@ -34,9 +36,10 @@
    "https://www.flowcomp.co.kr/championship/98",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-16",
+  "verifiedAt": "2026-11-17",
   "rules": "IBJJF 기반 · 일부 부문 JJIF",
-  "rulesNote": "일반 부문(아마리그)은 IBJJF 기반 룰, 상금 부문(헬파티)은 JJIF 룰(세계선수권 기준)을 써요. 아마리그는 모든 벨트에서 점핑가드를 하면 실격이에요."
+  "rulesNote": "일반 부문(아마리그)은 IBJJF 기반 룰, 상금 부문(헬파티)은 JJIF 룰(세계선수권 기준)을 써요. 아마리그는 모든 벨트에서 점핑가드를 하면 실격이에요.",
+  "format": "도복·노기"
  },
  {
   "id": "comp-005",
@@ -53,9 +56,10 @@
    "https://www.flowcomp.co.kr/championship/104",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-16",
+  "verifiedAt": "2026-11-17",
   "rules": "IBJJF 기반",
-  "rulesNote": "IBJJF 룰을 기본으로 하고 비스트컵만의 룰을 더해요. 화이트 비기너 규정이 따로 있어요."
+  "rulesNote": "IBJJF 룰을 기본으로 하고 비스트컵만의 룰을 더해요. 화이트 비기너 규정이 따로 있어요.",
+  "format": "도복·노기"
  },
  {
   "id": "comp-006",
@@ -93,7 +97,8 @@
   "verifiedAt": "2026-11-17",
   "rules": "IBJJF 기반",
   "rulesNote": "IBJJF 룰 기반이고 도복 규정도 IBJJF 기준으로 엄격하게 봐요.",
-  "note": "요강은 접수가 11월 27일까지라고 하지만, 신청 페이지는 11월 27일 0시(26일 자정)에 닫혀요. 26일까지 신청하세요."
+  "note": "요강은 접수가 11월 27일까지라고 하지만, 신청 페이지는 11월 27일 0시(26일 자정)에 닫혀요. 26일까지 신청하세요.",
+  "format": "도복"
  },
  {
   "id": "comp-008",
@@ -110,7 +115,8 @@
   ],
   "verifiedAt": "2026-11-17",
   "rules": "IBJJF 기반",
-  "rulesNote": "IBJJF 룰 기준이에요. 고등부 이하와 성인 블루벨트까지는 점핑가드·점핑 서브미션을 하면 페널티예요. 성인 고급(노기)은 니리핑·힐훅 금지, 니바·토홀드 등은 허용이라고 적혀 있어요."
+  "rulesNote": "IBJJF 룰 기준이에요. 고등부 이하와 성인 블루벨트까지는 점핑가드·점핑 서브미션을 하면 페널티예요. 성인 고급(노기)은 니리핑·힐훅 금지, 니바·토홀드 등은 허용이라고 적혀 있어요.",
+  "format": "도복·노기"
  },
  {
   "id": "comp-009",
@@ -144,7 +150,8 @@
   ],
   "verifiedAt": "2026-11-17",
   "rules": "IBJJF 기반",
-  "rulesNote": "IBJJF 규칙에 대회 특별룰을 더해요. 블루벨트부터 점핑가드 허용. 노기는 IBJJF 블랙벨트 룰이지만 힐훅·니 비틀기 등은 금지예요."
+  "rulesNote": "IBJJF 규칙에 대회 특별룰을 더해요. 블루벨트부터 점핑가드 허용. 노기는 IBJJF 블랙벨트 룰이지만 힐훅·니 비틀기 등은 금지예요.",
+  "format": "도복·노기"
  },
  {
   "id": "comp-011",
@@ -163,7 +170,8 @@
   "verifiedAt": "2026-11-17",
   "rules": "IBJJF 기반",
   "rulesNote": "IBJJF 규정 기반이에요. 고등부 유색벨트는 화이트벨트 룰로 경기해요. 동점이면 IBJJF 기준으로 우세승을 가려요.",
-  "note": "요강 제목은 '2026 독립 RETURN 주짓수 챔피언십'이에요."
+  "note": "요강 제목은 '2026 독립 RETURN 주짓수 챔피언십'이에요.",
+  "format": "도복"
  },
  {
   "id": "comp-012",
@@ -198,7 +206,8 @@
   ],
   "verifiedAt": "2026-11-17",
   "rules": "IBJJF 기반",
-  "rulesNote": "이름은 '서브미션 리그'지만 서브미션 온리가 아니라 IBJJF 룰이에요. 초급은 화이트 룰, 중급은 퍼플 룰, 고급은 블랙 룰을 써요. 학생부와 모든 화이트벨트는 점핑가드를 하면 실격이에요."
+  "rulesNote": "이름은 '서브미션 리그'지만 서브미션 온리가 아니라 IBJJF 룰이에요. 초급은 화이트 룰, 중급은 퍼플 룰, 고급은 블랙 룰을 써요. 학생부와 모든 화이트벨트는 점핑가드를 하면 실격이에요.",
+  "format": "도복·노기"
  },
  {
   "id": "comp-014",
@@ -214,7 +223,10 @@
    "https://www.flowcomp.co.kr/championship/100",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-17"
+  "verifiedAt": "2026-11-17",
+  "format": "도복",
+  "rules": "IBJJF 기반",
+  "rulesNote": "IBJJF 규정에 COS 운영 기준을 더해요. 학생부 전 벨트와 성인 화이트(비기너 포함)는 점핑가드가 금지이고, 블루벨트부터 허용돼요. 경기마다 영상 판독 챌린지를 1번 쓸 수 있어요."
  },
  {
   "id": "comp-015",
@@ -231,7 +243,8 @@
   ],
   "verifiedAt": "2026-11-17",
   "rules": "IBJJF 기반 · 일부 부문 JJIF",
-  "rulesNote": "IRIS 광주 대회와 같은 방식이에요. 일반 부문은 IBJJF 기반, 상금 부문(헬파티)은 JJIF 룰을 써요."
+  "rulesNote": "IRIS 광주 대회와 같은 방식이에요. 일반 부문은 IBJJF 기반, 상금 부문(헬파티)은 JJIF 룰을 써요.",
+  "format": "도복·노기"
  },
  {
   "id": "comp-016",
@@ -247,9 +260,10 @@
    "https://www.flowcomp.co.kr/championship/115",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-16",
+  "verifiedAt": "2026-11-17",
   "rules": "IBJJF 기반",
-  "rulesNote": "IBJJF 룰을 기본으로 하고 나이·벨트별 안전 규정을 더해요. 비기너 부문은 더 강한 안전 규정을 써요. 점수 세부 규정은 따로 공지한다고 해요."
+  "rulesNote": "IBJJF 룰을 기본으로 하고 나이·벨트별 안전 규정을 더해요. 비기너 부문은 더 강한 안전 규정을 써요. 점수 세부 규정은 따로 공지한다고 해요.",
+  "format": "도복"
  },
  {
   "id": "comp-017",
@@ -265,9 +279,10 @@
    "https://www.flowcomp.co.kr/championship/124",
    "https://www.flowcomp.co.kr/jiujitsu/upcoming"
   ],
-  "verifiedAt": "2026-11-16",
+  "verifiedAt": "2026-11-17",
   "rules": "IBJJF 기반",
-  "rulesNote": "IBJJF 룰 기준이에요. 고등부 이하와 성인 블루벨트까지는 점핑가드·점핑 서브미션을 하면 페널티예요."
+  "rulesNote": "IBJJF 룰 기준이에요. 고등부 이하와 성인 블루벨트까지는 점핑가드·점핑 서브미션을 하면 페널티예요.",
+  "format": "도복"
  },
  {
   "id": "comp-018",
