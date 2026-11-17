@@ -5,7 +5,7 @@ import { MAX_WEEKLY_GOAL } from "@/lib/constants";
 import { localIsoDate } from "@/lib/date";
 import { type Goals, saveGoals } from "@/lib/settings";
 import { SELECT_CLASS } from "@/components/ui/select-class";
-import { Input } from "@/components/ui/input";
+import { DateBox } from "@/components/ui/date-box";
 
 const GOAL_OPTIONS = Array.from({ length: MAX_WEEKLY_GOAL }, (_, i) => i + 1);
 const MIN_YEAR = "1900";
@@ -14,9 +14,8 @@ const MIN_YEAR = "1900";
 function DateField({ saved, onSave }: { saved?: string; onSave: (v?: string) => void }) {
   const [draft, setDraft] = useState<string | null>(null);
   return (
-    <Input type="date" min={`${MIN_YEAR}-01-01`} max={localIsoDate()} value={draft ?? saved ?? ""}
-      onChange={(e) => {
-        const v = e.target.value;
+    <DateBox ariaLabel="마지막 승급일" min={`${MIN_YEAR}-01-01`} max={localIsoDate()} value={draft ?? saved ?? ""}
+      onChange={(v) => {
         if (v === "" || v.slice(0, 4) >= MIN_YEAR) {
           setDraft(null);
           onSave(v || undefined);

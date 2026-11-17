@@ -21,7 +21,7 @@ async function seed(page) {
   await page.waitForTimeout(1200);
   await page.getByRole("combobox", { name: "벨트" }).selectOption("blue");
   await page.waitForTimeout(600);
-  await page.locator('main input[type="date"]').fill("2026-03-01");
+  await page.locator("input[aria-label=\"마지막 승급일\"]").fill("2026-03-01");
   await page.goto(BASE + "/record/");
   await page.waitForTimeout(1200);
   await page.getByRole("button", { name: "싱글 레그 테이크다운" }).click();
