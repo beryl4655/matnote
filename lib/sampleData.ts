@@ -41,29 +41,44 @@ async function fingerprint(s: TrainingSession): Promise<string> {
 }
 
 const sampleNote = (s: Sample) => `${SAMPLE_NOTE_PREFIX} ${s.note}`.trim();
-const storedList = async () => (await db.settings.get(SETTINGS_ID))?.sampleRecords ?? [];
 
+// 이전 버전은 목록을 localStorage에 적었다. 읽을 때 함께 보고, DB 목록을 고쳐 쓴 뒤 지운다.
+const LEGACY_KEYS = ["matnote-sample-records", "matnote.sampleRecords"];
+function legacyList(): string[] {
+  try {
+    return LEGACY_KEYS.flatMap((k) => { const v: unknown = JSON.parse(localStorage.getItem(k) ?? "[]"); return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []; });
+  } catch {
+    return [];
+  }
+}
+export function clearLegacySampleList() {
+  try { LEGACY_KEYS.forEach((k) => localStorage.removeItem(k)); } catch { /* 못 지워도 다음에 다시 읽혀 DB 목록과 합쳐질 뿐 */ }
+}
+const storedList = async () => [...((await db.settings.get(SETTINGS_ID))?.sampleRecords ?? []), ...legacyList()];
+
+// 기록 10개 저장·지문 만들기·목록 저장을 한 트랜잭션으로 묶는다: 중간에 실패하면 전부 취소되고,
+// 그 사이 다른 탭의 복원이 끼어들어 복원된 진짜 기록의 지문이 목록에 들어가는 일이 없다.
 export async function addSampleRecords(): Promise<number> {
   await ensureSettings();
-  const techniques = await db.techniques.toArray();
-  const idOf = (name: string) => techniques.find((t) => t.nameKo === name)?.id ?? 0;
-  const today = localIsoDate();
-  const added: string[] = [];
-  for (const s of SAMPLES) {
-    const sparring = (s.sparring ?? []).map(([partnerBelt, result, tech], i) => ({ roundNo: i + 1, partnerBelt, result, techniqueId: idOf(tech) }));
-    const id = await saveRecord({
-      date: shiftDays(today, -s.daysAgo), type: s.type, durationMin: s.min,
-      techniqueIds: s.techniques.map(idOf).filter(Boolean),
-      note: sampleNote(s),
-      sparring: sparring.filter((e) => e.techniqueId),
-    });
-    const saved = await db.sessions.get(id);
-    if (saved) added.push(await fingerprint(saved));
-  }
-  await db.transaction("rw", db.settings, async () => {
-    await db.settings.update(SETTINGS_ID, { sampleRecords: [...(await storedList()), ...added] });
+  const added = await db.transaction("rw", [db.settings, db.sessions, db.sparringEvents, db.techniques], async () => {
+    if (!(await db.settings.get(SETTINGS_ID))) throw new Error("설정 없음"); // 그 사이 전체 삭제됐다면 넣지 않는다
+    const techniques = await db.techniques.toArray();
+    const idOf = (name: string) => techniques.find((t) => t.nameKo === name)?.id ?? 0;
+    const today = localIsoDate();
+    const prints: string[] = [];
+    for (const s of SAMPLES) {
+      const sparring = (s.sparring ?? []).map(([partnerBelt, result, tech], i) => ({ roundNo: i + 1, partnerBelt, result, techniqueId: idOf(tech) }));
+      const id = await saveRecord({
+        date: shiftDays(today, -s.daysAgo), type: s.type, durationMin: s.min,
+        techniqueIds: s.techniques.map(idOf).filter(Boolean), note: sampleNote(s), sparring: sparring.filter((e) => e.techniqueId),
+      });
+      prints.push(await fingerprint((await db.sessions.get(id))!));
+    }
+    await db.settings.update(SETTINGS_ID, { sampleRecords: [...(await storedList()), ...prints] });
+    return prints.length;
   });
-  return added.length;
+  clearLegacySampleList();
+  return added;
 }
 
 // 목록에 있고 지금 지문이 넣었을 때와 똑같은 기록만 돌려준다.
@@ -84,7 +99,7 @@ export async function removeSampleRecords(): Promise<number> {
     await db.sessions.bulkDelete(ids);
     await db.settings.update(SETTINGS_ID, { sampleRecords: [] }); // 남은 것(고친 예시)은 이제 진짜 기록으로 본다
     return ids.length;
-  });
+  }).then((n) => { clearLegacySampleList(); return n; });
 }
 
 export async function countSampleRecords(): Promise<number> {

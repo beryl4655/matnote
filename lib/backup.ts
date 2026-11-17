@@ -4,6 +4,7 @@ import { localIsoDate } from "@/lib/date";
 import { downloadBlob } from "@/lib/download";
 import { BACKUP_APP_ID, BACKUP_VERSION, type BackupFile } from "@/lib/backupFormat";
 import { loadSettings } from "@/lib/settings";
+import { clearLegacySampleList } from "@/lib/sampleData";
 
 export { loadSettings };
 
@@ -59,4 +60,5 @@ export async function restoreBackup({ data, exportedAt }: BackupFile) {
     await db.sparringEvents.bulkAdd(data.sparringEvents);
     await db.techniqueNotes.bulkAdd(data.techniqueNotes ?? []);
   });
+  clearLegacySampleList(); // 이전 버전이 localStorage에 남긴 예시 목록도 복원 기록과 겹치지 않게 지운다
 }
