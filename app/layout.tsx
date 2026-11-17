@@ -20,12 +20,24 @@ const CONTENT_SECURITY_POLICY = [
   "form-action 'none'",
 ].join("; ");
 
+const SITE_URL = "https://matnote.pages.dev";
+const APP_DESCRIPTION = "주짓수 기술·대회·내 기록을 한 곳에, 잊지 않게 다시 보는 노트";
+// 카카오톡·문자 등으로 주소를 보냈을 때 보이는 미리보기 카드 (그림: public/og-image.png, 1200×630)
+const SHARE_PREVIEW = {
+  title: "매트노트 · 주짓수 수련 노트",
+  description: "배운 기술을 잊지 않게. 기술 교본·국내 대회 일정·내 수련 기록을 한 곳에. 무료, 회원가입 없음.",
+  images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "매트노트 — 배운 기술을 잊지 않게, 다시 보는 노트" }],
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "매트노트",
-  description: "주짓수 기술·대회·내 기록을 한 곳에, 잊지 않게 다시 보는 노트",
+  description: APP_DESCRIPTION,
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "매트노트" },
   icons: { icon: "/icon.svg", apple: "/apple-touch-icon.png" },
+  openGraph: { ...SHARE_PREVIEW, type: "website", siteName: "매트노트", locale: "ko_KR", url: SITE_URL },
+  twitter: { card: "summary_large_image", ...SHARE_PREVIEW },
 };
 
 export const viewport: Viewport = {

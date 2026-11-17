@@ -1,14 +1,26 @@
 {
+  "id": "/",
   "name": "매트노트",
   "short_name": "매트노트",
   "description": "주짓수 기술·대회·내 기록을 한 곳에, 잊지 않게 다시 보는 노트",
+  "lang": "ko",
+  "dir": "ltr",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#171717",
   "theme_color": "#171717",
+  "categories": ["sports", "education", "health"],
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
     { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "screenshots": [
+    { "src": "/screenshots/home.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "홈: 이번 주 수련과 지난주 배운 기술 다시 보기" },
+    { "src": "/screenshots/technique.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "기술 교본: 그림과 순서로 보는 208개 기술" },
+    { "src": "/screenshots/competitions.png", "sizes": "1080x1920", "type": "image/png", "form_factor": "narrow", "label": "국내 대회 일정: 지역·도복/노기별로 한눈에" }
   ]
 }

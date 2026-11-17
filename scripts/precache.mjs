@@ -16,6 +16,8 @@ const files = readdirSync(OUT_DIR, { recursive: true, withFileTypes: true })
   .filter((path) => !relative(OUT_DIR, path).startsWith(`techniques${sep}`))
   // _headers는 Cloudflare 설정 파일이라 주소로 받을 수 없다. 넣으면 설치(addAll)가 통째로 실패한다.
   .filter((path) => relative(OUT_DIR, path) !== "_headers")
+  // 설치 화면용 앱 미리보기·링크 미리보기 그림은 앱 안에서 쓰지 않으므로 오프라인으로 미리 받지 않는다.
+  .filter((path) => !relative(OUT_DIR, path).startsWith(`screenshots${sep}`) && relative(OUT_DIR, path) !== "og-image.png")
   .sort();
 
 // out/record/index.html → /record/ (trailingSlash 설정과 같은 주소로 캐시해야 화면 이동 요청과 맞는다)
