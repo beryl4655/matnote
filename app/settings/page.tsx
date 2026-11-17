@@ -12,6 +12,7 @@ import { GoalForm } from "@/components/settings/GoalForm";
 import { OfflineSection } from "@/components/settings/OfflineSection";
 import { ThemeSelect } from "@/components/settings/ThemeSelect";
 import { WipeSection } from "@/components/settings/WipeSection";
+import { SampleDataSection } from "@/components/settings/SampleDataSection";
 import { InstallCard } from "@/components/home/InstallCard";
 import { ShareAppSection } from "@/components/settings/ShareAppSection";
 
@@ -40,6 +41,7 @@ export default function SettingsPage() {
   return (
     <PageShell title="설정">
       <div className="space-y-8">
+        <SampleDataSection />
         <section className="space-y-3">
           <h2 className="font-bold">내 벨트</h2>
           {/* 복원으로 벨트가 바뀌면 폼 초기값도 다시 읽도록 값 기준으로 key를 준다. */}

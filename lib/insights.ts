@@ -112,7 +112,7 @@ export function typeBreakdown(sessions: TrainingSession[]): { type: SessionType;
   }).filter((r) => r.count > 0);
 }
 
-// 상대 벨트별 스파링 성공·당함. 기록이 있는 벨트만, 화이트→블랙 순.
+// 상대 벨트별 스파링 성공·허용. 기록이 있는 벨트만, 화이트→블랙 순.
 export function resultsByBelt(events: SparringEvent[]): { belt: Belt; won: number; lost: number }[] {
   return BELTS.map((belt) => {
     const mine = events.filter((e) => e.partnerBelt === belt);

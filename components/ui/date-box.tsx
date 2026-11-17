@@ -33,14 +33,15 @@ export function DateBox({ value, onChange, onBlur, min, max, ariaLabel, name, cl
   // 컴퓨터 브라우저는 투명 칸을 눌러도 달력이 안 뜰 수 있어 직접 연다 (지원하지 않으면 기본 동작)
   const openPicker = () => { try { inputRef.current?.showPicker(); } catch {} };
 
+  // 테두리를 안쪽 그림자로 그린다: border를 쓰면 안쪽 높이가 42px로 줄어 "지우기" 버튼이 44px 터치 크기를 못 채운다
   return (
-    <div className={cn("relative flex h-11 w-full min-w-0 items-center overflow-hidden rounded-lg border border-input px-3 text-base focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 md:text-sm dark:bg-input/30", className)}>
+    <div className={cn("relative flex h-11 w-full min-w-0 items-center overflow-hidden rounded-lg px-3 text-base shadow-[inset_0_0_0_1px_var(--input)] focus-within:shadow-[inset_0_0_0_1px_var(--ring)] focus-within:ring-3 focus-within:ring-ring/50 md:text-sm dark:bg-input/30", className)}>
       <span aria-hidden className={cn("min-w-0 flex-1 truncate", !value && "text-muted-foreground")}>{value ? format(value) : PLACEHOLDER}</span>
       <input ref={inputRef} type="date" name={name} aria-label={ariaLabel} value={value} min={min} max={max}
         onChange={(e) => onChange(e.target.value)} onBlur={onBlur} onClick={openPicker}
         className="absolute inset-0 h-full w-full cursor-pointer opacity-0" />
       {value && clearable && (
-        <button type="button" onClick={() => onChange("")} className="relative z-10 -mr-2 flex min-h-11 shrink-0 items-center px-2 text-sm text-muted-foreground">
+        <button type="button" onClick={() => onChange("")} className="relative z-10 -mr-2 flex h-11 shrink-0 items-center px-2 text-sm text-muted-foreground">
           지우기
         </button>
       )}
