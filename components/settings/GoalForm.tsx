@@ -14,7 +14,7 @@ const MIN_YEAR = "1900";
 function DateField({ saved, onSave }: { saved?: string; onSave: (v?: string) => void }) {
   const [draft, setDraft] = useState<string | null>(null);
   return (
-    <DateBox ariaLabel="마지막 승급일" min={`${MIN_YEAR}-01-01`} max={localIsoDate()} value={draft ?? saved ?? ""}
+    <DateBox ariaLabel="마지막 승급일" name="promoted-at" min={`${MIN_YEAR}-01-01`} max={localIsoDate()} value={draft ?? saved ?? ""}
       onChange={(v) => {
         if (v === "" || v.slice(0, 4) >= MIN_YEAR) {
           setDraft(null);
@@ -37,7 +37,7 @@ export function GoalForm({ value }: { value: Goals }) {
       </label>
       <label className="block space-y-1 text-sm">
         <span className="block font-medium">주간 목표</span>
-        <select className={SELECT_CLASS} value={value.weeklyGoal ?? ""}
+        <select name="weekly-goal" className={SELECT_CLASS} value={value.weeklyGoal ?? ""}
           onChange={(e) => saveGoals({ weeklyGoal: Number(e.target.value) || undefined })}>
           <option value="">정하지 않음</option>
           {GOAL_OPTIONS.map((n) => <option key={n} value={n}>주 {n}회</option>)}

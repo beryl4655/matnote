@@ -49,7 +49,7 @@ export function BackupSection({ lastBackupAt }: { lastBackupAt?: string }) {
         <Button type="button" variant="outline" asChild>
           <label className="cursor-pointer">
             백업에서 복원
-            <input type="file" accept="application/json,.json" className="sr-only" onChange={handleRestore} />
+            <input type="file" name="backup-file" accept="application/json,.json" className="sr-only" onChange={handleRestore} />
           </label>
         </Button>
       </div>

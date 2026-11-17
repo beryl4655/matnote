@@ -14,7 +14,7 @@ const subscribe = (onChange: () => void) => {
 export function ThemeSelect() {
   const theme = useSyncExternalStore(subscribe, readTheme, () => "light" as Theme);
   return (
-    <select className={SELECT_CLASS} aria-label="화면 테마" value={theme}
+    <select name="theme" className={SELECT_CLASS} aria-label="화면 테마" value={theme}
       onChange={(e) => { saveTheme(e.target.value as Theme); window.dispatchEvent(new Event(CHANGE_EVENT)); }}>
       {THEMES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
     </select>

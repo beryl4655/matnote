@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "@/lib/zod";
 import { BELTS, SESSION_TYPES, SPARRING_RESULTS } from "@/lib/db";
 
 export const NOTE_MAX_LENGTH = 1000;

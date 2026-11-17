@@ -25,13 +25,13 @@ export function ProfileForm({ belt, stripes }: { belt: Belt; stripes: number }) 
       <div className="grid grid-cols-2 gap-2">
         <label className="space-y-1 text-sm">
           <span className="font-medium">벨트</span>
-          <select className={SELECT_CLASS} value={belt} onChange={(e) => save({ belt: e.target.value as Belt, stripes })}>
+          <select name="belt" className={SELECT_CLASS} value={belt} onChange={(e) => save({ belt: e.target.value as Belt, stripes })}>
             {BELTS.map((b) => <option key={b} value={b}>{BELT_LABELS[b]}</option>)}
           </select>
         </label>
         <label className="space-y-1 text-sm">
           <span className="font-medium">그랄</span>
-          <select className={SELECT_CLASS} value={stripes} onChange={(e) => save({ belt, stripes: Number(e.target.value) })}>
+          <select name="stripes" className={SELECT_CLASS} value={stripes} onChange={(e) => save({ belt, stripes: Number(e.target.value) })}>
             {STRIPE_OPTIONS.map((n) => <option key={n} value={n}>{n}개</option>)}
           </select>
         </label>

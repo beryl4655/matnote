@@ -1,4 +1,4 @@
-import { z } from "zod";
+import { z } from "./zod.ts";
 import { BELTS, MAX_REST_WEEKS, MAX_STRIPES, MAX_WEEKLY_GOAL, MY_DOJO_MAX, MY_DOJO_MEMO_MAX, MY_DOJO_NAME_MAX, SESSION_TYPES, SPARRING_RESULTS, TECHNIQUE_NOTE_MAX_LENGTH } from "./constants.ts";
 
 // DB 없이 실행되는 순수 로직 (backupFormat.check.ts에서 node로 점검).

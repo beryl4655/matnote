@@ -91,7 +91,7 @@ function Setup({ initialDays }: { initialDays: number[] }) {
       <h2 className="text-2xl font-bold">언제 수련하세요?</h2>
       <div><p className="mb-2 text-sm font-medium">요일</p><div className="flex gap-1">{WEEKDAY_LABELS.map((l, d) => <Chip key={l} on={days.includes(d)} onClick={() => toggle(d)}>{l}</Chip>)}</div></div>
       <label className="block space-y-2 text-sm font-medium">시작 시간
-        <select className={SELECT_CLASS} value={time} onChange={(e) => setTime(e.target.value)}>{TIMES.map((t) => <option key={t}>{t}</option>)}</select>
+        <select name="start-time" className={SELECT_CLASS} value={time} onChange={(e) => setTime(e.target.value)}>{TIMES.map((t) => <option key={t}>{t}</option>)}</select>
       </label>
       <div><p className="mb-2 text-sm font-medium">수련 시간</p><div className="flex gap-1">{DURATIONS.map((m) => <Chip key={m} on={duration === m} onClick={() => setDuration(m)}>{m}분</Chip>)}</div></div>
       <div className={cn("flex gap-2", isAndroid ? "flex-col-reverse" : "flex-col")}>

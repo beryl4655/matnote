@@ -1,7 +1,12 @@
-# Cloudflare Pages 응답 헤더. 다른 사이트가 매트노트를 틀(iframe) 안에 넣지 못하게 하고, 쓰지 않는 기기 권한은 막는다(위치는 "내 주변 도장"에 필요해서 허용).
+# Cloudflare Pages 응답 헤더. 다른 사이트가 매트노트를 틀(iframe) 안에 넣지 못하게 하고, 쓰지 않는 기기 권한은 모두 막는다.
+# 위치도 막는다: 도장 찾기는 지도 앱으로 연결만 하고 매트노트는 위치를 받지 않는다 (설정의 개인정보 안내와 같게).
 /*
   X-Frame-Options: DENY
-  Permissions-Policy: camera=(), microphone=(), payment=(), usb=()
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 
 /manifest.webmanifest
   Content-Type: application/manifest+json
+
+# 앱 파일은 내용이 바뀌면 이름(지문)도 바뀌므로 1년 동안 다시 묻지 않고 쓴다 (화면 주소·sw.js는 기본값 그대로 매번 확인)
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable

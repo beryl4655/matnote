@@ -95,7 +95,7 @@ export default function RecordsPage() {
 
   return (
     <PageShell title="기록">
-      <Input type="search" className="mb-3" placeholder="메모·기술 이름으로 전체 기록 검색" value={query} onChange={(e) => setQuery(e.target.value)} />
+      <Input type="search" name="records-query" aria-label="전체 기록 검색" className="mb-3" placeholder="메모·기술 이름으로 전체 기록 검색" value={query} onChange={(e) => setQuery(e.target.value)} />
       {query.trim()
         ? <>
             <p className="text-sm text-muted-foreground">{results.sessions ? `${results.sessions.length}개 기록` : "찾는 중…"}</p>

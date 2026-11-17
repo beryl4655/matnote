@@ -52,7 +52,7 @@ export default function CompetitionsPage() {
           className={cn("min-h-10 shrink-0 rounded-full border px-3.5 text-sm", onlyStarred ? "border-foreground bg-foreground text-background" : "text-muted-foreground")}>
           ★ 관심 대회 {starred.length}
         </button>
-        <select aria-label="지역" className={cn(SELECT_CLASS, "min-w-0 flex-1")} value={region} onChange={(e) => setRegion(e.target.value)}>
+        <select name="region" aria-label="지역" className={cn(SELECT_CLASS, "min-w-0 flex-1")} value={region} onChange={(e) => setRegion(e.target.value)}>
           <option value="">전체 지역</option>
           {regions.map((r) => <option key={r} value={r}>{r}</option>)}
         </select>

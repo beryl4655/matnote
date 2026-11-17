@@ -43,7 +43,7 @@ export function TechniquePicker({ techniques, quickIds, selectedIds, onToggle }:
 
   return (
     <div className="space-y-2">
-      <Input value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={handleEnter} enterKeyHint="done" placeholder="기술 검색 또는 새 기술 이름" />
+      <Input name="technique-query" aria-label="배운 기술 검색 또는 새 기술 이름" value={query} onChange={(e) => setQuery(e.target.value)} onKeyDown={handleEnter} enterKeyHint="done" placeholder="기술 검색 또는 새 기술 이름" />
       <div className="flex flex-wrap gap-2">
         {visible.map((t) => (
           <Button key={t.id} type="button" size="sm" variant={selectedIds.includes(t.id!) ? "default" : "outline"}

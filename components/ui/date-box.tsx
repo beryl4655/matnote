@@ -20,10 +20,11 @@ type Props = {
   min?: string;
   max?: string;
   ariaLabel: string;
+  name?: string;
   className?: string;
 };
 
-export function DateBox({ value, onChange, onBlur, min, max, ariaLabel, className }: Props) {
+export function DateBox({ value, onChange, onBlur, min, max, ariaLabel, name, className }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   // 컴퓨터 브라우저는 투명 칸을 눌러도 달력이 안 뜰 수 있어 직접 연다 (지원하지 않으면 기본 동작)
   const openPicker = () => { try { inputRef.current?.showPicker(); } catch {} };
@@ -31,7 +32,7 @@ export function DateBox({ value, onChange, onBlur, min, max, ariaLabel, classNam
   return (
     <div className={cn("relative flex h-11 w-full min-w-0 items-center overflow-hidden rounded-lg border border-input px-3 text-base focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 md:text-sm dark:bg-input/30", className)}>
       <span aria-hidden className={cn("min-w-0 flex-1 truncate", !value && "text-muted-foreground")}>{value ? formatKorean(value) : PLACEHOLDER}</span>
-      <input ref={inputRef} type="date" aria-label={ariaLabel} value={value} min={min} max={max}
+      <input ref={inputRef} type="date" name={name} aria-label={ariaLabel} value={value} min={min} max={max}
         onChange={(e) => onChange(e.target.value)} onBlur={onBlur} onClick={openPicker}
         className="absolute inset-0 h-full w-full cursor-pointer opacity-0" />
       {value && (
