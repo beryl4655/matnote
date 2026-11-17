@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import type { Settings } from "@/lib/db";
-import { elapsedLabel, goalWeekStreak, shiftDays, weekStart } from "@/lib/insights";
+import { DAYS_PER_WEEK, elapsedLabel, goalWeekStreak, shiftDays, weekStart } from "@/lib/insights";
 import { BELT_LABELS } from "@/lib/constants";
 import { toggleRestWeek } from "@/lib/settings";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const RECENT_DAYS = 7;
+const REST_PROMPT_MIN_RECORDS = 3;
 
 // 목표를 채운 주가 이어지면 동기 부여용으로 보여 준다.
 function GoalStreak({ goal, today, dates, restWeeks }: { goal: number; today: string; dates: string[]; restWeeks?: string[] }) {
@@ -58,6 +59,10 @@ export function TrainingCard({ settings, today, dates }: { settings: Settings; t
   const thisWeek = weekStart(today);
   const isRest = settings.restWeeks?.includes(thisWeek) ?? false;
   const trainedThisWeek = dates.some((d) => d >= thisWeek);
+  // 지켜 줄 연속 기록이 있을 때만 "쉬는 주" 버튼을 보인다 — 막 시작했거나 지난주를 쉰 사람에게 부상 얘기를 꺼내지 않게.
+  const lastWeek = shiftDays(thisWeek, -DAYS_PER_WEEK);
+  const hasStreakToKeep = dates.length >= REST_PROMPT_MIN_RECORDS
+    && (dates.some((d) => d >= lastWeek && d < thisWeek) || (settings.restWeeks?.includes(lastWeek) ?? false));
 
   return (
     <Card className="mb-4">
@@ -69,7 +74,7 @@ export function TrainingCard({ settings, today, dates }: { settings: Settings; t
         <p className="text-3xl font-bold">{count}{goal ? <span className="text-xl text-muted-foreground"> / {goal}회</span> : "회"}</p>
         {goal && <GoalProgress done={count} goal={goal} />}
         {goal && <GoalStreak goal={goal} today={today} dates={dates} restWeeks={settings.restWeeks} />}
-        <RestWeek week={thisWeek} isRest={isRest} trainedThisWeek={trainedThisWeek} />
+        {(isRest || hasStreakToKeep) && <RestWeek week={thisWeek} isRest={isRest} trainedThisWeek={trainedThisWeek} />}
         <p className="mt-2 text-sm text-muted-foreground">
           {BELT_LABELS[settings.belt]} 벨트{settings.stripes > 0 && ` · ${settings.stripes}그랄`}
           {promotedAt && ` · 승급 후 ${elapsedLabel(promotedAt, today)} (그 뒤 ${sincePromotion}회 수련)`}
