@@ -8,8 +8,8 @@ export function ReviewChips({ names }: { names: string[] }) {
     <div className="flex flex-wrap gap-1.5">
       {names.map((name) =>
         hasGuide(name)
-          ? <Link key={name} href={techniqueHref(name)} className="flex min-h-10 items-center rounded-full border bg-background px-3 text-sm active:bg-muted">{name} ›</Link>
-          : <span key={name} className="flex min-h-10 items-center rounded-full border px-3 text-sm text-muted-foreground">{name}</span>,
+          ? <Link key={name} href={techniqueHref(name)} className="flex min-h-11 items-center rounded-full border bg-background px-3 text-sm active:bg-muted">{name} ›</Link>
+          : <span key={name} className="flex min-h-11 items-center rounded-full border px-3 text-sm text-muted-foreground">{name}</span>,
       )}
     </div>
   );

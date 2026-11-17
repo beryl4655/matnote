@@ -29,7 +29,7 @@ function Changes2027() {
         ))}
       </ul>
       <p className="mt-2 text-sm">{RULES_2027_UNCHANGED}</p>
-      <a href={RULES_2027_URL} target="_blank" rel="noopener noreferrer" className="-ml-1 mt-1 flex min-h-10 items-center px-1 text-sm font-medium underline-offset-2 hover:underline">IBJJF 공식 변경 안내 ↗</a>
+      <a href={RULES_2027_URL} target="_blank" rel="noopener noreferrer" className="-ml-1 mt-1 flex min-h-11 items-center px-1 text-sm font-medium underline-offset-2 hover:underline">IBJJF 공식 변경 안내 ↗</a>
     </section>
   );
 }

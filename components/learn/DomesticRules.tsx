@@ -14,8 +14,8 @@ export function DomesticRules() {
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">{r.facts.map((f) => <li key={f}>{f}</li>)}</ul>
           {r.note && <p className="mt-2 text-xs text-muted-foreground">{r.note}</p>}
           <div className="mt-1 flex flex-wrap gap-x-3">
-            <a href={r.officialUrl} target="_blank" rel="noopener noreferrer" className="-ml-1 flex min-h-10 items-center px-1 text-sm font-medium underline-offset-2 hover:underline">공식 규정 보기 ↗</a>
-            {r.extraLink && <a href={r.extraLink.url} target="_blank" rel="noopener noreferrer" className="flex min-h-10 items-center px-1 text-sm font-medium underline-offset-2 hover:underline">{r.extraLink.label}</a>}
+            <a href={r.officialUrl} target="_blank" rel="noopener noreferrer" className="-ml-1 flex min-h-11 items-center px-1 text-sm font-medium underline-offset-2 hover:underline">공식 규정 보기 ↗</a>
+            {r.extraLink && <a href={r.extraLink.url} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center px-1 text-sm font-medium underline-offset-2 hover:underline">{r.extraLink.label}</a>}
           </div>
         </div>
       ))}

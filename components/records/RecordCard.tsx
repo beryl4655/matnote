@@ -47,16 +47,16 @@ export function RecordCard({ session, events, techniqueNames, onDelete }: Record
           </p>
           {/* 수정은 자주, 삭제는 드물게: 작은 글자 버튼 두 개를 제목 줄 오른쪽에 둬 카드마다 버튼 줄이 생기지 않게 한다 */}
           <div className="-mr-2 flex shrink-0">
-            <Link href={`/record/?id=${session.id}`} className="flex min-h-10 items-center px-2 text-sm font-medium underline-offset-2 hover:underline">수정</Link>
-            <button type="button" onClick={() => onDelete(session.id!)} className="flex min-h-10 items-center px-2 text-sm text-muted-foreground">삭제</button>
+            <Link href={`/record/?id=${session.id}`} className="flex min-h-11 items-center px-2 text-sm font-medium underline-offset-2 hover:underline">수정</Link>
+            <button type="button" onClick={() => onDelete(session.id!)} className="flex min-h-11 items-center px-2 text-sm text-muted-foreground">삭제</button>
           </div>
         </div>
         {names.length > 0 && (
           <div className="flex flex-wrap gap-1.5">
             {names.map((name, i) =>
               GUIDE_NAMES.has(name)
-                ? <Link key={`${name}-${i}`} href={techniqueHref(name)} className="flex min-h-10 items-center rounded-full border px-3 text-sm active:bg-muted">{name} ›</Link>
-                : <span key={`${name}-${i}`} className="flex min-h-10 items-center rounded-full border px-3 text-sm text-muted-foreground">{name}</span>,
+                ? <Link key={`${name}-${i}`} href={techniqueHref(name)} className="flex min-h-11 items-center rounded-full border px-3 text-sm active:bg-muted">{name} ›</Link>
+                : <span key={`${name}-${i}`} className="flex min-h-11 items-center rounded-full border px-3 text-sm text-muted-foreground">{name}</span>,
             )}
           </div>
         )}

@@ -25,12 +25,12 @@ function RestWeek({ week, isRest, trainedThisWeek }: { week: string; isRest: boo
     return (
       <div className="mt-3 flex items-center justify-between gap-2 rounded-lg bg-muted px-3 py-1 text-sm">
         <span>🩹 이번 주는 쉬는 주예요. 연속 기록은 끊기지 않아요.</span>
-        <button type="button" onClick={() => toggleRestWeek(week)} className="flex min-h-10 shrink-0 items-center px-1 text-muted-foreground underline-offset-2 hover:underline">취소</button>
+        <button type="button" onClick={() => toggleRestWeek(week)} className="flex min-h-11 shrink-0 items-center px-1 text-muted-foreground underline-offset-2 hover:underline">취소</button>
       </div>
     );
   }
   return (
-    <button type="button" onClick={() => toggleRestWeek(week)} className="-ml-1 mt-2 flex min-h-10 items-center px-1 text-sm text-muted-foreground underline-offset-2 hover:underline">
+    <button type="button" onClick={() => toggleRestWeek(week)} className="-ml-1 mt-2 flex min-h-11 items-center px-1 text-sm text-muted-foreground underline-offset-2 hover:underline">
       다쳤거나 쉬는 주인가요? 쉬는 주로 표시하기
     </button>
   );
@@ -68,7 +68,7 @@ export function TrainingCard({ settings, today, dates }: { settings: Settings; t
     <Card className="mb-4">
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle>{goal ? "이번 주 수련" : `최근 ${RECENT_DAYS}일 수련`}</CardTitle>
-        {!goal && <Link href="/settings/" className="-my-2 flex min-h-10 items-center text-sm text-muted-foreground">목표 정하기 ›</Link>}
+        {!goal && <Link href="/settings/" className="-my-2 flex min-h-11 items-center text-sm text-muted-foreground">목표 정하기 ›</Link>}
       </CardHeader>
       <CardContent>
         <p className="text-3xl font-bold">{count}{goal ? <span className="text-xl text-muted-foreground"> / {goal}회</span> : "회"}</p>

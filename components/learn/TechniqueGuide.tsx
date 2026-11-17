@@ -35,7 +35,7 @@ const levelOf = (nameKo: string) => TECHNIQUE_INDEX.find((g) => g.nameKo === nam
 function FilterChip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <button type="button" aria-pressed={on} onClick={onClick}
-      className={cn("min-h-10 shrink-0 whitespace-nowrap rounded-full border px-3.5 text-sm", on ? "border-foreground bg-foreground text-background" : "text-muted-foreground")}>
+      className={cn("min-h-11 shrink-0 whitespace-nowrap rounded-full border px-3.5 text-sm", on ? "border-foreground bg-foreground text-background" : "text-muted-foreground")}>
       {children}
     </button>
   );

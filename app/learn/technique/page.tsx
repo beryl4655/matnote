@@ -57,7 +57,7 @@ function RelatedLinks({ names }: { names: string[] }) {
   return (
     <div className="flex flex-wrap gap-2">
       {names.map((n) => hasGuide(n)
-        ? <Link key={n} href={techniqueHref(n)} className="flex min-h-10 items-center rounded-full border px-3 text-sm underline-offset-2 hover:underline">{n} →</Link>
+        ? <Link key={n} href={techniqueHref(n)} className="flex min-h-11 items-center rounded-full border px-3 text-sm underline-offset-2 hover:underline">{n} →</Link>
         : <span key={n} className="rounded-full border px-3 py-2 text-sm text-muted-foreground">{n}</span>)}
     </div>
   );
@@ -67,7 +67,7 @@ function Sources({ urls }: { urls: string[] }) {
   return (
     <Section title="참고 자료">
       <ul className="text-xs text-muted-foreground">
-        {urls.map((u) => <li key={u} className="break-all"><a href={u} target="_blank" rel="noopener noreferrer" className="flex min-h-10 items-center py-1 underline">{u}</a></li>)}
+        {urls.map((u) => <li key={u} className="break-all"><a href={u} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center py-1 underline">{u}</a></li>)}
       </ul>
       <p className="mt-3 text-xs text-muted-foreground">공개 자료를 참고해 쉬운 말로 다시 정리한 글이에요. 처음 연습할 때는 관장님·코치 지도 아래 천천히, 상대가 탭하면 즉시 풀어 주세요.</p>
     </Section>
@@ -103,19 +103,19 @@ function PrevNext({ guide }: { guide: TechniqueGuide }) {
 // 설명 바로 아래 "내 메모": 복습하러 왔을 때 내가 적은 디테일·영상부터 보이게 한다. 고치기는 아래 메모 칸에서.
 function MemoPeek({ text }: { text: string }) {
   if (!text) {
-    return <a href="#my-note" className="-ml-1 mb-3 flex min-h-10 items-center px-1 text-sm font-medium underline-offset-2 hover:underline">✎ 내 메모 쓰기 (관장님 팁·영상 주소) ↓</a>;
+    return <a href="#my-note" className="-ml-1 mb-3 flex min-h-11 items-center px-1 text-sm font-medium underline-offset-2 hover:underline">✎ 내 메모 쓰기 (관장님 팁·영상 주소) ↓</a>;
   }
   const links = extractLinks(text);
   return (
     <section aria-label="내 메모" className="mb-4 space-y-2 rounded-lg border border-amber-300 bg-amber-50 p-3 dark:border-amber-700 dark:bg-amber-950/40">
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-sm font-semibold">내 메모</h2>
-        <a href="#my-note" className="-my-2 flex min-h-10 items-center text-sm text-muted-foreground underline-offset-2 hover:underline">고치기 ↓</a>
+        <a href="#my-note" className="-my-2 flex min-h-11 items-center text-sm text-muted-foreground underline-offset-2 hover:underline">고치기 ↓</a>
       </div>
       <p className="line-clamp-4 whitespace-pre-line text-sm">{text}</p>
       {links.length > 0 && (
         <ul className="flex flex-wrap gap-1.5">
-          {links.map((l) => <li key={l.href}><a href={l.href} target="_blank" rel="noopener noreferrer" className="flex min-h-10 items-center rounded-full border bg-background px-3 text-sm">▶ {l.label}</a></li>)}
+          {links.map((l) => <li key={l.href}><a href={l.href} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center rounded-full border bg-background px-3 text-sm">▶ {l.label}</a></li>)}
         </ul>
       )}
     </section>
@@ -161,14 +161,14 @@ function TechniqueContent() {
     return (
       <PageShell title={name}>
         <p className="text-sm text-muted-foreground">교본을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요. (한 번 연 기술은 다음부터 오프라인에서도 열려요)</p>
-        <Link href="/learn/" className="-ml-1 mt-3 flex min-h-10 items-center px-1 font-medium underline-offset-2 hover:underline">기술 사전으로 돌아가기 ›</Link>
+        <Link href="/learn/" className="-ml-1 mt-3 flex min-h-11 items-center px-1 font-medium underline-offset-2 hover:underline">기술 사전으로 돌아가기 ›</Link>
       </PageShell>
     );
   }
   return (
     <PageShell title={name || "기술"}>
       <p className="text-sm text-muted-foreground">이 기술은 아직 설명이 없어요. 직접 추가한 기술이면 기록 화면에서만 쓰여요.</p>
-      <Link href="/learn/" className="-ml-1 mt-3 flex min-h-10 items-center px-1 font-medium underline-offset-2 hover:underline">기술 사전으로 돌아가기 ›</Link>
+      <Link href="/learn/" className="-ml-1 mt-3 flex min-h-11 items-center px-1 font-medium underline-offset-2 hover:underline">기술 사전으로 돌아가기 ›</Link>
     </PageShell>
   );
 }

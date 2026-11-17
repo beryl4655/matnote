@@ -35,11 +35,11 @@ function SavedPanel({ savedId, quick, onUndo, onDone }: { savedId: number; quick
       <div className="flex flex-wrap gap-1.5">
         {quick.map((t) => (
           <button key={t.id} type="button" aria-pressed={picked.includes(t.id)} disabled={picked.includes(t.id)} onClick={() => pick(t.id)}
-            className="flex min-h-10 items-center rounded-full border px-3 aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background">
+            className="flex min-h-11 items-center rounded-full border px-3 aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background">
             {picked.includes(t.id) ? "✓ " : ""}{t.nameKo}
           </button>
         ))}
-        <Link href={`/record/?id=${savedId}`} className="flex min-h-10 items-center rounded-full border border-dashed px-3 text-muted-foreground">다른 기술·메모 ›</Link>
+        <Link href={`/record/?id=${savedId}`} className="flex min-h-11 items-center rounded-full border border-dashed px-3 text-muted-foreground">다른 기술·메모 ›</Link>
       </div>
       {failed && <p role="alert" className="text-destructive">기술을 더하지 못했어요. 다시 눌러 주세요. 기록은 저장돼 있어요.</p>}
       <Button size="sm" variant="outline" className="w-full" onClick={onDone}>완료</Button>

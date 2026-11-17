@@ -41,7 +41,7 @@ function DurationChips({ form }: { form: UseFormReturn<RecordInput> }) {
       {QUICK_DURATIONS.map((m) => (
         <button key={m} type="button" aria-pressed={current === m}
           onClick={() => form.setValue("durationMin", m, { shouldValidate: true })}
-          className={cn("min-h-10 rounded-full border px-3 text-sm", current === m ? "border-foreground bg-foreground text-background" : "text-muted-foreground")}>
+          className={cn("min-h-11 rounded-full border px-3 text-sm", current === m ? "border-foreground bg-foreground text-background" : "text-muted-foreground")}>
           {m}분
         </button>
       ))}
@@ -77,7 +77,7 @@ function DateFieldWithChips({ form }: { form: UseFormReturn<RecordInput> }) {
           const day = shiftDays(today, delta);
           return (
             <button key={label} type="button" aria-pressed={value === day} onClick={() => set(day)}
-              className={cn("min-h-10 rounded-full border px-3 text-sm", value === day ? "border-foreground bg-foreground text-background" : "text-muted-foreground")}>
+              className={cn("min-h-11 rounded-full border px-3 text-sm", value === day ? "border-foreground bg-foreground text-background" : "text-muted-foreground")}>
               {label}
             </button>
           );

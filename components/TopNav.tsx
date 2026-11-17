@@ -112,11 +112,11 @@ export function TopNav() {
             <Search aria-hidden className="size-5" />
           </Link>
         </div>
-        <Link href="/" className="flex min-h-10 shrink-0 items-center whitespace-nowrap px-1 text-base font-bold">매트노트</Link>
+        <Link href="/" className="flex min-h-11 shrink-0 items-center whitespace-nowrap px-1 text-base font-bold">매트노트</Link>
         {/* 기록 작성 화면에서는 같은 곳으로 가는 버튼이라 숨기되, 제목이 가운데 있도록 자리는 둔다 */}
         {pathname === "/record"
           ? <span aria-hidden className="w-[92px]" />
-          : <Link href="/record/" className="flex h-10 w-[92px] items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background">+ 작성</Link>}
+          : <Link href="/record/" className="flex h-11 w-[92px] items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background">+ 작성</Link>}
       </div>
       {open && <MenuPanel pathname={pathname} closing={closing} onClose={close} onNavigate={navigate} />}
     </header>

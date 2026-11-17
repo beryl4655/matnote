@@ -114,7 +114,7 @@ function BeltResults({ events }: { events: Parameters<typeof resultsByBelt>[0] }
       <ul className="space-y-1">
         {rows.map((r) => (
           <li key={r.belt} className="rounded-md bg-muted px-3 py-2 text-sm">
-            <div className="flex justify-between"><span>{BELT_LABELS[r.belt]} 벨트</span><span>성공 <b>{r.won}</b> · 당함 <b>{r.lost}</b></span></div>
+            <div className="flex justify-between"><span>{BELT_LABELS[r.belt]} 벨트</span><span>성공 <b>{r.won}</b> · 허용 <b>{r.lost}</b></span></div>
             <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-background" aria-hidden>
               <div className="h-full rounded-full bg-emerald-600" style={{ width: `${Math.round((r.won / (r.won + r.lost)) * 100)}%` }} />
             </div>
@@ -136,7 +136,7 @@ function PatternSection({ events, names }: { events: Parameters<typeof topTechni
   const won = events.filter((e) => e.result === "tapped").length;
   return (
     <div className="space-y-4">
-      <p className="text-sm">탭 성공 <b>{won}회</b> · 탭 당함 <b>{events.length - won}회</b></p>
+      <p className="text-sm">성공 <b>{won}회</b> · 허용 <b>{events.length - won}회</b></p>
       <BeltResults events={events} />
       <RankList title={`자주 성공한 기술 Top ${TOP_TECHNIQUE_LIMIT}`} items={topTechniques(events, "tapped")} names={names} />
       <RankList title={`자주 허용한 기술 Top ${TOP_TECHNIQUE_LIMIT} (눌러서 막는 법 복습)`} items={topTechniques(events, "got_tapped")} names={names} />

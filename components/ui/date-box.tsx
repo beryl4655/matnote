@@ -40,7 +40,7 @@ export function DateBox({ value, onChange, onBlur, min, max, ariaLabel, name, cl
         onChange={(e) => onChange(e.target.value)} onBlur={onBlur} onClick={openPicker}
         className="absolute inset-0 h-full w-full cursor-pointer opacity-0" />
       {value && clearable && (
-        <button type="button" onClick={() => onChange("")} className="relative z-10 -mr-2 flex min-h-10 shrink-0 items-center px-2 text-sm text-muted-foreground">
+        <button type="button" onClick={() => onChange("")} className="relative z-10 -mr-2 flex min-h-11 shrink-0 items-center px-2 text-sm text-muted-foreground">
           지우기
         </button>
       )}

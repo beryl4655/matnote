@@ -31,7 +31,7 @@ function NoteEditor({ nameKo, initial }: { nameKo: string; initial: string }) {
         <ul className="flex flex-wrap gap-1.5" aria-label="메모 속 링크">
           {links.map((l) => (
             <li key={l.href}>
-              <a href={l.href} target="_blank" rel="noopener noreferrer" className="flex min-h-10 items-center rounded-full border px-3 text-sm active:bg-muted">▶ {l.label}</a>
+              <a href={l.href} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center rounded-full border px-3 text-sm active:bg-muted">▶ {l.label}</a>
             </li>
           ))}
         </ul>

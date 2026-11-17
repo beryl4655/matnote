@@ -27,8 +27,8 @@ const PRIVACY_POINTS = [
 
 // 저장값을 읽는 동안 자리만 잡아 두는 빈칸 (실제 칸과 높이를 맞춰 화면이 밀리지 않게)
 const PROFILE_PLACEHOLDER = "h-16";
-const GOAL_PLACEHOLDER = "h-[9.5rem]";
-const BACKUP_PLACEHOLDER = "h-36";
+const GOAL_PLACEHOLDER = "h-[9.25rem]";
+const BACKUP_PLACEHOLDER = "h-44";
 
 const latest = (dates: string[]) => dates.sort().at(-1) ?? "-";
 
@@ -73,9 +73,16 @@ export default function SettingsPage() {
         </section>
         <section className="space-y-2 text-sm text-muted-foreground">
           <h2 className="font-bold text-foreground">개인정보·데이터 안내</h2>
-          <ul className="list-disc space-y-1.5 pl-5">
-            {PRIVACY_POINTS.map((p) => <li key={p}>{p}</li>)}
-          </ul>
+          {/* 핵심 한 줄과 데이터 경고는 늘 보이고, 버튼별 전달 내용은 궁금한 사람만 펼쳐 본다 */}
+          <p>가입·로그인이 없고, 기록은 이 폰 안에만 저장돼요. 매트노트는 어떤 서버에도 기록을 보내지 않아요.</p>
+          <details className="group">
+            <summary className="-ml-1 flex min-h-11 cursor-pointer list-none items-center px-1 font-medium text-foreground [&::-webkit-details-marker]:hidden">
+              자세히 보기 <span className="ml-1 transition-transform group-open:rotate-90">›</span>
+            </summary>
+            <ul className="mt-1 list-disc space-y-1.5 pl-5">
+              {PRIVACY_POINTS.map((p) => <li key={p}>{p}</li>)}
+            </ul>
+          </details>
           <p>브라우저 데이터를 지우거나 기기를 바꾸면 기록이 사라져요. 정기적으로 백업 파일을 저장해 두세요.</p>
         </section>
         <section className="space-y-1 text-sm text-muted-foreground">
@@ -83,7 +90,7 @@ export default function SettingsPage() {
           <p>기술 교본 {TECHNIQUE_INDEX.length}개 · 대회 일정 {COMPETITIONS.length}개</p>
           <p>대회 일정 최종 확인 {latest(COMPETITIONS.map((c) => c.verifiedAt))} · 도장 찾기는 지도 앱으로 연결해요.</p>
           <p>앱 버전: {process.env.NEXT_PUBLIC_BUILD_TIME} 업데이트</p>
-          <Link href="/intro/" className="-ml-1 flex min-h-10 items-center px-1 font-medium text-foreground underline-offset-2 hover:underline">앱 소개 보기 ›</Link>
+          <Link href="/intro/" className="-ml-1 flex min-h-11 items-center px-1 font-medium text-foreground underline-offset-2 hover:underline">앱 소개 보기 ›</Link>
         </section>
         <section className="space-y-3 pb-4">
           <h2 className="font-bold">데이터 지우기</h2>
