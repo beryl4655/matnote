@@ -1,4 +1,6 @@
-const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
+import { localIsoDate } from "@/lib/date";
+
+const WEEKDAYS =["일", "월", "화", "수", "목", "금", "토"];
 
 interface MonthCalendarProps {
   month: string; // YYYY-MM
@@ -15,8 +17,9 @@ function buildCells(month: string) {
   return [...Array<null>(leadingBlanks).fill(null), ...days];
 }
 
-// 수련한 날만 강조. 날짜를 누르면 그날 기록만 보고, 다시 누르면 해제한다.
+// 수련한 날만 강조하고, 오늘은 테두리로 위치만 알려 준다. 날짜를 누르면 그날 기록만 보고, 다시 누르면 해제한다.
 export function MonthCalendar({ month, activeDates, selectedDate, onSelect }: MonthCalendarProps) {
+  const today = localIsoDate();
   return (
     <div className="grid grid-cols-7 gap-1 text-center text-sm">
       {WEEKDAYS.map((w) => <span key={w} className="text-xs text-muted-foreground">{w}</span>)}
@@ -24,11 +27,12 @@ export function MonthCalendar({ month, activeDates, selectedDate, onSelect }: Mo
         if (!date) return <span key={`blank-${i}`} />;
         const active = activeDates.has(date);
         const selected = date === selectedDate;
+        const isToday = date === today;
         return (
-          <button key={date} type="button" disabled={!active} aria-pressed={selected}
-            aria-label={`${Number(date.slice(8))}일${active ? " 수련" : ""}`}
+          <button key={date} type="button" disabled={!active} aria-pressed={selected} aria-current={isToday ? "date" : undefined}
+            aria-label={`${Number(date.slice(8))}일${isToday ? " 오늘" : ""}${active ? " 수련" : ""}`}
             onClick={() => onSelect(selected ? null : date)}
-            className={`aspect-square rounded-md ${selected ? "bg-primary text-primary-foreground" : active ? "bg-muted font-bold" : "text-muted-foreground"}`}>
+            className={`aspect-square rounded-md ${selected ? "bg-primary text-primary-foreground" : active ? "bg-muted font-bold" : "text-muted-foreground"} ${isToday ? "ring-1 ring-foreground/40" : ""}`}>
             {Number(date.slice(8))}
           </button>
         );

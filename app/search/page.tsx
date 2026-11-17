@@ -107,7 +107,7 @@ export default function SearchPage() {
   const searchable = normalizeForSearch(q).length > 0;
   return (
     <PageShell title="검색">
-      <Input type="search" name="q" autoFocus enterKeyHint="search" aria-label="기술·대회·내 기록 검색" placeholder="기술·대회·내 기록·메모 검색 (예: 암바, ㅇㅂ, 서울)"
+      <Input type="search" name="q" autoFocus enterKeyHint="search" aria-label="기술·대회·내 기록 검색" placeholder="예: 암바, ㅇㅂ, 서울"
         value={query} onChange={(e) => { setQuery(e.target.value); updateUrl(e.target.value.trim()); }} className="mb-5" />
       {q && !searchable && <p className="py-8 text-center text-sm text-muted-foreground">글자나 숫자로 검색해 주세요.</p>}
       {searchable ? <Results query={q} /> : !q && <p className="text-sm text-muted-foreground">기술 교본, 국내 대회, 내 기술 메모, 내 기록을 한 번에 찾아요. 초성(ㅇㅂ → 암바)으로도 찾을 수 있어요. 검색은 이 폰 안에서만 해요.</p>}

@@ -71,7 +71,7 @@ export function TrainingCard({ settings, today, dates }: { settings: Settings; t
         {goal && <GoalStreak goal={goal} today={today} dates={dates} restWeeks={settings.restWeeks} />}
         <RestWeek week={thisWeek} isRest={isRest} trainedThisWeek={trainedThisWeek} />
         <p className="mt-2 text-sm text-muted-foreground">
-          {BELT_LABELS[settings.belt]} 벨트 · {settings.stripes}그랄
+          {BELT_LABELS[settings.belt]} 벨트{settings.stripes > 0 && ` · ${settings.stripes}그랄`}
           {promotedAt && ` · 승급 후 ${elapsedLabel(promotedAt, today)} (그 뒤 ${sincePromotion}회 수련)`}
         </p>
       </CardContent>
