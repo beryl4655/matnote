@@ -129,7 +129,7 @@ function PatternSection({ events, names }: { events: Parameters<typeof topTechni
   if (events.length < MIN_SPARRING_FOR_PATTERN) {
     return (
       <p className="rounded-md bg-muted p-3 text-sm text-muted-foreground">
-        최근 {PATTERN_WINDOW_DAYS}일 스파링 기록이 {events.length}건입니다. {MIN_SPARRING_FOR_PATTERN}건 이상 쌓이면 자주 성공·허용한 기술을 보여 드립니다.
+        최근 {PATTERN_WINDOW_DAYS}일 스파링 기록이 {events.length}건이에요. {MIN_SPARRING_FOR_PATTERN}건 이상 쌓이면 자주 성공·허용한 기술을 보여 드려요.
       </p>
     );
   }
@@ -203,7 +203,7 @@ function InsightsContent() {
       {ready && tab === "techniques" && (
         <>
           <RecentReview names={topPracticed(sessions.filter((s) => s.date >= shiftDays(today, -(RECENT_REVIEW_DAYS - 1))), RECENT_REVIEW_LIMIT).flatMap((t) => names.get(t.techniqueId) ?? [])} />
-          <RankList title={`최근 ${PATTERN_WINDOW_DAYS}일 많이 연습한 기술`} items={topPracticed(sessions.filter((s) => s.date >= patternFrom))} names={names} empty="수련 기록에 기술을 체크하면 여기에 모입니다." />
+          <RankList title={`최근 ${PATTERN_WINDOW_DAYS}일 많이 연습한 기술`} items={topPracticed(sessions.filter((s) => s.date >= patternFrom))} names={names} empty="수련 기록에 기술을 체크하면 여기에 모여요." />
           {/* 따로 읽는 카드라 맨 아래에 둔다 — 늦게 나타나도 위 목록을 밀지 않는다. */}
           <ReviewSection today={today} />
         </>

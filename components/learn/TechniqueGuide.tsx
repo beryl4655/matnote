@@ -42,10 +42,10 @@ function FilterChip({ on, onClick, children }: { on: boolean; onClick: () => voi
 }
 
 function emptyMessage(f: { onlyFavorites: boolean; favoriteCount: number; onlyNew: boolean; onlyNoted: boolean; noteCount: number; query: string }) {
-  if (f.onlyFavorites && f.favoriteCount === 0) return "아직 즐겨찾기한 기술이 없습니다. 기술 화면의 ☆를 누르면 여기에 모입니다.";
-  if (f.onlyNoted && f.noteCount === 0) return "아직 메모한 기술이 없습니다. 기술 화면 아래 \"내 메모\"에 적으면 여기에 모입니다.";
-  if (f.onlyNew && !f.query) return "이 띠의 기술을 모두 연습했습니다!";
-  return "찾는 기술이 없습니다.";
+  if (f.onlyFavorites && f.favoriteCount === 0) return "아직 즐겨찾기한 기술이 없어요. 기술 화면의 ☆를 누르면 여기에 모여요.";
+  if (f.onlyNoted && f.noteCount === 0) return "아직 메모한 기술이 없어요. 기술 화면 아래 \"내 메모\"에 적으면 여기에 모여요.";
+  if (f.onlyNew && !f.query) return "이 띠의 기술을 모두 연습했어요!";
+  return "찾는 기술이 없어요.";
 }
 
 // 배우기 진도: 수련 기록에 체크한 기술 수 / 지금 보는 띠의 기술 수.
@@ -57,7 +57,7 @@ function Progress({ done, total, label }: { done: number; total: number; label: 
       <div className="h-2 overflow-hidden rounded-full bg-background" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100} aria-label={`${label} 진도`}>
         <div className="h-full rounded-full bg-emerald-600" style={{ width: `${percent}%` }} />
       </div>
-      {done === 0 && <p className="mt-1.5 text-xs text-muted-foreground">수련 기록에 기술을 체크하면 ✓ 표시와 진도가 쌓입니다.</p>}
+      {done === 0 && <p className="mt-1.5 text-xs text-muted-foreground">수련 기록에 기술을 체크하면 ✓ 표시와 진도가 쌓여요.</p>}
     </div>
   );
 }

@@ -38,7 +38,7 @@ export function BeltGuide() {
           </li>
         ))}
       </ol>
-      <p className="text-xs text-muted-foreground">기간은 IBJJF 최소 기준입니다. 실제 승급은 실력과 관장님 판단으로 정해집니다.</p>
+      <p className="text-xs text-muted-foreground">기간은 IBJJF 최소 기준이에요. 실제 승급은 실력과 관장님 판단으로 정해져요.</p>
       <TipList tips={BELT_TIPS} />
       <a href="https://ibjjf.com/graduation-system" target="_blank" rel="noopener noreferrer" className="-ml-1 flex min-h-10 items-center px-1 text-sm font-medium underline-offset-2 hover:underline">IBJJF 공식 승급 규정 보기 ↗</a>
     </div>

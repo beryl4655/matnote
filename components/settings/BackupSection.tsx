@@ -6,7 +6,7 @@ import { daysSince, parseBackup } from "@/lib/backupFormat";
 import { Button } from "@/components/ui/button";
 
 function lastBackupText(lastBackupAt?: string) {
-  if (!lastBackupAt) return "아직 백업하지 않았습니다.";
+  if (!lastBackupAt) return "아직 백업하지 않았어요.";
   const days = daysSince(lastBackupAt, new Date());
   return `마지막 백업: ${new Date(lastBackupAt).toLocaleDateString("ko-KR")} (${days === 0 ? "오늘" : `${days}일 전`})`;
 }
@@ -16,12 +16,12 @@ export function BackupSection({ lastBackupAt }: { lastBackupAt?: string }) {
 
   async function handleCsv() {
     const count = await exportCsv();
-    setMessage(`기록 ${count}건을 표 파일(CSV)로 저장했습니다.`);
+    setMessage(`기록 ${count}건을 표 파일(CSV)로 저장했어요.`);
   }
 
   async function handleExport() {
     await exportBackup();
-    setMessage("백업 파일을 저장했습니다. 클라우드 드라이브 등 이 기기 밖에도 보관해 두세요.");
+    setMessage("백업 파일을 저장했어요. 클라우드 드라이브 등 이 기기 밖에도 보관해 두세요.");
   }
 
   async function handleRestore(event: ChangeEvent<HTMLInputElement>) {
@@ -33,11 +33,11 @@ export function BackupSection({ lastBackupAt }: { lastBackupAt?: string }) {
     try {
       const backup = parseBackup(await file.text());
       const summary = `${new Date(backup.exportedAt).toLocaleDateString("ko-KR")} 백업, 수련 ${backup.data.sessions.length}건`;
-      if (!window.confirm(`${summary}으로 현재 데이터를 모두 교체할까요? 지금 기록은 지워지며 되돌릴 수 없습니다.`)) return;
+      if (!window.confirm(`${summary}으로 현재 데이터를 모두 교체할까요? 지금 기록은 지워지며 되돌릴 수 없어요.`)) return;
       await restoreBackup(backup);
-      setMessage(`복원했습니다 (${summary}).`);
+      setMessage(`복원했어요 (${summary}).`);
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "복원하지 못했습니다.");
+      setMessage(error instanceof Error ? error.message : "복원하지 못했어요.");
     }
   }
 
@@ -54,7 +54,7 @@ export function BackupSection({ lastBackupAt }: { lastBackupAt?: string }) {
         </Button>
       </div>
       <Button type="button" variant="ghost" className="w-full" onClick={handleCsv}>기록 표(CSV)로 내보내기</Button>
-      <p className="text-xs text-muted-foreground">CSV는 엑셀·구글 시트에서 보는 용도이고, 복원은 백업 파일로만 됩니다.</p>
+      <p className="text-xs text-muted-foreground">CSV는 엑셀·구글 시트에서 보는 용도이고, 복원은 백업 파일로만 돼요.</p>
       {message && <p role="status" className="text-sm">{message}</p>}
     </div>
   );

@@ -57,10 +57,10 @@ export function parseBackup(text: string): BackupFile {
   try {
     json = JSON.parse(text);
   } catch {
-    throw new Error("JSON 파일이 아닙니다.");
+    throw new Error("JSON 파일이 아니에요.");
   }
   const result = backupSchema.safeParse(json);
-  if (!result.success) throw new Error("매트노트 백업 파일이 아니거나 내용이 손상되었습니다.");
+  if (!result.success) throw new Error("매트노트 백업 파일이 아니거나 내용이 손상됐어요.");
   return result.data;
 }
 

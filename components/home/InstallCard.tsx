@@ -56,8 +56,8 @@ function useInstallPrompt() {
   return prompt;
 }
 
-const IOS_STEPS = ["사파리 아래쪽 공유 버튼(네모에 위쪽 화살표)을 누릅니다.", "목록에서 \"홈 화면에 추가\"를 누릅니다.", "오른쪽 위 \"추가\"를 누르면 앱처럼 열립니다."];
-const OTHER_STEPS = ["브라우저 오른쪽 위 메뉴(⋮)를 누릅니다.", "\"홈 화면에 추가\" 또는 \"앱 설치\"를 누릅니다."];
+const IOS_STEPS = ["사파리 아래쪽 공유 버튼(네모에 위쪽 화살표)을 눌러요.", "목록에서 \"홈 화면에 추가\"를 눌러요.", "오른쪽 위 \"추가\"를 누르면 앱처럼 열려요."];
+const OTHER_STEPS = ["브라우저 오른쪽 위 메뉴(⋮)를 눌러요.", "\"홈 화면에 추가\" 또는 \"앱 설치\"를 눌러요."];
 
 export function InstallCard() {
   const mode = useSyncExternalStore(subscribe, readMode, () => "hidden" as Mode);
@@ -67,8 +67,8 @@ export function InstallCard() {
     <section className="mb-4 rounded-xl border p-4">
       <h2 className="mb-1 font-semibold">홈 화면에 추가하세요</h2>
       <p className="mb-2 text-sm text-muted-foreground">
-        앱처럼 바로 열리고, 인터넷이 없어도 쓸 수 있습니다.
-        {mode === "ios" && " 아이폰 사파리는 오래 열지 않은 사이트의 저장 데이터를 지울 수 있는데, 홈 화면에 추가하면 기록이 더 안전하게 남습니다."}
+        앱처럼 바로 열리고, 인터넷이 없어도 쓸 수 있어요.
+        {mode === "ios" && " 아이폰 사파리는 오래 열지 않은 사이트의 저장 데이터를 지울 수 있는데, 홈 화면에 추가하면 기록이 더 안전하게 남아요."}
       </p>
       {prompt
         ? <Button className="w-full" onClick={() => prompt.prompt()}>앱 설치하기</Button>

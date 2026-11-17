@@ -9,6 +9,8 @@ import { SELECT_CLASS } from "@/components/ui/select-class";
 
 export { SELECT_CLASS };
 
+const ROW_GRID = "grid grid-cols-[2.75rem_minmax(0,1fr)_minmax(0,1.25fr)] gap-2";
+
 // F-04: 한 줄 = 서브미션 1건. 상대는 벨트만 기록하고 이름은 받지 않는다.
 // techniques: 이름순 기술 목록 (기록 화면이 폼 값과 함께 한 번에 읽어 넘긴다).
 export function SparringFields({ form, techniques }: { form: UseFormReturn<RecordInput>; techniques: Technique[] }) {
@@ -25,12 +27,18 @@ export function SparringFields({ form, techniques }: { form: UseFormReturn<Recor
 
   return (
     <div className="space-y-3">
+      {/* 칸 안에는 값만 보여서 "1"이 무엇인지 모르므로, 줄 위에 칸 이름을 한 번 적는다 (화면 낭독기는 각 칸의 aria-label을 읽는다) */}
+      {fields.length > 0 && (
+        <div aria-hidden className={`${ROW_GRID} -mb-1 px-3 text-xs text-muted-foreground`}>
+          <span>라운드</span><span>상대 벨트</span><span>결과</span>
+        </div>
+      )}
       {fields.map((field, index) => {
         const rowError = formState.errors.sparring?.[index];
         const message = rowError?.techniqueId?.message ?? rowError?.roundNo?.message;
         return (
-        <div key={field.id} className="grid grid-cols-[3.5rem_minmax(0,1fr)_minmax(0,1fr)] gap-2 rounded-lg border p-3">
-          <input type="number" min={1} aria-label="라운드" className={SELECT_CLASS}
+        <div key={field.id} className={`${ROW_GRID} rounded-lg border p-3`}>
+          <input type="number" min={1} inputMode="numeric" aria-label="라운드" className={`${SELECT_CLASS} text-center [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none`}
             {...register(`sparring.${index}.roundNo`, { valueAsNumber: true })} />
           <select aria-label="상대 벨트" className={SELECT_CLASS} {...register(`sparring.${index}.partnerBelt`)}>
             {BELTS.map((b) => <option key={b} value={b}>{BELT_LABELS[b]}</option>)}
@@ -38,13 +46,14 @@ export function SparringFields({ form, techniques }: { form: UseFormReturn<Recor
           <select aria-label="결과" className={SELECT_CLASS} {...register(`sparring.${index}.result`)}>
             {SPARRING_RESULTS.map((r) => <option key={r} value={r}>{RESULT_LABELS[r]}</option>)}
           </select>
-          <select aria-label="서브미션 기술" className={`${SELECT_CLASS} col-span-2`}
+          {/* 기술 이름이 길어(최대 19자) 한 줄을 다 쓴다. 고른 뒤에도 이름이 끝까지 보여야 맞게 골랐는지 안다 */}
+          <select aria-label="서브미션 기술" className={`${SELECT_CLASS} col-span-3`}
             {...register(`sparring.${index}.techniqueId`, { valueAsNumber: true })}>
             <option value={0}>기술 선택</option>
             {techniques.map((t) => <option key={t.id} value={t.id}>{t.nameKo}</option>)}
           </select>
-          <Button type="button" variant="ghost" size="sm" onClick={() => remove(index)}>삭제</Button>
           {message && <p className="col-span-3 text-sm text-destructive">{message}</p>}
+          <Button type="button" variant="ghost" size="sm" className="col-span-3 -mb-1 justify-self-end text-muted-foreground" aria-label={`${index + 1}번째 스파링 결과 삭제`} onClick={() => remove(index)}>삭제</Button>
         </div>
         );
       })}

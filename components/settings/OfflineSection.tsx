@@ -24,7 +24,7 @@ export function OfflineSection() {
       await saveAllImages(setSaved);
       setSaved(await countSavedImages());
     } catch (e) {
-      setError(e instanceof Error ? e.message : "그림을 받지 못했습니다.");
+      setError(e instanceof Error ? e.message : "그림을 받지 못했어요.");
     } finally {
       setBusy(false);
     }
@@ -38,7 +38,7 @@ export function OfflineSection() {
       </p>
       <p className="text-sm">저장된 기술 그림: <b>{saved ?? "-"}</b> / {TOTAL}장</p>
       <Button type="button" variant="outline" className="w-full" disabled={busy || complete || saved === null} onClick={handleSave}>
-        {complete ? "모두 받아 두었습니다" : busy ? `받는 중… ${saved ?? 0}/${TOTAL}` : "기술 그림 미리 받기"}
+        {complete ? "모두 받아 두었어요" : busy ? `받는 중… ${saved ?? 0}/${TOTAL}` : "기술 그림 미리 받기"}
       </Button>
       {error && <p role="alert" className="text-sm text-destructive">{error} 연결을 확인하고 다시 눌러 주세요.</p>}
     </div>

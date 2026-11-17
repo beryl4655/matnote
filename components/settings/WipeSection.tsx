@@ -13,7 +13,7 @@ export function WipeSection() {
 
   async function handleWipe() {
     const typed = window.prompt(
-      `이 기기의 기록·메모·설정을 모두 지웁니다. 되돌릴 수 없으니 필요하면 먼저 백업 파일을 저장하세요. (이미 내려받은 백업·CSV 파일은 지워지지 않습니다.)\n\n계속하려면 "${CONFIRM_WORD}"를 입력하세요.`,
+      `이 기기의 기록·메모·설정을 모두 지워요. 되돌릴 수 없으니 필요하면 먼저 백업 파일을 저장하세요. (이미 내려받은 백업·CSV 파일은 지워지지 않아요.)\n\n계속하려면 "${CONFIRM_WORD}"를 입력하세요.`,
     );
     if (typed?.trim() !== CONFIRM_WORD) return;
     setBusy(true);
@@ -22,14 +22,14 @@ export function WipeSection() {
       await wipeAllData();
       window.location.href = "/";
     } catch {
-      setError("다 지우지 못했습니다. 매트노트가 열린 다른 탭이나 앱 창을 모두 닫고 다시 눌러 주세요.");
+      setError("다 지우지 못했어요. 매트노트가 열린 다른 탭이나 앱 창을 모두 닫고 다시 눌러 주세요.");
       setBusy(false);
     }
   }
 
   return (
     <div className="space-y-2">
-      <p className="text-sm text-muted-foreground">폰을 바꾸거나 다른 사람에게 줄 때 이 기기에 남은 매트노트 기록을 모두 지웁니다.</p>
+      <p className="text-sm text-muted-foreground">폰을 바꾸거나 다른 사람에게 줄 때 이 기기에 남은 매트노트 기록을 모두 지워요.</p>
       <Button type="button" variant="outline" className="w-full border-destructive/50 text-destructive" disabled={busy} onClick={handleWipe}>
         {busy ? "지우는 중…" : "이 기기에서 매트노트 데이터 모두 지우기"}
       </Button>

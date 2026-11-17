@@ -41,7 +41,7 @@ function useSearchResults(query: string, names: Map<number, string>) {
 }
 
 async function confirmAndDelete(id: number) {
-  if (window.confirm("이 기록을 삭제할까요? 스파링 기록도 함께 지워지며 되돌릴 수 없습니다.")) await deleteRecord(id);
+  if (window.confirm("이 기록을 삭제할까요? 스파링 기록도 함께 지워지며 되돌릴 수 없어요.")) await deleteRecord(id);
 }
 
 function RecordList({ sessions, events, names, empty }: { sessions?: TrainingSession[]; events: SparringEvent[]; names: Map<number, string>; empty: string }) {
@@ -83,7 +83,7 @@ function MonthView({ names }: { names: Map<number, string> }) {
       </div>
       <MonthCalendar month={month} activeDates={new Set(sessions?.map((s) => s.date))}
         selectedDate={selectedDate} onSelect={setSelectedDate} />
-      <RecordList sessions={visible} events={events} names={names} empty="이 달에는 기록이 없습니다." />
+      <RecordList sessions={visible} events={events} names={names} empty="이 달에는 기록이 없어요." />
     </>
   );
 }
@@ -99,7 +99,7 @@ export default function RecordsPage() {
       {query.trim()
         ? <>
             <p className="text-sm text-muted-foreground">{results.sessions ? `${results.sessions.length}개 기록` : "찾는 중…"}</p>
-            <RecordList sessions={results.sessions} events={results.events} names={names} empty="맞는 기록이 없습니다." />
+            <RecordList sessions={results.sessions} events={results.events} names={names} empty="맞는 기록이 없어요." />
           </>
         : <MonthView names={names} />}
     </PageShell>

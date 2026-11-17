@@ -23,7 +23,7 @@ const withExtra = structuredClone(valid) as typeof valid & { data: { sparringEve
 withExtra.data.sparringEvents[0].partnerName = "홍길동";
 assert.equal("partnerName" in parseBackup(JSON.stringify(withExtra)).data.sparringEvents[0], false);
 
-assert.throws(() => parseBackup("not json"), /JSON 파일이 아닙니다/);
+assert.throws(() => parseBackup("not json"), /JSON 파일이 아니에요/);
 assert.throws(() => parseBackup(JSON.stringify({ ...valid, app: "other" })), /백업 파일이 아니/);
 assert.throws(() => parseBackup(JSON.stringify({ ...valid, version: 2 })), /백업 파일이 아니/);
 const badBelt = structuredClone(valid);

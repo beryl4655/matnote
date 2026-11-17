@@ -21,7 +21,7 @@ export async function saveAllImages(onProgress: (done: number) => void) {
   for (const url of TECHNIQUE_IMAGE_URLS) {
     if (saved.has(url)) continue;
     const response = await fetch(url);
-    if (!response.ok) throw new Error(`그림을 받지 못했습니다 (${response.status}).`);
+    if (!response.ok) throw new Error(`그림을 받지 못했어요 (${response.status}).`);
     await cache.put(url, response);
     onProgress(++done);
   }

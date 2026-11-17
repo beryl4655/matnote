@@ -169,7 +169,7 @@ function RecordForm({ editId, techniqueName }: { editId?: number; techniqueName?
       setSaved(true);
       router.push(editId ? "/records/" : "/");
     } catch {
-      setSaveError("저장하지 못했습니다. 입력 내용은 그대로 있으니 다시 시도하세요.");
+      setSaveError("저장하지 못했어요. 입력한 내용은 그대로 있으니 다시 눌러 주세요.");
     }
   }
 

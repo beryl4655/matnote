@@ -26,7 +26,7 @@ const BACKUP_NUDGE_MIN_RECORDS = 3;
 function BackupReminder({ neverBackedUp }: { neverBackedUp: boolean }) {
   return (
     <Link href="/settings/" className="mb-4 block rounded-lg border border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/60 p-3 text-sm text-amber-900 dark:text-amber-200">
-      {neverBackedUp ? "아직 백업하지 않았습니다." : `백업한 지 ${BACKUP_REMINDER_DAYS}일이 넘었습니다.`}{" "}
+      {neverBackedUp ? "아직 백업하지 않았어요." : `백업한 지 ${BACKUP_REMINDER_DAYS}일이 넘었어요.`}{" "}
       기기를 잃어버리면 기록도 사라지니 설정에서 백업 파일을 저장하세요. →
     </Link>
   );

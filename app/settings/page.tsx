@@ -16,13 +16,13 @@ import { InstallCard } from "@/components/home/InstallCard";
 import { ShareAppSection } from "@/components/settings/ShareAppSection";
 
 const PRIVACY_POINTS = [
-  "회원가입·로그인이 없고 이름·연락처를 묻지 않습니다.",
-  "기록·즐겨찾기는 이 기기 안에만 저장되며 자동으로 어떤 서버에도 보내지 않습니다. 아래 버튼을 직접 누를 때만 적힌 정보가 그 서비스로 전달됩니다.",
-  "매트노트는 위치를 받지 않습니다. 도장 찾기의 지도 버튼을 누를 때만 '주짓수' 또는 내가 적은 도장 이름이 카카오맵·네이버지도 검색어로 전달됩니다.",
-  "대회 공식 페이지·영상 링크는 누를 때만 그 사이트로 이동합니다.",
-  "'캘린더에 추가'는 기기 안에서 일정 파일을 만듭니다. '구글 캘린더에 추가'를 누르면 고른 요일·시작 시간·수련 시간, 매주 반복 설정, 일정 제목과 매트노트 기록 화면 주소가 구글 캘린더 화면으로 전달됩니다.",
-  "'공유하기'를 누르면 이번 달 수련 횟수·시간, 연속 수련 주, 가장 많이 한 기술, 업적 수가 담긴 카드 그림이 내가 고른 앱으로만 전달됩니다.",
-  "광고·방문 분석 도구를 쓰지 않습니다.",
+  "회원가입·로그인이 없고 이름·연락처를 묻지 않아요.",
+  "기록·즐겨찾기는 이 기기 안에만 저장되고, 자동으로 어떤 서버에도 보내지 않아요. 아래 버튼을 직접 누를 때만 적힌 정보가 그 서비스로 전달돼요.",
+  "매트노트는 위치를 받지 않아요. 도장 찾기의 지도 버튼을 누를 때만 '주짓수' 또는 내가 적은 도장 이름이 카카오맵·네이버지도 검색어로 전달돼요.",
+  "대회 공식 페이지·영상 링크는 누를 때만 그 사이트로 이동해요.",
+  "'캘린더에 추가'는 기기 안에서 일정 파일을 만들어요. '구글 캘린더에 추가'를 누르면 고른 요일·시작 시간·수련 시간, 매주 반복 설정, 일정 제목과 매트노트 기록 화면 주소가 구글 캘린더 화면으로 전달돼요.",
+  "'공유하기'를 누르면 이번 달 수련 횟수·시간, 연속 수련 주, 가장 많이 한 기술, 업적 수가 담긴 카드 그림이 내가 고른 앱으로만 전달돼요.",
+  "광고·방문 분석 도구를 쓰지 않아요.",
 ];
 
 // 저장값을 읽는 동안 자리만 잡아 두는 빈칸 (실제 칸과 높이를 맞춰 화면이 밀리지 않게)
@@ -48,7 +48,7 @@ export default function SettingsPage() {
         <section className="space-y-3">
           <h2 className="font-bold">수련 목표</h2>
           {loaded ? <GoalForm value={{ promotedAt: settings?.promotedAt, weeklyGoal: settings?.weeklyGoal }} /> : <div className={GOAL_PLACEHOLDER} />}
-          <p className="text-xs text-muted-foreground">정해 두면 홈에서 이번 주 달성도와 승급 후 수련 횟수를 보여 줍니다.</p>
+          <p className="text-xs text-muted-foreground">정해 두면 홈에서 이번 주 달성도와 승급 후 수련 횟수를 보여 줘요.</p>
         </section>
         <section className="space-y-3">
           <h2 className="font-bold">백업·복원</h2>
@@ -76,12 +76,12 @@ export default function SettingsPage() {
           <ul className="list-disc space-y-1.5 pl-5">
             {PRIVACY_POINTS.map((p) => <li key={p}>{p}</li>)}
           </ul>
-          <p>브라우저 데이터를 지우거나 기기를 바꾸면 기록이 사라집니다. 정기적으로 백업 파일을 저장해 두세요.</p>
+          <p>브라우저 데이터를 지우거나 기기를 바꾸면 기록이 사라져요. 정기적으로 백업 파일을 저장해 두세요.</p>
         </section>
         <section className="space-y-1 text-sm text-muted-foreground">
           <h2 className="font-bold text-foreground">앱에 담긴 정보</h2>
           <p>기술 교본 {TECHNIQUE_INDEX.length}개 · 대회 일정 {COMPETITIONS.length}개</p>
-          <p>대회 일정 최종 확인 {latest(COMPETITIONS.map((c) => c.verifiedAt))} · 도장 찾기는 지도 앱으로 연결합니다.</p>
+          <p>대회 일정 최종 확인 {latest(COMPETITIONS.map((c) => c.verifiedAt))} · 도장 찾기는 지도 앱으로 연결해요.</p>
           <p>앱 버전: {process.env.NEXT_PUBLIC_BUILD_TIME} 업데이트</p>
           <Link href="/intro/" className="-ml-1 flex min-h-10 items-center px-1 font-medium text-foreground underline-offset-2 hover:underline">앱 소개 보기 ›</Link>
         </section>
