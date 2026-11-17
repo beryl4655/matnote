@@ -13,6 +13,12 @@ const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); // 
 const daysFrom = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / MS_PER_DAY);
 const label = (c) => `${c.id} ${c.name}`;
 
+// 날짜가 틀리면 아래 비교가 조용히 빠지므로 먼저 따로 알린다 (형식 YYYY-MM-DD + 실제 있는 날짜)
+const DATE_FIELDS = ["startDate", "endDate", "registrationDeadline", "verifiedAt"];
+const isValidDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
+const badDates = competitions.flatMap((c) => DATE_FIELDS.filter((k) => c[k] != null && !(typeof c[k] === "string" && isValidDate(c[k]))).map((k) => `${label(c)} — ${k}: ${JSON.stringify(c[k])}`));
+const noStart = competitions.filter((c) => !c.startDate || !c.verifiedAt).map((c) => `${label(c)} — 시작일 또는 확인일 없음`);
+
 const ended = competitions.filter((c) => (c.endDate ?? c.startDate) < today);
 const upcoming = competitions.filter((c) => !ended.includes(c));
 const deadlineSoon = upcoming.filter((c) => c.registrationDeadline && daysFrom(today, c.registrationDeadline) >= 0 && daysFrom(today, c.registrationDeadline) <= DEADLINE_SOON_DAYS);
@@ -37,6 +43,7 @@ const blocked = results.filter(([, s]) => s === 403);
 
 const section = (title, lines) => console.log(`\n■ ${title} (${lines.length})\n${lines.length ? lines.map((l) => `  - ${l}`).join("\n") : "  - 없음"}`);
 console.log(`대회 정보 점검 · 기준일 ${today} · 전체 ${competitions.length}개 (예정 ${upcoming.length}개)`);
+section("잘못된 날짜 — 먼저 고치세요 (아래 결과에서 빠질 수 있음)", [...badDates, ...noStart]);
 section("이미 끝난 대회 — 삭제 후보", ended.map((c) => `${label(c)} (${c.endDate ?? c.startDate})`));
 section(`${DEADLINE_SOON_DAYS}일 안에 접수 마감`, deadlineSoon.map((c) => `${label(c)} — 마감 ${c.registrationDeadline} (D-${daysFrom(today, c.registrationDeadline)})`));
 section(`${STALE_DAYS}일 넘게 다시 확인 안 함`, stale.map((c) => `${label(c)} — 마지막 확인 ${c.verifiedAt}`));
