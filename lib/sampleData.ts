@@ -3,9 +3,10 @@ import { shiftDays } from "@/lib/insights";
 import { localIsoDate } from "@/lib/date";
 import { deleteRecord, saveRecord } from "@/lib/recordStore";
 import type { RecordInput, SparringInput } from "@/lib/record";
+import type { TrainingSession } from "@/lib/db";
 
 // 화면 확인용 예시 기록 (설정 화면 주소 끝에 #demo 를 붙였을 때만 버튼이 보인다).
-// 메모 앞의 표시로 예시를 구분한다 — 따로 칸을 만들면 백업·복원 때 사라져 진짜 기록과 섞이기 때문.
+// 메모 앞 표시는 화면에서 예시임을 알아보기 위한 것이고, 지울 대상은 아래 저장 목록으로만 정한다.
 export const SAMPLE_NOTE_PREFIX = "[예시]";
 
 type SparringSample = [SparringInput["partnerBelt"], SparringInput["result"], string];
@@ -26,34 +27,67 @@ const SAMPLES: Sample[] = [
   { daysAgo: 34, type: "class", min: 120, techniques: ["플라워 스윕"], note: "첫 수업. 다 낯설다" },
 ];
 
+// 지울 때 진짜 기록을 절대 건드리지 않도록, 넣은 예시의 번호와 내용(날짜·유형·시간·기술·메모)을 이 폰에 적어 둔다.
+// 지울 때는 그 목록에 있고 내용이 하나도 안 바뀐 기록만 지운다 — 직접 쓴 기록은 목록에 없고, 고친 예시는 남긴다.
+const STORE_KEY = "matnote-sample-records";
+type Fingerprint = Pick<TrainingSession, "id" | "date" | "type" | "durationMin" | "techniqueIds" | "note">;
+const fingerprint = (s: TrainingSession): string => JSON.stringify({ id: s.id, date: s.date, type: s.type, durationMin: s.durationMin, techniqueIds: s.techniqueIds, note: s.note } satisfies Fingerprint);
+
+function readStored(): string[] {
+  try {
+    const parsed: unknown = JSON.parse(localStorage.getItem(STORE_KEY) ?? "[]");
+    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeStored(list: string[]) {
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify(list));
+  } catch {
+    // 저장이 안 되면 목록이 비어 아무것도 지우지 않는다 (안전한 쪽).
+  }
+}
+
+const sampleNote = (s: Sample) => `${SAMPLE_NOTE_PREFIX} ${s.note}`.trim();
+
 export async function addSampleRecords(): Promise<number> {
   const techniques = await db.techniques.toArray();
   const idOf = (name: string) => techniques.find((t) => t.nameKo === name)?.id ?? 0;
   const today = localIsoDate();
+  const added: string[] = [];
   for (const s of SAMPLES) {
     const sparring = (s.sparring ?? []).map(([partnerBelt, result, tech], i) => ({ roundNo: i + 1, partnerBelt, result, techniqueId: idOf(tech) }));
-    await saveRecord({
+    const id = await saveRecord({
       date: shiftDays(today, -s.daysAgo), type: s.type, durationMin: s.min,
       techniqueIds: s.techniques.map(idOf).filter(Boolean),
       note: sampleNote(s),
       sparring: sparring.filter((e) => e.techniqueId),
     });
+    const saved = await db.sessions.get(id);
+    if (saved) added.push(fingerprint(saved));
   }
-  return SAMPLES.length;
+  writeStored([...readStored(), ...added]);
+  return added.length;
 }
 
-// 지울 때는 "[예시]로 시작"이 아니라 넣었던 메모와 글자까지 똑같은 기록만 예시로 본다.
-// 사용자가 우연히 [예시]로 시작하는 메모를 썼거나 예시 메모를 고쳤다면 진짜 기록으로 두고 지우지 않는다.
-const sampleNote = (s: Sample) => `${SAMPLE_NOTE_PREFIX} ${s.note}`.trim();
-const SAMPLE_NOTES = new Set(SAMPLES.map(sampleNote));
-export const isSampleRecord = (note: string | undefined) => note !== undefined && SAMPLE_NOTES.has(note);
+// 목록에 있고 지금 내용이 넣었을 때와 똑같은 기록만 돌려준다.
+async function untouchedSamples(): Promise<TrainingSession[]> {
+  const stored = new Set(readStored());
+  const idOf = (f: string) => { try { return (JSON.parse(f) as Fingerprint).id; } catch { return undefined; } };
+  const ids = [...stored].map(idOf).filter((id): id is number => typeof id === "number");
+  const rows = await db.sessions.bulkGet(ids);
+  return rows.filter((r): r is TrainingSession => !!r && stored.has(fingerprint(r)));
+}
 
 export async function removeSampleRecords(): Promise<number> {
-  const samples = await db.sessions.filter((s) => isSampleRecord(s.note)).toArray();
+  const samples = await untouchedSamples();
   for (const s of samples) await deleteRecord(s.id!);
+  writeStored([]); // 남은 것(고친 예시)은 이제 진짜 기록으로 본다
   return samples.length;
 }
 
-export function countSampleRecords() {
-  return db.sessions.filter((s) => isSampleRecord(s.note)).count();
+export async function countSampleRecords(): Promise<number> {
+  return (await untouchedSamples()).length;
 }
