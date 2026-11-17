@@ -23,21 +23,6 @@ function font(px: number, weight = 700) {
   return `${weight} ${px}px ${FONT}`;
 }
 
-// 흰 띠 로고 (앱 아이콘과 같은 모양)
-function drawBelt(ctx: CanvasRenderingContext2D, x: number, y: number, width: number) {
-  const h = width * 0.15;
-  ctx.fillStyle = FG;
-  if (typeof ctx.roundRect === "function") {
-    ctx.beginPath();
-    ctx.roundRect(x, y, width, h, h * 0.15);
-    ctx.fill();
-  } else {
-    ctx.fillRect(x, y, width, h); // 둥근 사각형을 못 그리는 옛 브라우저(iOS 15 이하)
-  }
-  ctx.fillStyle = BG;
-  ctx.fillRect(x + width * 0.64, y, width * 0.17, h);
-}
-
 function drawStat(ctx: CanvasRenderingContext2D, x: number, y: number, label: string, value: string) {
   ctx.fillStyle = MUTED;
   ctx.font = font(40, 500);
@@ -51,25 +36,25 @@ export function drawShareCard(ctx: CanvasRenderingContext2D, d: ShareCardData) {
   ctx.fillStyle = BG;
   ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
   ctx.textBaseline = "alphabetic";
-  drawBelt(ctx, PAD, PAD, 220);
+  // 위쪽 로고를 뺀 만큼 내용을 위로 올려 카드 안에서 균형을 맞춘다
 
   ctx.fillStyle = FG;
   ctx.font = font(84);
-  ctx.fillText(`${d.monthLabel}의 매트노트`, PAD, 330);
+  ctx.fillText(`${d.monthLabel}의 매트노트`, PAD, 220);
 
   const col2 = CARD_WIDTH / 2 + 20;
-  drawStat(ctx, PAD, 480, "수련", `${d.sessions}회`);
-  drawStat(ctx, col2, 480, "수련 시간", d.timeLabel);
-  drawStat(ctx, PAD, 720, "연속 수련", `🔥 ${d.streakWeeks}주`);
-  drawStat(ctx, col2, 720, "업적", `🏅 ${d.badges}/${d.totalBadges}`);
+  drawStat(ctx, PAD, 400, "수련", `${d.sessions}회`);
+  drawStat(ctx, col2, 400, "수련 시간", d.timeLabel);
+  drawStat(ctx, PAD, 650, "연속 수련", `🔥 ${d.streakWeeks}주`);
+  drawStat(ctx, col2, 650, "업적", `🏅 ${d.badges}/${d.totalBadges}`);
 
   if (d.topTechnique) {
     ctx.fillStyle = MUTED;
     ctx.font = font(40, 500);
-    ctx.fillText("가장 많이 연습한 기술", PAD, 960);
+    ctx.fillText("가장 많이 연습한 기술", PAD, 900);
     ctx.fillStyle = ACCENT;
     ctx.font = font(76);
-    ctx.fillText(d.topTechnique, PAD, 1060, CARD_WIDTH - PAD * 2);
+    ctx.fillText(d.topTechnique, PAD, 1000, CARD_WIDTH - PAD * 2);
   }
 
   ctx.fillStyle = MUTED;

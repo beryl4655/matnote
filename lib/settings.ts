@@ -22,7 +22,9 @@ export type Goals = { promotedAt?: string; weeklyGoal?: number };
 
 // 승급일·주간 목표 중 넘긴 항목만 바꾼다. 값이 undefined면 그 항목을 지운다.
 // update는 그 항목만 바꿔서, 즐겨찾기·백업 시각 저장과 겹쳐도 서로 덮어쓰지 않는다.
+// 처음 쓰는 사람은 설정 행이 아직 없으므로 먼저 만든 뒤 저장한다 (없으면 update가 아무것도 하지 않아 입력이 사라짐).
 export async function saveGoals(goals: Goals) {
+  await ensureSettings();
   await db.settings.update(SETTINGS_ID, goals);
 }
 

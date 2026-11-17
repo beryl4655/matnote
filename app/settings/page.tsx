@@ -25,11 +25,17 @@ const PRIVACY_POINTS = [
   "광고·방문 분석 도구를 쓰지 않습니다.",
 ];
 
+// 저장값을 읽는 동안 자리만 잡아 두는 빈칸 (실제 칸과 높이를 맞춰 화면이 밀리지 않게)
+const PROFILE_PLACEHOLDER = "h-16";
+const GOAL_PLACEHOLDER = "h-[9.5rem]";
+const BACKUP_PLACEHOLDER = "h-36";
+
 const latest = (dates: string[]) => dates.sort().at(-1) ?? "-";
 
 export default function SettingsPage() {
   const settings = useLiveQuery(loadSettings);
-  if (settings === undefined) return <PageShell title="설정"><p className="loading-delayed text-muted-foreground">불러오는 중…</p></PageShell>;
+  // 기기 저장소를 읽는 동안에도 화면 전체를 비우지 않는다: 저장값이 필요한 칸만 같은 높이의 빈자리로 두고 나머지는 바로 그린다.
+  const loaded = settings !== undefined;
 
   return (
     <PageShell title="설정">
@@ -37,18 +43,16 @@ export default function SettingsPage() {
         <section className="space-y-3">
           <h2 className="font-bold">내 벨트</h2>
           {/* 복원으로 벨트가 바뀌면 폼 초기값도 다시 읽도록 값 기준으로 key를 준다. */}
-          <ProfileForm belt={settings?.belt ?? "white"} stripes={settings?.stripes ?? 0} />
+          {loaded ? <ProfileForm belt={settings?.belt ?? "white"} stripes={settings?.stripes ?? 0} /> : <div className={PROFILE_PLACEHOLDER} />}
         </section>
-        {settings && (
-          <section className="space-y-3">
-            <h2 className="font-bold">수련 목표</h2>
-            <GoalForm value={{ promotedAt: settings.promotedAt, weeklyGoal: settings.weeklyGoal }} />
-            <p className="text-xs text-muted-foreground">정해 두면 홈에서 이번 주 달성도와 승급 후 수련 횟수를 보여 줍니다.</p>
-          </section>
-        )}
+        <section className="space-y-3">
+          <h2 className="font-bold">수련 목표</h2>
+          {loaded ? <GoalForm value={{ promotedAt: settings?.promotedAt, weeklyGoal: settings?.weeklyGoal }} /> : <div className={GOAL_PLACEHOLDER} />}
+          <p className="text-xs text-muted-foreground">정해 두면 홈에서 이번 주 달성도와 승급 후 수련 횟수를 보여 줍니다.</p>
+        </section>
         <section className="space-y-3">
           <h2 className="font-bold">백업·복원</h2>
-          <BackupSection lastBackupAt={settings?.lastBackupAt} />
+          {loaded ? <BackupSection lastBackupAt={settings?.lastBackupAt} /> : <div className={BACKUP_PLACEHOLDER} />}
         </section>
         <section className="space-y-3">
           <h2 className="font-bold">화면 테마</h2>
@@ -78,6 +82,7 @@ export default function SettingsPage() {
           <h2 className="font-bold text-foreground">앱에 담긴 정보</h2>
           <p>기술 교본 {TECHNIQUE_INDEX.length}개 · 대회 일정 {COMPETITIONS.length}개</p>
           <p>대회 일정 최종 확인 {latest(COMPETITIONS.map((c) => c.verifiedAt))} · 도장 찾기는 지도 앱으로 연결합니다.</p>
+          <p>앱 버전: {process.env.NEXT_PUBLIC_BUILD_TIME} 업데이트</p>
           <Link href="/intro/" className="-ml-1 flex min-h-10 items-center px-1 font-medium text-foreground underline-offset-2 hover:underline">앱 소개 보기 ›</Link>
         </section>
         <section className="space-y-3 pb-4">
