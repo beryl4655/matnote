@@ -48,11 +48,13 @@ export async function addTechniqueToRecord(sessionId: number, techniqueId: numbe
 }
 
 export async function loadQuickTechniqueIds(): Promise<number[]> {
-  const frequent = await frequentTechniqueIds();
-  // 기록이 적을 때 빈자리는 흰띠 기본기로 채운다 (DB 순서대로면 테이크다운만 나온다)
-  const starters = (await db.techniques.where("nameKo").anyOf(STARTER_TECHNIQUES).toArray())
-    .sort((a, b) => STARTER_TECHNIQUES.indexOf(a.nameKo) - STARTER_TECHNIQUES.indexOf(b.nameKo)).map((t) => t.id!);
   const allIds = (await db.techniques.toCollection().primaryKeys()) as number[];
+  const exists = new Set(allIds);
+  const frequent = (await frequentTechniqueIds()).filter((id) => exists.has(id)); // 없어진 기술 번호가 칸을 차지하지 않게
+  // 기록이 적을 때 빈자리는 흰띠 기본기로 채운다 (DB 순서대로면 테이크다운만 나온다).
+  // 복원한 백업에 같은 이름 기술이 둘 있어도 칩이 두 번 나오지 않게 이름마다 하나만 쓴다 (reverse: 같은 이름이면 번호가 작은 기본 기술이 남게).
+  const byName = new Map((await db.techniques.where("nameKo").anyOf(STARTER_TECHNIQUES).reverse().toArray()).map((t) => [t.nameKo, t.id!]));
+  const starters = STARTER_TECHNIQUES.flatMap((n) => byName.get(n) ?? []);
   return [...new Set([...frequent, ...starters, ...allIds])].slice(0, QUICK_TECHNIQUE_COUNT);
 }
 
