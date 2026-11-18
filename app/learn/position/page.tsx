@@ -29,7 +29,7 @@ function TypeSection({ type, items, marks }: { type: string; items: TechniqueInd
                 <span className="block">{t.nameKo}</span>
                 <span className="block text-xs text-muted-foreground">{t.nameEn}<MarkBadges practiced={practicedNames.has(t.nameKo)} noted={notedNames.has(t.nameKo)} /></span>
               </span>
-              <span className="shrink-0 text-xs text-muted-foreground">{t.level} ›</span>
+              <span className="shrink-0 text-xs text-muted-foreground">{t.level}&nbsp;›</span>
             </Link>
           </li>
         ))}
@@ -45,7 +45,7 @@ function PositionContent() {
     return (
       <PageShell title="자세">
         <p className="text-muted-foreground">찾는 자세가 없어요.</p>
-        <Link href="/learn/?tab=positions" className="-ml-1 mt-2 flex min-h-11 items-center px-1 font-medium underline-offset-2 hover:underline">자세 목록으로 돌아가기 ›</Link>
+        <Link href="/learn/?tab=positions" className="-ml-1 mt-2 flex min-h-11 items-center px-1 font-medium underline-offset-2 hover:underline">자세 목록으로 돌아가기&nbsp;›</Link>
       </PageShell>
     );
   }

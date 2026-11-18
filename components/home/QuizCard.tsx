@@ -15,7 +15,7 @@ export function QuizCard({ today }: { today: string }) {
       <span className="min-w-0 flex-1">
         <span className="block font-semibold">{done ? "오늘 퀴즈 완료" : "오늘의 기술 퀴즈"}</span>
         <span className="block text-sm text-muted-foreground">
-          {done ? "내일 새 문제가 열려요" : "그림 보고 기술 맞히기 · 10초"}{streak > 0 && ` · 🔥 ${streak}일 연속`}
+          {done ? "내일 새 문제가 열려요" : "그림 보고 기술 맞히기 · 10초"}{streak > 0 && ` · 🔥 ${streak}일 연속`}
         </span>
       </span>
       <span className="text-muted-foreground">›</span>

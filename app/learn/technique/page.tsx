@@ -95,7 +95,7 @@ function PrevNext({ guide }: { guide: TechniqueGuide }) {
   return (
     <nav aria-label={`${guide.position} 기술 이어 보기`} className="mt-6 grid grid-cols-2 gap-2">
       {prev ? <Link href={techniqueHref(prev.nameKo)} className={cell}><span className="text-xs text-muted-foreground">‹ 이전 {guide.position}</span><span className="truncate text-sm font-medium">{prev.nameKo}</span></Link> : <span />}
-      {next ? <Link href={techniqueHref(next.nameKo)} className={`${cell} text-right`}><span className="text-xs text-muted-foreground">다음 {guide.position} ›</span><span className="truncate text-sm font-medium">{next.nameKo}</span></Link> : <span />}
+      {next ? <Link href={techniqueHref(next.nameKo)} className={`${cell} text-right`}><span className="text-xs text-muted-foreground">다음 {guide.position}&nbsp;›</span><span className="truncate text-sm font-medium">{next.nameKo}</span></Link> : <span />}
     </nav>
   );
 }
@@ -162,14 +162,14 @@ function TechniqueContent() {
     return (
       <PageShell title={name}>
         <p className="text-sm text-muted-foreground">교본을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 열어 주세요. (한 번 연 기술은 다음부터 오프라인에서도 열려요)</p>
-        <Link href="/learn/" className="-ml-1 mt-3 flex min-h-11 items-center px-1 font-medium underline-offset-2 hover:underline">기술 사전으로 돌아가기 ›</Link>
+        <Link href="/learn/" className="-ml-1 mt-3 flex min-h-11 items-center px-1 font-medium underline-offset-2 hover:underline">기술 사전으로 돌아가기&nbsp;›</Link>
       </PageShell>
     );
   }
   return (
     <PageShell title={name || "기술"}>
       <p className="text-sm text-muted-foreground">이 기술은 아직 설명이 없어요. 직접 추가한 기술이면 기록 화면에서만 쓰여요.</p>
-      <Link href="/learn/" className="-ml-1 mt-3 flex min-h-11 items-center px-1 font-medium underline-offset-2 hover:underline">기술 사전으로 돌아가기 ›</Link>
+      <Link href="/learn/" className="-ml-1 mt-3 flex min-h-11 items-center px-1 font-medium underline-offset-2 hover:underline">기술 사전으로 돌아가기&nbsp;›</Link>
     </PageShell>
   );
 }

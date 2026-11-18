@@ -55,7 +55,7 @@ export function RecordCard({ session, events, techniqueNames, onDelete }: Record
           <div className="flex flex-wrap gap-1.5">
             {names.map((name, i) =>
               GUIDE_NAMES.has(name)
-                ? <Link key={`${name}-${i}`} href={techniqueHref(name)} className="flex min-h-11 items-center rounded-full border px-3 text-sm active:bg-muted">{name} ›</Link>
+                ? <Link key={`${name}-${i}`} href={techniqueHref(name)} className="flex min-h-11 items-center rounded-full border px-3 text-sm active:bg-muted">{name}&nbsp;›</Link>
                 : <span key={`${name}-${i}`} className="flex min-h-11 items-center rounded-full border px-3 text-sm text-muted-foreground">{name}</span>,
             )}
           </div>

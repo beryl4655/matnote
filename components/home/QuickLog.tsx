@@ -39,7 +39,7 @@ function SavedPanel({ savedId, quick, onUndo, onDone }: { savedId: number; quick
             {picked.includes(t.id) ? "✓ " : ""}{t.nameKo}
           </button>
         ))}
-        <Link href={`/record/?id=${savedId}`} className="flex min-h-11 items-center rounded-full border border-dashed px-3 text-muted-foreground">다른 기술·메모 ›</Link>
+        <Link href={`/record/?id=${savedId}`} className="flex min-h-11 items-center rounded-full border border-dashed px-3 text-muted-foreground">다른 기술·메모&nbsp;›</Link>
       </div>
       {failed && <p role="alert" className="text-destructive">기술을 더하지 못했어요. 다시 눌러 주세요. 기록은 저장돼 있어요.</p>}
       <Button size="sm" variant="outline" className="w-full" onClick={onDone}>완료</Button>

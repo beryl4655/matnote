@@ -10,7 +10,7 @@ export function ReminderPrompt() {
   return (
     <div className="mt-3 flex items-center gap-2 rounded-xl border p-2 pl-3">
       <span aria-hidden className="text-xl">🔔</span>
-      <Link href="/reminders/" className="flex min-h-11 flex-1 items-center text-sm font-medium">다음 수련도 알려드릴까요? ›</Link>
+      <Link href="/reminders/" className="flex min-h-11 flex-1 items-center text-sm font-medium">다음 수련도 알려드릴까요?&nbsp;›</Link>
       <button type="button" aria-label="알림 제안 닫기" onClick={dismissReminderPrompt} className="flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground">✕</button>
     </div>
   );

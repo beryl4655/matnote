@@ -69,17 +69,17 @@ function Results({ query }: { query: string }) {
   return (
     <div className="space-y-5">
       <Group title="기술 교본" items={r.techniques} render={(t) => (
-        <li key={t.nameKo}><Link href={techniqueHref(t.nameKo)} className={ROW}><span>{t.nameKo} ›</span><span className="text-xs text-muted-foreground">{t.position} · {t.type} · {t.level}</span></Link></li>
+        <li key={t.nameKo}><Link href={techniqueHref(t.nameKo)} className={ROW}><span>{t.nameKo}&nbsp;›</span><span className="text-xs text-muted-foreground">{t.position} · {t.type} · {t.level}</span></Link></li>
       )} />
       <Group title="내 기술 메모" items={r.notes} render={(n) => (
-        <li key={n.nameKo}><Link href={techniqueHref(n.nameKo)} className={ROW}><span>{n.nameKo} ›</span><span className="line-clamp-1 text-xs text-muted-foreground">{n.text}</span></Link></li>
+        <li key={n.nameKo}><Link href={techniqueHref(n.nameKo)} className={ROW}><span>{n.nameKo}&nbsp;›</span><span className="line-clamp-1 text-xs text-muted-foreground">{n.text}</span></Link></li>
       )} />
       <Group title="국내 대회" items={r.competitions} render={(c) => (
-        <li key={c.id}><Link href={`/competitions/#${c.id}`} className={ROW}><span>{c.name} ›</span><span className="text-xs text-muted-foreground">{formatDateRange(c)} · {c.city ?? "장소 확인 필요"}</span></Link></li>
+        <li key={c.id}><Link href={`/competitions/#${c.id}`} className={ROW}><span>{c.name}&nbsp;›</span><span className="text-xs text-muted-foreground">{formatDateRange(c)} · {c.city ?? "장소 확인 필요"}</span></Link></li>
       )} />
       <Group title="내 기록" items={r.sessions} render={(s) => (
         <li key={s.id}><Link href={`/record/?id=${s.id}`} className={ROW}>
-          <span>{koreanDate(s.date)} · {SESSION_TYPE_LABELS[s.type]} ›</span>
+          <span>{koreanDate(s.date)} · {SESSION_TYPE_LABELS[s.type]}&nbsp;›</span>
           <span className="line-clamp-1 text-xs text-muted-foreground">{[...s.techniqueIds.map((id) => mine.names.get(id)).filter(Boolean), s.note].filter(Boolean).join(" · ")}</span>
         </Link></li>
       )} />

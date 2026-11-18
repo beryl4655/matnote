@@ -37,7 +37,7 @@ export function ReviewCard({ favorites, today }: { favorites: string[]; today: s
           <li key={t.name}>
             <Link href={techniqueHref(t.name)} className="flex min-h-12 items-center justify-between gap-3 py-2">
               <span className="font-medium">★ {t.name}</span>
-              <span className="shrink-0 text-sm text-muted-foreground">{t.daysAgo === null ? "아직 안 해 봄" : `${t.daysAgo}일 전`} ›</span>
+              <span className="shrink-0 text-sm text-muted-foreground">{t.daysAgo === null ? "아직 안 해 봄" : `${t.daysAgo}일 전`}&nbsp;›</span>
             </Link>
           </li>
         ))}

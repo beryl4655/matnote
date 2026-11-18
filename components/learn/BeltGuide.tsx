@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 // 내 띠 줄에 붙이는 안내: 승급일이 있으면 경과와 다음 띠 최소 기간(IBJJF)까지 남은 기간.
 function MyBeltNote({ step, promotedAt }: { step: BeltStep; promotedAt?: string }) {
   if (!promotedAt) {
-    return <Link href="/settings/" className="mt-1 flex min-h-11 items-center text-sm text-emerald-800 dark:text-emerald-300 underline">설정에서 승급일을 넣으면 다음 띠까지 기간을 알려 드려요 ›</Link>;
+    return <Link href="/settings/" className="mt-1 flex min-h-11 items-center text-sm text-emerald-800 dark:text-emerald-300 underline">설정에서 승급일을 넣으면 다음 띠까지 기간을 알려 드려요&nbsp;›</Link>;
   }
   const today = localIsoDate();
   return (

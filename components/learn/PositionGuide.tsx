@@ -15,7 +15,7 @@ export function PositionGuide() {
           <li key={key}>
             <Link href={positionHref(key)} className="flex min-h-14 items-center justify-between gap-2 px-3 active:bg-muted">
               <span>{START_POSITIONS[key].label}</span>
-              <span className="shrink-0 text-sm text-muted-foreground">기술 {count}개 ›</span>
+              <span className="shrink-0 text-sm text-muted-foreground">기술 {count}개&nbsp;›</span>
             </Link>
           </li>
         );

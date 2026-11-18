@@ -21,7 +21,7 @@ function TechniqueRow({ technique, practiced, noted }: { technique: Technique; p
           {/* 표시는 영어 이름 줄에 둔다 — 긴 이름 옆에서 다음 줄로 밀려 줄 높이가 들쭉날쭉해지지 않게 */}
           <span className="block text-xs text-muted-foreground">{technique.nameEn}<MarkBadges practiced={practiced} noted={noted} /></span>
         </span>
-        <span className="shrink-0 text-xs text-muted-foreground">{guide ? `${guide.type} · ${guide.level}` : "직접 추가"} ›</span>
+        <span className="shrink-0 text-xs text-muted-foreground">{guide ? `${guide.type} · ${guide.level}` : "직접 추가"}&nbsp;›</span>
       </Link>
     </li>
   );

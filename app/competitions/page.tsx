@@ -58,7 +58,7 @@ export default function CompetitionsPage() {
         </select>
       </div>
       {/* 대회마다 쓰는 규정이 달라서, 카드의 "규정"과 함께 볼 수 있게 한 번만 안내한다 */}
-      <Link href="/learn/?tab=rules#domestic-rules" className="-mt-2 mb-3 flex min-h-11 items-center text-sm font-medium underline-offset-2 hover:underline">대회마다 규정이 달라요 · IBJJF·대한주짓수회 규정 알아보기 ›</Link>
+      <Link href="/learn/?tab=rules#domestic-rules" className="-mt-2 mb-3 flex min-h-11 items-center text-sm font-medium underline-offset-2 hover:underline">대회마다 규정이 달라요 · IBJJF·대한주짓수회 규정 알아보기&nbsp;›</Link>
       {groups.map(({ month, items }) => (
         <section key={month} className="mb-5">
           <h2 className="mb-2 text-sm font-semibold text-muted-foreground">{month} · {items.length}개</h2>

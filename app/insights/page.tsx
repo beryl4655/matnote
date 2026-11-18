@@ -61,7 +61,7 @@ function StatCard({ title, value, sub }: { title: string; value: string; sub?: s
 function RankRow({ rank, name, count }: { rank: number; name: string; count: number }) {
   const body = (
     <>
-      <span>{rank}. {name}{GUIDE_NAMES.has(name) && <span className="text-muted-foreground"> ›</span>}</span>
+      <span>{rank}. {name}{GUIDE_NAMES.has(name) && <span className="text-muted-foreground">&nbsp;›</span>}</span>
       <span className="font-medium">{count}회</span>
     </>
   );
@@ -71,10 +71,13 @@ function RankRow({ rank, name, count }: { rank: number; name: string; count: num
     : <div className={cls}>{body}</div>;
 }
 
-function RankList({ title, items, names, empty = "아직 없음" }: { title: string; items: Ranked; names: Map<number, string>; empty?: string }) {
+function RankList({ title, hint, items, names, empty = "아직 없음" }: { title: string; hint?: string; items: Ranked; names: Map<number, string>; empty?: string }) {
   return (
     <section className="space-y-2">
-      <h2 className="text-sm font-medium">{title}</h2>
+      <div>
+        <h2 className="text-sm font-medium">{title}</h2>
+        {hint && <p className="text-sm text-muted-foreground">{hint}</p>}
+      </div>
       {items.length === 0 && <p className="text-sm text-muted-foreground">{empty}</p>}
       <ol className="space-y-1">
         {items.map((item, i) => (
@@ -139,7 +142,7 @@ function PatternSection({ events, names }: { events: Parameters<typeof topTechni
       <p className="text-sm">성공 <b>{won}회</b> · 허용 <b>{events.length - won}회</b></p>
       <BeltResults events={events} />
       <RankList title={`자주 성공한 기술 Top ${TOP_TECHNIQUE_LIMIT}`} items={topTechniques(events, "tapped")} names={names} />
-      <RankList title={`자주 허용한 기술 Top ${TOP_TECHNIQUE_LIMIT} (눌러서 막는 법 복습)`} items={topTechniques(events, "got_tapped")} names={names} />
+      <RankList title={`자주 허용한 기술 Top ${TOP_TECHNIQUE_LIMIT}`} hint="눌러서 막는 법을 복습해요" items={topTechniques(events, "got_tapped")} names={names} />
     </div>
   );
 }

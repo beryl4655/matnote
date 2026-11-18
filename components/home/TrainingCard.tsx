@@ -68,7 +68,7 @@ export function TrainingCard({ settings, today, dates }: { settings: Settings; t
     <Card className="mb-4">
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle>{goal ? "이번 주 수련" : `최근 ${RECENT_DAYS}일 수련`}</CardTitle>
-        {!goal && <Link href="/settings/" className="-my-2 flex min-h-11 items-center text-sm text-muted-foreground">목표 정하기 ›</Link>}
+        {!goal && <Link href="/settings/" className="-my-2 flex min-h-11 items-center text-sm text-muted-foreground">목표 정하기&nbsp;›</Link>}
       </CardHeader>
       <CardContent>
         <p className="text-3xl font-bold">{count}{goal ? <span className="text-xl text-muted-foreground"> / {goal}회</span> : "회"}</p>

@@ -11,7 +11,7 @@ export function BadgesLink() {
   return (
     <Link href="/badges/" className="mb-4 flex min-h-12 items-center justify-between rounded-xl border px-4 active:bg-muted">
       <span className="font-medium">🏅 업적</span>
-      <span className="text-sm text-muted-foreground">{earned} / {progress.length} ›</span>
+      <span className="text-sm text-muted-foreground">{earned} / {progress.length}&nbsp;›</span>
     </Link>
   );
 }

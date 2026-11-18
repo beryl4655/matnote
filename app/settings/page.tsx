@@ -92,7 +92,7 @@ export default function SettingsPage() {
           <p>기술 교본 {TECHNIQUE_INDEX.length}개 · 대회 일정 {COMPETITIONS.length}개</p>
           <p>대회 일정 최종 확인 {latest(COMPETITIONS.map((c) => c.verifiedAt))} · 도장 찾기는 지도 앱으로 연결해요.</p>
           <p>앱 버전: {process.env.NEXT_PUBLIC_BUILD_TIME} 업데이트</p>
-          <Link href="/intro/" className="-ml-1 flex min-h-11 items-center px-1 font-medium text-foreground underline-offset-2 hover:underline">앱 소개 보기 ›</Link>
+          <Link href="/intro/" className="-ml-1 flex min-h-11 items-center px-1 font-medium text-foreground underline-offset-2 hover:underline">앱 소개 보기&nbsp;›</Link>
         </section>
         <section className="space-y-3 pb-4">
           <h2 className="font-bold">데이터 지우기</h2>

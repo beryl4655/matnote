@@ -47,7 +47,7 @@ export function WeeklyRecap({ recap, today }: { recap: Recap; today: string }) {
                 <ReviewChips names={recap.learned} />
               </div>
             )}
-            <Link href="/insights/" className="-ml-1 mt-1 flex min-h-11 items-center px-1 text-sm font-medium">인사이트 보기 ›</Link>
+            <Link href="/insights/" className="-ml-1 mt-1 flex min-h-11 items-center px-1 text-sm font-medium">인사이트 보기&nbsp;›</Link>
           </>
         ) : (
           <p className="mt-1 text-sm text-muted-foreground">지난주는 쉬어 갔어요. 이번 주 첫 수련을 기록해 보세요.</p>
