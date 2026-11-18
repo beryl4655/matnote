@@ -115,17 +115,17 @@ async function renameTechniqueRow(source: TableSource, from: string, to: string)
 }
 
 // 두 이름에 메모가 다 있으면 새 메모 뒤에 옛 메모를 붙인다.
+// 합친 글이 길이 제한을 넘는 드문 경우엔 화면에 보이도록 제한까지 잘라 넣되, 원본 옛 메모는 지우지 않는다.
 async function renameNote(source: TableSource, from: string, to: string) {
   const notes = source.table<TechniqueNote, string>("techniqueNotes");
   const old = await notes.get(from);
   if (!old) return;
   const current = await notes.get(to);
-  const text = current ? `${current.text}\n\n${old.text}` : old.text;
-  // ponytail: 합친 글이 길이 제한을 넘는 드문 경우엔 옛 메모를 옛 이름에 그대로 남긴다 (자르면 내용이 사라지므로)
-  if (text.length > TECHNIQUE_NOTE_MAX_LENGTH) return;
+  if (current && current.text.length >= TECHNIQUE_NOTE_MAX_LENGTH) return; // 이미 가득 참 (다시 복원할 때 같은 내용이 또 붙지 않게)
+  const merged = current ? `${current.text}\n\n${old.text}` : old.text;
   const updatedAt = current && current.updatedAt > old.updatedAt ? current.updatedAt : old.updatedAt;
-  await notes.put({ nameKo: to, text, updatedAt });
-  await notes.delete(from);
+  await notes.put({ nameKo: to, text: merged.slice(0, TECHNIQUE_NOTE_MAX_LENGTH), updatedAt });
+  if (merged.length <= TECHNIQUE_NOTE_MAX_LENGTH) await notes.delete(from);
 }
 
 export async function renameTechniques(source: TableSource) {
