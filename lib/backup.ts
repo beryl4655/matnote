@@ -1,4 +1,4 @@
-import { SETTINGS_ID, addMissingDefaultTechniques, db, mergeDuplicateTechniques, renameTechniques, type Belt } from "@/lib/db";
+import { SETTINGS_ID, addMissingDefaultTechniques, db, renameTechniques, type Belt } from "@/lib/db";
 import { sessionRows, toCsv } from "@/lib/csv";
 import { localIsoDate } from "@/lib/date";
 import { downloadBlob } from "@/lib/download";
@@ -60,8 +60,7 @@ export async function restoreBackup({ data, exportedAt }: BackupFile) {
     await db.sparringEvents.bulkAdd(data.sparringEvents);
     // 예전 백업의 옛 기술 이름을 새 이름으로 (안 하면 아래에서 새 이름 기술이 따로 하나 더 생긴다).
     // 기록·스파링·메모를 모두 넣은 뒤에 해야 함께 옮겨진다.
-    await renameTechniques(db);
-    await mergeDuplicateTechniques(db); // 같은 이름 기술 줄이 든 백업이어도 하나로 (화면마다 같은 이름이 두 번 나오지 않게)
+    await renameTechniques(db); // 같은 이름 기술 줄도 여기서 하나로 합쳐진다 (화면마다 같은 이름이 두 번 나오지 않게)
     await addMissingDefaultTechniques(db.techniques); // 예전 백업에는 새로 늘어난 기본 기술이 없으므로 채운다
   });
   clearLegacySampleList(); // 이전 버전이 localStorage에 남긴 예시 목록도 복원 기록과 겹치지 않게 지운다

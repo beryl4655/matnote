@@ -95,28 +95,36 @@ db.version(2).stores({}).upgrade((tx) => addMissingDefaultTechniques(tx.table("t
 // v3: 기술별 내 메모 테이블 추가 (기존 데이터는 그대로).
 db.version(3).stores({ techniqueNotes: "nameKo" });
 
-// 교본에서 이름을 바꾼 기술 (예전 이름 → 새 이름). 기술 줄·내 메모·즐겨찾기를 새 이름으로 옮긴다.
-// 새 이름이 이미 있으면(v1→v2 업그레이드가 새 이름 기본 기술을 먼저 더한 경우, 직접 만든 기술 등) 하나로 합친다.
+// 교본에서 이름을 바꾼 기술 (예전 이름 → 새 이름). 기술 줄(같은 이름 줄 전부)·내 메모·즐겨찾기를 새 이름으로 옮긴 뒤,
+// 새 이름 줄이 겹치면(v1→v2 업그레이드가 새 이름 기본 기술을 먼저 더한 경우, 직접 만든 기술 등) 하나로 합친다.
 export const RENAMED_TECHNIQUES: Record<string, string> = { "에이오키 락": "아오키 락" };
 type TableSource = { table: Dexie["table"] };
 
-// 기술 줄 하나를 다른 줄로 합친다: 기록·스파링이 가리키는 번호를 옮기고 옛 줄을 지운다.
-async function mergeTechniqueInto(source: TableSource, fromId: number, toId: number) {
-  await source.table<TrainingSession, number>("sessions").where("techniqueIds").equals(fromId).modify((s) => {
-    s.techniqueIds = [...new Set(s.techniqueIds.map((id) => (id === fromId ? toId : id)))];
-  });
-  await source.table<SparringEvent, number>("sparringEvents").where("techniqueId").equals(fromId).modify({ techniqueId: toId });
-  await source.table<Technique, number>("techniques").delete(fromId);
+const swapId = (ids: number[], fromId: number, toId: number) => [...new Set(ids.map((id) => (id === fromId ? toId : id)))];
+
+// 예시 기록 지문(lib/sampleData.ts의 fingerprint 형식)에 든 기술 번호도 옮긴다.
+// 안 옮기면 합친 뒤 예시가 "고친 기록"으로 보여 "예시만 지우기"에서 빠진다. 키 순서는 그대로 둔다.
+function swapIdInSamplePrint(print: string, fromId: number, toId: number): string {
+  try {
+    const p = JSON.parse(print) as { techniqueIds: number[]; sparring: string[] };
+    p.techniqueIds = swapId(p.techniqueIds, fromId, toId);
+    p.sparring = p.sparring.map((e) => e.replace(new RegExp(`/${fromId}$`), `/${toId}`));
+    return JSON.stringify(p);
+  } catch {
+    return print;
+  }
 }
 
-// 옛 기술 줄을 새 이름으로 바꾸거나, 새 이름 줄이 있으면 그쪽으로 합친다.
-async function renameTechniqueRow(source: TableSource, from: string, to: string) {
-  const techniques = source.table<Technique, number>("techniques");
-  const old = await techniques.where("nameKo").equals(from).first();
-  if (!old) return;
-  const target = await techniques.where("nameKo").equals(to).first();
-  if (!target) return techniques.update(old.id!, { nameKo: to });
-  await mergeTechniqueInto(source, old.id!, target.id!);
+// 기술 줄 하나를 다른 줄로 합친다: 기록·스파링·예시 지문이 가리키는 번호를 옮기고 옛 줄을 지운다.
+async function mergeTechniqueInto(source: TableSource, fromId: number, toId: number) {
+  await source.table<TrainingSession, number>("sessions").where("techniqueIds").equals(fromId).modify((s) => {
+    s.techniqueIds = swapId(s.techniqueIds, fromId, toId);
+  });
+  await source.table<SparringEvent, number>("sparringEvents").where("techniqueId").equals(fromId).modify({ techniqueId: toId });
+  await source.table<Settings, number>("settings").toCollection().modify((s) => {
+    if (s.sampleRecords) s.sampleRecords = s.sampleRecords.map((p) => swapIdInSamplePrint(p, fromId, toId));
+  });
+  await source.table<Technique, number>("techniques").delete(fromId);
 }
 
 // 같은 이름 기술이 여러 줄이면 하나로 합친다 (손댄 백업 등으로 들어올 수 있다 — 앱에서 기술을 더할 때는 같은 이름을 재사용한다).
@@ -146,19 +154,20 @@ async function renameNote(source: TableSource, from: string, to: string) {
 
 export async function renameTechniques(source: TableSource) {
   for (const [from, to] of Object.entries(RENAMED_TECHNIQUES)) {
-    await renameTechniqueRow(source, from, to);
+    await source.table<Technique, number>("techniques").where("nameKo").equals(from).modify({ nameKo: to });
     await renameNote(source, from, to);
   }
   await source.table<Settings, number>("settings").toCollection().modify((s) => {
     if (s.favoriteTechniques) s.favoriteTechniques = [...new Set(s.favoriteTechniques.map((n) => RENAMED_TECHNIQUES[n] ?? n))];
   });
+  await mergeDuplicateTechniques(source);
 }
 
-// v4: 기술 이름 변경(에이오키 락 → 아오키 락). 스키마는 그대로.
+// v4: 기술 이름 변경(에이오키 락 → 아오키 락) + 같은 이름 줄 합치기. 스키마는 그대로.
 db.version(4).stores({}).upgrade((tx) => renameTechniques(tx));
 
-// v5: 이전 버전에서 복원으로 들어온 같은 이름 기술 줄을 하나로 합친다. 스키마는 그대로.
-db.version(5).stores({}).upgrade((tx) => mergeDuplicateTechniques(tx));
+// v5: 이전 버전에서 복원으로 들어온 같은 이름 기술 줄(옛 이름 줄 포함)을 정리한다. 스키마는 그대로.
+db.version(5).stores({}).upgrade((tx) => renameTechniques(tx));
 
 // 다른 탭·앱 창에서 데이터를 모두 지우거나 앱이 새 구조로 바뀌면, 이 창은 옛 화면을 보여 주지 않도록 새로 고친다.
 // (지운 데이터베이스에 반쯤 쓴 기록이 다시 저장되는 것도 막는다.)
