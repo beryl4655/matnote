@@ -7,16 +7,15 @@ import { Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { noteScreenVisit } from "@/lib/navHistory";
 
-// 자주 가는 4곳은 아래 탭바에도 있고, ☰ 메뉴에는 전체를 둔다 (탭바와 같은 순서).
+// ☰ 메뉴: 자주 가는 4곳은 아래 탭바에도 있다. 검색은 위쪽 돋보기 버튼이 항상 있어 메뉴에서 뺐다.
 const MENU_ITEMS = [
   { href: "/", label: "홈" },
   { href: "/records/", label: "기록" },
-  { href: "/learn/", label: "배우기" },
   { href: "/insights/", label: "인사이트" },
+  { href: "/learn/", label: "배우기" },
   { href: "/competitions/", label: "대회 일정" },
   { href: "/dojos/", label: "도장 찾기" },
   { href: "/community/", label: "커뮤니티" },
-  { href: "/search/", label: "검색" },
   { href: "/settings/", label: "설정" },
 ];
 
