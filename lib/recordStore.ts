@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { STARTER_TECHNIQUES } from "@/lib/techniques";
 import { localIsoDate } from "@/lib/date";
 import type { RecordInput } from "@/lib/record";
 
@@ -48,8 +49,11 @@ export async function addTechniqueToRecord(sessionId: number, techniqueId: numbe
 
 export async function loadQuickTechniqueIds(): Promise<number[]> {
   const frequent = await frequentTechniqueIds();
+  // 기록이 적을 때 빈자리는 흰띠 기본기로 채운다 (DB 순서대로면 테이크다운만 나온다)
+  const starters = (await db.techniques.where("nameKo").anyOf(STARTER_TECHNIQUES).toArray())
+    .sort((a, b) => STARTER_TECHNIQUES.indexOf(a.nameKo) - STARTER_TECHNIQUES.indexOf(b.nameKo)).map((t) => t.id!);
   const allIds = (await db.techniques.toCollection().primaryKeys()) as number[];
-  return [...new Set([...frequent, ...allIds])].slice(0, QUICK_TECHNIQUE_COUNT);
+  return [...new Set([...frequent, ...starters, ...allIds])].slice(0, QUICK_TECHNIQUE_COUNT);
 }
 
 export async function loadRecordForEdit(sessionId: number): Promise<RecordInput | undefined> {

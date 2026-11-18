@@ -12,6 +12,9 @@ export function toDefaultTechniques(guides: Pick<TechniqueIndexEntry, "nameKo" |
 }
 
 // 앱 업데이트·백업 복원 때 기존 기술(id·기록 연결)은 그대로 두고, 없는 기본 기술만 더한다. 이름으로 비교한다.
+// 기록 화면 빠른 선택이 비어 있을 때 먼저 보여 줄 흰띠 기본기 (교본 이름과 같아야 한다 — techniques.check.ts가 확인).
+export const STARTER_TECHNIQUES = ["암바", "트라이앵글 초크", "기무라", "리어 네이키드 초크", "시저 스윕", "힙 범프 스윕", "새우빼기 (쉬림프)", "브릿지 앤 롤"];
+
 export function missingDefaults(existing: Technique[], defaults: Technique[]): Technique[] {
   const names = new Set(existing.map((t) => t.nameKo));
   return defaults.filter((t) => !names.has(t.nameKo));
