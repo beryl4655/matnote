@@ -100,18 +100,36 @@ db.version(3).stores({ techniqueNotes: "nameKo" });
 export const RENAMED_TECHNIQUES: Record<string, string> = { "에이오키 락": "아오키 락" };
 type TableSource = { table: Dexie["table"] };
 
-// 옛 기술 줄을 새 이름으로 바꾸거나, 새 이름 줄이 있으면 기록·스파링을 그쪽으로 옮기고 옛 줄을 지운다.
+// 기술 줄 하나를 다른 줄로 합친다: 기록·스파링이 가리키는 번호를 옮기고 옛 줄을 지운다.
+async function mergeTechniqueInto(source: TableSource, fromId: number, toId: number) {
+  await source.table<TrainingSession, number>("sessions").where("techniqueIds").equals(fromId).modify((s) => {
+    s.techniqueIds = [...new Set(s.techniqueIds.map((id) => (id === fromId ? toId : id)))];
+  });
+  await source.table<SparringEvent, number>("sparringEvents").where("techniqueId").equals(fromId).modify({ techniqueId: toId });
+  await source.table<Technique, number>("techniques").delete(fromId);
+}
+
+// 옛 기술 줄을 새 이름으로 바꾸거나, 새 이름 줄이 있으면 그쪽으로 합친다.
 async function renameTechniqueRow(source: TableSource, from: string, to: string) {
   const techniques = source.table<Technique, number>("techniques");
   const old = await techniques.where("nameKo").equals(from).first();
   if (!old) return;
   const target = await techniques.where("nameKo").equals(to).first();
   if (!target) return techniques.update(old.id!, { nameKo: to });
-  await source.table<TrainingSession, number>("sessions").where("techniqueIds").equals(old.id!).modify((s) => {
-    s.techniqueIds = [...new Set(s.techniqueIds.map((id) => (id === old.id ? target.id! : id)))];
-  });
-  await source.table<SparringEvent, number>("sparringEvents").where("techniqueId").equals(old.id!).modify({ techniqueId: target.id! });
-  await techniques.delete(old.id!);
+  await mergeTechniqueInto(source, old.id!, target.id!);
+}
+
+// 같은 이름 기술이 여러 줄이면 하나로 합친다 (손댄 백업 등으로 들어올 수 있다 — 앱에서 기술을 더할 때는 같은 이름을 재사용한다).
+// 남길 줄: 교본 기본 기술이 우선, 그다음 번호가 작은 것.
+export async function mergeDuplicateTechniques(source: TableSource) {
+  const rows = await source.table<Technique, number>("techniques").toArray();
+  rows.sort((a, b) => Number(a.isCustom) - Number(b.isCustom) || a.id! - b.id!);
+  const keep = new Map<string, number>();
+  for (const t of rows) {
+    const target = keep.get(t.nameKo);
+    if (target === undefined) keep.set(t.nameKo, t.id!);
+    else await mergeTechniqueInto(source, t.id!, target);
+  }
 }
 
 // 두 이름에 메모가 다 있으면 새 메모 뒤에 옛 메모를 통째로 붙인다 (자르지 않는다. 그래서 백업 검증은 메모 길이에 상한을 두지 않는다 — 입력 칸만 2000자).
@@ -138,6 +156,9 @@ export async function renameTechniques(source: TableSource) {
 
 // v4: 기술 이름 변경(에이오키 락 → 아오키 락). 스키마는 그대로.
 db.version(4).stores({}).upgrade((tx) => renameTechniques(tx));
+
+// v5: 이전 버전에서 복원으로 들어온 같은 이름 기술 줄을 하나로 합친다. 스키마는 그대로.
+db.version(5).stores({}).upgrade((tx) => mergeDuplicateTechniques(tx));
 
 // 다른 탭·앱 창에서 데이터를 모두 지우거나 앱이 새 구조로 바뀌면, 이 창은 옛 화면을 보여 주지 않도록 새로 고친다.
 // (지운 데이터베이스에 반쯤 쓴 기록이 다시 저장되는 것도 막는다.)
