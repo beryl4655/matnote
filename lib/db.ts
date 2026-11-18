@@ -95,6 +95,31 @@ db.version(2).stores({}).upgrade((tx) => addMissingDefaultTechniques(tx.table("t
 // v3: 기술별 내 메모 테이블 추가 (기존 데이터는 그대로).
 db.version(3).stores({ techniqueNotes: "nameKo" });
 
+// 교본에서 이름을 바꾼 기술 (예전 이름 → 새 이름). 기록·스파링은 기술 번호로 이어져 있어 그대로 두고,
+// 이름으로 묶인 기술 줄·내 메모·즐겨찾기만 옮긴다. 새 이름이 이미 있으면(직접 만든 기술 등) 덮어쓰지 않는다.
+export const RENAMED_TECHNIQUES: Record<string, string> = { "에이오키 락": "아오키 락" };
+
+export async function renameTechniques(source: { table: Dexie["table"] }) {
+  const techniques = source.table<Technique, number>("techniques");
+  const notes = source.table<TechniqueNote, string>("techniqueNotes");
+  for (const [from, to] of Object.entries(RENAMED_TECHNIQUES)) {
+    if ((await techniques.where("nameKo").equals(to).count()) === 0) {
+      await techniques.where("nameKo").equals(from).modify({ nameKo: to });
+    }
+    const note = await notes.get(from);
+    if (note && !(await notes.get(to))) {
+      await notes.put({ ...note, nameKo: to });
+      await notes.delete(from);
+    }
+  }
+  await source.table<Settings, number>("settings").toCollection().modify((s) => {
+    if (s.favoriteTechniques) s.favoriteTechniques = [...new Set(s.favoriteTechniques.map((n) => RENAMED_TECHNIQUES[n] ?? n))];
+  });
+}
+
+// v4: 기술 이름 변경(에이오키 락 → 아오키 락). 스키마는 그대로.
+db.version(4).stores({}).upgrade((tx) => renameTechniques(tx));
+
 // 다른 탭·앱 창에서 데이터를 모두 지우거나 앱이 새 구조로 바뀌면, 이 창은 옛 화면을 보여 주지 않도록 새로 고친다.
 // (지운 데이터베이스에 반쯤 쓴 기록이 다시 저장되는 것도 막는다.)
 db.on("versionchange", () => {

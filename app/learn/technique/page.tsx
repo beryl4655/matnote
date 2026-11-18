@@ -14,7 +14,7 @@ import { PositionCard } from "@/components/learn/PositionCard";
 import { MyTechniqueStats } from "@/components/learn/MyTechniqueStats";
 import { TechniqueNote } from "@/components/learn/TechniqueNote";
 import { useLiveQuery } from "dexie-react-hooks";
-import { db } from "@/lib/db";
+import { RENAMED_TECHNIQUES, db } from "@/lib/db";
 import { extractLinks } from "@/lib/links";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -150,7 +150,8 @@ function GuideView({ guide, noteText }: { guide: TechniqueGuide; noteText: strin
 }
 
 function TechniqueContent() {
-  const name = useSearchParams().get("name") ?? "";
+  const rawName = useSearchParams().get("name") ?? "";
+  const name = RENAMED_TECHNIQUES[rawName] ?? rawName; // 이름을 바꾸기 전에 저장해 둔 주소도 열리게
   const state = useGuide(name);
   // 메모도 교본과 함께 읽은 뒤 그린다 — 메모가 늦게 끼어들어 그림·설명이 밀리지 않게.
   const note = useLiveQuery(async () => ({ name, text: (await db.techniqueNotes.get(name))?.text ?? "" }), [name]);
