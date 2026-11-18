@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { TECHNIQUE_POSITIONS, groupTechniques, matchesTechnique, missingDefaults, siblingTechniques, STARTER_TECHNIQUES, toChoseong, toDefaultTechniques } from "./techniques.ts";
+import { BASIC_GROUPS } from "./basics.ts";
 import { GI_OPTIONS, LEVELS, START_POSITIONS, TECHNIQUE_TYPES, type TechniqueGuide } from "./techniqueGuide.ts";
 
 const MIN_TECHNIQUES = 150;
@@ -72,3 +73,7 @@ console.log(`techniques: all checks passed (교본 ${guides.length}개)`);
 const guideNames = new Set(guides.map((g) => g.nameKo));
 assert.deepEqual(STARTER_TECHNIQUES.filter((n) => !guideNames.has(n)), []);
 console.log("techniques: starter names OK");
+
+// 흰띠 첫걸음 묶음도 교본 이름과 같아야 한다 (이름이 바뀌면 조용히 빠지지 않게).
+assert.deepEqual(BASIC_GROUPS.flatMap((g) => g.names).filter((n) => !guideNames.has(n)), []);
+console.log("techniques: basics names OK");

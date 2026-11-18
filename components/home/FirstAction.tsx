@@ -13,7 +13,7 @@ export function FirstAction() {
       <h1 className="text-[22px] font-bold leading-snug">오늘 배운 기술을 적어 두면<br />다음 주에 다시 보여 드려요</h1>
       <p className="mt-3 text-muted-foreground">배운 기술 하나만 적어도 시작이에요.</p>
       <Button asChild size="lg" className="mt-8 h-14 w-full text-base"><Link href="/record/">+ 첫 수련 기록하기</Link></Button>
-      <Link href="/learn/" className="mt-3 flex min-h-11 items-center justify-center text-sm text-muted-foreground underline-offset-2 hover:underline">먼저 기술부터 둘러볼게요&nbsp;›</Link>
+      <Link href="/learn/basics/" className="mt-3 flex min-h-11 items-center justify-center text-sm text-muted-foreground underline-offset-2 hover:underline">먼저 기본기부터 둘러볼게요&nbsp;›</Link>
     </section>
   );
 }

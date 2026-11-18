@@ -6,7 +6,7 @@ import { webkit, devices } from "playwright";
 
 const BASE = "http://127.0.0.1:4173";
 const OUT = process.argv[2] || ".";
-const ROUTES = ["", "badges/", "competitions/", "dojos/", "insights/", "intro/", "learn/", "learn/?tab=positions", "learn/?tab=belts", "learn/?tab=rules", "learn/position/?id=closed-guard", "learn/technique/?name=%EC%95%94%EB%B0%94", "quiz/", "record/", "records/", "reminders/", "search/#q=%EC%95%94%EB%B0%94", "settings/", "share/"];
+const ROUTES = ["", "badges/", "competitions/", "dojos/", "insights/", "intro/", "learn/", "learn/?tab=positions", "learn/?tab=belts", "learn/?tab=rules", "learn/position/?id=closed-guard", "learn/basics/", "learn/technique/?name=%EC%95%94%EB%B0%94", "quiz/", "record/", "records/", "reminders/", "search/#q=%EC%95%94%EB%B0%94", "settings/", "share/"];
 const PHONES = [
   { name: "small-320", opts: { ...devices["iPhone SE"], viewport: { width: 320, height: 640 } } },
   { name: "iPhone-SE-375", opts: devices["iPhone SE"] },
@@ -24,7 +24,7 @@ async function seed(page) {
   await page.locator("input[aria-label=\"마지막 승급일\"]").fill("2026-03-01");
   await page.goto(BASE + "/record/");
   await page.waitForTimeout(1200);
-  await page.getByRole("button", { name: "싱글 레그 테이크다운" }).click();
+  await page.getByRole("button", { name: "암바", exact: true }).click();
   await page.getByRole("button", { name: "+ 스파링 결과 추가" }).click();
   await page.locator("textarea").fill("배운 것: 싱글레그에서머리위치를상대가슴에붙이는것이핵심이었다아주긴메모줄바꿈테스트");
   await page.getByRole("button", { name: "저장", exact: true }).click();
