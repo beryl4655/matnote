@@ -14,6 +14,7 @@ const MENU_ITEMS = [
   { href: "/insights/", label: "인사이트" },
   { href: "/competitions/", label: "대회 일정" },
   { href: "/dojos/", label: "도장 찾기" },
+  { href: "/community/", label: "주짓수 커뮤니티" },
   { href: "/search/", label: "검색" },
   { href: "/settings/", label: "설정" },
 ];

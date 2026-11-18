@@ -6,7 +6,7 @@ import { webkit, devices } from "playwright";
 
 const BASE = "http://127.0.0.1:4173";
 const OUT = process.argv[2] || ".";
-const ROUTES = ["", "badges/", "competitions/", "dojos/", "insights/", "intro/", "learn/", "learn/?tab=positions", "learn/?tab=belts", "learn/?tab=rules", "learn/position/?id=closed-guard", "learn/basics/", "learn/technique/?name=%EC%95%94%EB%B0%94", "quiz/", "record/", "records/", "reminders/", "search/#q=%EC%95%94%EB%B0%94", "settings/", "share/"];
+const ROUTES = ["", "badges/", "competitions/", "dojos/", "insights/", "intro/", "learn/", "learn/?tab=positions", "learn/?tab=belts", "learn/?tab=rules", "learn/position/?id=closed-guard", "learn/basics/", "community/", "learn/technique/?name=%EC%95%94%EB%B0%94", "quiz/", "record/", "records/", "reminders/", "search/#q=%EC%95%94%EB%B0%94", "settings/", "share/"];
 const PHONES = [
   { name: "small-320", opts: { ...devices["iPhone SE"], viewport: { width: 320, height: 640 } } },
   { name: "iPhone-SE-375", opts: devices["iPhone SE"] },
