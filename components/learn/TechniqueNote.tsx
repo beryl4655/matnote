@@ -23,9 +23,10 @@ function NoteEditor({ nameKo, initial }: { nameKo: string; initial: string }) {
     setTimeout(() => setSaved(false), SAVED_MESSAGE_MS);
   }
 
+  // 이름이 바뀐 기술은 두 메모가 합쳐져 2000자를 넘을 수 있다 — 그런 메모는 지금 길이 안에서 고칠 수 있게 하고, 더 늘리지는 못하게 한다.
   return (
     <div className="space-y-2">
-      <Textarea value={text} maxLength={TECHNIQUE_NOTE_MAX_LENGTH} onChange={(e) => setText(e.target.value)}
+      <Textarea value={text} maxLength={Math.max(TECHNIQUE_NOTE_MAX_LENGTH, initial.length)} onChange={(e) => setText(e.target.value)}
         placeholder="관장님 팁, 내가 자주 놓치는 부분을 적어 두세요. 저장해 둔 유튜브·인스타 영상 주소를 붙여 넣으면 누르는 링크가 돼요." aria-label={`${nameKo} 내 메모`} />
       {links.length > 0 && (
         <ul className="flex flex-wrap gap-1.5" aria-label="메모 속 링크">
