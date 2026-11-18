@@ -56,7 +56,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <meta httpEquiv="Content-Security-Policy" content={CONTENT_SECURITY_POLICY} />
         )}
       </head>
-      <body className="min-h-dvh pb-[calc(5.5rem+env(safe-area-inset-bottom))] antialiased">
+      <body className="min-h-dvh pb-[calc(6rem+max(env(safe-area-inset-bottom),0.5rem))] antialiased">
         <Splash />
         <TopNav />
         <OfflineNotice />
