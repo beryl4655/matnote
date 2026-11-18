@@ -1,5 +1,5 @@
 import { z } from "./zod.ts";
-import { BELTS, MAX_REST_WEEKS, MAX_STRIPES, MAX_WEEKLY_GOAL, MY_DOJO_MAX, MY_DOJO_MEMO_MAX, MY_DOJO_NAME_MAX, SESSION_TYPES, SPARRING_RESULTS, TECHNIQUE_NOTE_MAX_LENGTH } from "./constants.ts";
+import { BELTS, MAX_REST_WEEKS, MAX_STRIPES, MAX_WEEKLY_GOAL, MY_DOJO_MAX, MY_DOJO_MEMO_MAX, MY_DOJO_NAME_MAX, SESSION_TYPES, SPARRING_RESULTS, TECHNIQUE_NOTE_STORED_MAX_LENGTH } from "./constants.ts";
 
 // DB 없이 실행되는 순수 로직 (backupFormat.check.ts에서 node로 점검).
 export const BACKUP_APP_ID = "matnote";
@@ -45,7 +45,7 @@ const backupSchema = z.object({
     })),
     // 기술별 내 메모. 예전 백업에는 없으므로 선택 항목.
     techniqueNotes: z.array(z.object({
-      nameKo: z.string().min(1).max(MAX_FAVORITE_LENGTH), text: z.string().min(1).max(TECHNIQUE_NOTE_MAX_LENGTH), updatedAt: z.iso.datetime(),
+      nameKo: z.string().min(1).max(MAX_FAVORITE_LENGTH), text: z.string().min(1).max(TECHNIQUE_NOTE_STORED_MAX_LENGTH), updatedAt: z.iso.datetime(),
     })).optional(),
   }),
 });

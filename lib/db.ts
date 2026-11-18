@@ -1,7 +1,7 @@
 import Dexie, { type EntityTable } from "dexie";
 import { missingDefaults, toDefaultTechniques } from "@/lib/techniques";
 import { TECHNIQUE_INDEX } from "@/lib/techniqueIndex";
-import { BELTS, SESSION_TYPES, SPARRING_RESULTS, TECHNIQUE_NOTE_MAX_LENGTH } from "@/lib/constants";
+import { BELTS, SESSION_TYPES, SPARRING_RESULTS } from "@/lib/constants";
 
 export { BELTS, SESSION_TYPES, SPARRING_RESULTS };
 
@@ -114,18 +114,16 @@ async function renameTechniqueRow(source: TableSource, from: string, to: string)
   await techniques.delete(old.id!);
 }
 
-// 두 이름에 메모가 다 있으면 새 메모 뒤에 옛 메모를 붙인다.
-// 합친 글이 길이 제한을 넘는 드문 경우엔 화면에 보이도록 제한까지 잘라 넣되, 원본 옛 메모는 지우지 않는다.
+// 두 이름에 메모가 다 있으면 새 메모 뒤에 옛 메모를 통째로 붙인다 (자르지 않는다 — 백업 검증은 합친 길이까지 허용).
 async function renameNote(source: TableSource, from: string, to: string) {
   const notes = source.table<TechniqueNote, string>("techniqueNotes");
   const old = await notes.get(from);
   if (!old) return;
   const current = await notes.get(to);
-  if (current && current.text.length >= TECHNIQUE_NOTE_MAX_LENGTH) return; // 이미 가득 참 (다시 복원할 때 같은 내용이 또 붙지 않게)
-  const merged = current ? `${current.text}\n\n${old.text}` : old.text;
+  const text = current ? `${current.text}\n\n${old.text}` : old.text;
   const updatedAt = current && current.updatedAt > old.updatedAt ? current.updatedAt : old.updatedAt;
-  await notes.put({ nameKo: to, text: merged.slice(0, TECHNIQUE_NOTE_MAX_LENGTH), updatedAt });
-  if (merged.length <= TECHNIQUE_NOTE_MAX_LENGTH) await notes.delete(from);
+  await notes.put({ nameKo: to, text, updatedAt });
+  await notes.delete(from);
 }
 
 export async function renameTechniques(source: TableSource) {
