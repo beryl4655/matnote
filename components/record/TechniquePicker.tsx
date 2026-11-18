@@ -20,7 +20,10 @@ export function TechniquePicker({ techniques, quickIds, selectedIds, onToggle }:
 
   const visible = trimmed
     ? techniques.filter((t) => matchesTechnique(t, trimmed)) // 초성 검색 포함 (ㅇㅂ → 암바)
-    : techniques.filter((t) => quickIds.includes(t.id!) || selectedIds.includes(t.id!));
+    : [ // 빠른 선택은 정해 둔 순서(자주 쓴 것 → 기본기) 그대로, 그 뒤에 고른 기술
+      ...quickIds.flatMap((id) => techniques.find((t) => t.id === id) ?? []),
+      ...techniques.filter((t) => selectedIds.includes(t.id!) && !quickIds.includes(t.id!)),
+    ];
   const canAdd = trimmed !== "" && !techniques.some((t) => t.nameKo === trimmed);
 
   // 검색칸에서 엔터(폰 키보드 "완료")를 누르면 기록 전체가 저장돼 버리지 않게 막는다.
