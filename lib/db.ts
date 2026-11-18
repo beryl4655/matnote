@@ -1,7 +1,7 @@
 import Dexie, { type EntityTable } from "dexie";
 import { missingDefaults, toDefaultTechniques } from "@/lib/techniques";
 import { TECHNIQUE_INDEX } from "@/lib/techniqueIndex";
-import { BELTS, SESSION_TYPES, SPARRING_RESULTS } from "@/lib/constants";
+import { BELTS, SESSION_TYPES, SPARRING_RESULTS, TECHNIQUE_NOTE_MAX_LENGTH } from "@/lib/constants";
 
 export { BELTS, SESSION_TYPES, SPARRING_RESULTS };
 
@@ -95,22 +95,43 @@ db.version(2).stores({}).upgrade((tx) => addMissingDefaultTechniques(tx.table("t
 // v3: 기술별 내 메모 테이블 추가 (기존 데이터는 그대로).
 db.version(3).stores({ techniqueNotes: "nameKo" });
 
-// 교본에서 이름을 바꾼 기술 (예전 이름 → 새 이름). 기록·스파링은 기술 번호로 이어져 있어 그대로 두고,
-// 이름으로 묶인 기술 줄·내 메모·즐겨찾기만 옮긴다. 새 이름이 이미 있으면(직접 만든 기술 등) 덮어쓰지 않는다.
+// 교본에서 이름을 바꾼 기술 (예전 이름 → 새 이름). 기술 줄·내 메모·즐겨찾기를 새 이름으로 옮긴다.
+// 새 이름이 이미 있으면(v1→v2 업그레이드가 새 이름 기본 기술을 먼저 더한 경우, 직접 만든 기술 등) 하나로 합친다.
 export const RENAMED_TECHNIQUES: Record<string, string> = { "에이오키 락": "아오키 락" };
+type TableSource = { table: Dexie["table"] };
 
-export async function renameTechniques(source: { table: Dexie["table"] }) {
+// 옛 기술 줄을 새 이름으로 바꾸거나, 새 이름 줄이 있으면 기록·스파링을 그쪽으로 옮기고 옛 줄을 지운다.
+async function renameTechniqueRow(source: TableSource, from: string, to: string) {
   const techniques = source.table<Technique, number>("techniques");
+  const old = await techniques.where("nameKo").equals(from).first();
+  if (!old) return;
+  const target = await techniques.where("nameKo").equals(to).first();
+  if (!target) return techniques.update(old.id!, { nameKo: to });
+  await source.table<TrainingSession, number>("sessions").where("techniqueIds").equals(old.id!).modify((s) => {
+    s.techniqueIds = [...new Set(s.techniqueIds.map((id) => (id === old.id ? target.id! : id)))];
+  });
+  await source.table<SparringEvent, number>("sparringEvents").where("techniqueId").equals(old.id!).modify({ techniqueId: target.id! });
+  await techniques.delete(old.id!);
+}
+
+// 두 이름에 메모가 다 있으면 새 메모 뒤에 옛 메모를 붙인다.
+async function renameNote(source: TableSource, from: string, to: string) {
   const notes = source.table<TechniqueNote, string>("techniqueNotes");
+  const old = await notes.get(from);
+  if (!old) return;
+  const current = await notes.get(to);
+  const text = current ? `${current.text}\n\n${old.text}` : old.text;
+  // ponytail: 합친 글이 길이 제한을 넘는 드문 경우엔 옛 메모를 옛 이름에 그대로 남긴다 (자르면 내용이 사라지므로)
+  if (text.length > TECHNIQUE_NOTE_MAX_LENGTH) return;
+  const updatedAt = current && current.updatedAt > old.updatedAt ? current.updatedAt : old.updatedAt;
+  await notes.put({ nameKo: to, text, updatedAt });
+  await notes.delete(from);
+}
+
+export async function renameTechniques(source: TableSource) {
   for (const [from, to] of Object.entries(RENAMED_TECHNIQUES)) {
-    if ((await techniques.where("nameKo").equals(to).count()) === 0) {
-      await techniques.where("nameKo").equals(from).modify({ nameKo: to });
-    }
-    const note = await notes.get(from);
-    if (note && !(await notes.get(to))) {
-      await notes.put({ ...note, nameKo: to });
-      await notes.delete(from);
-    }
+    await renameTechniqueRow(source, from, to);
+    await renameNote(source, from, to);
   }
   await source.table<Settings, number>("settings").toCollection().modify((s) => {
     if (s.favoriteTechniques) s.favoriteTechniques = [...new Set(s.favoriteTechniques.map((n) => RENAMED_TECHNIQUES[n] ?? n))];
