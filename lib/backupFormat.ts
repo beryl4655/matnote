@@ -30,6 +30,10 @@ const backupSchema = z.object({
       myDojos: z.array(z.object({
         name: z.string().min(1).max(MY_DOJO_NAME_MAX),
         memo: z.string().max(MY_DOJO_MEMO_MAX).optional(),
+        openMat: z.object({
+          days: z.array(z.number().int().min(0).max(6)).min(1).max(7),
+          time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).optional(),
+        }).optional(),
       })).max(MY_DOJO_MAX).optional(),
     })).max(1),
     sessions: z.array(z.object({

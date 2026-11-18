@@ -1,6 +1,7 @@
 import Dexie, { type EntityTable } from "dexie";
 import { missingDefaults, toDefaultTechniques } from "@/lib/techniques";
 import { TECHNIQUE_INDEX } from "@/lib/techniqueIndex";
+import type { OpenMat } from "@/lib/openMats";
 import { BELTS, SESSION_TYPES, SPARRING_RESULTS } from "@/lib/constants";
 
 export { BELTS, SESSION_TYPES, SPARRING_RESULTS };
@@ -14,6 +15,7 @@ export const SETTINGS_ID = 1;
 export interface MyDojo {
   name: string;
   memo?: string;
+  openMat?: OpenMat; // 이 도장의 오픈매트 요일·시간 (홈 "이번 주 오픈매트"에 쓴다)
 }
 
 export interface Settings {

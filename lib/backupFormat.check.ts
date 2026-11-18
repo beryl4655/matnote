@@ -86,3 +86,10 @@ const longNote = { nameKo: "아오키 락", text: "가".repeat(8006), updatedAt:
 assert.equal(parseBackup(JSON.stringify({ ...valid, data: { ...valid.data, techniqueNotes: [longNote] } })).data.techniqueNotes?.[0].text.length, 8006);
 assert.throws(() => parseBackup(JSON.stringify({ ...valid, data: { ...valid.data, techniqueNotes: [{ ...longNote, text: "" }] } })));
 console.log("backupFormat: long technique note OK");
+
+// 내 도장 오픈매트(요일·시간): 정상 값은 통과, 잘못된 요일·시간은 거부
+const dojoBackup = (openMat: unknown) => JSON.stringify({ ...valid, data: { ...valid.data, settings: [{ id: 1, belt: "white", stripes: 0, myDojos: [{ name: "가", openMat }] }] } });
+assert.deepEqual(parseBackup(dojoBackup({ days: [6], time: "14:00" })).data.settings[0].myDojos?.[0].openMat, { days: [6], time: "14:00" });
+assert.throws(() => parseBackup(dojoBackup({ days: [7] })));
+assert.throws(() => parseBackup(dojoBackup({ days: [6], time: "25:00" })));
+console.log("backupFormat: open mat OK");

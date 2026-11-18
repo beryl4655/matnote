@@ -10,6 +10,7 @@ export interface ShareCardData {
   topTechnique?: string;
   badges: number;
   totalBadges: number;
+  profileLine?: string; // 사용자가 고른 것만: 예 "블루 벨트 · 우리동네 주짓수"
 }
 
 const BG = "#171717";
@@ -41,6 +42,11 @@ export function drawShareCard(ctx: CanvasRenderingContext2D, d: ShareCardData) {
   ctx.fillStyle = FG;
   ctx.font = font(84);
   ctx.fillText(`${d.monthLabel}의 매트노트`, PAD, 220);
+  if (d.profileLine) {
+    ctx.fillStyle = MUTED;
+    ctx.font = font(40, 500);
+    ctx.fillText(d.profileLine, PAD, 290, CARD_WIDTH - PAD * 2);
+  }
 
   const col2 = CARD_WIDTH / 2 + 20;
   drawStat(ctx, PAD, 400, "수련", `${d.sessions}회`);
@@ -59,5 +65,5 @@ export function drawShareCard(ctx: CanvasRenderingContext2D, d: ShareCardData) {
 
   ctx.fillStyle = MUTED;
   ctx.font = font(36, 500);
-  ctx.fillText("주짓수 수련 노트 · 매트노트", PAD, CARD_HEIGHT - PAD);
+  ctx.fillText("주짓수 수련 노트 · 매트노트 · matnote.pages.dev", PAD, CARD_HEIGHT - PAD, CARD_WIDTH - PAD * 2);
 }
