@@ -19,7 +19,7 @@ function LinkRow({ link }: { link: CommunityLink }) {
 // 바깥 사이트 링크 모음. 누를 때만 그 사이트로 넘어가고, 그 전에는 어떤 요청도 보내지 않는다.
 export default function CommunityPage() {
   return (
-    <PageShell title="주짓수 커뮤니티">
+    <PageShell title="커뮤니티">
       <p className="text-muted-foreground">다른 수련자들과 이야기하거나 도장·대회 정보를 찾을 수 있는 곳이에요. 누르면 해당 사이트가 새 창으로 열려요.</p>
       {COMMUNITY_GROUPS.map((group) => (
         <section key={group.title} className="mt-6">

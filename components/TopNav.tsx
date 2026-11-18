@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Search } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { noteScreenVisit } from "@/lib/navHistory";
 
 // 자주 가는 4곳은 아래 탭바에도 있고, ☰ 메뉴에는 전체를 둔다 (탭바와 같은 순서).
 const MENU_ITEMS = [
@@ -14,7 +15,7 @@ const MENU_ITEMS = [
   { href: "/insights/", label: "인사이트" },
   { href: "/competitions/", label: "대회 일정" },
   { href: "/dojos/", label: "도장 찾기" },
-  { href: "/community/", label: "주짓수 커뮤니티" },
+  { href: "/community/", label: "커뮤니티" },
   { href: "/search/", label: "검색" },
   { href: "/settings/", label: "설정" },
 ];
@@ -91,6 +92,8 @@ export function TopNav() {
     frame = requestAnimationFrame(check);
     return () => { clearTimeout(giveUp); cancelAnimationFrame(frame); };
   }, [pathname, waitingFor, close]);
+
+  useEffect(noteScreenVisit, [pathname]); // 뒤로 버튼이 앱 안 기록이 있는지 알 수 있게
 
   const navigate = (href: string) => (pathname === trimSlash(href) ? close() : setWaitingFor(href));
 

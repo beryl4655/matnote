@@ -25,7 +25,7 @@ function MapButtons() {
       </div>
       <p className="text-sm text-muted-foreground">지도 앱이 내 위치 주변의 주짓수 도장을 찾아 줘요. 매트노트는 위치를 받지 않아요.</p>
       <p className="text-sm text-muted-foreground">다른 도장 오픈매트에 갈 때는 다니는 도장 관장님께 먼저 말씀드리는 게 예의예요.</p>
-      <Link href="/community/" className="-ml-1 flex min-h-11 items-center px-1 text-sm font-medium underline-offset-2 hover:underline">오픈매트 정보는 주짓수 커뮤니티에서 찾아보세요&nbsp;›</Link>
+      <Link href="/community/" className="-ml-1 flex min-h-11 items-center px-1 text-sm font-medium underline-offset-2 hover:underline">오픈매트 정보는 커뮤니티 메뉴에서 찾아보세요&nbsp;›</Link>
     </section>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { BackButton } from "@/components/BackButton";
 
 const APP_NAME = "매트노트";
 const TITLE_REAPPLY_MS = 300;
@@ -18,6 +19,7 @@ export function PageShell({ title, heading, children }: { title: string; heading
 
   return (
     <section className="mx-auto max-w-md px-4 pt-6">
+      <BackButton />
       <h1 className="mb-4 text-xl font-bold">{heading ?? title}</h1>
       {children}
     </section>
