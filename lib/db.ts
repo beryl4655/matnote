@@ -1,4 +1,4 @@
-import Dexie, { type EntityTable } from "dexie";
+import Dexie, { type EntityTable, type Transaction } from "dexie";
 import { missingDefaults, toDefaultTechniques } from "@/lib/techniques";
 import { TECHNIQUE_INDEX } from "@/lib/techniqueIndex";
 import { BELTS, SESSION_TYPES, SPARRING_RESULTS } from "@/lib/constants";
@@ -163,11 +163,39 @@ export async function renameTechniques(source: TableSource) {
   await mergeDuplicateTechniques(source);
 }
 
+// 11월 17일 잠깐 쓰던 버전은 예시 기록 지문 목록을 localStorage에 적었다. DB 목록으로 옮기고 지운다.
+const LEGACY_SAMPLE_KEYS = ["matnote-sample-records", "matnote.sampleRecords"];
+function takeLegacySampleList(): string[] {
+  try {
+    const list = LEGACY_SAMPLE_KEYS.flatMap((k) => {
+      const v: unknown = JSON.parse(localStorage.getItem(k) ?? "[]");
+      return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
+    });
+    LEGACY_SAMPLE_KEYS.forEach((k) => localStorage.removeItem(k));
+    return list;
+  } catch {
+    return [];
+  }
+}
+
+// 업그레이드 단계마다 쓰는 기술 데이터 정리: 옛 예시 목록을 먼저 DB로 옮긴 뒤(그래야 기술 번호가 바뀔 때 함께 맞춰진다) 이름 변경·같은 이름 합치기.
+// 옛 목록은 처음 실행되는 단계에서 옮겨지고 지워지므로 뒤 단계에서는 아무 일도 하지 않는다.
+async function upgradeTechniqueData(tx: Transaction) {
+  const legacy = takeLegacySampleList();
+  if (legacy.length > 0) {
+    await tx.table<Settings, number>("settings").toCollection().modify((s) => { s.sampleRecords = [...new Set([...(s.sampleRecords ?? []), ...legacy])]; });
+  }
+  await renameTechniques(tx);
+}
+
 // v4: 기술 이름 변경(에이오키 락 → 아오키 락) + 같은 이름 줄 합치기. 스키마는 그대로.
-db.version(4).stores({}).upgrade((tx) => renameTechniques(tx));
+db.version(4).stores({}).upgrade(upgradeTechniqueData);
 
 // v5: 이전 버전에서 복원으로 들어온 같은 이름 기술 줄(옛 이름 줄 포함)을 정리한다. 스키마는 그대로.
-db.version(5).stores({}).upgrade((tx) => renameTechniques(tx));
+db.version(5).stores({}).upgrade(upgradeTechniqueData);
+
+// v6: 11월 17일 버전의 옛 예시 목록이 남아 있던 기기를 위해 한 번 더 (v5로 이미 올라간 기기 포함).
+db.version(6).stores({}).upgrade(upgradeTechniqueData);
 
 // 다른 탭·앱 창에서 데이터를 모두 지우거나 앱이 새 구조로 바뀌면, 이 창은 옛 화면을 보여 주지 않도록 새로 고친다.
 // (지운 데이터베이스에 반쯤 쓴 기록이 다시 저장되는 것도 막는다.)

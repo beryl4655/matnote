@@ -4,7 +4,6 @@ import { localIsoDate } from "@/lib/date";
 import { downloadBlob } from "@/lib/download";
 import { BACKUP_APP_ID, BACKUP_VERSION, type BackupFile } from "@/lib/backupFormat";
 import { loadSettings } from "@/lib/settings";
-import { clearLegacySampleList } from "@/lib/sampleData";
 
 export { loadSettings };
 
@@ -63,5 +62,4 @@ export async function restoreBackup({ data, exportedAt }: BackupFile) {
     await renameTechniques(db); // 같은 이름 기술 줄도 여기서 하나로 합쳐진다 (화면마다 같은 이름이 두 번 나오지 않게)
     await addMissingDefaultTechniques(db.techniques); // 예전 백업에는 새로 늘어난 기본 기술이 없으므로 채운다
   });
-  clearLegacySampleList(); // 이전 버전이 localStorage에 남긴 예시 목록도 복원 기록과 겹치지 않게 지운다
 }

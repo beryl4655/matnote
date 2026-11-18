@@ -42,19 +42,7 @@ async function fingerprint(s: TrainingSession): Promise<string> {
 
 const sampleNote = (s: Sample) => `${SAMPLE_NOTE_PREFIX} ${s.note}`.trim();
 
-// 이전 버전은 목록을 localStorage에 적었다. 읽을 때 함께 보고, DB 목록을 고쳐 쓴 뒤 지운다.
-const LEGACY_KEYS = ["matnote-sample-records", "matnote.sampleRecords"];
-function legacyList(): string[] {
-  try {
-    return LEGACY_KEYS.flatMap((k) => { const v: unknown = JSON.parse(localStorage.getItem(k) ?? "[]"); return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : []; });
-  } catch {
-    return [];
-  }
-}
-export function clearLegacySampleList() {
-  try { LEGACY_KEYS.forEach((k) => localStorage.removeItem(k)); } catch { /* 못 지워도 다음에 다시 읽혀 DB 목록과 합쳐질 뿐 */ }
-}
-const storedList = async () => [...((await db.settings.get(SETTINGS_ID))?.sampleRecords ?? []), ...legacyList()];
+const storedList = async () => (await db.settings.get(SETTINGS_ID))?.sampleRecords ?? [];
 
 // 기록 10개 저장·지문 만들기·목록 저장을 한 트랜잭션으로 묶는다: 중간에 실패하면 전부 취소되고,
 // 그 사이 다른 탭의 복원이 끼어들어 복원된 진짜 기록의 지문이 목록에 들어가는 일이 없다.
@@ -77,7 +65,6 @@ export async function addSampleRecords(): Promise<number> {
     await db.settings.update(SETTINGS_ID, { sampleRecords: [...(await storedList()), ...prints] });
     return prints.length;
   });
-  clearLegacySampleList();
   return added;
 }
 
@@ -99,7 +86,7 @@ export async function removeSampleRecords(): Promise<number> {
     await db.sessions.bulkDelete(ids);
     await db.settings.update(SETTINGS_ID, { sampleRecords: [] }); // 남은 것(고친 예시)은 이제 진짜 기록으로 본다
     return ids.length;
-  }).then((n) => { clearLegacySampleList(); return n; });
+  });
 }
 
 export async function countSampleRecords(): Promise<number> {
