@@ -72,7 +72,7 @@ export async function addSampleRecords(): Promise<number> {
 async function untouchedSamples(): Promise<TrainingSession[]> {
   const stored = new Set(await storedList());
   const idOf = (f: string) => { try { return (JSON.parse(f) as Fingerprint).id; } catch { return undefined; } };
-  const ids = [...stored].map(idOf).filter((id): id is number => typeof id === "number");
+  const ids = [...new Set([...stored].map(idOf).filter((id): id is number => typeof id === "number"))]; // 같은 기록을 두 번 세지 않게
   const rows = (await db.sessions.bulkGet(ids)).filter((r): r is TrainingSession => !!r);
   const prints = await Promise.all(rows.map(fingerprint));
   return rows.filter((_, i) => stored.has(prints[i]));

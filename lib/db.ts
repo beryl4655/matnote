@@ -163,25 +163,27 @@ export async function renameTechniques(source: TableSource) {
   await mergeDuplicateTechniques(source);
 }
 
-// 11월 17일 잠깐 쓰던 버전은 예시 기록 지문 목록을 localStorage에 적었다. DB 목록으로 옮기고 지운다.
+// 11월 17일 잠깐 쓰던 버전은 예시 기록 지문 목록을 localStorage에 적었다. 업그레이드 때 DB 목록으로 옮기고,
+// 지우는 건 DB 열기(업그레이드 포함)가 성공한 뒤에 한다 — 업그레이드가 실패해 롤백되면 다음에 다시 옮길 수 있게.
 const LEGACY_SAMPLE_KEYS = ["matnote-sample-records", "matnote.sampleRecords"];
-function takeLegacySampleList(): string[] {
+function readLegacySampleList(): string[] {
   try {
-    const list = LEGACY_SAMPLE_KEYS.flatMap((k) => {
+    return LEGACY_SAMPLE_KEYS.flatMap((k) => {
       const v: unknown = JSON.parse(localStorage.getItem(k) ?? "[]");
       return Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
     });
-    LEGACY_SAMPLE_KEYS.forEach((k) => localStorage.removeItem(k));
-    return list;
   } catch {
-    return [];
+    return []; // 읽을 수 없는(깨진) 목록은 옮길 것도 없다
   }
 }
 
 // 업그레이드 단계마다 쓰는 기술 데이터 정리: 옛 예시 목록을 먼저 DB로 옮긴 뒤(그래야 기술 번호가 바뀔 때 함께 맞춰진다) 이름 변경·같은 이름 합치기.
-// 옛 목록은 처음 실행되는 단계에서 옮겨지고 지워지므로 뒤 단계에서는 아무 일도 하지 않는다.
+// 한 번의 업그레이드에서 여러 단계가 이어서 실행되면 옛 목록은 첫 단계에서만 옮긴다
+// (다음 단계에서 다시 읽으면 번호를 옮기기 전 지문이 또 들어간다).
+let legacySamplesMoved = false;
 async function upgradeTechniqueData(tx: Transaction) {
-  const legacy = takeLegacySampleList();
+  const legacy = legacySamplesMoved ? [] : readLegacySampleList();
+  legacySamplesMoved = true;
   if (legacy.length > 0) {
     await tx.table<Settings, number>("settings").toCollection().modify((s) => { s.sampleRecords = [...new Set([...(s.sampleRecords ?? []), ...legacy])]; });
   }
@@ -196,6 +198,10 @@ db.version(5).stores({}).upgrade(upgradeTechniqueData);
 
 // v6: 11월 17일 버전의 옛 예시 목록이 남아 있던 기기를 위해 한 번 더 (v5로 이미 올라간 기기 포함).
 db.version(6).stores({}).upgrade(upgradeTechniqueData);
+
+db.on("ready", () => {
+  try { LEGACY_SAMPLE_KEYS.forEach((k) => localStorage.removeItem(k)); } catch { /* 저장소가 막힌 환경: 다음에 다시 시도 */ }
+});
 
 // 다른 탭·앱 창에서 데이터를 모두 지우거나 앱이 새 구조로 바뀌면, 이 창은 옛 화면을 보여 주지 않도록 새로 고친다.
 // (지운 데이터베이스에 반쯤 쓴 기록이 다시 저장되는 것도 막는다.)
