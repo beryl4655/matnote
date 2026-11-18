@@ -1,7 +1,7 @@
 import Dexie, { type EntityTable } from "dexie";
 import { missingDefaults, toDefaultTechniques } from "@/lib/techniques";
 import { TECHNIQUE_INDEX } from "@/lib/techniqueIndex";
-import { BELTS, SESSION_TYPES, SPARRING_RESULTS, TECHNIQUE_NOTE_STORED_MAX_LENGTH } from "@/lib/constants";
+import { BELTS, SESSION_TYPES, SPARRING_RESULTS } from "@/lib/constants";
 
 export { BELTS, SESSION_TYPES, SPARRING_RESULTS };
 
@@ -114,16 +114,13 @@ async function renameTechniqueRow(source: TableSource, from: string, to: string)
   await techniques.delete(old.id!);
 }
 
-// 두 이름에 메모가 다 있으면 새 메모 뒤에 옛 메모를 통째로 붙인다 (자르지 않는다 — 백업 검증은 합친 길이까지 허용).
+// 두 이름에 메모가 다 있으면 새 메모 뒤에 옛 메모를 통째로 붙인다 (자르지 않는다. 그래서 백업 검증은 메모 길이에 상한을 두지 않는다 — 입력 칸만 2000자).
 async function renameNote(source: TableSource, from: string, to: string) {
   const notes = source.table<TechniqueNote, string>("techniqueNotes");
   const old = await notes.get(from);
   if (!old) return;
   const current = await notes.get(to);
   const text = current ? `${current.text}\n\n${old.text}` : old.text;
-  // 앱에서 쓴 메모(각 2000자 이하)는 항상 한도 안이다. 넘는 건 손으로 고친 백업뿐이라, 합치지 않고 그대로 둬서
-  // 이 기기에서 내보낸 백업이 다시 복원되지 않는 일만 막는다.
-  if (text.length > TECHNIQUE_NOTE_STORED_MAX_LENGTH) return;
   const updatedAt = current && current.updatedAt > old.updatedAt ? current.updatedAt : old.updatedAt;
   await notes.put({ nameKo: to, text, updatedAt });
   await notes.delete(from);

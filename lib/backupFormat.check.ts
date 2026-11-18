@@ -80,3 +80,9 @@ assert.deepEqual(parseBackup(JSON.stringify({ ...valid, data: { ...valid.data, s
 restSettings.restWeeks = ["지난주"];
 assert.throws(() => parseBackup(JSON.stringify({ ...valid, data: { ...valid.data, settings: [restSettings] } })));
 console.log("backupFormat: restWeeks OK");
+
+// 이름이 바뀐 기술은 두 메모가 합쳐져 입력 제한(2000자)을 넘을 수 있다 — 그런 백업도 다시 복원돼야 한다.
+const longNote = { nameKo: "아오키 락", text: "가".repeat(8006), updatedAt: "2026-11-18T00:00:00.000Z" };
+assert.equal(parseBackup(JSON.stringify({ ...valid, data: { ...valid.data, techniqueNotes: [longNote] } })).data.techniqueNotes?.[0].text.length, 8006);
+assert.throws(() => parseBackup(JSON.stringify({ ...valid, data: { ...valid.data, techniqueNotes: [{ ...longNote, text: "" }] } })));
+console.log("backupFormat: long technique note OK");
