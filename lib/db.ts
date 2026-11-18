@@ -1,7 +1,7 @@
 import Dexie, { type EntityTable } from "dexie";
 import { missingDefaults, toDefaultTechniques } from "@/lib/techniques";
 import { TECHNIQUE_INDEX } from "@/lib/techniqueIndex";
-import { BELTS, SESSION_TYPES, SPARRING_RESULTS } from "@/lib/constants";
+import { BELTS, SESSION_TYPES, SPARRING_RESULTS, TECHNIQUE_NOTE_STORED_MAX_LENGTH } from "@/lib/constants";
 
 export { BELTS, SESSION_TYPES, SPARRING_RESULTS };
 
@@ -121,6 +121,9 @@ async function renameNote(source: TableSource, from: string, to: string) {
   if (!old) return;
   const current = await notes.get(to);
   const text = current ? `${current.text}\n\n${old.text}` : old.text;
+  // 앱에서 쓴 메모(각 2000자 이하)는 항상 한도 안이다. 넘는 건 손으로 고친 백업뿐이라, 합치지 않고 그대로 둬서
+  // 이 기기에서 내보낸 백업이 다시 복원되지 않는 일만 막는다.
+  if (text.length > TECHNIQUE_NOTE_STORED_MAX_LENGTH) return;
   const updatedAt = current && current.updatedAt > old.updatedAt ? current.updatedAt : old.updatedAt;
   await notes.put({ nameKo: to, text, updatedAt });
   await notes.delete(from);
