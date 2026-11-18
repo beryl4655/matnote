@@ -24,6 +24,7 @@ export default function CommunityPage() {
       {COMMUNITY_GROUPS.map((group) => (
         <section key={group.title} className="mt-6">
           <h2 className="mb-2 font-bold">{group.title}</h2>
+          {group.description && <p className="-mt-1 mb-2 text-sm text-muted-foreground">{group.description}</p>}
           <ul className="divide-y rounded-lg border">
             {group.links.map((link) => <LinkRow key={link.url} link={link} />)}
           </ul>
