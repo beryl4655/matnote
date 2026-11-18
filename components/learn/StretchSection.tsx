@@ -1,11 +1,26 @@
-import { STRETCHES, STRETCH_CAUTIONS, STRETCH_DISCLAIMER } from "@/lib/stretches";
+import { STRETCHES, STRETCH_CAUTIONS, STRETCH_CAUTION_SOURCES, STRETCH_DISCLAIMER } from "@/lib/stretches";
+
+const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, "");
+
+// 출처 링크: 한 줄에 하나씩, 누르기 쉽게 44px 높이로.
+function SourceLinks({ urls }: { urls: string[] }) {
+  return (
+    <ul className="text-xs text-muted-foreground">
+      {urls.map((url) => (
+        <li key={url}>
+          <a href={url} target="_blank" rel="noopener noreferrer" className="-ml-1 flex min-h-11 items-center px-1 underline underline-offset-2">출처: {hostOf(url)} ↗</a>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 // 흰띠 첫걸음 > 기초 스트레칭. 동작마다 접어 두고, 펼치면 방법·유지 시간·주의점·출처를 보여 준다.
 export function StretchSection() {
   return (
     <section className="mt-6">
       <h2 className="font-bold">기초 스트레칭</h2>
-      <p className="mb-2 text-sm text-muted-foreground">수업 전후로 주짓수에서 많이 쓰는 부위를 풀어 줘요. 눌러서 방법을 보세요.</p>
+      <p className="mb-2 text-sm text-muted-foreground">주짓수에서 많이 쓰는 부위를 풀어 줘요. 수업이 끝나 몸이 따뜻할 때 해 보세요. 눌러서 방법을 보세요.</p>
       <ul className="divide-y rounded-lg border">
         {STRETCHES.map((s) => (
           <li key={s.id}>
@@ -24,11 +39,7 @@ export function StretchSection() {
                 </ol>
                 <p><b>유지</b> {s.hold}</p>
                 <p><b>주의</b> {s.caution}</p>
-                <p className="text-xs text-muted-foreground">
-                  출처: {s.sources.map((url, i) => (
-                    <a key={url} href={url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{new URL(url).hostname.replace(/^www\./, "")}{i < s.sources.length - 1 ? ", " : ""}</a>
-                  ))}
-                </p>
+                <SourceLinks urls={s.sources} />
               </div>
             </details>
           </li>
@@ -37,7 +48,8 @@ export function StretchSection() {
       <ul className="mt-2 list-disc space-y-0.5 pl-5 text-xs text-muted-foreground">
         {STRETCH_CAUTIONS.map((c) => <li key={c}>{c}</li>)}
       </ul>
-      <p className="mt-1 text-xs text-muted-foreground">{STRETCH_DISCLAIMER}</p>
+      <SourceLinks urls={STRETCH_CAUTION_SOURCES} />
+      <p className="text-xs text-muted-foreground">{STRETCH_DISCLAIMER}</p>
     </section>
   );
 }

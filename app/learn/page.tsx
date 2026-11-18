@@ -28,7 +28,7 @@ function LearnContent() {
       {active.key === "techniques" && (
         <Link href="/learn/basics/" className="mb-4 flex min-h-14 items-center justify-between gap-2 rounded-xl border px-4 py-2 active:bg-muted">
           <span className="min-w-0">
-            <span className="block font-semibold">🥋 흰띠 첫걸음</span>
+            <span className="block font-semibold"><span aria-hidden>🥋 </span>흰띠 첫걸음</span>
             <span className="block text-sm text-muted-foreground">처음 시작했다면: 몸풀기·스트레칭·기본기</span>
           </span>
           <span aria-hidden className="shrink-0 text-muted-foreground">›</span>

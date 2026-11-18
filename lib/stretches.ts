@@ -101,16 +101,22 @@ export const STRETCHES: Stretch[] = [
       "자세를 유지한 뒤 손과 방향을 바꿔 반대쪽도 한다.",
     ],
     hold: "5초 유지, 양쪽 3번씩",
-    caution: "목은 천천히 편한 범위까지만 기울이고, 손으로 머리를 세게 당기지 않는다.",
+    caution: "목은 천천히 기울이고, 아프면 바로 멈춘다.",
     sources: ["https://www.nhs.uk/live-well/exercise/flexibility-exercises/"],
   },
 ];
 
 export const STRETCH_CAUTIONS = [
-  "근육이 따뜻할 때 더 잘 늘어나요. 운동이 끝난 뒤나 몸을 가볍게 움직인 뒤에 스트레칭하세요.",
+  "근육은 따뜻할 때 더 잘 늘어나요. 수업이 끝날 때나 따뜻한 샤워 뒤에 하면 좋아요.",
   "반동을 주거나 확 잡아당기지 마세요. 살짝 당기는 느낌이 드는 곳에서 멈추고 버티세요.",
   "스트레칭은 아프면 안 돼요. 통증이 느껴지면 바로 힘을 빼고, 숨을 참지 말고 고르게 쉬세요.",
   "다쳤다면 운동을 멈추고 쉬세요. 나아지지 않거나 더 아파지면 의사나 물리치료사의 진료를 받으세요.",
+];
+
+// 위 주의 문구의 출처 (ACE 초보자 스트레칭 안내, NHS 염좌·근육 손상 안내)
+export const STRETCH_CAUTION_SOURCES = [
+  "https://www.acefitness.org/resources/everyone/blog/6499/flexibility-exercises-for-beginners/",
+  "https://www.nhs.uk/conditions/sprains-and-strains/",
 ];
 
 export const STRETCH_DISCLAIMER = "이 내용은 일반적인 운동 정보이며 의학적 조언이 아니에요. 부상이나 지병이 있다면 전문가와 먼저 상담하세요.";
