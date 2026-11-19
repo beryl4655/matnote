@@ -10,7 +10,7 @@
     "start": "next start",
     "lint": "eslint",
     "check:data": "node scripts/check-data.mjs",
-    "test": "node lib/insights.check.ts && node lib/backupFormat.check.ts && node lib/techniques.check.ts && node lib/competitions.check.ts && node lib/csv.check.ts && node lib/quiz.check.ts && node lib/reminders.check.ts && node lib/badges.check.ts && node lib/links.check.ts && node lib/hangul.check.ts && node lib/search.check.ts && node lib/openMats.check.ts && node lib/fit.check.ts",
+    "test": "node lib/insights.check.ts && node lib/backupFormat.check.ts && node lib/techniques.check.ts && node lib/competitions.check.ts && node lib/csv.check.ts && node lib/quiz.check.ts && node lib/reminders.check.ts && node lib/badges.check.ts && node lib/links.check.ts && node lib/hangul.check.ts && node lib/search.check.ts && node lib/openMats.check.ts && node lib/fit.check.ts && node lib/learned.check.ts",
     "postbuild": "node scripts/precache.mjs"
   },
   "dependencies": {
