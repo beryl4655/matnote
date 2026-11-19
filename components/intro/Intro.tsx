@@ -5,6 +5,7 @@ import Image from "next/image";
 import { TECHNIQUE_INDEX } from "@/lib/techniqueIndex";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { BodyPortal } from "@/components/BodyPortal";
 
 const HERO_WIDTH = 960;
 const HERO_HEIGHT = 640;
@@ -93,7 +94,8 @@ export function Intro({ final }: { final: React.ReactNode }) {
   }
 
   return (
-    <div role="dialog" aria-modal="true" aria-label="매트노트 소개"
+    <BodyPortal>
+    <div role="dialog" aria-modal="true" aria-label="매트노트 소개" data-screen
       className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-background pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
       onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }} onTouchEnd={onTouchEnd}>
       <div className="mx-auto flex h-14 w-full max-w-md items-center justify-between px-2">
@@ -108,6 +110,7 @@ export function Intro({ final }: { final: React.ReactNode }) {
         {step < last && <Button size="lg" className="w-full" onClick={() => go(step + 1)}>다음</Button>}
       </div>
     </div>
+    </BodyPortal>
   );
 }
 

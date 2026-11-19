@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Search } from "lucide-react";
 import { cn, isMainReady } from "@/lib/utils";
+import { BodyPortal } from "@/components/BodyPortal";
 import { noteScreenVisit } from "@/lib/navHistory";
 
 // ☰ 메뉴: 자주 가는 4곳은 아래 탭바에도 있다. 검색은 위쪽 돋보기 버튼이 항상 있어 메뉴에서 뺐다.
@@ -119,7 +120,7 @@ export function TopNav() {
           ? <span aria-hidden className="w-[92px]" />
           : <Link href="/record/" className="flex h-11 w-[92px] items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background">+ 작성</Link>}
       </div>
-      {open && <MenuPanel pathname={pathname} closing={closing} onClose={close} onNavigate={navigate} />}
+      {open && <BodyPortal><MenuPanel pathname={pathname} closing={closing} onClose={close} onNavigate={navigate} /></BodyPortal>}
     </header>
   );
 }

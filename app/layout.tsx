@@ -6,6 +6,7 @@ import { ScrollRestorer } from "@/components/ScrollRestorer";
 import { OfflineNotice } from "@/components/OfflineNotice";
 import { StorageNotice } from "@/components/StorageNotice";
 import { Splash } from "@/components/Splash";
+import { Toast } from "@/components/Toast";
 import { THEME_BOOT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <BottomTabs />
         <AppInit />
         <ScrollRestorer />
+        <Toast />
       </body>
     </html>
   );

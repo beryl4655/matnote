@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { readHash, writeHash } from "@/lib/hashState";
 import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db, type Technique } from "@/lib/db";
@@ -32,6 +33,8 @@ function TechniqueRow({ technique, practiced, noted }: { technique: Technique; p
 // 기록할 때 쓰는 기술 목록(사용자가 추가한 기술 포함)을 보여 주고, 누르면 단계별 교본으로 간다.
 const LEVEL_FILTERS = ["", ...LEVELS] as const;
 type LevelFilter = (typeof LEVEL_FILTERS)[number];
+const ALL_LEVELS = "all"; // 주소에 "전체 띠"를 적는 값
+const levelFromHash = (v: string): LevelFilter | null => (v === ALL_LEVELS ? "" : (LEVEL_FILTERS as readonly string[]).includes(v) && v ? (v as LevelFilter) : null);
 const levelOf = (nameKo: string) => TECHNIQUE_INDEX.find((g) => g.nameKo === nameKo)?.level;
 
 function FilterChip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
@@ -65,14 +68,19 @@ function Progress({ done, total, label }: { done: number; total: number; label: 
 }
 
 export function TechniqueGuide() {
-  const [query, setQuery] = useState("");
+  // 검색어·필터는 주소 # 뒤에 둔다: 기술을 보고 뒤로 와도 그대로 (기본값이면 비운다)
+  const [query, setQuery] = useState(() => readHash("q"));
   // 흰띠면 처음엔 흰띠 기술부터 보여 준다. 사용자가 고르면 그 선택을 따른다.
-  const [chosenLevel, setLevel] = useState<LevelFilter | null>(null);
+  const [chosenLevel, setLevel] = useState<LevelFilter | null>(() => levelFromHash(readHash("level")));
   const belt = useLiveQuery(async () => (await loadSettings())?.belt ?? "white");
   const level: LevelFilter = chosenLevel ?? (belt === "white" ? "흰띠" : "");
-  const [onlyFavorites, setOnlyFavorites] = useState(false);
-  const [onlyNew, setOnlyNew] = useState(false);
-  const [onlyNoted, setOnlyNoted] = useState(false);
+  const [onlyFavorites, setOnlyFavorites] = useState(() => readHash("fav") === "1");
+  const [onlyNew, setOnlyNew] = useState(() => readHash("new") === "1");
+  const [onlyNoted, setOnlyNoted] = useState(() => readHash("noted") === "1");
+  useEffect(() => {
+    const flag = (on: boolean) => (on ? "1" : "");
+    writeHash({ q: query, level: chosenLevel === null ? "" : chosenLevel || ALL_LEVELS, fav: flag(onlyFavorites), new: flag(onlyNew), noted: flag(onlyNoted) });
+  }, [query, chosenLevel, onlyFavorites, onlyNew, onlyNoted]);
   const techniques = useLiveQuery(() => db.techniques.toArray());
   const { ready, favorites, practicedNames, notedNames, notes } = useTechniqueMarks();
   const isPracticed = (t: Technique) => practicedNames.has(t.nameKo);

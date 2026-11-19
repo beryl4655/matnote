@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm, type UseFormReturn } from "react-hook-form";
@@ -20,6 +20,8 @@ import { cn } from "@/lib/utils";
 import { DateBox } from "@/components/ui/date-box";
 import { koreanDate, localIsoDate } from "@/lib/date";
 import { shiftDays } from "@/lib/insights";
+import { canonical, clearDraft, draftKey, readDraft, writeDraft } from "@/lib/recordDraft";
+import { queueToast } from "@/components/Toast";
 
 function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
   return (
@@ -120,6 +122,11 @@ async function loadTechniqueLists(editId?: number) {
   return { all, byName, quickIds, editMissing };
 }
 
+// 임시 저장 뒤에 합쳐지거나 없어진 기술 번호는 뺀다
+async function existingIds(ids: number[]) {
+  return (await db.techniques.bulkGet(ids)).flatMap((t) => (t?.id !== undefined ? [t.id] : []));
+}
+
 async function loadInitialValues(editId?: number, techniqueName?: string) {
   const existing = editId ? await loadRecordForEdit(editId) : undefined;
   return existing ?? loadRecordDefaults(techniqueName);
@@ -154,8 +161,38 @@ function RecordForm({ editId, techniqueName }: { editId?: number; techniqueName?
   const title = editId ? "기록 수정" : "기록 작성";
   const [saveError, setSaveError] = useState("");
   const [saved, setSaved] = useState(false); // 저장 후 화면이 넘어가는 동안 다시 눌러 기록이 2건 생기지 않게
-  const form = useForm<RecordInput>({ resolver: zodResolver(recordSchema), defaultValues: () => loadInitialValues(editId, techniqueName) });
-  const { handleSubmit, watch, setValue, formState: { isLoading, isSubmitting } } = form;
+  const key = draftKey(editId);
+  const initial = useRef<RecordInput | null>(null); // 처음 값 (임시 저장과 비교·"새로 쓰기"에 씀)
+  const [restored, setRestored] = useState(false);
+  const form = useForm<RecordInput>({
+    resolver: zodResolver(recordSchema),
+    defaultValues: async () => {
+      initial.current = await loadInitialValues(editId, techniqueName);
+      // 기술 화면의 "이 기술로 기록"으로 들어오면 그 기술로 새로 쓴다 (임시 저장을 덮어쓰지 않게 불러오지도 않음)
+      const draft = techniqueName ? null : readDraft(key);
+      if (!draft) return initial.current;
+      setRestored(true);
+      return { ...draft, techniqueIds: await existingIds(draft.techniqueIds) };
+    },
+  });
+  const { handleSubmit, watch, setValue, reset, formState: { isLoading, isSubmitting } } = form;
+
+  // 고칠 때마다 임시 저장 (처음 값과 같아지면 지운다)
+  useEffect(() => {
+    if (techniqueName) return;
+    const sub = watch((values) => {
+      if (!initial.current) return;
+      if (canonical(values) === canonical(initial.current)) clearDraft(key);
+      else writeDraft(key, values);
+    });
+    return () => sub.unsubscribe();
+  }, [watch, key, techniqueName]);
+
+  function startOver() {
+    clearDraft(key);
+    if (initial.current) reset(initial.current);
+    setRestored(false);
+  }
   const techniqueIds = watch("techniqueIds") ?? [];
   const lists = useLiveQuery(() => loadTechniqueLists(editId), [editId]);
 
@@ -168,7 +205,10 @@ function RecordForm({ editId, techniqueName }: { editId?: number; techniqueName?
     try {
       await saveRecord(values, editId);
       setSaved(true);
-      router.push(editId ? "/records/" : "/");
+      clearDraft(key);
+      queueToast(editId ? "기록을 고쳤어요" : "기록을 저장했어요");
+      // 작성 화면을 방문 기록에서 바꿔 치운다: 뒤로 가기로 빈 작성 화면에 돌아와 같은 기록을 또 남기지 않게
+      router.replace(editId ? "/records/" : "/");
     } catch {
       setSaveError("저장하지 못했어요. 입력한 내용은 그대로 있으니 다시 눌러 주세요.");
     }
@@ -189,6 +229,12 @@ function RecordForm({ editId, techniqueName }: { editId?: number; techniqueName?
   return (
     <PageShell title={title}>
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+        {restored && (
+          <div role="status" className="flex items-center justify-between gap-2 rounded-lg bg-muted px-3 py-2 text-sm">
+            <span>저장하지 않고 나갔던 기록을 불러왔어요.</span>
+            <Button type="button" size="sm" variant="outline" className="shrink-0" onClick={startOver}>새로 쓰기</Button>
+          </div>
+        )}
         <SessionFields form={form} />
         <section className="space-y-2">
           <h2 className="text-sm font-medium">배운 기술</h2>

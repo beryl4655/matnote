@@ -1,4 +1,4 @@
-import Dexie, { type EntityTable } from "dexie";
+import Dexie, { type EntityTable, type Table } from "dexie";
 import { missingDefaults, toDefaultTechniques } from "@/lib/techniques";
 import { TECHNIQUE_INDEX } from "@/lib/techniqueIndex";
 import type { OpenMat } from "@/lib/openMats";
@@ -199,8 +199,20 @@ db.on("versionchange", () => {
 // 앱 업데이트로 교본 기술이 늘면, DB 구조를 바꾸지 않아도 열 때마다 빠진 기본 기술을 채운다.
 // 쓰기 트랜잭션 안에서 읽고 더하므로 탭 여러 개가 동시에 열어도 두 번 들어가지 않는다.
 // 실패해도(저장 공간 부족 등) 앱 열기는 막지 않는다 — 기존 기록은 그대로 쓰고, 다음에 열 때 다시 채운다.
+// 값이 비어 있는 행(저장 도중 앱이 끊기는 등으로 생김)을 지운다. 하나라도 있으면 목록을 읽을 때마다 오류가 나 앱이 열리지 않는다.
+// 기본 키와 값을 같은 순서(기본 키 순)로 읽어 짝을 맞춘다.
+async function removeEmptyRows(table: Table) {
+  const [keys, rows] = await Promise.all([table.toCollection().primaryKeys(), table.toArray()]);
+  const empty = keys.filter((_, i) => rows[i] == null);
+  if (empty.length > 0) await table.bulkDelete(empty);
+}
+
+const RECORD_TABLES = ["settings", "sessions", "sparringEvents", "techniques", "techniqueNotes"];
+
 db.on("ready", (vip) =>
-  vip.transaction("rw", vip.table("techniques"), () => addMissingDefaultTechniques(vip.table("techniques")))
+  Promise.all(RECORD_TABLES.map((name) => removeEmptyRows(vip.table(name))))
+    .catch((error) => console.warn("빈 행 정리 실패, 다음에 다시 시도:", error))
+    .then(() => vip.transaction("rw", vip.table("techniques"), () => addMissingDefaultTechniques(vip.table("techniques"))))
     .catch((error) => console.warn("기본 기술 채우기 실패, 다음에 다시 시도:", error)));
 
 db.on("populate", (tx) => {
