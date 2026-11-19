@@ -76,14 +76,14 @@ export function TechniqueGuide() {
   const techniques = useLiveQuery(() => db.techniques.toArray());
   const { ready, favorites, practicedNames, notedNames, notes } = useTechniqueMarks();
   const isPracticed = (t: Technique) => practicedNames.has(t.nameKo);
-  // 띠 필터는 교본 기술에만: 직접 만든 기술(교본에 없음)은 늘 보이고, 검색할 때는 모든 띠에서 찾는다.
-  const inLevel = (techniques ?? []).filter((t) => !level || query.trim() !== "" || levelOf(t.nameKo) === undefined || levelOf(t.nameKo) === level);
+  // 띠 필터는 교본 기술에만: 직접 만든 기술은 늘 보이고, 검색할 때는 모든 띠에서 찾는다.
+  const inLevel = (techniques ?? []).filter((t) => !level || query.trim() !== "" || (t.isCustom && levelOf(t.nameKo) === undefined) || levelOf(t.nameKo) === level);
   const visible = inLevel.filter((t) => (!onlyFavorites || favorites.includes(t.nameKo)) && (!onlyNew || !isPracticed(t)) && (!onlyNoted || notedNames.has(t.nameKo)));
   const groups = groupTechniques(visible, query, notes);
-  // 진도는 그 띠의 교본 기술만 센다 (직접 만든 기술·검색 결과는 빼서 "흰띠 기술 x/y"가 정확하게).
-  const progressPool = (techniques ?? []).filter((t) => !level || levelOf(t.nameKo) === level);
+  // 진도는 교본 기술만 센다 ("전체 띠"여도 직접 만든 기술은 빼서 x/y가 정확하게).
+  const progressPool = (techniques ?? []).filter((t) => levelOf(t.nameKo) !== undefined && (!level || levelOf(t.nameKo) === level));
   // 기기 저장소를 다 읽기 전엔 빈 자리만 둔다 — 개수·✓ 표시가 0에서 바뀌며 깜빡이지 않게.
-  if (!techniques || !ready || belt === undefined) return <div className="min-h-screen" />;
+  if (!techniques || !ready || belt === undefined) return <div className="min-h-screen" role="status" aria-busy="true" aria-label="불러오는 중" />;
 
   return (
     <div className="space-y-4">
