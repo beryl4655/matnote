@@ -17,12 +17,12 @@ export function toCsv(rows: (string | number)[][]): string {
 }
 
 export function sessionRows(sessions: TrainingSession[], events: SparringEvent[], names: Map<number, string>) {
-  const header = ["날짜", "유형", "시간(분)", "배운 기술", "스파링 성공", "스파링 허용", "만족도", "잘 됨", "어려웠음", "메모"];
+  const header = ["날짜", "유형", "시간(분)", "배운 기술", "스파링 성공", "스파링 허용", "만족도", "메모", "잘 됨", "어려웠음"];
   const rows = [...sessions].sort((a, b) => a.date.localeCompare(b.date)).map((s) => {
     const mine = events.filter((e) => e.sessionId === s.id);
     const won = mine.filter((e) => e.result === "tapped").length;
     const nameList = (ids: number[] = []) => ids.map((id) => names.get(id) ?? "삭제된 기술").join(", ");
-    return [s.date, SESSION_TYPE_LABELS[s.type], s.durationMin, nameList(s.techniqueIds), won, mine.length - won, s.satisfaction ?? "", nameList(s.goodTechniqueIds), nameList(s.hardTechniqueIds), s.note ?? ""];
+    return [s.date, SESSION_TYPE_LABELS[s.type], s.durationMin, nameList(s.techniqueIds), won, mine.length - won, s.satisfaction ?? "", s.note ?? "", nameList(s.goodTechniqueIds), nameList(s.hardTechniqueIds)];
   });
   return [header, ...rows];
 }

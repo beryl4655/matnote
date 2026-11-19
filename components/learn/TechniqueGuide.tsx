@@ -83,7 +83,7 @@ export function TechniqueGuide() {
   // 진도는 교본 기술만 센다 ("전체 띠"여도 직접 만든 기술은 빼서 x/y가 정확하게).
   const progressPool = (techniques ?? []).filter((t) => levelOf(t.nameKo) !== undefined && (!level || levelOf(t.nameKo) === level));
   // 기기 저장소를 다 읽기 전엔 빈 자리만 둔다 — 개수·✓ 표시가 0에서 바뀌며 깜빡이지 않게.
-  if (!techniques || !ready || belt === undefined) return <div className="min-h-screen" role="status" aria-busy="true" aria-label="불러오는 중" />;
+  if (!techniques || !ready || belt === undefined) return <div className="min-h-screen" role="status"><span className="sr-only">불러오는 중</span></div>;
 
   return (
     <div className="space-y-4">
