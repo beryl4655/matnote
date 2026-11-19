@@ -25,4 +25,7 @@ assert.equal(techniqueFit([s([5]), s([5]), s([5], { sat: 2, good: [5] })], []).g
 // 지워진 기술(지금 없는 번호)은 빼기
 assert.deepEqual(techniqueFit(sessions, events, new Set([2, 3])).good, []);
 assert.deepEqual(techniqueFit(sessions, events, new Set([2, 3])).hard.map((r) => r.techniqueId), [2]);
+// 잘 됨과 어려웠음이 같으면 어느 목록에도 넣지 않는다
+const tie = techniqueFit([s([7], { good: [7] }), s([7], { hard: [7] }), s([7])], []);
+assert.deepEqual([tie.good.length, tie.hard.length, tie.hasEnough], [0, 0, true]);
 console.log("fit: OK");

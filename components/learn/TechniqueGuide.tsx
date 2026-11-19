@@ -80,6 +80,8 @@ export function TechniqueGuide() {
   const inLevel = (techniques ?? []).filter((t) => !level || query.trim() !== "" || levelOf(t.nameKo) === undefined || levelOf(t.nameKo) === level);
   const visible = inLevel.filter((t) => (!onlyFavorites || favorites.includes(t.nameKo)) && (!onlyNew || !isPracticed(t)) && (!onlyNoted || notedNames.has(t.nameKo)));
   const groups = groupTechniques(visible, query, notes);
+  // 진도는 그 띠의 교본 기술만 센다 (직접 만든 기술·검색 결과는 빼서 "흰띠 기술 x/y"가 정확하게).
+  const progressPool = (techniques ?? []).filter((t) => !level || levelOf(t.nameKo) === level);
   // 기기 저장소를 다 읽기 전엔 빈 자리만 둔다 — 개수·✓ 표시가 0에서 바뀌며 깜빡이지 않게.
   if (!techniques || !ready || belt === undefined) return <div className="min-h-screen" />;
 
@@ -94,7 +96,7 @@ export function TechniqueGuide() {
         <FilterChip on={onlyNew} onClick={() => setOnlyNew((v) => !v)}>안 해본 기술</FilterChip>
         <FilterChip on={onlyNoted} onClick={() => setOnlyNoted((v) => !v)}>📝 내 메모 {notedNames.size}</FilterChip>
       </div>
-      {techniques && <Progress done={inLevel.filter(isPracticed).length} total={inLevel.length} label={level ? `${level} 기술` : "전체 기술"} />}
+      {techniques && !query.trim() && <Progress done={progressPool.filter(isPracticed).length} total={progressPool.length} label={level ? `${level} 기술` : "전체 기술"} />}
       {groups.map(({ position, items }) => (
         <section key={position}>
           <h2 className="mb-1 text-sm font-semibold text-muted-foreground">{position} · {items.length}</h2>

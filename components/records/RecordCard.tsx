@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import type { SparringEvent, TrainingSession } from "@/lib/db";
-import { SESSION_TYPE_LABELS } from "@/lib/constants";
+import { SATISFACTION_MAX, SESSION_TYPE_LABELS } from "@/lib/constants";
 import { koreanDate } from "@/lib/date";
 import { TECHNIQUE_INDEX, techniqueHref } from "@/lib/techniqueIndex";
 import { Card, CardContent } from "@/components/ui/card";
@@ -43,7 +43,7 @@ export function RecordCard({ session, events, techniqueNames, onDelete }: Record
       <CardContent className="space-y-2">
         <div className="flex items-start justify-between gap-2">
           <p className="pt-2 font-medium">
-            {koreanDate(session.date)} · {SESSION_TYPE_LABELS[session.type]} · {session.durationMin}분
+            {koreanDate(session.date)} · {SESSION_TYPE_LABELS[session.type]} · {session.durationMin}분{session.satisfaction ? ` · 만족 ${session.satisfaction}/${SATISFACTION_MAX}` : ""}
           </p>
           {/* 수정은 자주, 삭제는 드물게: 작은 글자 버튼 두 개를 제목 줄 오른쪽에 둬 카드마다 버튼 줄이 생기지 않게 한다 */}
           <div className="-mr-2 flex shrink-0">
