@@ -1,13 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useLiveQuery } from "dexie-react-hooks";
 import { SESSION_TYPE_LABELS } from "@/lib/constants";
 import { type TrainingSession, db } from "@/lib/db";
 
 const RECENT_LIMIT = 3;
 
-async function loadStats(nameKo: string) {
+export async function loadStats(nameKo: string) {
   const technique = await db.techniques.where("nameKo").equals(nameKo).first();
   if (technique?.id === undefined) return null;
   const sessions = await db.sessions.where("techniqueIds").equals(technique.id).toArray();
@@ -38,9 +37,11 @@ function RecentPractice({ sessions }: { sessions: TrainingSession[] }) {
   );
 }
 
+export type TechniqueStats = Awaited<ReturnType<typeof loadStats>>;
+
 // 기술 화면의 "내 기록": 이 기기에 저장된 수련·스파링 기록에서만 계산한다.
-export function MyTechniqueStats({ nameKo }: { nameKo: string }) {
-  const stats = useLiveQuery(() => loadStats(nameKo), [nameKo]);
+// 기술 화면이 메모와 함께 한 번에 읽어 넘긴다 (따로 읽으면 늦게 끼어들어 아래 단계가 밀린다).
+export function MyTechniqueStats({ stats }: { stats: TechniqueStats }) {
   if (!stats || (stats.practiced === 0 && stats.won + stats.lost === 0)) return null;
   const items = [
     { label: "연습", value: `${stats.practiced}회` },

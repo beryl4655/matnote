@@ -1,7 +1,6 @@
 "use client";
 
 import { Suspense } from "react";
-import { LearnShortcuts } from "@/components/learn/LearnShortcuts";
 import { LEARN_SOURCE_NOTE } from "@/lib/learn";
 import { PageShell } from "@/components/PageShell";
 import { BeltGuide } from "@/components/learn/BeltGuide";
@@ -25,7 +24,6 @@ function LearnContent() {
   return (
     <PageShell title="배우기">
       <SegmentTabs tabs={SECTIONS} active={active.key} basePath="/learn/" />
-      {active.key === "techniques" && <LearnShortcuts />}
       <active.Body />
       {active.sourced && <p className="mt-6 pb-4 text-xs text-muted-foreground">{LEARN_SOURCE_NOTE}</p>}
     </PageShell>

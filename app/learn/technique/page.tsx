@@ -11,7 +11,7 @@ import { siblingTechniques } from "@/lib/techniques";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { PageShell } from "@/components/PageShell";
 import { PositionCard } from "@/components/learn/PositionCard";
-import { MyTechniqueStats } from "@/components/learn/MyTechniqueStats";
+import { MyTechniqueStats, loadStats, type TechniqueStats } from "@/components/learn/MyTechniqueStats";
 import { TechniqueNote } from "@/components/learn/TechniqueNote";
 import { useLiveQuery } from "dexie-react-hooks";
 import { RENAMED_TECHNIQUES, db } from "@/lib/db";
@@ -123,7 +123,7 @@ function MemoPeek({ text }: { text: string }) {
   );
 }
 
-function GuideView({ guide, noteText }: { guide: TechniqueGuide; noteText: string }) {
+function GuideView({ guide, noteText, stats }: { guide: TechniqueGuide; noteText: string; stats: TechniqueStats }) {
   return (
     <PageShell title={guide.nameKo}>
       <div className="-mt-4 mb-2 flex items-center justify-between gap-2">
@@ -138,7 +138,7 @@ function GuideView({ guide, noteText }: { guide: TechniqueGuide; noteText: strin
       <Link href={`/record/?technique=${encodeURIComponent(guide.nameKo)}`} className="mt-3 flex min-h-12 items-center justify-center rounded-lg bg-foreground text-sm font-semibold text-background active:opacity-80">
         + 오늘 이 기술 수련 기록하기
       </Link>
-      <MyTechniqueStats nameKo={guide.nameKo} />
+      <MyTechniqueStats stats={stats} />
       <Section title="순서대로 따라 하기"><Steps steps={guide.steps} /></Section>
       <Section title="핵심 포인트"><Bullets items={guide.keyPoints} /></Section>
       <Section title="자주 하는 실수"><Bullets items={guide.mistakes} /></Section>
@@ -156,9 +156,9 @@ function TechniqueContent() {
   const name = RENAMED_TECHNIQUES[rawName] ?? rawName; // 이름을 바꾸기 전에 저장해 둔 주소도 열리게
   const state = useGuide(name);
   // 메모도 교본과 함께 읽은 뒤 그린다 — 메모가 늦게 끼어들어 그림·설명이 밀리지 않게.
-  const note = useLiveQuery(async () => ({ name, text: (await db.techniqueNotes.get(name))?.text ?? "" }), [name]);
+  const note = useLiveQuery(async () => ({ name, text: (await db.techniqueNotes.get(name))?.text ?? "", stats: await loadStats(name) }), [name]);
   const noteReady = note !== undefined && note.name === name;
-  if (state.status === "ready" && noteReady) return <GuideView guide={state.guide} noteText={note.text} />;
+  if (state.status === "ready" && noteReady) return <GuideView guide={state.guide} noteText={note.text} stats={note.stats} />;
   if (state.status === "loading" || state.status === "ready") return <PageShell title={name}><p className="loading-delayed text-muted-foreground">불러오는 중…</p></PageShell>;
   if (state.status === "failed") {
     return (

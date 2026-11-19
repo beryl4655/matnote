@@ -18,17 +18,24 @@ function shiftMonth(month: string, delta: number) {
   return localIsoDate(new Date(year, monthNo - 1 + delta, 1)).slice(0, 7);
 }
 
+// 아직 읽는 중이면 undefined — 화면을 반쯤 그렸다가 채우면 번쩍여서, 다 읽은 뒤 한 번에 그린다.
 function useTechniqueNames() {
-  const techniques = useLiveQuery(() => db.techniques.toArray()) ?? [];
-  return new Map(techniques.map((t) => [t.id!, t.nameKo]));
+  const techniques = useLiveQuery(() => db.techniques.toArray());
+  return techniques && new Map(techniques.map((t) => [t.id!, t.nameKo]));
 }
 
 // 날짜는 YYYY-MM-DD 문자열이라 "-31"을 상한으로 두면 30일·28일 달도 문자열 비교로 정확히 걸린다.
+// 기록과 스파링을 한 번에 읽는다 (따로 읽으면 빈 달력이 먼저 보였다가 기록이 늦게 채워져 번쩍인다).
 function useMonthRecords(month: string) {
   const [from, to] = [`${month}-01`, `${month}-31`];
-  const sessions = useLiveQuery(() => db.sessions.where("date").between(from, to, true, true).reverse().sortBy("date"), [month]);
-  const events = useLiveQuery(() => db.sparringEvents.where("date").between(from, to, true, true).toArray(), [month]) ?? [];
-  return { sessions, events };
+  const data = useLiveQuery(async () => {
+    const [sessions, events] = await Promise.all([
+      db.sessions.where("date").between(from, to, true, true).reverse().sortBy("date"),
+      db.sparringEvents.where("date").between(from, to, true, true).toArray(),
+    ]);
+    return { sessions, events };
+  }, [month]);
+  return { sessions: data?.sessions, events: data?.events ?? [], ready: data !== undefined };
 }
 
 // 검색은 달과 상관없이 전체 기록에서 메모·기술 이름으로 찾는다 (초성 검색 포함).
@@ -59,7 +66,7 @@ function RecordList({ sessions, events, names, empty }: { sessions?: TrainingSes
 function MonthView({ names }: { names: Map<number, string> }) {
   const [month, setMonth] = useState(() => localIsoDate().slice(0, 7));
   const [picked, setSelectedDate] = useState<string | null>(null);
-  const { sessions, events } = useMonthRecords(month);
+  const { sessions, events, ready } = useMonthRecords(month);
   // 고른 날의 마지막 기록을 지우면 선택을 풀어 준다 (안 그러면 "기록 없음"만 보이고 그 칸은 눌리지 않는다).
   const selectedDate = picked && sessions?.some((s) => s.date === picked) ? picked : null;
   const visible = sessions?.filter((s) => !selectedDate || s.date === selectedDate);
@@ -68,6 +75,8 @@ function MonthView({ names }: { names: Map<number, string> }) {
     setMonth(shiftMonth(month, delta));
     setSelectedDate(null);
   }
+
+  if (!ready) return <div className="min-h-screen" />;
 
   return (
     <>
@@ -91,7 +100,8 @@ function MonthView({ names }: { names: Map<number, string> }) {
 export default function RecordsPage() {
   const [query, setQuery] = useState("");
   const names = useTechniqueNames();
-  const results = useSearchResults(query, names);
+  const results = useSearchResults(query, names ?? new Map());
+  if (!names) return <PageShell title="기록"><div className="min-h-screen" /></PageShell>;
 
   return (
     <PageShell title="기록">
