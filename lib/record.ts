@@ -18,7 +18,7 @@ const sparringSchema = z.object({
 export const recordSchema = z.object({
   date: z.iso.date("날짜를 입력하세요"),
   type: z.enum(SESSION_TYPES),
-  durationMin: z.number({ error: "시간을 입력하세요" }).int().min(DURATION_MIN).max(DURATION_MAX, `${DURATION_MAX}분 이하`),
+  durationMin: z.number({ error: "시간을 입력하세요" }).int("분은 정수로 입력하세요").min(DURATION_MIN, `${DURATION_MIN}분 이상 입력하세요`).max(DURATION_MAX, `${DURATION_MAX}분 이하로 입력하세요`),
   techniqueIds: z.array(z.number().int()),
   note: z.string().max(NOTE_MAX_LENGTH, `${NOTE_MAX_LENGTH}자 이하`),
   sparring: z.array(sparringSchema),

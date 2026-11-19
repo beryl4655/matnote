@@ -14,7 +14,7 @@ import { MarkBadges, useTechniqueMarks } from "@/components/learn/TechniqueMarks
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
-function TechniqueRow({ technique, practiced, noted }: { technique: Technique; practiced: boolean; noted: boolean }) {
+function TechniqueRow({ technique, practiced, noted, showLevel }: { technique: Technique; practiced: boolean; noted: boolean; showLevel: boolean }) {
   const guide = TECHNIQUE_INDEX.find((g) => g.nameKo === technique.nameKo);
   return (
     <li>
@@ -24,7 +24,7 @@ function TechniqueRow({ technique, practiced, noted }: { technique: Technique; p
           {/* 표시는 영어 이름 줄에 둔다 — 긴 이름 옆에서 다음 줄로 밀려 줄 높이가 들쭉날쭉해지지 않게 */}
           <span className="block text-xs text-muted-foreground">{technique.nameEn}<MarkBadges practiced={practiced} noted={noted} /></span>
         </span>
-        <span className="shrink-0 text-xs text-muted-foreground">{guide ? `${guide.type} · ${guide.level}` : "직접 추가"}&nbsp;›</span>
+        <span className="shrink-0 text-xs text-muted-foreground">{guide ? (showLevel ? `${guide.type} · ${guide.level}` : guide.type) : "직접 추가"}&nbsp;›</span>
       </Link>
     </li>
   );
@@ -96,7 +96,7 @@ export function TechniqueGuide() {
   return (
     <div className="space-y-4">
       <LearnShortcuts beginner={belt === "white"} />
-      <Input type="search" name="technique-query" aria-label="기술 사전 검색" placeholder={`기술 이름·내 메모 검색 (${techniques?.length ?? 0}개)`} value={query} onChange={(e) => setQuery(e.target.value)} />
+      <Input type="search" name="technique-query" aria-label="기술 사전 검색" placeholder="기술 이름·내 메모로 찾기 (모든 띠)" value={query} onChange={(e) => setQuery(e.target.value)} />
       {/* 필터 7개를 한 줄에 두고 옆으로 밀어 본다 — 여러 줄을 차지해 기술 목록이 늦게 나오지 않게 */}
       <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
         {LEVEL_FILTERS.map((l) => <FilterChip key={l || "all"} on={level === l} onClick={() => setLevel(l)}>{l || "전체 띠"}</FilterChip>)}
@@ -109,7 +109,7 @@ export function TechniqueGuide() {
         <section key={position}>
           <h2 className="mb-1 text-sm font-semibold text-muted-foreground">{position} · {items.length}</h2>
           <ul className="divide-y rounded-lg border">
-            {items.map((t) => <TechniqueRow key={t.id ?? t.nameKo} technique={t} practiced={isPracticed(t)} noted={notedNames.has(t.nameKo)} />)}
+            {items.map((t) => <TechniqueRow key={t.id ?? t.nameKo} technique={t} practiced={isPracticed(t)} noted={notedNames.has(t.nameKo)} showLevel={!level || query.trim() !== ""} />)}
           </ul>
         </section>
       ))}

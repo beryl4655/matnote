@@ -4,9 +4,10 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/db";
+import { Button } from "@/components/ui/button";
 import { localIsoDate } from "@/lib/date";
 import {
-  MIN_SPARRING_FOR_PATTERN, PATTERN_WINDOW_DAYS, TOP_TECHNIQUE_LIMIT,
+  MIN_SPARRING_FOR_PATTERN, PATTERN_WINDOW_DAYS,
   formatMinutes, resultsByBelt, shiftDays, typeBreakdown, summarize, topPracticed, topTechniques, trainingWeekStreak, weekStart,
 } from "@/lib/insights";
 import { TECHNIQUE_INDEX, techniqueHref } from "@/lib/techniqueIndex";
@@ -58,7 +59,7 @@ function StatCard({ title, value, sub }: { title: string; value: string; sub?: s
   );
 }
 
-// 교본이 있는 기술은 눌러서 바로 배우기로 간다 (허용한 기술 → 막는 법 복습).
+// 교본이 있는 기술은 눌러서 바로 배우기로 간다 (당한 기술 → 막는 법 복습).
 function RankRow({ rank, name, count }: { rank: number; name: string; count: number }) {
   const body = (
     <>
@@ -81,8 +82,8 @@ function RankList({ title, hint, items, names, empty = "아직 없음" }: { titl
       </div>
       {items.length === 0 && <p className="text-sm text-muted-foreground">{empty}</p>}
       <ol className="space-y-1">
-        {items.map((item, i) => (
-          <li key={item.techniqueId}><RankRow rank={i + 1} name={names.get(item.techniqueId) ?? "삭제된 기술"} count={item.count} /></li>
+        {items.map((item) => ( // 같은 횟수는 같은 순위 (모두 1회면 모두 1위)
+          <li key={item.techniqueId}><RankRow rank={items.findIndex((x) => x.count === item.count) + 1} name={names.get(item.techniqueId) ?? "삭제된 기술"} count={item.count} /></li>
         ))}
       </ol>
     </section>
@@ -118,7 +119,7 @@ function BeltResults({ events }: { events: Parameters<typeof resultsByBelt>[0] }
       <ul className="space-y-1">
         {rows.map((r) => (
           <li key={r.belt} className="rounded-md bg-muted px-3 py-2 text-sm">
-            <div className="flex justify-between"><span>{BELT_LABELS[r.belt]} 벨트</span><span>성공 <b>{r.won}</b> · 허용 <b>{r.lost}</b></span></div>
+            <div className="flex justify-between"><span>{BELT_LABELS[r.belt]}</span><span>성공 <b>{r.won}</b> · 당함 <b>{r.lost}</b></span></div>
             <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-background" aria-hidden>
               <div className="h-full rounded-full bg-emerald-600" style={{ width: `${Math.round((r.won / (r.won + r.lost)) * 100)}%` }} />
             </div>
@@ -133,17 +134,17 @@ function PatternSection({ events, names }: { events: Parameters<typeof topTechni
   if (events.length < MIN_SPARRING_FOR_PATTERN) {
     return (
       <p className="rounded-md bg-muted p-3 text-sm text-muted-foreground">
-        최근 {PATTERN_WINDOW_DAYS}일 스파링 기록이 {events.length}건이에요. {MIN_SPARRING_FOR_PATTERN}건 이상 쌓이면 자주 성공·허용한 기술을 보여 드려요.
+        최근 {PATTERN_WINDOW_DAYS}일 스파링 기록이 {events.length}건이에요. {MIN_SPARRING_FOR_PATTERN}건 이상 쌓이면 자주 성공하고 당한 기술을 보여 드려요.
       </p>
     );
   }
   const won = events.filter((e) => e.result === "tapped").length;
   return (
     <div className="space-y-4">
-      <p className="text-sm">성공 <b>{won}회</b> · 허용 <b>{events.length - won}회</b></p>
+      <p className="text-sm">성공 <b>{won}회</b> · 당함 <b>{events.length - won}회</b></p>
       <BeltResults events={events} />
-      <RankList title={`자주 성공한 기술 Top ${TOP_TECHNIQUE_LIMIT}`} items={topTechniques(events, "tapped")} names={names} />
-      <RankList title={`자주 허용한 기술 Top ${TOP_TECHNIQUE_LIMIT}`} hint="눌러서 막는 법을 복습해요" items={topTechniques(events, "got_tapped")} names={names} />
+      <RankList title="자주 성공한 기술" items={topTechniques(events, "tapped")} names={names} />
+      <RankList title="자주 당한 기술" hint="눌러서 막는 법을 복습해요" items={topTechniques(events, "got_tapped")} names={names} />
     </div>
   );
 }
@@ -203,6 +204,13 @@ function InsightsContent() {
     <PageShell title="인사이트">
       <SegmentTabs tabs={TABS} active={tab} basePath="/insights/" />
       {!ready && <p className="loading-delayed text-muted-foreground">불러오는 중…</p>}
+      {ready && allDates.length === 0 && (
+        <div className="mb-6 rounded-xl border p-4">
+          <p className="font-medium">아직 기록이 없어요</p>
+          <p className="mt-1 text-sm text-muted-foreground">수련을 기록하면 주간 횟수, 많이 한 기술, 스파링 결과를 여기서 모아 보여 드려요.</p>
+          <Button asChild size="lg" className="mt-3 w-full"><Link href="/record/">+ 첫 기록 남기기</Link></Button>
+        </div>
+      )}
       {ready && tab === "summary" && <SummaryTab today={today} sessions={sessions} allDates={allDates} restWeeks={restWeeks} thisWeek={thisWeek} thisMonth={thisMonth} patternFrom={patternFrom} />}
       {ready && tab === "techniques" && (
         <>

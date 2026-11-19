@@ -8,7 +8,7 @@ export async function loadSettings() {
   return (await db.settings.get(SETTINGS_ID)) ?? null;
 }
 
-// 첫 행동(기록하기)을 막지 않도록 벨트를 묻지 않고 기본값(화이트 0그랄)으로 시작한다. 설정에서 바꿀 수 있다.
+// 첫 행동(기록하기)을 막지 않도록 벨트를 묻지 않고 기본값(흰띠 0그랄)으로 시작한다. 설정에서 바꿀 수 있다.
 export async function ensureSettings() {
   if (await db.settings.get(SETTINGS_ID)) return;
   try {

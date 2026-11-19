@@ -118,7 +118,7 @@ export function TopNav() {
         {/* 기록 작성 화면에서는 같은 곳으로 가는 버튼이라 숨기되, 제목이 가운데 있도록 자리는 둔다 */}
         {pathname === "/record"
           ? <span aria-hidden className="w-[92px]" />
-          : <Link href="/record/" className="flex h-11 w-[92px] items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background">+ 작성</Link>}
+          : <Link href="/record/" className="flex h-11 w-[92px] items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">+ 작성</Link>}
       </div>
       {open && <BodyPortal><MenuPanel pathname={pathname} closing={closing} onClose={close} onNavigate={navigate} /></BodyPortal>}
     </header>

@@ -28,7 +28,9 @@ function downloadIcs(c: Competition) {
 }
 
 // 대회 페이지 버튼은 누른 사람만 그 사이트로 넘어간다 (앱은 아무것도 보내지 않음).
+// 접수가 끝난 대회는 짧게 (구경·응원용으로 날짜·이름·공식 페이지만): 펼친 카드가 이어져 목록이 너무 길어지지 않게.
 export function CompetitionCard({ competition: c, today }: { competition: Competition; today: string }) {
+  const closed = (deadlineDays(c, today) ?? 0) < 0;
   return (
     // 검색 결과에서 이 대회로 바로 이동할 수 있게 id를 단다 (위쪽 고정 바에 가리지 않게 여백)
     <article id={c.id} className="scroll-mt-20 rounded-lg border p-3">
@@ -47,6 +49,15 @@ export function CompetitionCard({ competition: c, today }: { competition: Compet
         <Chip>{c.format ?? "도복·노기 확인 필요"}</Chip>
         {c.organizer && <Chip>{c.organizer}</Chip>}
       </div>
+      {!closed && <Details c={c} />}
+      {closed && c.url && <a href={c.url} target="_blank" rel="noopener noreferrer" className="-ml-1 mt-1 flex min-h-11 items-center px-1 text-sm text-muted-foreground underline-offset-2 hover:underline">공식 페이지&nbsp;›</a>}
+    </article>
+  );
+}
+
+function Details({ c }: { c: Competition }) {
+  return (
+    <>
       {c.divisions && <p className="mt-2 text-xs text-muted-foreground">부문: {c.divisions}</p>}
       {c.rules
         ? <p className="mt-2 text-xs text-muted-foreground"><span className="font-semibold text-foreground">규정: {c.rules}</span>{c.rulesNote && ` — ${c.rulesNote}`}</p>
@@ -56,6 +67,6 @@ export function CompetitionCard({ competition: c, today }: { competition: Compet
         <button type="button" onClick={() => downloadIcs(c)} className={ACTION_CLASS}>캘린더에 추가</button>
         {c.url && <a href={c.url} target="_blank" rel="noopener noreferrer" className={ACTION_CLASS}>공식 페이지</a>}
       </div>
-    </article>
+    </>
   );
 }

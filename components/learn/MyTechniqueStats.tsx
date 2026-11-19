@@ -47,7 +47,7 @@ export function MyTechniqueStats({ stats }: { stats: TechniqueStats }) {
     { label: "연습", value: `${stats.practiced}회` },
     { label: "마지막 연습", value: stats.lastDate ? formatDay(stats.lastDate) : "-" },
     { label: "스파링 성공", value: `${stats.won}회` },
-    { label: "스파링 허용", value: `${stats.lost}회` },
+    { label: "스파링 당함", value: `${stats.lost}회` },
   ];
   return (
     <section aria-label="내 기록" className="mt-3 rounded-lg bg-muted px-3 py-2.5">

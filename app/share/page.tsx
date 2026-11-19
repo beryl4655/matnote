@@ -64,7 +64,7 @@ function ProfileOptions({ showBelt, onShowBelt, dojo, onDojo }: { showBelt: bool
 }
 
 function profileLine(card: CardSource, showBelt: boolean, dojo: string) {
-  const belt = showBelt && card.belt ? `${BELT_LABELS[card.belt]} 벨트${card.stripes > 0 ? ` ${card.stripes}그랄` : ""}` : "";
+  const belt = showBelt && card.belt ? `${BELT_LABELS[card.belt]}${card.stripes > 0 ? ` ${card.stripes}그랄` : ""}` : "";
   return [belt, dojo.trim()].filter(Boolean).join(" · ") || undefined;
 }
 

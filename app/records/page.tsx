@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db, type SparringEvent, type TrainingSession } from "@/lib/db";
 import { localIsoDate } from "@/lib/date";
@@ -52,10 +53,10 @@ async function confirmAndDelete(id: number) {
   if (window.confirm("이 기록을 삭제할까요? 스파링 기록도 함께 지워지며 되돌릴 수 없어요.")) await deleteRecord(id);
 }
 
-function RecordList({ sessions, events, names, empty }: { sessions?: TrainingSession[]; events: SparringEvent[]; names: Map<number, string>; empty: string }) {
+function RecordList({ sessions, events, names, empty }: { sessions?: TrainingSession[]; events: SparringEvent[]; names: Map<number, string>; empty: React.ReactNode }) {
   return (
     <div className="mt-4 space-y-3">
-      {sessions && sessions.length === 0 && <p className="text-sm text-muted-foreground">{empty}</p>}
+      {sessions && sessions.length === 0 && <div className="text-sm text-muted-foreground">{empty}</div>}
       {sessions?.map((s) => (
         <RecordCard key={s.id} session={s} techniqueNames={names}
           events={events.filter((e) => e.sessionId === s.id)} onDelete={confirmAndDelete} />
@@ -96,7 +97,10 @@ function MonthView({ names }: { names: Map<number, string> }) {
       </div>
       <MonthCalendar month={shownMonth} activeDates={new Set(sessions?.map((s) => s.date))}
         selectedDate={selectedDate} onSelect={setSelectedDate} />
-      <RecordList sessions={visible} events={events} names={names} empty="이 달에는 기록이 없어요." />
+      <RecordList sessions={visible} events={events} names={names} empty={<>
+        <p>이 달에는 기록이 없어요.</p>
+        <Button asChild size="lg" className="mt-3 w-full"><Link href="/record/">+ 기록하기</Link></Button>
+      </>} />
     </>
   );
 }

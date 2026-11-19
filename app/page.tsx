@@ -69,7 +69,8 @@ export default function HomePage() {
   const today = localIsoDate();
   return (
     <PageShell title="매트노트" heading={koreanDate(today)}>
-      {isBackupDue(settings.lastBackupAt, new Date(), sessionCount >= BACKUP_NUDGE_MIN_RECORDS) && <BackupReminder neverBackedUp={!settings.lastBackupAt} />}
+      {/* 화면 확인용 예시 기록은 잃어도 되므로 백업 권유 횟수에서 뺀다 */}
+      {isBackupDue(settings.lastBackupAt, new Date(), sessionCount - (settings.sampleRecords?.length ?? 0) >= BACKUP_NUDGE_MIN_RECORDS) && <BackupReminder neverBackedUp={!settings.lastBackupAt} />}
       <NewBadge stats={stats} />
       <TrainingCard settings={settings} today={today} dates={stats.dates} />
       <Button asChild size="lg" className="w-full">

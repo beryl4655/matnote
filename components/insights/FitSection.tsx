@@ -16,7 +16,7 @@ async function loadFit() {
 function reason(r: FitRow, kind: "good" | "hard") {
   const parts = [kind === "good" ? `잘 됨 ${r.good}/${r.sessions}회` : `어려웠음 ${r.hard}/${r.sessions}회`];
   if (r.avgSatisfaction !== undefined) parts.push(`만족도 ${r.avgSatisfaction.toFixed(1)}`);
-  if (r.won + r.lost > 0) parts.push(`스파링 성공 ${r.won} · 허용 ${r.lost}`);
+  if (r.won + r.lost > 0) parts.push(`스파링 성공 ${r.won} · 당함 ${r.lost}`);
   return parts.join(" · ");
 }
 

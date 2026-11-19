@@ -34,6 +34,18 @@ interface RecordCardProps {
   onDelete: (id: number) => void;
 }
 
+// 기록할 때 남긴 "잘 됨 / 어려웠음" (없으면 그리지 않는다)
+function FeelLine({ good = [], hard = [], names }: { good?: number[]; hard?: number[]; names: Map<number, string> }) {
+  const list = (ids: number[]) => ids.map((id) => names.get(id) ?? "삭제된 기술").join(", ");
+  if (good.length + hard.length === 0) return null;
+  return (
+    <p className="text-sm text-muted-foreground">
+      {good.length > 0 && <span className="block">잘 됨: {list(good)}</span>}
+      {hard.length > 0 && <span className="block">어려웠음: {list(hard)}</span>}
+    </p>
+  );
+}
+
 export function RecordCard({ session, events, techniqueNames, onDelete }: RecordCardProps) {
   const tapped = events.filter((e) => e.result === "tapped").length;
   const names = session.techniqueIds.map((id) => techniqueNames.get(id) ?? "삭제된 기술");
@@ -42,8 +54,10 @@ export function RecordCard({ session, events, techniqueNames, onDelete }: Record
     <Card>
       <CardContent className="space-y-2">
         <div className="flex items-start justify-between gap-2">
-          <p className="pt-2 font-medium">
-            {koreanDate(session.date)} · {SESSION_TYPE_LABELS[session.type]} · {session.durationMin}분{session.satisfaction ? ` · 만족 ${session.satisfaction}/${SATISFACTION_MAX}` : ""}
+          {/* 날짜와 나머지를 두 줄로: 한 줄에 몰면 좁은 폰에서 "오픈매트 · / 120분"처럼 엉뚱한 곳에서 꺾인다 */}
+          <p className="pt-2">
+            <span className="block font-medium">{koreanDate(session.date)}</span>
+            <span className="block text-sm text-muted-foreground">{SESSION_TYPE_LABELS[session.type]} · {session.durationMin}분{session.satisfaction ? ` · 만족 ${session.satisfaction}/${SATISFACTION_MAX}` : ""}</span>
           </p>
           {/* 수정은 자주, 삭제는 드물게: 작은 글자 버튼 두 개를 제목 줄 오른쪽에 둬 카드마다 버튼 줄이 생기지 않게 한다 */}
           <div className="-mr-2 flex shrink-0">
@@ -60,8 +74,9 @@ export function RecordCard({ session, events, techniqueNames, onDelete }: Record
             )}
           </div>
         )}
+        <FeelLine good={session.goodTechniqueIds} hard={session.hardTechniqueIds} names={techniqueNames} />
         {events.length > 0 && (
-          <p className="text-sm text-muted-foreground">스파링 성공 {tapped} · 허용 {events.length - tapped}</p>
+          <p className="text-sm text-muted-foreground">스파링 성공 {tapped} · 당함 {events.length - tapped}</p>
         )}
         {session.note && <Note text={session.note} />}
       </CardContent>
