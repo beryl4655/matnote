@@ -21,7 +21,8 @@ const events: SparringEvent[] = [
 ];
 const rows = sessionRows(sessions, events, new Map([[1, "암바"], [2, "기무라"]]));
 assert.equal(rows.length, 3);
+assert.deepEqual(rows[0], ["날짜", "유형", "시간(분)", "배운 기술", "스파링 성공", "스파링 허용", "메모", "만족도", "잘 됨", "어려웠음"]); // 기존 열 위치 유지, 새 열은 뒤에
 assert.deepEqual(rows[1], ["2026-11-10", "수업", 60, "암바, 기무라", 1, 1, "", "", "암바", ""]); // 날짜순 정렬, 만족도 없으면 빈칸
-assert.deepEqual(rows[2], ["2026-11-12", "드릴", 30, "삭제된 기술", 0, 0, 4, "메모", "", "삭제된 기술"]);
+assert.deepEqual(rows[2], ["2026-11-12", "드릴", 30, "삭제된 기술", 0, 0, "메모", 4, "", "삭제된 기술"]);
 
 console.log("csv: all checks passed");

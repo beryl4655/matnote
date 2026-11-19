@@ -54,7 +54,9 @@ export function FitSection() {
       <h2 className="font-bold">나와 잘 맞는 기술</h2>
       {fit.good.length === 0 && fit.hard.length === 0 ? (
         <p className="text-sm text-muted-foreground">
-          {fit.hasEnough
+          {fit.anyMarked
+            ? "아직 잘 됨과 어려웠음이 비슷해서 고르지 못했어요. 기록이 더 쌓이면 나와요."
+            : fit.hasEnough
             ? "기록할 때 기술마다 \"잘 됨 / 어려웠음\"을 눌러 두면 여기에 나와요."
             : `같은 기술을 ${FIT_MIN_SESSIONS}번 이상 기록하면, 잘 맞는 기술과 다시 볼 기술을 알려 드려요.`}
         </p>

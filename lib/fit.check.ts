@@ -19,7 +19,7 @@ assert.equal(fit.good[0].avgSatisfaction, 4);
 assert.deepEqual(fit.hard.map((r) => r.techniqueId), [2]);
 assert.equal(fit.hard[0].lost, 1);
 // 기록이 적으면 아무것도 보이지 않는다
-assert.deepEqual(techniqueFit([s([1], { good: [1] })], []), { good: [], hard: [], hasEnough: false });
+assert.deepEqual(techniqueFit([s([1], { good: [1] })], []), { good: [], hard: [], hasEnough: false, anyMarked: false });
 // 만족도를 남기지 않은 날은 평균에서 빠진다
 assert.equal(techniqueFit([s([5]), s([5]), s([5], { sat: 2, good: [5] })], []).good[0].avgSatisfaction, 2);
 // 지워진 기술(지금 없는 번호)은 빼기
@@ -27,5 +27,8 @@ assert.deepEqual(techniqueFit(sessions, events, new Set([2, 3])).good, []);
 assert.deepEqual(techniqueFit(sessions, events, new Set([2, 3])).hard.map((r) => r.techniqueId), [2]);
 // 잘 됨과 어려웠음이 같으면 어느 목록에도 넣지 않는다
 const tie = techniqueFit([s([7], { good: [7] }), s([7], { hard: [7] }), s([7])], []);
-assert.deepEqual([tie.good.length, tie.hard.length, tie.hasEnough], [0, 0, true]);
+assert.deepEqual([tie.good.length, tie.hard.length, tie.hasEnough, tie.anyMarked], [0, 0, true, true]);
+// 다시 볼 기술: 어려웠음 비율 높은 순, 최대 3개
+const many = [10, 11, 12, 13].flatMap((id, i) => [0, 1, 2, 3].map((k) => s([id], { hard: k <= i ? [id] : [] }))); // 어려웠음 1/4~4/4
+assert.deepEqual(techniqueFit(many, []).hard.map((r) => r.techniqueId), [13, 12, 11]);
 console.log("fit: OK");

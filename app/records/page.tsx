@@ -76,7 +76,7 @@ function MonthView({ names }: { names: Map<number, string> }) {
     setSelectedDate(null);
   }
 
-  if (!ready) return <div className="min-h-screen" />;
+  if (!ready) return <div className="min-h-screen" role="status"><span className="sr-only">불러오는 중</span></div>;
 
   return (
     <>

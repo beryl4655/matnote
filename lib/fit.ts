@@ -44,6 +44,7 @@ export function techniqueFit(sessions: Pick<TrainingSession, "techniqueIds" | "s
   const NEUTRAL = 3; // 만족도를 남기지 않은 기술은 가운데 점수로 본다 (같은 비율일 때 불리하거나 유리하지 않게)
   const bySat = (a: FitRow, b: FitRow) => (b.avgSatisfaction ?? NEUTRAL) - (a.avgSatisfaction ?? NEUTRAL);
   const good = all.filter((r) => r.good > r.hard).sort((a, b) => rate(b.good, b) - rate(a.good, a) || bySat(a, b)).slice(0, LIST_LIMIT);
-  const hard = all.filter((r) => r.hard > r.good) // 잘 됨과 어려웠음이 같으면 어느 쪽에도 넣지 않는다.sort((a, b) => rate(b.hard, b) - rate(a.hard, a) || bySat(b, a)).slice(0, LIST_LIMIT);
-  return { good, hard, hasEnough: all.length > 0 };
+  // 잘 됨과 어려웠음이 같으면 어느 쪽에도 넣지 않는다.
+  const hard = all.filter((r) => r.hard > r.good).sort((a, b) => rate(b.hard, b) - rate(a.hard, a) || bySat(b, a)).slice(0, LIST_LIMIT);
+  return { good, hard, hasEnough: all.length > 0, anyMarked: all.some((r) => r.good + r.hard > 0) };
 }
