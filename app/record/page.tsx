@@ -11,6 +11,7 @@ import { loadQuickTechniqueIds } from "@/lib/recordStore";
 import { NOTE_MAX_LENGTH, SESSION_TYPE_LABELS, loadRecordDefaults, loadRecordForEdit, recordSchema, saveRecord, type RecordInput } from "@/lib/record";
 import { PageShell } from "@/components/PageShell";
 import { SELECT_CLASS, SparringFields } from "@/components/record/SparringFields";
+import { FeelFields } from "@/components/record/FeelFields";
 import { TechniquePicker } from "@/components/record/TechniquePicker";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -197,6 +198,7 @@ function RecordForm({ editId, techniqueName }: { editId?: number; techniqueName?
           <h2 className="text-sm font-medium">스파링</h2>
           <SparringFields form={form} techniques={lists.byName} />
         </section>
+        <FeelFields form={form} techniques={lists.all} />
         <NoteField form={form} />
         {saveError && <p className="text-sm text-destructive">{saveError}</p>}
         <Button type="submit" size="lg" className="w-full" disabled={isSubmitting || saved}>저장</Button>

@@ -93,3 +93,10 @@ assert.deepEqual(parseBackup(dojoBackup({ days: [6], time: "14:00" })).data.sett
 assert.throws(() => parseBackup(dojoBackup({ days: [7] })));
 assert.throws(() => parseBackup(dojoBackup({ days: [6], time: "25:00" })));
 console.log("backupFormat: open mat OK");
+
+// 수련 만족도(1~5)와 기술별 잘 됨/어려웠음: 정상 값은 통과, 범위 밖 점수는 거부
+const feelBackup = (satisfaction: number) => JSON.stringify({ ...valid, data: { ...valid.data, sessions: [{ id: 1, date: "2026-11-10", type: "class", durationMin: 60, techniqueIds: [1], satisfaction, goodTechniqueIds: [1], hardTechniqueIds: [] }] } });
+assert.equal(parseBackup(feelBackup(4)).data.sessions[0].satisfaction, 4);
+assert.deepEqual(parseBackup(feelBackup(4)).data.sessions[0].goodTechniqueIds, [1]);
+assert.throws(() => parseBackup(feelBackup(6)));
+console.log("backupFormat: satisfaction OK");

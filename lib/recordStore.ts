@@ -78,15 +78,30 @@ export async function loadRecordForEdit(sessionId: number): Promise<RecordInput 
     durationMin: session.durationMin,
     techniqueIds: session.techniqueIds,
     note: session.note ?? "",
+    satisfaction: session.satisfaction,
+    goodTechniqueIds: session.goodTechniqueIds ?? [],
+    hardTechniqueIds: session.hardTechniqueIds ?? [],
     sparring: events.map(({ roundNo, partnerBelt, result, techniqueId }) => ({ roundNo, partnerBelt, result, techniqueId })),
   };
 }
 
 // 수련 기록과 스파링 이벤트를 한 트랜잭션으로 저장해 반쪽 저장을 막는다.
 // 수정 시 스파링 이벤트는 개별 비교 대신 전부 지우고 다시 넣는다.
+// 잘 됨/어려웠음은 이번 기록에 체크된 기술만 남기고, 비었으면 저장하지 않는다 (기술 체크를 푼 경우 등).
+const keepChecked = (ids: number[] | undefined, checked: number[]) => {
+  const kept = (ids ?? []).filter((id) => checked.includes(id));
+  return kept.length > 0 ? kept : undefined;
+};
+
 export async function saveRecord(input: RecordInput, editId?: number) {
-  const { sparring, note, ...session } = input;
-  const row = { ...session, note: note.trim() || undefined };
+  const { sparring, note, satisfaction, goodTechniqueIds, hardTechniqueIds, ...session } = input;
+  const row = {
+    ...session,
+    note: note.trim() || undefined,
+    satisfaction: satisfaction || undefined,
+    goodTechniqueIds: keepChecked(goodTechniqueIds, session.techniqueIds),
+    hardTechniqueIds: keepChecked(hardTechniqueIds, session.techniqueIds),
+  };
   return db.transaction("rw", db.sessions, db.sparringEvents, async () => {
     let sessionId = editId;
     if (sessionId) {

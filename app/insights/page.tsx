@@ -14,6 +14,7 @@ import { BELT_LABELS, SESSION_TYPE_LABELS } from "@/lib/constants";
 import { PageShell } from "@/components/PageShell";
 import { MonthlyChart } from "@/components/insights/MonthlyChart";
 import { BadgesLink } from "@/components/insights/BadgesLink";
+import { FitSection } from "@/components/insights/FitSection";
 import { ReviewCard } from "@/components/home/ReviewCard";
 import { ReviewChips } from "@/components/learn/ReviewChips";
 import { loadSettings } from "@/lib/settings";
@@ -209,6 +210,7 @@ function InsightsContent() {
           <RankList title={`최근 ${PATTERN_WINDOW_DAYS}일 많이 연습한 기술`} items={topPracticed(sessions.filter((s) => s.date >= patternFrom))} names={names} empty="수련 기록에 기술을 체크하면 여기에 모여요." />
           {/* 따로 읽는 카드라 맨 아래에 둔다 — 늦게 나타나도 위 목록을 밀지 않는다. */}
           <ReviewSection today={today} />
+          <FitSection />
         </>
       )}
       {ready && tab === "sparring" && (

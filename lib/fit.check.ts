@@ -1,0 +1,25 @@
+// 실행: node lib/fit.check.ts
+import assert from "node:assert/strict";
+import { techniqueFit } from "./fit.ts";
+
+const s = (ids: number[], extra: { sat?: number; good?: number[]; hard?: number[] } = {}) => ({ techniqueIds: ids, satisfaction: extra.sat, goodTechniqueIds: extra.good, hardTechniqueIds: extra.hard });
+const sessions = [
+  s([1, 2], { sat: 5, good: [1], hard: [2] }),
+  s([1, 2], { sat: 4, good: [1], hard: [2] }),
+  s([1, 2, 3], { sat: 3, good: [1] }),
+  s([3]), // 3번 기술은 2번뿐 → 제외
+];
+const events = [{ techniqueId: 1, result: "tapped" as const }, { techniqueId: 2, result: "got_tapped" as const }, { techniqueId: 9, result: "tapped" as const }];
+const fit = techniqueFit(sessions, events);
+assert.equal(fit.hasEnough, true);
+assert.deepEqual(fit.good.map((r) => r.techniqueId), [1]);
+assert.equal(fit.good[0].good, 3);
+assert.equal(fit.good[0].won, 1);
+assert.equal(fit.good[0].avgSatisfaction, 4);
+assert.deepEqual(fit.hard.map((r) => r.techniqueId), [2]);
+assert.equal(fit.hard[0].lost, 1);
+// 기록이 적으면 아무것도 보이지 않는다
+assert.deepEqual(techniqueFit([s([1], { good: [1] })], []), { good: [], hard: [], hasEnough: false });
+// 만족도를 남기지 않은 날은 평균에서 빠진다
+assert.equal(techniqueFit([s([5]), s([5]), s([5], { sat: 2, good: [5] })], []).good[0].avgSatisfaction, 2);
+console.log("fit: OK");

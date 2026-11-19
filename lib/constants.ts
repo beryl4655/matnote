@@ -8,6 +8,7 @@ export const RESULT_LABELS: Record<(typeof SPARRING_RESULTS)[number], string> = 
 export const BELT_LABELS: Record<(typeof BELTS)[number], string> = { white: "화이트", blue: "블루", purple: "퍼플", brown: "브라운", black: "블랙" };
 export const MAX_WEEKLY_GOAL = 7;
 export const TECHNIQUE_NOTE_MAX_LENGTH = 2000;
+export const SATISFACTION_MAX = 5; // 수련 만족도 1~5
 // 내 도장: 사용자가 직접 적는 이름·메모 (앱은 도장 목록을 갖지 않는다)
 export const MY_DOJO_NAME_MAX = 40;
 export const MY_DOJO_MEMO_MAX = 100;

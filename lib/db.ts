@@ -40,6 +40,9 @@ export interface TrainingSession {
   durationMin: number;
   techniqueIds: number[];
   note?: string;
+  satisfaction?: number; // 오늘 수련 만족도 1~5 (선택)
+  goodTechniqueIds?: number[]; // 배운 기술 중 "잘 됐다" 표시한 것 (techniqueIds의 일부)
+  hardTechniqueIds?: number[]; // 배운 기술 중 "어려웠다" 표시한 것
 }
 
 export interface Technique {
@@ -121,6 +124,8 @@ function swapIdInSamplePrint(print: string, fromId: number, toId: number): strin
 async function mergeTechniqueInto(source: TableSource, fromId: number, toId: number) {
   await source.table<TrainingSession, number>("sessions").where("techniqueIds").equals(fromId).modify((s) => {
     s.techniqueIds = swapId(s.techniqueIds, fromId, toId);
+    if (s.goodTechniqueIds) s.goodTechniqueIds = swapId(s.goodTechniqueIds, fromId, toId);
+    if (s.hardTechniqueIds) s.hardTechniqueIds = swapId(s.hardTechniqueIds, fromId, toId);
   });
   await source.table<SparringEvent, number>("sparringEvents").where("techniqueId").equals(fromId).modify({ techniqueId: toId });
   await source.table<Settings, number>("settings").toCollection().modify((s) => {

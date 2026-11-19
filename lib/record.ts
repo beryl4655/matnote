@@ -1,5 +1,6 @@
 import { z } from "@/lib/zod";
 import { BELTS, SESSION_TYPES, SPARRING_RESULTS } from "@/lib/db";
+import { SATISFACTION_MAX } from "@/lib/constants";
 
 export const NOTE_MAX_LENGTH = 1000;
 const DURATION_MIN = 1;
@@ -21,6 +22,10 @@ export const recordSchema = z.object({
   techniqueIds: z.array(z.number().int()),
   note: z.string().max(NOTE_MAX_LENGTH, `${NOTE_MAX_LENGTH}자 이하`),
   sparring: z.array(sparringSchema),
+  // 선택 항목: 오늘 만족도와 기술별 잘 됨/어려웠음. 비워 둬도 저장된다.
+  satisfaction: z.number().int().min(1).max(SATISFACTION_MAX).optional(),
+  goodTechniqueIds: z.array(z.number().int()).optional(),
+  hardTechniqueIds: z.array(z.number().int()).optional(),
 });
 
 export type RecordInput = z.infer<typeof recordSchema>;
