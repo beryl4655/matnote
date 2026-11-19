@@ -32,12 +32,13 @@ const SAMPLES: Sample[] = [
 // 지울 때는 그 목록에 있고 지문이 그대로인 기록만 지운다 — 직접 쓴 기록은 목록에 없고, 고친 예시는 남긴다.
 // 목록을 기록과 같은 DB에 두므로 백업 복원(설정까지 통째로 교체)·데이터 모두 지우기 때 함께 사라지고,
 // 확인과 삭제를 한 트랜잭션으로 묶어 그 사이에 다른 탭의 복원이 끼어들 수 없다.
-type Fingerprint = Pick<TrainingSession, "id" | "date" | "type" | "durationMin" | "techniqueIds" | "note"> & { sparring: string[] };
+// 만족도·잘 됨/어려웠음은 뒤에 붙인다: 없으면 JSON에서 빠져, 이 필드가 생기기 전에 넣은 예시의 지문과도 그대로 맞는다.
+type Fingerprint = Pick<TrainingSession, "id" | "date" | "type" | "durationMin" | "techniqueIds" | "note" | "satisfaction" | "goodTechniqueIds" | "hardTechniqueIds"> & { sparring: string[] };
 
 async function fingerprint(s: TrainingSession): Promise<string> {
   const events = await db.sparringEvents.where("sessionId").equals(s.id!).sortBy("roundNo");
   const sparring = events.map((e) => `${e.roundNo}/${e.partnerBelt}/${e.result}/${e.techniqueId}`);
-  return JSON.stringify({ id: s.id, date: s.date, type: s.type, durationMin: s.durationMin, techniqueIds: s.techniqueIds, note: s.note, sparring } satisfies Fingerprint);
+  return JSON.stringify({ id: s.id, date: s.date, type: s.type, durationMin: s.durationMin, techniqueIds: s.techniqueIds, note: s.note, sparring, satisfaction: s.satisfaction, goodTechniqueIds: s.goodTechniqueIds, hardTechniqueIds: s.hardTechniqueIds } satisfies Fingerprint);
 }
 
 const sampleNote = (s: Sample) => `${SAMPLE_NOTE_PREFIX} ${s.note}`.trim();

@@ -111,8 +111,10 @@ const swapId = (ids: number[], fromId: number, toId: number) => [...new Set(ids.
 // 안 옮기면 합친 뒤 예시가 "고친 기록"으로 보여 "예시만 지우기"에서 빠진다. 키 순서는 그대로 둔다.
 function swapIdInSamplePrint(print: string, fromId: number, toId: number): string {
   try {
-    const p = JSON.parse(print) as { techniqueIds: number[]; sparring: string[] };
+    const p = JSON.parse(print) as { techniqueIds: number[]; sparring: string[]; goodTechniqueIds?: number[]; hardTechniqueIds?: number[] };
     p.techniqueIds = swapId(p.techniqueIds, fromId, toId);
+    if (p.goodTechniqueIds) p.goodTechniqueIds = swapId(p.goodTechniqueIds, fromId, toId);
+    if (p.hardTechniqueIds) p.hardTechniqueIds = swapId(p.hardTechniqueIds, fromId, toId);
     p.sparring = p.sparring.map((e) => e.replace(new RegExp(`/${fromId}$`), `/${toId}`));
     return JSON.stringify(p);
   } catch {
@@ -126,6 +128,12 @@ async function mergeTechniqueInto(source: TableSource, fromId: number, toId: num
     s.techniqueIds = swapId(s.techniqueIds, fromId, toId);
     if (s.goodTechniqueIds) s.goodTechniqueIds = swapId(s.goodTechniqueIds, fromId, toId);
     if (s.hardTechniqueIds) s.hardTechniqueIds = swapId(s.hardTechniqueIds, fromId, toId);
+    // 합치기 전 두 기술에 잘 됨·어려웠음이 따로 붙어 있었다면 합친 기술은 판단을 지운다 (둘 다 남기면 모순).
+    const both = (s.goodTechniqueIds ?? []).filter((id) => s.hardTechniqueIds?.includes(id));
+    if (both.length > 0) {
+      s.goodTechniqueIds = s.goodTechniqueIds!.filter((id) => !both.includes(id));
+      s.hardTechniqueIds = s.hardTechniqueIds!.filter((id) => !both.includes(id));
+    }
   });
   await source.table<SparringEvent, number>("sparringEvents").where("techniqueId").equals(fromId).modify({ techniqueId: toId });
   await source.table<Settings, number>("settings").toCollection().modify((s) => {

@@ -22,4 +22,7 @@ assert.equal(fit.hard[0].lost, 1);
 assert.deepEqual(techniqueFit([s([1], { good: [1] })], []), { good: [], hard: [], hasEnough: false });
 // 만족도를 남기지 않은 날은 평균에서 빠진다
 assert.equal(techniqueFit([s([5]), s([5]), s([5], { sat: 2, good: [5] })], []).good[0].avgSatisfaction, 2);
+// 지워진 기술(지금 없는 번호)은 빼기
+assert.deepEqual(techniqueFit(sessions, events, new Set([2, 3])).good, []);
+assert.deepEqual(techniqueFit(sessions, events, new Set([2, 3])).hard.map((r) => r.techniqueId), [2]);
 console.log("fit: OK");

@@ -76,7 +76,8 @@ export function TechniqueGuide() {
   const techniques = useLiveQuery(() => db.techniques.toArray());
   const { ready, favorites, practicedNames, notedNames, notes } = useTechniqueMarks();
   const isPracticed = (t: Technique) => practicedNames.has(t.nameKo);
-  const inLevel = (techniques ?? []).filter((t) => !level || levelOf(t.nameKo) === level);
+  // 띠 필터는 교본 기술에만: 직접 만든 기술(교본에 없음)은 늘 보이고, 검색할 때는 모든 띠에서 찾는다.
+  const inLevel = (techniques ?? []).filter((t) => !level || query.trim() !== "" || levelOf(t.nameKo) === undefined || levelOf(t.nameKo) === level);
   const visible = inLevel.filter((t) => (!onlyFavorites || favorites.includes(t.nameKo)) && (!onlyNew || !isPracticed(t)) && (!onlyNoted || notedNames.has(t.nameKo)));
   const groups = groupTechniques(visible, query, notes);
   // 기기 저장소를 다 읽기 전엔 빈 자리만 둔다 — 개수·✓ 표시가 0에서 바뀌며 깜빡이지 않게.

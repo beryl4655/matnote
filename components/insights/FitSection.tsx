@@ -8,7 +8,8 @@ import { techniqueHref } from "@/lib/techniqueIndex";
 
 async function loadFit() {
   const [sessions, events, techniques] = await Promise.all([db.sessions.toArray(), db.sparringEvents.toArray(), db.techniques.toArray()]);
-  return { ...techniqueFit(sessions, events), names: new Map(techniques.map((t) => [t.id!, t.nameKo])) };
+  const names = new Map(techniques.map((t) => [t.id!, t.nameKo]));
+  return { ...techniqueFit(sessions, events, new Set(names.keys())), names };
 }
 
 // 근거를 짧게: "잘 됨 3/4회 · 만족도 4.3 · 스파링 성공 2"

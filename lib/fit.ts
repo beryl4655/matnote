@@ -15,7 +15,8 @@ export interface FitRow {
   lost: number;
 }
 
-export function techniqueFit(sessions: Pick<TrainingSession, "techniqueIds" | "satisfaction" | "goodTechniqueIds" | "hardTechniqueIds">[], events: Pick<SparringEvent, "techniqueId" | "result">[]) {
+// existingIds: 지금 있는 기술 번호 (지워진 기술은 뺀다). 주지 않으면 모두 센다.
+export function techniqueFit(sessions: Pick<TrainingSession, "techniqueIds" | "satisfaction" | "goodTechniqueIds" | "hardTechniqueIds">[], events: Pick<SparringEvent, "techniqueId" | "result">[], existingIds?: Set<number>) {
   const rows = new Map<number, FitRow & { satSum: number; satCount: number }>();
   const row = (id: number) => {
     if (!rows.has(id)) rows.set(id, { techniqueId: id, sessions: 0, good: 0, hard: 0, won: 0, lost: 0, satSum: 0, satCount: 0 });
@@ -23,6 +24,7 @@ export function techniqueFit(sessions: Pick<TrainingSession, "techniqueIds" | "s
   };
   for (const s of sessions) {
     for (const id of s.techniqueIds) {
+      if (existingIds && !existingIds.has(id)) continue;
       const r = row(id);
       r.sessions += 1;
       if (s.goodTechniqueIds?.includes(id)) r.good += 1;
@@ -39,7 +41,8 @@ export function techniqueFit(sessions: Pick<TrainingSession, "techniqueIds" | "s
     .filter((r) => r.sessions >= FIT_MIN_SESSIONS)
     .map(({ satSum, satCount, ...r }) => ({ ...r, avgSatisfaction: satCount ? satSum / satCount : undefined }));
   const rate = (n: number, r: FitRow) => n / r.sessions;
-  const bySat = (a: FitRow, b: FitRow) => (b.avgSatisfaction ?? 0) - (a.avgSatisfaction ?? 0);
+  const NEUTRAL = 3; // 만족도를 남기지 않은 기술은 가운데 점수로 본다 (같은 비율일 때 불리하거나 유리하지 않게)
+  const bySat = (a: FitRow, b: FitRow) => (b.avgSatisfaction ?? NEUTRAL) - (a.avgSatisfaction ?? NEUTRAL);
   const good = all.filter((r) => r.good > r.hard).sort((a, b) => rate(b.good, b) - rate(a.good, a) || bySat(a, b)).slice(0, LIST_LIMIT);
   const hard = all.filter((r) => r.hard > 0 && r.hard >= r.good).sort((a, b) => rate(b.hard, b) - rate(a.hard, a) || bySat(b, a)).slice(0, LIST_LIMIT);
   return { good, hard, hasEnough: all.length > 0 };

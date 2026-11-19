@@ -39,7 +39,8 @@ function BackupReminder({ neverBackedUp }: { neverBackedUp: boolean }) {
 const QUICK_PICK_COUNT = 4;
 
 async function loadHome() {
-  const [settings, stats, defaults, recap, quick, nextBasic] = await Promise.all([loadSettings(), loadRecordStats(), loadRecordDefaults(), loadRecap(localIsoDate()), loadFrequentTechniques(QUICK_PICK_COUNT), loadNextBasic()]);
+  const [settings, stats, defaults, recap, quick] = await Promise.all([loadSettings(), loadRecordStats(), loadRecordDefaults(), loadRecap(localIsoDate()), loadFrequentTechniques(QUICK_PICK_COUNT)]);
+  const nextBasic = settings?.belt === "white" ? await loadNextBasic() : undefined; // 흰띠일 때만 읽는다
   return { settings, stats, defaults, recap, quick, nextBasic };
 }
 
@@ -76,7 +77,7 @@ export default function HomePage() {
       </Button>
       <QuickLog defaults={defaults} todayCount={stats.dates.filter((d) => d === today).length} quick={quick} />
       <OpenMatCard dojos={settings.myDojos ?? []} today={today} />
-      {settings.belt === "white" && <BasicsCard data={data.nextBasic} />}
+      {data.nextBasic && <BasicsCard data={data.nextBasic} />}
       {/* 월·화 지난주 정리는 기록하기 버튼 아래에 둔다 — 첫 화면에서 기록하기가 밀려나지 않게 */}
       {recap && <WeeklyRecap recap={recap} today={today} />}
       <ReminderPrompt />
