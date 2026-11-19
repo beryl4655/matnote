@@ -16,6 +16,7 @@ import { QuizCard } from "@/components/home/QuizCard";
 import { NewBadge } from "@/components/home/NewBadge";
 import { ReminderPrompt } from "@/components/home/ReminderPrompt";
 import { OpenMatCard } from "@/components/home/OpenMatCard";
+import { BasicsCard } from "@/components/home/BasicsCard";
 import { QuickLog } from "@/components/home/QuickLog";
 import { TrainingCard } from "@/components/home/TrainingCard";
 import { type Recap, WeeklyRecap } from "@/components/home/WeeklyRecap";
@@ -75,6 +76,7 @@ export default function HomePage() {
       </Button>
       <QuickLog defaults={defaults} todayCount={stats.dates.filter((d) => d === today).length} quick={quick} />
       <OpenMatCard dojos={settings.myDojos ?? []} today={today} />
+      {settings.belt === "white" && <BasicsCard />}
       {/* 월·화 지난주 정리는 기록하기 버튼 아래에 둔다 — 첫 화면에서 기록하기가 밀려나지 않게 */}
       {recap && <WeeklyRecap recap={recap} today={today} />}
       <ReminderPrompt />

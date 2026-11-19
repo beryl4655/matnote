@@ -57,7 +57,7 @@ function Satisfaction({ form }: { form: UseFormReturn<RecordInput> }) {
         {SCORES.map((n) => (
           <button key={n} type="button" aria-pressed={score === n} aria-label={`만족도 ${n}점`}
             onClick={() => setValue("satisfaction", score === n ? undefined : n, { shouldDirty: true })}
-            className={cn(chip(score === n), "flex-1 text-base")}>{n}</button>
+            className={cn("min-h-11 min-w-0 flex-1 rounded-full border text-base", score === n ? "border-foreground bg-foreground text-background" : "text-muted-foreground")}>{n}</button>
         ))}
       </div>
       <div className="flex justify-between px-1 text-xs text-muted-foreground"><span>아쉬웠어요</span><span>최고였어요</span></div>

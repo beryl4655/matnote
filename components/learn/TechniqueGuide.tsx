@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db, type Technique } from "@/lib/db";
+import { loadSettings } from "@/lib/settings";
 import { groupTechniques } from "@/lib/techniques";
 import { TECHNIQUE_INDEX, techniqueHref } from "@/lib/techniqueIndex";
 import { LEVELS } from "@/lib/techniqueGuide";
@@ -64,7 +65,10 @@ function Progress({ done, total, label }: { done: number; total: number; label: 
 
 export function TechniqueGuide() {
   const [query, setQuery] = useState("");
-  const [level, setLevel] = useState<LevelFilter>("");
+  // 흰띠면 처음엔 흰띠 기술부터 보여 준다. 사용자가 고르면 그 선택을 따른다.
+  const [chosenLevel, setLevel] = useState<LevelFilter | null>(null);
+  const belt = useLiveQuery(async () => (await loadSettings())?.belt ?? "white");
+  const level: LevelFilter = chosenLevel ?? (belt === "white" ? "흰띠" : "");
   const [onlyFavorites, setOnlyFavorites] = useState(false);
   const [onlyNew, setOnlyNew] = useState(false);
   const [onlyNoted, setOnlyNoted] = useState(false);
@@ -75,7 +79,7 @@ export function TechniqueGuide() {
   const visible = inLevel.filter((t) => (!onlyFavorites || favorites.includes(t.nameKo)) && (!onlyNew || !isPracticed(t)) && (!onlyNoted || notedNames.has(t.nameKo)));
   const groups = groupTechniques(visible, query, notes);
   // 기기 저장소를 다 읽기 전엔 빈 자리만 둔다 — 개수·✓ 표시가 0에서 바뀌며 깜빡이지 않게.
-  if (!techniques || !ready) return <div className="min-h-screen" />;
+  if (!techniques || !ready || belt === undefined) return <div className="min-h-screen" />;
 
   return (
     <div className="space-y-4">

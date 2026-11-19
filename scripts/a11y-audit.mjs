@@ -2,7 +2,7 @@
 // 모바일 접근성 검사: 터치 크기(44px), 이름 없는 버튼·링크, 이름표 없는 입력칸, alt 없는 그림, 확대 금지, 제목 구조
 import { webkit, devices } from "playwright";
 const B = "http://127.0.0.1:4173";
-const ROUTES = ["", "record/", "records/", "learn/", "learn/?tab=positions", "learn/?tab=belts", "learn/?tab=rules", "learn/position/?id=closed-guard", "learn/basics/", "community/", "learn/technique/?name=%EC%95%94%EB%B0%94", "competitions/", "settings/", "insights/", "insights/?tab=techniques", "insights/?tab=sparring", "search/#q=%EC%95%94%EB%B0%94", "badges/", "quiz/", "share/", "reminders/", "dojos/", "intro/"];
+const ROUTES = ["", "record/", "records/", "learn/", "learn/?tab=positions", "learn/?tab=belts", "learn/?tab=rules", "learn/position/?id=closed-guard", "learn/basics/", "community/", "learn/mine/", "learn/terms/", "learn/technique/?name=%EC%95%94%EB%B0%94", "competitions/", "settings/", "insights/", "insights/?tab=techniques", "insights/?tab=sparring", "search/#q=%EC%95%94%EB%B0%94", "badges/", "quiz/", "share/", "reminders/", "dojos/", "intro/"];
 const MIN = 44;
 const browser = await webkit.launch({ headless: true });
 const ctx = await browser.newContext({ ...devices["iPhone 13"] });

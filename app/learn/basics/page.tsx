@@ -39,6 +39,7 @@ export default function BasicsPage() {
   return (
     <PageShell title="흰띠 첫걸음">
       <p className="text-muted-foreground">처음 몇 달 동안 자주 배우는 것만 골랐어요. 순서대로 보지 않아도 돼요. 배운 기술은 기록에 체크하면 ✓ 표시가 붙어요.</p>
+      <Link href="/learn/terms/" className="-ml-1 mt-1 flex min-h-11 items-center px-1 text-sm font-medium underline-offset-2 hover:underline">가드? 패스? 처음 듣는 말은 용어 풀이에서&nbsp;›</Link>
       <GroupSection group={warmup} marks={marks} />
       <StretchSection />
       {rest.map((g) => <GroupSection key={g.title} group={g} marks={marks} />)}

@@ -15,6 +15,7 @@ import { MyTechniqueStats } from "@/components/learn/MyTechniqueStats";
 import { TechniqueNote } from "@/components/learn/TechniqueNote";
 import { useLiveQuery } from "dexie-react-hooks";
 import { RENAMED_TECHNIQUES, db } from "@/lib/db";
+import { TermsBox } from "@/components/learn/TermsBox";
 import { extractLinks } from "@/lib/links";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -141,6 +142,7 @@ function GuideView({ guide, noteText }: { guide: TechniqueGuide; noteText: strin
       <Section title="순서대로 따라 하기"><Steps steps={guide.steps} /></Section>
       <Section title="핵심 포인트"><Bullets items={guide.keyPoints} /></Section>
       <Section title="자주 하는 실수"><Bullets items={guide.mistakes} /></Section>
+      <TermsBox text={[guide.summary, ...guide.steps, ...guide.keyPoints, ...guide.mistakes].join(" ")} ownName={guide.nameKo} />
       <TechniqueNote nameKo={guide.nameKo} />
       {guide.related.length > 0 && <Section title="이어서 배울 기술"><RelatedLinks names={guide.related} /></Section>}
       <PrevNext guide={guide} />
