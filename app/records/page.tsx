@@ -33,9 +33,9 @@ function useMonthRecords(month: string) {
       db.sessions.where("date").between(from, to, true, true).reverse().sortBy("date"),
       db.sparringEvents.where("date").between(from, to, true, true).toArray(),
     ]);
-    return { sessions, events };
+    return { month, sessions, events };
   }, [month]);
-  return { sessions: data?.sessions, events: data?.events ?? [], ready: data !== undefined };
+  return { sessions: data?.sessions, events: data?.events ?? [], ready: data !== undefined, shownMonth: data?.month ?? month };
 }
 
 // 검색은 달과 상관없이 전체 기록에서 메모·기술 이름으로 찾는다 (초성 검색 포함).
@@ -66,7 +66,7 @@ function RecordList({ sessions, events, names, empty }: { sessions?: TrainingSes
 function MonthView({ names }: { names: Map<number, string> }) {
   const [month, setMonth] = useState(() => localIsoDate().slice(0, 7));
   const [picked, setSelectedDate] = useState<string | null>(null);
-  const { sessions, events, ready } = useMonthRecords(month);
+  const { sessions, events, ready, shownMonth } = useMonthRecords(month);
   // 고른 날의 마지막 기록을 지우면 선택을 풀어 준다 (안 그러면 "기록 없음"만 보이고 그 칸은 눌리지 않는다).
   const selectedDate = picked && sessions?.some((s) => s.date === picked) ? picked : null;
   const visible = sessions?.filter((s) => !selectedDate || s.date === selectedDate);
@@ -83,14 +83,14 @@ function MonthView({ names }: { names: Map<number, string> }) {
       <div className="mb-3 flex items-center justify-between">
         <Button variant="ghost" size="sm" className="min-w-11" aria-label="이전 달" onClick={() => changeMonth(-1)}>‹</Button>
         <span className="text-center">
-          <span className="block font-medium">{month.replace("-", "년 ")}월</span>
+          <span className="block font-medium">{shownMonth.replace("-", "년 ")}월</span>
           {sessions && sessions.length > 0 && (
             <span className="block text-xs text-muted-foreground">{sessions.length}회 · {formatMinutes(sessions.reduce((sum, s) => sum + s.durationMin, 0))}</span>
           )}
         </span>
         <Button variant="ghost" size="sm" className="min-w-11" aria-label="다음 달" onClick={() => changeMonth(1)}>›</Button>
       </div>
-      <MonthCalendar month={month} activeDates={new Set(sessions?.map((s) => s.date))}
+      <MonthCalendar month={shownMonth} activeDates={new Set(sessions?.map((s) => s.date))}
         selectedDate={selectedDate} onSelect={setSelectedDate} />
       <RecordList sessions={visible} events={events} names={names} empty="이 달에는 기록이 없어요." />
     </>

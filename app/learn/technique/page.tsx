@@ -156,7 +156,7 @@ function TechniqueContent() {
   const name = RENAMED_TECHNIQUES[rawName] ?? rawName; // 이름을 바꾸기 전에 저장해 둔 주소도 열리게
   const state = useGuide(name);
   // 메모도 교본과 함께 읽은 뒤 그린다 — 메모가 늦게 끼어들어 그림·설명이 밀리지 않게.
-  const note = useLiveQuery(async () => ({ name, text: (await db.techniqueNotes.get(name))?.text ?? "", stats: await loadStats(name).catch(() => null) }), [name]); // 통계를 못 읽어도 교본은 보여 준다
+  const note = useLiveQuery(async () => ({ name, text: (await db.techniqueNotes.get(name).catch(() => undefined))?.text ?? "", stats: await loadStats(name).catch(() => null) }), [name]); // 통계를 못 읽어도 교본은 보여 준다
   const noteReady = note !== undefined && note.name === name;
   if (state.status === "ready" && noteReady) return <GuideView guide={state.guide} noteText={note.text} stats={note.stats} />;
   if (state.status === "loading" || state.status === "ready") return <PageShell title={name}><p className="loading-delayed text-muted-foreground">불러오는 중…</p></PageShell>;

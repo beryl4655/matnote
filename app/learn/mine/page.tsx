@@ -14,7 +14,10 @@ async function loadLearned() {
   return learnedTechniques(sessions, techniques, localIsoDate());
 }
 
-const formatDay = (iso: string) => `${Number(iso.slice(5, 7))}월 ${Number(iso.slice(8, 10))}일`;
+const formatDay = (iso: string) => {
+  const day = `${Number(iso.slice(5, 7))}월 ${Number(iso.slice(8, 10))}일`;
+  return iso.slice(0, 4) === localIsoDate().slice(0, 4) ? day : `${iso.slice(0, 4)}년 ${day}`;
+};
 
 function Row({ item }: { item: LearnedItem }) {
   const marks = [item.good > 0 && `잘 됨 ${item.good}`, item.hard > 0 && `어려웠음 ${item.hard}`].filter(Boolean).join(" · ");

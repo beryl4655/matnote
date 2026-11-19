@@ -35,7 +35,7 @@ function TechniqueFeel({ form, techniques }: { form: UseFormReturn<RecordInput>;
         const name = techniques.find((t) => t.id === id)?.nameKo ?? "기술";
         return (
           <li key={id} className="flex items-center gap-2 py-1.5 pl-3 pr-1.5">
-            <span className="min-w-0 flex-1 truncate text-sm">{name}</span>
+            <span className="min-w-0 flex-1 break-keep text-sm">{name}</span>
             {(["good", "hard"] as const).map((feel) => {
               const on = (feel === "good" ? good : hard).includes(id);
               return <button key={feel} type="button" aria-pressed={on} aria-label={`${name} ${FEEL_LABEL[feel]}`} onClick={() => toggle(id, feel)} className={chip(on)}>{FEEL_LABEL[feel]}</button>;
