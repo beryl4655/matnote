@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Search } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, isMainReady } from "@/lib/utils";
 import { noteScreenVisit } from "@/lib/navHistory";
 
 // ☰ 메뉴: 자주 가는 4곳은 아래 탭바에도 있다. 검색은 위쪽 돋보기 버튼이 항상 있어 메뉴에서 뺐다.
@@ -84,9 +84,7 @@ export function TopNav() {
     if (pathname !== trimSlash(waitingFor)) return () => clearTimeout(giveUp);
     let frame = 0;
     const check = () => {
-      const main = document.querySelector("main");
-      const ready = !!main?.textContent?.trim() && !main.querySelector(".loading-delayed");
-      if (ready) close(); else frame = requestAnimationFrame(check);
+      if (isMainReady()) close(); else frame = requestAnimationFrame(check);
     };
     frame = requestAnimationFrame(check);
     return () => { clearTimeout(giveUp); cancelAnimationFrame(frame); };

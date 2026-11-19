@@ -2,10 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { SPLASH_SEEN_KEY } from "@/lib/theme";
-import { cn } from "@/lib/utils";
+import { cn, isMainReady } from "@/lib/utils";
 
 const SHOW_MS = 1400;
 const FADE_MS = 300;
+const MAX_WAIT_MS = 4000; // 첫 화면 준비가 늦어도 이 시간 뒤엔 넘어간다
+const POLL_MS = 100;
+
 type Phase = "show" | "leaving" | "gone";
 
 // 앱 진입 화면: 앱을 열 때 로고·이름을 잠깐(2초 미만) 보여 주고 저절로 홈으로 넘어간다. 화면을 누르면 바로 넘어간다.
@@ -26,8 +29,17 @@ export function Splash() {
       setPhase("gone");
       return;
     }
-    const leave = setTimeout(() => setPhase("leaving"), SHOW_MS);
-    return () => clearTimeout(leave);
+    // 스크립트가 살아 있으니 CSS 안전장치(5초에 툭 사라짐) 대신 여기서 부드럽게 걷는다.
+    document.getElementById("splash")?.style.setProperty("animation", "none");
+    const start = Date.now();
+    const timer = setInterval(() => {
+      const waited = Date.now() - start;
+      if ((waited >= SHOW_MS && isMainReady()) || waited >= MAX_WAIT_MS) {
+        clearInterval(timer); // 한 번만: 계속 돌면 다 걷힌 뒤 다시 나타난다
+        setPhase((p) => (p === "show" ? "leaving" : p)); // 이미 눌러서 걷었으면 그대로
+      }
+    }, POLL_MS);
+    return () => clearInterval(timer);
   }, []);
 
   useEffect(() => {

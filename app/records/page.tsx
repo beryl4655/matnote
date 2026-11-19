@@ -76,7 +76,7 @@ function MonthView({ names }: { names: Map<number, string> }) {
     setSelectedDate(null);
   }
 
-  if (!ready) return <div className="min-h-screen" role="status"><span className="sr-only">불러오는 중</span></div>;
+  if (!ready) return <div className="min-h-screen" role="status" data-loading><span className="sr-only">불러오는 중</span></div>;
 
   return (
     <>
@@ -101,7 +101,7 @@ export default function RecordsPage() {
   const [query, setQuery] = useState("");
   const names = useTechniqueNames();
   const results = useSearchResults(query, names ?? new Map());
-  if (!names) return <PageShell title="기록"><div className="min-h-screen" role="status"><span className="sr-only">불러오는 중</span></div></PageShell>;
+  if (!names) return <PageShell title="기록"><div className="min-h-screen" role="status" data-loading><span className="sr-only">불러오는 중</span></div></PageShell>;
 
   return (
     <PageShell title="기록">

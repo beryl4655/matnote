@@ -126,9 +126,9 @@
   to { transform: scaleX(1); opacity: 1; }
 }
 html.splash-seen #splash { display: none; }
-/* 안전장치: 앱 스크립트가 실패해도(오프라인에서 파일 누락 등) 2.5초 뒤 진입 화면이 저절로 사라져 앱을 가리지 않는다. */
+/* 안전장치: 앱 스크립트가 실패해도(오프라인에서 파일 누락 등) 5초 뒤 진입 화면이 저절로 사라져 앱을 가리지 않는다. */
 @keyframes splash-failsafe { to { visibility: hidden; pointer-events: none; opacity: 0; } }
-#splash { animation: splash-failsafe 0s 2.5s forwards; }
+#splash { animation: splash-failsafe 0s 5s forwards; }
 
 /* "불러오는 중…"은 금방 끝나면 보이지 않게 0.4초 뒤에만 나타난다 (짧게 번쩍이면 화면이 끊겨 보인다). */
 @keyframes loading-delayed { to { opacity: 1; } }
@@ -140,13 +140,16 @@ html.splash-seen #splash { display: none; }
 @keyframes fade-in-only { from { opacity: 0; } }
 @keyframes menu-slide-out { to { transform: translateX(-100%); } }
 @keyframes fade-out-only { to { opacity: 0; } }
-.page-enter { animation: page-enter 0.2s ease-out; }
+/* 새 화면은 내용이 준비될 때까지 숨겼다가(page-wait) 준비되면 서서히 보인다(page-shown). 스크립트가 실패해도 1.5초 뒤엔 보인다. */
+@keyframes page-failsafe { to { opacity: 1; } }
+.page-wait { opacity: 0; animation: page-failsafe 0s 1.5s forwards; }
+.page-wait.page-shown { opacity: 1; animation: page-enter 0.2s ease-out; }
 .menu-slide { animation: menu-slide 0.22s cubic-bezier(0.32, 0.72, 0, 1); }
 .fade-in-only { animation: fade-in-only 0.2s ease-out; }
 .menu-slide-out { animation: menu-slide-out 0.2s ease-in forwards; }
 .fade-out-only { animation: fade-out-only 0.2s ease-in forwards; }
 @media (prefers-reduced-motion: reduce) {
-  .page-enter, .menu-slide, .fade-in-only, .menu-slide-out, .fade-out-only { animation: none; }
+  .page-wait.page-shown, .menu-slide, .fade-in-only, .menu-slide-out, .fade-out-only { animation: none; }
 }
 
 /* 날짜·시간 입력칸: 휴대폰(특히 iOS)은 기본 최소 폭이 있어 칸 밖으로 튀어나온다. 칸 폭에 맞추고 글자는 왼쪽 정렬. */

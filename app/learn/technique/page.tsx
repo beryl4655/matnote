@@ -159,7 +159,7 @@ function TechniqueContent() {
   const note = useLiveQuery(async () => ({ name, text: (await db.techniqueNotes.get(name).catch(() => undefined))?.text ?? "", stats: await loadStats(name).catch(() => null) }), [name]); // 통계를 못 읽어도 교본은 보여 준다
   const noteReady = note !== undefined && note.name === name;
   if (state.status === "ready" && noteReady) return <GuideView guide={state.guide} noteText={note.text} stats={note.stats} />;
-  if (state.status === "loading" || state.status === "ready") return <PageShell title={name}><p className="loading-delayed text-muted-foreground">불러오는 중…</p></PageShell>;
+  if (state.status === "loading" || state.status === "ready") return <PageShell title={name}><p className="loading-delayed text-muted-foreground" data-loading>불러오는 중…</p></PageShell>;
   if (state.status === "failed") {
     return (
       <PageShell title={name}>
