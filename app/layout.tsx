@@ -7,7 +7,7 @@ import { OfflineNotice } from "@/components/OfflineNotice";
 import { StorageNotice } from "@/components/StorageNotice";
 import { Splash } from "@/components/Splash";
 import { Toast } from "@/components/Toast";
-import { THEME_BOOT_SCRIPT } from "@/lib/theme";
+import { LIGHT_BG, THEME_BOOT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 // 개인정보 미수집 원칙의 강제 장치: 같은 출처(self) 외의 모든 네트워크 요청을 브라우저가 차단한다.
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#171717",
+  themeColor: LIGHT_BG,
   width: "device-width",
   initialScale: 1,
 };

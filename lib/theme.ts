@@ -9,6 +9,9 @@ export const THEMES = [
 export type Theme = (typeof THEMES)[number]["value"];
 
 const DARK_QUERY = "(prefers-color-scheme: dark)";
+// 휴대폰 상단 상태 표시줄 색: 앱 배경(globals.css --background)과 같게
+export const LIGHT_BG = "#ffffff";
+const DARK_BG = "#0a0a0a";
 let memoryTheme: Theme | null = null; // 브라우저 저장이 막힌 환경에서 쓰는 대체 값
 
 export function readTheme(): Theme {
@@ -24,6 +27,7 @@ export function readTheme(): Theme {
 export function applyTheme(theme: Theme) {
   const dark = theme === "dark" || (theme === "system" && matchMedia(DARK_QUERY).matches);
   document.documentElement.classList.toggle("dark", dark);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? DARK_BG : LIGHT_BG);
 }
 
 export function saveTheme(theme: Theme) {
@@ -38,4 +42,4 @@ export function saveTheme(theme: Theme) {
 
 // 첫 화면이 그려지기 전에 <head>에서 바로 실행하는 스크립트 (밝은 화면이 번쩍이지 않게).
 // "휴대폰 설정 따라가기"일 때는 휴대폰 테마가 바뀌면 따라 바꾼다.
-export const THEME_BOOT_SCRIPT = `(function(){try{if(sessionStorage.getItem(${JSON.stringify(SPLASH_SEEN_KEY)})==="1")document.documentElement.classList.add("splash-seen");}catch(e){}try{var k=${JSON.stringify(THEME_KEY)},q=matchMedia(${JSON.stringify(DARK_QUERY)});var f=function(){var t=localStorage.getItem(k);document.documentElement.classList.toggle("dark",t==="dark"||(t==="system"&&q.matches));};f();q.addEventListener("change",f);}catch(e){}})();`;
+export const THEME_BOOT_SCRIPT = `(function(){try{if(sessionStorage.getItem(${JSON.stringify(SPLASH_SEEN_KEY)})==="1")document.documentElement.classList.add("splash-seen");}catch(e){}try{var k=${JSON.stringify(THEME_KEY)},q=matchMedia(${JSON.stringify(DARK_QUERY)});var f=function(){var t=localStorage.getItem(k),d=t==="dark"||(t==="system"&&q.matches);document.documentElement.classList.toggle("dark",d);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",d?${JSON.stringify(DARK_BG)}:${JSON.stringify(LIGHT_BG)});};f();document.addEventListener("DOMContentLoaded",f);q.addEventListener("change",f);}catch(e){}})();`;

@@ -51,15 +51,15 @@ export function Splash() {
   if (phase === "gone") return null;
   return (
     <div id="splash" aria-hidden onClick={() => setPhase("leaving")}
-      className={cn("fixed inset-0 z-[60] flex flex-col items-center justify-center bg-[#171717] text-white transition-opacity duration-300", phase === "leaving" && "pointer-events-none opacity-0")}>
+      className={cn("fixed inset-0 z-[60] flex flex-col items-center justify-center bg-background text-foreground transition-opacity duration-300", phase === "leaving" && "pointer-events-none opacity-0")}>
       <div className="flex flex-col items-center">
-        {/* 로고: 흰 띠에 검은 단 표시 (앱 아이콘과 같은 모양) */}
+        {/* 로고: 띠에 단 표시 (앱 아이콘과 같은 모양). 배경은 앱 테마 색 — 진입 화면이 걷힐 때 검정↔흰색으로 화면 전체가 번쩍이지 않게 */}
         <svg viewBox="0 0 320 48" className="w-44 motion-safe:animate-[splash-belt_600ms_ease-out_both]" role="presentation">
-          <rect width="320" height="48" rx="6" fill="#ffffff" />
-          <rect x="204" width="56" height="48" fill="#171717" />
+          <rect width="320" height="48" rx="6" className="fill-foreground" />
+          <rect x="204" width="56" height="48" className="fill-background" />
         </svg>
         <p className="mt-8 text-4xl font-bold tracking-tight motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-500 motion-safe:delay-200 motion-safe:fill-mode-both">매트노트</p>
-        <p className="mt-3 text-base text-white/60 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500 motion-safe:delay-300 motion-safe:fill-mode-both">기술·대회·기록을 한곳에</p>
+        <p className="mt-3 text-base text-muted-foreground motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500 motion-safe:delay-300 motion-safe:fill-mode-both">기술·대회·기록을 한곳에</p>
       </div>
     </div>
   );
