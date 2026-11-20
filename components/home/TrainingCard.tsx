@@ -5,7 +5,8 @@ import type { Settings } from "@/lib/db";
 import { DAYS_PER_WEEK, elapsedLabel, goalWeekStreak, shiftDays, weekStart } from "@/lib/insights";
 import { BELT_LABELS } from "@/lib/constants";
 import { toggleRestWeek } from "@/lib/settings";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
+import { BeltWeek } from "@/components/home/BeltWeek";
 
 const REST_PROMPT_MIN_RECORDS = 3;
 
@@ -35,16 +36,21 @@ function RestWeek({ week, isRest, trainedThisWeek }: { week: string; isRest: boo
   );
 }
 
-function GoalProgress({ done, goal }: { done: number; goal: number }) {
-  const percent = Math.min(100, Math.round((done / goal) * 100));
-  return (
-    <div className="mt-2">
-      <div className="h-2.5 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100} aria-label="이번 주 목표 달성도">
-        <div className="h-full rounded-full bg-emerald-600" style={{ width: `${percent}%` }} />
-      </div>
-      <p className="mt-1 text-sm text-muted-foreground">{done >= goal ? "이번 주 목표 달성! 🎉" : `목표까지 ${goal - done}회 남았어요`}</p>
-    </div>
-  );
+// 진행 막대 대신 띠 그림이 간 날을 보여 주므로 목표는 글로만 알려 준다.
+function GoalStatus({ done, goal }: { done: number; goal: number }) {
+  return done >= goal
+    ? <p className="mt-3 text-sm font-semibold text-emerald-700 dark:text-emerald-400">이번 주 목표 달성! 🎉</p>
+    : <p className="mt-3 text-sm text-muted-foreground">목표까지 {goal - done}회 남았어요</p>;
+}
+
+// 이번 주 수련한 요일 번호 (월=0 … 일=6)
+function weekdayIndex(date: string) {
+  return (new Date(Date.parse(date)).getUTCDay() + DAYS_PER_WEEK - 1) % DAYS_PER_WEEK;
+}
+
+function Headline({ count }: { count: number }) {
+  if (count === 0) return <h2 className="text-lg font-semibold">이번 주는 아직 수련 전이에요</h2>;
+  return <h2 className="text-lg font-semibold">이번 주 도장에 <span className="text-4xl font-extrabold leading-none tabular-nums">{count}</span>번 갔어요</h2>;
 }
 
 // 홈 첫 카드: 이번 주(월요일부터) 수련 횟수 — 인사이트 "이번 주"와 같은 기준. 목표가 있으면 달성도도. 승급일이 있으면 승급 후 경과·수련 횟수.
@@ -54,7 +60,9 @@ export function TrainingCard({ settings, today, dates }: { settings: Settings; t
   const promotedAt = settings.promotedAt;
   const sincePromotion = promotedAt ? dates.filter((d) => d >= promotedAt).length : 0;
   const thisWeek = weekStart(today);
-  const count = dates.filter((d) => d >= thisWeek).length;
+  const weekDates = dates.filter((d) => d >= thisWeek);
+  const count = weekDates.length;
+  const trainedDays = new Set(weekDates.map(weekdayIndex));
   const isRest = settings.restWeeks?.includes(thisWeek) ?? false;
   const trainedThisWeek = dates.some((d) => d >= thisWeek);
   // 지켜 줄 연속 기록이 있을 때만 "쉬는 주" 버튼을 보인다 — 막 시작했거나 지난주를 쉰 사람에게 부상 얘기를 꺼내지 않게.
@@ -64,19 +72,18 @@ export function TrainingCard({ settings, today, dates }: { settings: Settings; t
 
   return (
     <Card className="mb-4">
-      <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle>이번 주 수련</CardTitle>
-        {!goal && <Link href="/settings/" className="-my-2 flex min-h-11 items-center text-sm text-muted-foreground">목표 정하기&nbsp;›</Link>}
-      </CardHeader>
       <CardContent>
-        <p className="text-3xl font-bold">{count}{goal ? <span className="text-xl text-muted-foreground"> / {goal}회</span> : "회"}</p>
-        {goal && <GoalProgress done={count} goal={goal} />}
+        <Headline count={count} />
+        <p className="mt-1 text-sm text-muted-foreground">
+          {BELT_LABELS[settings.belt]}{settings.stripes > 0 && ` ${settings.stripes}그랄`}
+          {promotedAt && ` · 승급 후 ${elapsedLabel(promotedAt, today)} (${sincePromotion}회 수련)`}
+        </p>
+        <BeltWeek belt={settings.belt} stripes={settings.stripes} trainedDays={trainedDays} todayIndex={weekdayIndex(today)} />
+        {goal
+          ? <GoalStatus done={count} goal={goal} />
+          : <Link href="/settings/" className="-ml-1 mt-1 flex min-h-11 w-fit items-center px-1 text-sm text-muted-foreground">주간 목표 정하기&nbsp;›</Link>}
         {goal && <GoalStreak goal={goal} today={today} dates={dates} restWeeks={settings.restWeeks} />}
         {(isRest || hasStreakToKeep) && <RestWeek week={thisWeek} isRest={isRest} trainedThisWeek={trainedThisWeek} />}
-        <p className="mt-2 text-sm text-muted-foreground">
-          {BELT_LABELS[settings.belt]}{settings.stripes > 0 && ` · ${settings.stripes}그랄`}
-          {promotedAt && ` · 승급 후 ${elapsedLabel(promotedAt, today)} (그 뒤 ${sincePromotion}회 수련)`}
-        </p>
       </CardContent>
     </Card>
   );
