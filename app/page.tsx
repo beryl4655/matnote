@@ -12,7 +12,7 @@ import { db } from "@/lib/db";
 import { DAYS_PER_WEEK, isRecapDay, lastWeekSummary, shiftDays, weekStart } from "@/lib/insights";
 import { PageShell } from "@/components/PageShell";
 import { FirstAction } from "@/components/home/FirstAction";
-import { QuizCard } from "@/components/home/QuizCard";
+import { HomeShortcuts } from "@/components/home/HomeShortcuts";
 import { NewBadge } from "@/components/home/NewBadge";
 import { ReminderPrompt } from "@/components/home/ReminderPrompt";
 import { OpenMatCard } from "@/components/home/OpenMatCard";
@@ -34,7 +34,7 @@ function BackupReminder({ neverBackedUp }: { neverBackedUp: boolean }) {
   );
 }
 
-// 홈은 "기록"에만 집중한다: 이번 주 수련 → 기록하기 → 오늘 할 것(퀴즈) 하나. 대회·추천 등은 각 메뉴에 있다.
+// 홈은 "기록" 중심: 이번 주 수련 → 기록하기 → 자주 가는 메뉴 바로가기(대회·퀴즈·도장·커뮤니티).
 // 홈 카드들이 쓸 기록을 한 번에 읽는다. 카드마다 따로 읽으면 몇 번에 나눠 그려져 화면이 튀어 보인다.
 const QUICK_PICK_COUNT = 4;
 
@@ -77,12 +77,12 @@ export default function HomePage() {
         <Link href="/record/">+ 기록하기</Link>
       </Button>
       <QuickLog defaults={defaults} todayCount={stats.dates.filter((d) => d === today).length} quick={quick} />
+      <HomeShortcuts today={today} />
       <OpenMatCard dojos={settings.myDojos ?? []} today={today} />
       {data.nextBasic && <BasicsCard data={data.nextBasic} />}
       {/* 월·화 지난주 정리는 기록하기 버튼 아래에 둔다 — 첫 화면에서 기록하기가 밀려나지 않게 */}
       {recap && <WeeklyRecap recap={recap} today={today} />}
       <ReminderPrompt />
-      <QuizCard today={today} />
     </PageShell>
   );
 }
