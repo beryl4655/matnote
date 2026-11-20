@@ -4,18 +4,25 @@ import { useFieldArray, type UseFormReturn } from "react-hook-form";
 import { BELTS, SPARRING_RESULTS, type Technique } from "@/lib/db";
 import { BELT_LABELS, RESULT_LABELS, type RecordInput, type SparringInput } from "@/lib/record";
 import { Button } from "@/components/ui/button";
+import { TECHNIQUE_INDEX } from "@/lib/techniqueIndex";
 
 import { SELECT_CLASS } from "@/components/ui/select-class";
 
 export { SELECT_CLASS };
+
+// 교본에서 서브미션이 아닌 기술(스윕·이스케이프 등)은 탭을 받아 내는 기술이 아니라 스파링 결과 목록에서 뺀다. 직접 추가한 기술은 그대로 둔다.
+const NON_SUBMISSIONS = new Set(TECHNIQUE_INDEX.filter((t) => t.type !== "서브미션").map((t) => t.nameKo));
 
 const ROW_GRID = "grid grid-cols-[2.75rem_minmax(0,1fr)_minmax(0,1.25fr)] gap-2";
 
 // F-04: 한 줄 = 서브미션 1건. 상대는 벨트만 기록하고 이름은 받지 않는다.
 // techniques: 이름순 기술 목록 (기록 화면이 폼 값과 함께 한 번에 읽어 넘긴다).
 export function SparringFields({ form, techniques }: { form: UseFormReturn<RecordInput>; techniques: Technique[] }) {
-  const { control, register, getValues, formState } = form;
+  const { control, register, getValues, watch, formState } = form;
   const { fields, append, remove } = useFieldArray({ control, name: "sparring" });
+  // 예전 기록에서 고른 기술은 서브미션이 아니어도 남겨, 기록을 고칠 때 값이 사라지지 않게 한다.
+  const chosen = new Set(watch("sparring").map((s) => s.techniqueId));
+  const submissions = techniques.filter((t) => !NON_SUBMISSIONS.has(t.nameKo) || chosen.has(t.id ?? 0));
 
   function addRow() {
     const prev = getValues("sparring").at(-1);
@@ -54,7 +61,7 @@ export function SparringFields({ form, techniques }: { form: UseFormReturn<Recor
           <select aria-label="서브미션 기술" className={`${SELECT_CLASS} col-span-3`}
             {...register(`sparring.${index}.techniqueId`, { valueAsNumber: true })}>
             <option value={0}>기술 선택</option>
-            {techniques.map((t) => <option key={t.id} value={t.id}>{t.nameKo}</option>)}
+            {submissions.map((t) => <option key={t.id} value={t.id}>{t.nameKo}</option>)}
           </select>
           {message && <p className="col-span-3 text-sm text-destructive">{message}</p>}
           <Button type="button" variant="ghost" size="sm" className="col-span-3 -mb-1 justify-self-end text-muted-foreground" aria-label={`${index + 1}번째 스파링 결과 삭제`} onClick={() => remove(index)}>삭제</Button>
