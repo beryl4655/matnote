@@ -77,7 +77,7 @@ function RankList({ title, hint, items, names, empty = "아직 없음" }: { titl
   return (
     <section className="space-y-2">
       <div>
-        <h2 className="text-sm font-medium">{title}</h2>
+        <h2 className="text-sm font-semibold">{title}</h2>
         {hint && <p className="text-sm text-muted-foreground">{hint}</p>}
       </div>
       {items.length === 0 && <p className="text-sm text-muted-foreground">{empty}</p>}
@@ -96,7 +96,7 @@ function TypeBreakdown({ sessions }: { sessions: Parameters<typeof typeBreakdown
   if (rows.length === 0) return null;
   return (
     <section className="mb-6 space-y-2">
-      <h2 className="text-sm font-medium">최근 {PATTERN_WINDOW_DAYS}일 수련 유형</h2>
+      <h2 className="text-sm font-semibold">최근 {PATTERN_WINDOW_DAYS}일 수련 유형</h2>
       <div className="grid grid-cols-3 gap-2">
         {rows.map((r) => (
           <div key={r.type} className="rounded-md bg-muted px-3 py-2 text-center">
@@ -115,7 +115,7 @@ function BeltResults({ events }: { events: Parameters<typeof resultsByBelt>[0] }
   const rows = resultsByBelt(events);
   return (
     <section className="space-y-2">
-      <h2 className="text-sm font-medium">상대 벨트별 결과</h2>
+      <h2 className="text-sm font-semibold">상대 벨트별 결과</h2>
       <ul className="space-y-1">
         {rows.map((r) => (
           <li key={r.belt} className="rounded-md bg-muted px-3 py-2 text-sm">

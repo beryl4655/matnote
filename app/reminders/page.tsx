@@ -39,7 +39,7 @@ function Benefits({ onNext }: { onNext: () => void }) {
   return (
     <>
       <span aria-hidden className="mb-4 flex size-14 items-center justify-center rounded-2xl bg-muted text-3xl">🔔</span>
-      <h2 className="mb-5 text-2xl font-bold">알림을 받으면<br />이런 점이 좋아요</h2>
+      <h2 className="mb-5 text-xl font-bold">알림을 받으면<br />이런 점이 좋아요</h2>
       <ul className="mb-6 space-y-4">
         {BENEFITS.map((b) => (
           <li key={b.title} className="flex items-start gap-4">
@@ -88,7 +88,7 @@ function Setup({ initialDays }: { initialDays: number[] }) {
 
   return (
     <div className="space-y-5">
-      <h2 className="text-2xl font-bold">언제 수련하세요?</h2>
+      <h2 className="text-xl font-bold">언제 수련하세요?</h2>
       <div><p className="mb-2 text-sm font-medium">요일</p><div className="flex gap-1">{WEEKDAY_LABELS.map((l, d) => <Chip key={l} on={days.includes(d)} onClick={() => toggle(d)}>{l}</Chip>)}</div></div>
       <label className="block space-y-2 text-sm font-medium">시작 시간
         <select name="start-time" className={SELECT_CLASS} value={time} onChange={(e) => setTime(e.target.value)}>{TIMES.map((t) => <option key={t}>{t}</option>)}</select>

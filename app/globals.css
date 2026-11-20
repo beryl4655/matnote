@@ -154,6 +154,11 @@ html.splash-seen #splash { display: none; }
 
 /* 날짜·시간 입력칸: 휴대폰(특히 iOS)은 기본 최소 폭이 있어 칸 밖으로 튀어나온다. 칸 폭에 맞추고 글자는 왼쪽 정렬. */
 input[type="date"], input[type="time"] { min-width: 0; max-width: 100%; display: block; }
+/* 드롭다운: iOS 기본 모양(회색 판)을 지우고 입력칸과 같은 모양 + 화살표 하나로 통일 (화살표는 밝기·어둡기 모두 보이는 중간 회색) */
+select { -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.5rem center; background-size: 1rem; padding-right: 1.75rem !important; }
+/* 숫자 칸의 위아래 화살표(스핀 버튼)는 폰에선 누르기 어렵고 자리만 차지해 숨긴다 — 숫자 키패드로 입력 */
+input[type="number"] { -webkit-appearance: none; appearance: none; -moz-appearance: textfield; }
+input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 input[type="date"]::-webkit-date-and-time-value, input[type="time"]::-webkit-date-and-time-value { text-align: left; }
 
 @layer base {

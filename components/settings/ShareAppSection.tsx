@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 
-const SHARE_TEXT = "주짓수 기술·대회·내 기록을 한 곳에. 회원가입 없이 쓰는 무료 앱이에요.";
+const SHARE_TEXT = "주짓수 기술·대회·내 기록을 한곳에. 회원가입 없이 쓰는 무료 앱이에요.";
 
 // 무료 서비스는 입소문으로 퍼진다. 앱 주소와 소개 한 줄만 보내고, 내 기록이나 정보는 담지 않는다.
 export function ShareAppSection() {

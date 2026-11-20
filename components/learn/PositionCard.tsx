@@ -42,7 +42,7 @@ export function PositionCard({ position }: { position: StartPosition }) {
     <section className="overflow-hidden rounded-lg border bg-muted/40 text-sm">
       <Image src={positionImage(position)} alt={`${label} 자세 그림: 파란 도복이 나, 흰 도복이 상대`} width={IMAGE_WIDTH} height={IMAGE_HEIGHT} className="h-auto w-full bg-[#f1f3f6]" />
       <div className="p-3">
-        <h2 className="text-sm font-semibold">시작 자세 · {label} <span className="font-normal text-muted-foreground">(파란 도복 = 나)</span></h2>
+        <h2 className="text-sm font-semibold">시작 자세 · {label} <span className="whitespace-nowrap font-normal text-muted-foreground">(파란 도복 = 나)</span></h2>
         <dl className="mt-1 divide-y">
           <Row label="나" text={d.me} accent />
           <Row label="상대" text={d.opp} />

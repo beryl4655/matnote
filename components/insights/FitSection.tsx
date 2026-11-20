@@ -25,7 +25,7 @@ function FitList({ title, hint, rows, kind, names }: { title: string; hint: stri
   return (
     <div className="space-y-2">
       <div>
-        <h3 className="text-sm font-medium">{title}</h3>
+        <h3 className="text-sm font-semibold">{title}</h3>
         <p className="text-sm text-muted-foreground">{hint}</p>
       </div>
       <ul className="space-y-1">

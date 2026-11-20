@@ -96,7 +96,7 @@ export function TechniqueGuide() {
   return (
     <div className="space-y-4">
       <LearnShortcuts beginner={belt === "white"} />
-      <Input type="search" name="technique-query" aria-label="기술 사전 검색" placeholder="기술 이름·내 메모로 찾기 (모든 띠)" value={query} onChange={(e) => setQuery(e.target.value)} />
+      <Input type="search" name="technique-query" aria-label="기술 사전 검색" placeholder="기술·내 메모 찾기 (모든 띠)" value={query} onChange={(e) => setQuery(e.target.value)} />
       {/* 필터 7개를 한 줄에 두고 옆으로 밀어 본다 — 여러 줄을 차지해 기술 목록이 늦게 나오지 않게 */}
       <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
         {LEVEL_FILTERS.map((l) => <FilterChip key={l || "all"} on={level === l} onClick={() => setLevel(l)}>{l || "전체 띠"}</FilterChip>)}

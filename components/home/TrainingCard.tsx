@@ -7,7 +7,6 @@ import { BELT_LABELS } from "@/lib/constants";
 import { toggleRestWeek } from "@/lib/settings";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-const RECENT_DAYS = 7;
 const REST_PROMPT_MIN_RECORDS = 3;
 
 // 목표를 채운 주가 이어지면 동기 부여용으로 보여 준다.
@@ -48,15 +47,14 @@ function GoalProgress({ done, goal }: { done: number; goal: number }) {
   );
 }
 
-// 홈 첫 카드: 주간 목표가 있으면 이번 주(월요일부터) 달성도, 없으면 최근 7일 횟수. 승급일이 있으면 승급 후 경과·수련 횟수.
+// 홈 첫 카드: 이번 주(월요일부터) 수련 횟수 — 인사이트 "이번 주"와 같은 기준. 목표가 있으면 달성도도. 승급일이 있으면 승급 후 경과·수련 횟수.
 // dates(모든 수련 날짜)는 홈이 한 번에 읽어 넘긴다 — 카드가 따로 읽으면 숫자·문구가 나눠 그려져 화면이 튄다.
 export function TrainingCard({ settings, today, dates }: { settings: Settings; today: string; dates: string[] }) {
   const goal = settings.weeklyGoal;
-  const from = goal ? weekStart(today) : shiftDays(today, -(RECENT_DAYS - 1));
-  const count = dates.filter((d) => d >= from).length;
   const promotedAt = settings.promotedAt;
   const sincePromotion = promotedAt ? dates.filter((d) => d >= promotedAt).length : 0;
   const thisWeek = weekStart(today);
+  const count = dates.filter((d) => d >= thisWeek).length;
   const isRest = settings.restWeeks?.includes(thisWeek) ?? false;
   const trainedThisWeek = dates.some((d) => d >= thisWeek);
   // 지켜 줄 연속 기록이 있을 때만 "쉬는 주" 버튼을 보인다 — 막 시작했거나 지난주를 쉰 사람에게 부상 얘기를 꺼내지 않게.
@@ -67,7 +65,7 @@ export function TrainingCard({ settings, today, dates }: { settings: Settings; t
   return (
     <Card className="mb-4">
       <CardHeader className="flex flex-row items-center justify-between">
-        <CardTitle>{goal ? "이번 주 수련" : `최근 ${RECENT_DAYS}일 수련`}</CardTitle>
+        <CardTitle>이번 주 수련</CardTitle>
         {!goal && <Link href="/settings/" className="-my-2 flex min-h-11 items-center text-sm text-muted-foreground">목표 정하기&nbsp;›</Link>}
       </CardHeader>
       <CardContent>

@@ -56,7 +56,7 @@ export default function QuizPage() {
   return (
     <PageShell title="오늘의 기술 퀴즈">
       <Image src={`/techniques/${quiz.answer.image}.webp`} alt="퀴즈 그림: 파란 도복이 기술을 거는 장면" width={IMAGE_WIDTH} height={IMAGE_HEIGHT} priority className="h-auto w-full rounded-xl border bg-white" />
-      <p className="mt-4 mb-3 text-lg font-semibold">파란 도복이 쓰는 기술은?</p>
+      <p className="mt-4 mb-3 text-lg font-semibold">그림 속 파란 도복이 하는 기술은?</p>
       <div className="grid gap-2">
         {quiz.choices.map((c) => (
           <button key={c.nameKo} type="button" disabled={shown !== null} onClick={() => choose(c.nameKo)}

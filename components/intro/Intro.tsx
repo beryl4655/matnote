@@ -26,7 +26,7 @@ function Welcome() {
       <Image src="/positions/standing.webp" alt="주짓수 두 사람이 서서 깃을 잡고 겨루는 그림" width={HERO_WIDTH} height={HERO_HEIGHT} priority
         className="mx-auto mb-6 h-auto w-full max-w-sm rounded-2xl bg-white" />
       <h1 className="text-3xl font-bold">매트노트</h1>
-      <p className="mt-3 text-lg leading-relaxed text-muted-foreground">주짓수 기술·대회·내 기록을 한 곳에,<br />잊지 않게 다시 보는 노트</p>
+      <p className="mt-3 text-lg leading-relaxed text-muted-foreground">기술·대회·내 기록을 한곳에,<br />잊지 않게 다시 보는 노트</p>
     </div>
   );
 }

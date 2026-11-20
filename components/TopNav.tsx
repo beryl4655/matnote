@@ -115,8 +115,8 @@ export function TopNav() {
           </Link>
         </div>
         <Link href="/" className="flex min-h-11 shrink-0 items-center whitespace-nowrap px-1 text-base font-bold">매트노트</Link>
-        {/* 기록 작성 화면에서는 같은 곳으로 가는 버튼이라 숨기되, 제목이 가운데 있도록 자리는 둔다 */}
-        {pathname === "/record"
+        {/* 기록 작성 화면과 홈(큰 "+ 기록하기"가 있음)에서는 같은 곳으로 가는 버튼이라 숨기되, 제목이 가운데 있도록 자리는 둔다 */}
+        {pathname === "/record" || pathname === ""
           ? <span aria-hidden className="w-[92px]" />
           : <Link href="/record/" className="flex h-11 w-[92px] items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">+ 작성</Link>}
       </div>

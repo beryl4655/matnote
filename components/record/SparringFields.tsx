@@ -29,16 +29,20 @@ export function SparringFields({ form, techniques }: { form: UseFormReturn<Recor
     <div className="space-y-3">
       {/* 칸 안에는 값만 보여서 "1"이 무엇인지 모르므로, 줄 위에 칸 이름을 한 번 적는다 (화면 낭독기는 각 칸의 aria-label을 읽는다) */}
       {fields.length > 0 && (
-        <div aria-hidden className={`${ROW_GRID} -mb-1 px-3 text-xs text-muted-foreground`}>
-          <span>라운드</span><span>상대 벨트</span><span>결과</span>
-        </div>
+        <>
+          {/* 좁은 폰에서 칸 안 글자가 잘리지 않게 결과는 "성공/당함"만 두고 뜻은 위에 한 번 적는다 */}
+          <p className="text-xs text-muted-foreground">성공 = 상대가 탭, 당함 = 내가 탭</p>
+          <div aria-hidden className={`${ROW_GRID} px-3 text-xs text-muted-foreground`}>
+            <span>라운드</span><span>상대 벨트</span><span>결과</span>
+          </div>
+        </>
       )}
       {fields.map((field, index) => {
         const rowError = formState.errors.sparring?.[index];
         const message = rowError?.techniqueId?.message ?? rowError?.roundNo?.message;
         return (
         <div key={field.id} className={`${ROW_GRID} rounded-lg border p-3`}>
-          <input type="number" min={1} inputMode="numeric" aria-label="라운드" className={`${SELECT_CLASS} text-center [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none`}
+          <input type="number" min={1} inputMode="numeric" aria-label="라운드" className={`${SELECT_CLASS} text-center`}
             {...register(`sparring.${index}.roundNo`, { valueAsNumber: true })} />
           <select aria-label="상대 벨트" className={SELECT_CLASS} {...register(`sparring.${index}.partnerBelt`)}>
             {BELTS.map((b) => <option key={b} value={b}>{BELT_LABELS[b]}</option>)}
