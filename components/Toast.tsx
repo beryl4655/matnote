@@ -8,6 +8,7 @@ import { BodyPortal } from "@/components/BodyPortal";
 const TOAST_KEY = "matnote.toast";
 const TOAST_EVENT = "matnote:toast";
 const TOAST_MS = 3000;
+const TOAST_FADE_MS = 300; // 3초 안에서 마지막 0.3초 동안 사라진다
 
 // 화면을 옮긴 뒤 보여 줄 안내 (예: 기록 저장 후 홈에서 "기록을 저장했어요").
 export function queueToast(message: string) {
@@ -36,8 +37,8 @@ function takeToast() {
 export function Toast() {
   const pathname = usePathname();
   // 같은 문구를 다시 띄워도 3초가 새로 시작되게 횟수를 같이 둔다.
-  const [toast, setToast] = useState({ message: "", seq: 0 });
-  const show = (message: string) => setToast((t) => ({ message, seq: t.seq + 1 }));
+  const [toast, setToast] = useState({ message: "", seq: 0, leaving: false });
+  const show = (message: string) => setToast((t) => ({ message, seq: t.seq + 1, leaving: false }));
 
   useEffect(() => {
     const next = takeToast();
@@ -52,14 +53,16 @@ export function Toast() {
 
   useEffect(() => {
     if (!toast.message) return;
-    const hide = setTimeout(() => setToast((t) => ({ ...t, message: "" })), TOAST_MS);
-    return () => clearTimeout(hide);
+    const leave = setTimeout(() => setToast((t) => ({ ...t, leaving: true })), TOAST_MS - TOAST_FADE_MS);
+    // 사라지는 효과가 끝나면 지운다(onAnimationEnd). 움직임 줄이기 설정 등으로 효과가 없을 때를 대비해 조금 늦게 한 번 더 지운다.
+    const hide = setTimeout(() => setToast((t) => ({ ...t, message: "" })), TOAST_MS + TOAST_FADE_MS);
+    return () => { clearTimeout(leave); clearTimeout(hide); };
   }, [toast.seq, toast.message]);
 
   if (!toast.message) return null;
   return (
     <BodyPortal>
-      <p key={toast.seq} role="status" className="fade-in-only pointer-events-none fixed inset-x-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-sm rounded-2xl bg-foreground px-4 py-3 text-center text-sm font-medium text-background shadow-lg">
+      <p key={toast.seq} role="status" onAnimationEnd={() => toast.leaving && setToast((t) => ({ ...t, message: "" }))} className={`${toast.leaving ? "toast-out" : "toast-in"} pointer-events-none fixed inset-x-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-sm rounded-2xl bg-foreground px-4 py-3 text-center text-sm font-medium text-background shadow-lg`}>
         {toast.message}
       </p>
     </BodyPortal>
