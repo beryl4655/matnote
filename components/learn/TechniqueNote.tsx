@@ -8,19 +8,16 @@ import { saveTechniqueNote } from "@/lib/techniqueNotes";
 import { extractLinks } from "@/lib/links";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-
-const SAVED_MESSAGE_MS = 2000;
+import { showToast } from "@/components/Toast";
 
 function NoteEditor({ nameKo, initial }: { nameKo: string; initial: string }) {
   const [text, setText] = useState(initial);
-  const [saved, setSaved] = useState(false);
   const dirty = text.trim() !== initial;
   const links = extractLinks(text);
 
   async function save() {
     await saveTechniqueNote(nameKo, text);
-    setSaved(true);
-    setTimeout(() => setSaved(false), SAVED_MESSAGE_MS);
+    showToast("메모를 저장했어요");
   }
 
   // 이름이 바뀐 기술은 두 메모가 합쳐져 2000자를 넘을 수 있다 — 그런 메모는 지금 길이 안에서 고칠 수 있게 하고, 더 늘리지는 못하게 한다.
@@ -38,7 +35,6 @@ function NoteEditor({ nameKo, initial }: { nameKo: string; initial: string }) {
         </ul>
       )}
       <div className="flex items-center justify-end gap-2">
-        {saved && <span className="text-sm text-emerald-700 dark:text-emerald-400">저장됨</span>}
         <Button size="sm" variant="outline" disabled={!dirty} onClick={save}>메모 저장</Button>
       </div>
     </div>
@@ -54,7 +50,7 @@ export function TechniqueNote({ nameKo }: { nameKo: string }) {
   return (
     <section id="my-note" className="mt-5 scroll-mt-20">
       <h2 className="mb-2 text-base font-semibold">내 메모</h2>
-      {/* 이전·다음 기술로 넘어가면(같은 화면, 다른 이름) 입력칸을 새로 만든다. 저장 직후에는 다시 그리지 않아 "저장됨"이 보인다. */}
+      {/* 이전·다음 기술로 넘어가면(같은 화면, 다른 이름) 입력칸을 새로 만든다. */}
       <NoteEditor key={nameKo} nameKo={nameKo} initial={note?.text ?? ""} />
     </section>
   );

@@ -14,6 +14,7 @@ import type { Belt } from "@/lib/db";
 import { PageShell } from "@/components/PageShell";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { showToast } from "@/components/Toast";
 
 // 이번 달 기록으로 카드에 들어갈 숫자를 모은다.
 function useCardData(today: string): CardSource | null | undefined {
@@ -77,7 +78,6 @@ export default function SharePage() {
   const today = localIsoDate();
   const card = useCardData(today);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [message, setMessage] = useState("");
   const [showBelt, setShowBelt] = useState(false);
   const [dojo, setDojo] = useState("");
 
@@ -95,7 +95,7 @@ export default function SharePage() {
       return;
     }
     downloadBlob(blob, file.name);
-    setMessage("이미지를 저장했어요. 사진첩이나 파일에서 골라 공유하세요.");
+    showToast("이미지를 저장했어요. 사진첩이나 파일에서 골라 공유하세요.");
   }
 
   if (card === undefined) return <PageShell title="기록 공유"><p className="loading-delayed text-muted-foreground">불러오는 중…</p></PageShell>;
@@ -112,7 +112,6 @@ export default function SharePage() {
       <canvas ref={canvasRef} width={CARD_WIDTH} height={CARD_HEIGHT} aria-label={`${card.monthLabel} 수련 ${card.sessions}회 공유 카드`} className="h-auto w-full rounded-xl border" />
       <ProfileOptions showBelt={showBelt} onShowBelt={setShowBelt} dojo={dojo} onDojo={setDojo} />
       <Button size="lg" className="mt-4 w-full" onClick={share}>공유하기</Button>
-      {message && <p role="status" className="mt-2 text-sm">{message}</p>}
       <p className="mt-3 pb-6 text-xs text-muted-foreground">이미지는 이 폰에서만 만들어져요. 공유를 누를 때만 내가 고른 곳으로 보내져요. 띠·도장 이름은 위에서 고를 때만 들어가요.</p>
     </PageShell>
   );

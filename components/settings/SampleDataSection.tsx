@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { addSampleRecords, countSampleRecords, removeSampleRecords, SAMPLE_NOTE_PREFIX } from "@/lib/sampleData";
 import { Button } from "@/components/ui/button";
+import { showToast } from "@/components/Toast";
 
 const DEMO_HASH = "#demo";
 
@@ -17,15 +18,14 @@ export function SampleDataSection() {
   const visible = useSyncExternalStore(subscribe, () => window.location.hash === DEMO_HASH, () => false);
   const count = useLiveQuery(countSampleRecords);
   const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState("");
   if (!visible) return null;
 
   async function run(action: () => Promise<number>, done: (n: number) => string) {
     setBusy(true);
     try {
-      setMessage(done(await action()));
+      showToast(done(await action()));
     } catch {
-      setMessage("처리하지 못했어요. 다시 눌러 주세요.");
+      showToast("처리하지 못했어요. 다시 눌러 주세요.");
     } finally {
       setBusy(false);
     }
@@ -41,7 +41,6 @@ export function SampleDataSection() {
         <Button type="button" variant="outline" disabled={busy} onClick={() => run(addSampleRecords, (n) => `예시 기록 ${n}개를 넣었어요.`)}>예시 기록 넣기</Button>
         <Button type="button" variant="outline" disabled={busy || !count} onClick={() => window.confirm(`예시 기록 ${count}개를 지울까요? 내용을 고친 예시와 직접 쓴 기록은 그대로 남아요.`) && run(removeSampleRecords, (n) => `예시 기록 ${n}개를 지웠어요.`)}>예시만 지우기</Button>
       </div>
-      {message && <p role="status" className="text-sm">{message}</p>}
     </section>
   );
 }

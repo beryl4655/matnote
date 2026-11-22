@@ -10,6 +10,7 @@ import { markReminderAdded } from "@/lib/reminderPrompt";
 import { SELECT_CLASS } from "@/components/ui/select-class";
 import { PageShell } from "@/components/PageShell";
 import { Button } from "@/components/ui/button";
+import { showToast } from "@/components/Toast";
 import { cn } from "@/lib/utils";
 
 const BENEFITS = [
@@ -67,7 +68,6 @@ function Setup({ initialDays }: { initialDays: number[] }) {
   const [days, setDays] = useState(initialDays);
   const [time, setTime] = useState("19:30");
   const [duration, setDuration] = useState(90);
-  const [added, setAdded] = useState(false);
   const toggle = (d: number) => setDays((v) => (v.includes(d) ? v.filter((x) => x !== d) : [...v, d]));
 
   const reminder = { days, time, durationMin: duration };
@@ -76,14 +76,14 @@ function Setup({ initialDays }: { initialDays: number[] }) {
   function addFile() {
     downloadIcsFile(buildPracticeReminderIcs(reminder, localIsoDate(), new Date().toISOString(), location.origin), "matnote-practice.ics");
     markReminderAdded();
-    setAdded(true);
+    showToast("캘린더 앱에서 '추가'를 누르면 끝이에요");
   }
 
   // 구글 캘린더 "일정 추가" 화면으로 이동 (새 창). 앱은 아무것도 보내지 않고, 고른 요일·시간만 주소에 담긴다.
   function addGoogle() {
     window.open(googleCalendarUrl(reminder, localIsoDate(), location.origin), "_blank", "noopener,noreferrer");
     markReminderAdded();
-    setAdded(true);
+    showToast("캘린더 앱에서 '추가'를 누르면 끝이에요");
   }
 
   return (
@@ -98,9 +98,7 @@ function Setup({ initialDays }: { initialDays: number[] }) {
         <Button size="lg" className="w-full" variant={isAndroid ? "outline" : "default"} disabled={days.length === 0} onClick={addFile}>캘린더에 수련 알림 추가</Button>
         <Button size="lg" className="w-full" variant={isAndroid ? "default" : "outline"} disabled={days.length === 0} onClick={addGoogle}>구글 캘린더에 추가</Button>
       </div>
-      {added
-        ? <p role="status" className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-200">캘린더 앱에서 &apos;추가&apos;를 누르면 끝이에요. 요일·시간은 캘린더에서 바꾸거나 지울 수 있어요.</p>
-        : <p className="text-sm text-muted-foreground">수련 30분 전에 휴대폰 캘린더가 알려 드려요. 구글 캘린더를 쓰면 &apos;구글 캘린더에 추가&apos;를 눌러 주세요(알림은 구글 캘린더 기본 설정을 따라요).</p>}
+      <p className="text-sm text-muted-foreground">수련 30분 전에 휴대폰 캘린더가 알려 드려요. 구글 캘린더를 쓰면 &apos;구글 캘린더에 추가&apos;를 눌러 주세요(알림은 구글 캘린더 기본 설정을 따라요). 요일·시간은 캘린더에서 바꾸거나 지울 수 있어요.</p>
     </div>
   );
 }
