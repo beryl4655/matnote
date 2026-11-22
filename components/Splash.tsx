@@ -5,11 +5,13 @@ import { SPLASH_SEEN_KEY } from "@/lib/theme";
 import { cn, isMainReady } from "@/lib/utils";
 
 const SHOW_MS = 1400;
-const FADE_MS = 300;
+const FADE_MS = 200; // 로고 지우기, 배경 걷기 각각
 const MAX_WAIT_MS = 4000; // 첫 화면 준비가 늦어도 이 시간 뒤엔 넘어간다
 const POLL_MS = 100;
 
-type Phase = "show" | "leaving" | "gone";
+// leaving: 하얀 배경 위에서 로고·글자만 먼저 지운다 → revealing: 빈 배경을 걷어 홈을 드러낸다.
+// 한 번에 전체를 흐리게 하면 로고가 홈 위에 반투명하게 겹쳐 보여 번쩍이는 느낌이 난다.
+type Phase = "show" | "leaving" | "revealing" | "gone";
 
 // 앱 진입 화면: 앱을 열 때 로고·이름을 잠깐(2초 미만) 보여 주고 저절로 홈으로 넘어간다. 화면을 누르면 바로 넘어간다.
 // 글은 이름과 한 줄(15자 이내)만, 소리·권한 요청 없음.
@@ -43,16 +45,16 @@ export function Splash() {
   }, []);
 
   useEffect(() => {
-    if (phase !== "leaving") return;
-    const done = setTimeout(() => setPhase("gone"), FADE_MS);
-    return () => clearTimeout(done);
+    if (phase !== "leaving" && phase !== "revealing") return;
+    const next = setTimeout(() => setPhase(phase === "leaving" ? "revealing" : "gone"), FADE_MS);
+    return () => clearTimeout(next);
   }, [phase]);
 
   if (phase === "gone") return null;
   return (
-    <div id="splash" aria-hidden onClick={() => setPhase("leaving")}
-      className={cn("fixed inset-0 z-[60] flex flex-col items-center justify-center bg-background text-foreground transition-opacity duration-300", phase === "leaving" && "pointer-events-none opacity-0")}>
-      <div className="flex flex-col items-center">
+    <div id="splash" aria-hidden onClick={() => setPhase((p) => (p === "show" ? "leaving" : p))}
+      className={cn("fixed inset-0 z-[60] flex flex-col items-center justify-center bg-background text-foreground transition-opacity duration-200", phase !== "show" && "pointer-events-none", phase === "revealing" && "opacity-0")}>
+      <div className={cn("flex flex-col items-center transition-opacity duration-200", phase !== "show" && "opacity-0")}>
         {/* 로고: 띠에 단 표시 (앱 아이콘과 같은 모양). 배경은 앱 테마 색 — 진입 화면이 걷힐 때 검정↔흰색으로 화면 전체가 번쩍이지 않게 */}
         <svg viewBox="0 0 320 48" className="w-44 motion-safe:animate-[splash-belt_600ms_ease-out_both]" role="presentation">
           <rect width="320" height="48" rx="6" className="fill-foreground" />
