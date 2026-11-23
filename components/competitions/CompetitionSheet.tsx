@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { BottomSheet } from "@/components/ui/BottomSheet";
 import { type Competition, buildIcs, daysBetween, deadlineDays, formatDateRange } from "@/lib/competitions";
 import { localIsoDate } from "@/lib/date";
 import { downloadIcsFile } from "@/lib/download";
@@ -64,22 +64,12 @@ function Actions({ c }: { c: Competition }) {
   );
 }
 
-// 대회 상세: 아래에서 올라오는 시트. 브라우저 기본 <dialog>라 바깥 누르기·Esc·포커스 가두기가 그대로 된다.
+// 대회 상세: 아래에서 올라오는 시트.
 export function CompetitionSheet({ competition: c, today, onClose }: { competition: Competition | null; today: string; onClose: () => void }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    const dialog = ref.current;
-    if (c && dialog && !dialog.open) dialog.showModal();
-    if (!c && dialog?.open) dialog.close();
-  }, [c]);
-
   return (
-    <dialog ref={ref} onClose={onClose} aria-label={c?.name}
-      onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
-      className="sheet mx-auto mb-0 mt-auto max-h-[85dvh] w-full max-w-md overflow-y-auto rounded-t-3xl bg-background p-0 text-foreground backdrop:bg-black/40">
+    <BottomSheet open={c !== null} onClose={onClose} label={c?.name}>
       {c && (
-        <div className="px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-3">
-          <div aria-hidden className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-muted-foreground/30" />
+        <>
           <p className="text-sm text-muted-foreground">{formatDateRange(c)} · {startLabel(c, today)}{c.tentative && " · 일정 미확정"}</p>
           {/* 열릴 때 첫 링크(규정 알아보기)에 포커스 테두리가 생기지 않게 제목으로 포커스를 보낸다 — 화면 읽기도 대회 이름부터 */}
           <h2 tabIndex={-1} autoFocus className="mt-1 text-xl font-bold leading-snug outline-none">{c.name}</h2>
@@ -87,8 +77,8 @@ export function CompetitionSheet({ competition: c, today, onClose }: { competiti
           <Details c={c} today={today} />
           {c.note && <p className="mt-4 rounded-xl bg-amber-50 px-3 py-2.5 text-[13px] text-amber-900 dark:bg-amber-950/60 dark:text-amber-200">{c.note}</p>}
           <Actions c={c} />
-        </div>
+        </>
       )}
-    </dialog>
+    </BottomSheet>
   );
 }
