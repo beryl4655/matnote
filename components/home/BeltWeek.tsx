@@ -5,6 +5,7 @@ import { db, type Belt } from "@/lib/db";
 import { MAX_STRIPES } from "@/lib/constants";
 import { koreanDate } from "@/lib/date";
 import { shiftDays } from "@/lib/insights";
+import { showToast } from "@/components/Toast";
 
 // 이번 주(월~일)를 내 띠 한 줄로 그린다: 간 날 칸만 띠 색으로 채우고, 오른쪽 끝은 실제 띠처럼 랭크바·그랄·띠 끝.
 const DAY_LABELS = ["월", "화", "수", "목", "금", "토", "일"];
@@ -76,7 +77,8 @@ function DayTargets({ week, trainedDays, todayIndex }: { week: string; trainedDa
     <div role="group" aria-label="이번 주 요일별 기록" className="absolute inset-y-0 left-0 grid grid-cols-7" style={{ width: `${(BODY_W / VIEW_W) * 100}%` }}>
       {DAY_LABELS.map((_, i) => {
         const date = shiftDays(week, i);
-        if (i > todayIndex) return <span key={i} />;
+        // 앞으로 올 요일은 기록할 수 없다 — 눌러도 아무 반응이 없으면 고장으로 보여 이유를 알려 준다.
+        if (i > todayIndex) return <span key={i} aria-hidden onClick={() => showToast("아직 오지 않은 날이에요. 그날이 되면 눌러 기록할 수 있어요.")} />;
         if (trainedDays.has(i)) {
           return <button key={i} type="button" aria-label={`${koreanDate(date)} 수련함, 기록 보기`} className={DAY_CELL_CLASS} onClick={() => openDay(date)} />;
         }
