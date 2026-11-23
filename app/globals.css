@@ -153,8 +153,13 @@ html.splash-seen #splash { display: none; }
 @keyframes toast-out { to { opacity: 0; transform: translateY(8px); } }
 .toast-in { animation: toast-in 0.25s ease-out; }
 .toast-out { animation: toast-out 0.3s ease-in forwards; }
+/* 아래에서 올라오는 상세 시트 (<dialog class="sheet">) */
+@keyframes sheet-up { from { transform: translateY(100%); } }
+@keyframes backdrop-in { from { opacity: 0; } }
+dialog.sheet[open] { animation: sheet-up 0.25s cubic-bezier(0.32, 0.72, 0, 1); }
+dialog.sheet[open]::backdrop { animation: backdrop-in 0.25s ease-out; }
 @media (prefers-reduced-motion: reduce) {
-  .page-wait.page-shown, .menu-slide, .fade-in-only, .menu-slide-out, .fade-out-only, .toast-in, .toast-out { animation: none; }
+  .page-wait.page-shown, .menu-slide, .fade-in-only, .menu-slide-out, .fade-out-only, .toast-in, .toast-out, dialog.sheet[open], dialog.sheet[open]::backdrop { animation: none; }
 }
 
 /* 날짜·시간 입력칸: 휴대폰(특히 iOS)은 기본 최소 폭이 있어 칸 밖으로 튀어나온다. 칸 폭에 맞추고 글자는 왼쪽 정렬. */

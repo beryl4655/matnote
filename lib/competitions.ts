@@ -40,27 +40,10 @@ export function upcomingCompetitions(list: Competition[], todayIso: string, form
     .sort((a, b) => a.startDate.localeCompare(b.startDate) || a.name.localeCompare(b.name, "ko"));
 }
 
-export function groupByMonth(list: Competition[]): { month: string; items: Competition[] }[] {
-  const groups = new Map<string, Competition[]>();
-  list.forEach((c) => {
-    const [y, m] = c.startDate.split("-");
-    const key = `${y}년 ${Number(m)}월`;
-    groups.set(key, [...(groups.get(key) ?? []), c]);
-  });
-  return [...groups].map(([month, items]) => ({ month, items }));
-}
-
 export function formatDateRange(c: Competition): string {
   return c.endDate && c.endDate !== c.startDate ? `${koreanDate(c.startDate)} ~ ${koreanDate(c.endDate)}` : koreanDate(c.startDate);
 }
 
-export function dDayLabel(c: Competition, todayIso: string): string {
-  const days = daysBetween(todayIso, c.startDate);
-  if (days > 0) return `D-${days}`;
-  return "진행 중";
-}
-
-// 접수 마감 안내: 마감일을 모르면 null.
 // 접수 마감까지 남은 날 (마감일이 없으면 null, 지났으면 음수).
 export function deadlineDays(c: Competition, todayIso: string): number | null {
   return c.registrationDeadline ? daysBetween(todayIso, c.registrationDeadline) : null;
@@ -69,14 +52,6 @@ export function deadlineDays(c: Competition, todayIso: string): number | null {
 // 시·도 단위 지역 ("경기 평택" → "경기"). 장소가 아직 없으면 "장소 미정".
 export const UNKNOWN_REGION = "장소 미정";
 export const regionOf = (c: Competition) => c.city?.split(" ")[0] || UNKNOWN_REGION;
-
-export function deadlineLabel(c: Competition, todayIso: string): string | null {
-  const days = deadlineDays(c, todayIso);
-  if (days === null) return null;
-  if (days < 0) return "접수 마감";
-  if (days === 0) return "오늘 접수 마감";
-  return `접수 마감 D-${days}`;
-}
 
 // "내 캘린더에 추가": 기기 안에서 .ics 파일을 만든다 (하루 종일 일정, 종료일은 다음 날로 적는 것이 표준).
 export const icsDate = (iso: string) => iso.replace(/-/g, "");

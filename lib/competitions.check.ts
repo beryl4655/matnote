@@ -1,7 +1,7 @@
 // 실행: npm test. 대회 일정 정렬·필터·날짜 표기와 실제 데이터 형식을 확인한다.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { COMPETITION_FORMATS, type Competition, UNKNOWN_REGION, buildIcs, dDayLabel, deadlineDays, deadlineLabel, formatDateRange, groupByMonth, regionOf, upcomingCompetitions } from "./competitions.ts";
+import { COMPETITION_FORMATS, type Competition, UNKNOWN_REGION, buildIcs, deadlineDays, formatDateRange, regionOf, upcomingCompetitions } from "./competitions.ts";
 
 const base = { tentative: false, sources: ["https://example.com"], verifiedAt: "2026-11-13" };
 const FIXTURE: Competition[] = [
@@ -15,13 +15,7 @@ const TODAY = "2026-11-13";
 assert.deepEqual(upcomingCompetitions(FIXTURE, TODAY).map((c) => c.id), ["b", "d", "c"]);
 assert.deepEqual(upcomingCompetitions(FIXTURE, TODAY, "노기").map((c) => c.id), ["b", "c"]);
 assert.deepEqual(upcomingCompetitions(FIXTURE, TODAY, "도복").map((c) => c.id), ["b", "d"]);
-assert.deepEqual(groupByMonth(upcomingCompetitions(FIXTURE, TODAY)).map((g) => g.month), ["2026년 11월", "2026년 12월", "2027년 1월"]);
 assert.equal(formatDateRange(FIXTURE[2]), "11월 12일(목) ~ 11월 14일(토)");
-assert.equal(dDayLabel(FIXTURE[3], TODAY), "D-22");
-assert.equal(dDayLabel(FIXTURE[2], TODAY), "진행 중");
-assert.equal(deadlineLabel(FIXTURE[3], TODAY), "접수 마감 D-7");
-assert.equal(deadlineLabel(FIXTURE[3], "2026-11-21"), "접수 마감");
-assert.equal(deadlineLabel(FIXTURE[0], TODAY), null);
 
 const data = JSON.parse(readFileSync(new URL("../data/competitions.json", import.meta.url), "utf8")) as Competition[];
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
