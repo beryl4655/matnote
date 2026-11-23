@@ -67,7 +67,7 @@ export default function CompetitionsPage() {
       ))}
       {groups.length === 0 && (
         <p className="py-8 text-center text-sm text-muted-foreground">
-          {region && !onlyStarred ? `${region} 지역에 예정된 대회가 없어요. 다른 지역도 확인해 보세요.` : onlyStarred ? "관심 대회가 없어요. 대회 카드의 ☆를 누르면 여기에 모이고, 홈에도 먼저 보여요." : "예정된 대회가 없어요."}
+          {region && !onlyStarred ? `${region} 지역에 예정된 대회가 없어요. 다른 지역도 확인해 보세요.` : onlyStarred ? "관심 대회가 없어요. 대회 카드의 ☆를 누르면 여기에 모여요." : "예정된 대회가 없어요."}
         </p>
       )}
       <p className="pb-6 text-xs text-muted-foreground">
