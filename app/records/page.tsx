@@ -70,7 +70,9 @@ function MonthView({ names }: { names: Map<number, string> }) {
   // 뒤로 와도 보던 달이 그대로 열리게 주소 # 뒤에 둔다 (이번 달이면 비운다)
   const [month, setMonth] = useState(() => (/^\d{4}-\d{2}$/.test(readHash("month")) ? readHash("month") : thisMonth));
   useEffect(() => writeHash({ month: month === thisMonth ? "" : month }), [month, thisMonth]);
-  const [picked, setSelectedDate] = useState<string | null>(null);
+  // 홈 띠의 요일 칸에서 오면 #date= 로 그날을 골라 둔 채 연다
+  const [picked, setSelectedDate] = useState<string | null>(() => (/^\d{4}-\d{2}-\d{2}$/.test(readHash("date")) ? readHash("date") : null));
+  useEffect(() => writeHash({ date: picked ?? "" }), [picked]);
   const { sessions, events, ready, shownMonth } = useMonthRecords(month);
   // 고른 날의 마지막 기록을 지우면 선택을 풀어 준다 (안 그러면 "기록 없음"만 보이고 그 칸은 눌리지 않는다).
   const selectedDate = picked && sessions?.some((s) => s.date === picked) ? picked : null;

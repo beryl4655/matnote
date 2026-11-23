@@ -78,7 +78,7 @@ export function TrainingCard({ settings, today, dates }: { settings: Settings; t
           {BELT_LABELS[settings.belt]}{settings.stripes > 0 && ` ${settings.stripes}그랄`}
           {promotedAt && ` · 승급 후 ${elapsedLabel(promotedAt, today)} (${sincePromotion}회 수련)`}
         </p>
-        <BeltWeek belt={settings.belt} stripes={settings.stripes} trainedDays={trainedDays} todayIndex={weekdayIndex(today)} />
+        <BeltWeek belt={settings.belt} stripes={settings.stripes} week={thisWeek} trainedDays={trainedDays} todayIndex={weekdayIndex(today)} />
         {goal
           ? <GoalStatus done={count} goal={goal} />
           : <Link href="/settings/" className="-ml-1 mt-1 flex min-h-11 w-fit items-center px-1 text-sm text-muted-foreground">주간 목표 정하기&nbsp;›</Link>}

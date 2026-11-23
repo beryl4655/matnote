@@ -127,9 +127,16 @@ async function existingIds(ids: number[]) {
   return (await db.techniques.bulkGet(ids)).flatMap((t) => (t?.id !== undefined ? [t.id] : []));
 }
 
-async function loadInitialValues(editId?: number, techniqueName?: string) {
+async function loadInitialValues(editId?: number, techniqueName?: string, presetDate?: string) {
   const existing = editId ? await loadRecordForEdit(editId) : undefined;
-  return existing ?? loadRecordDefaults(techniqueName);
+  if (existing) return existing;
+  const defaults = await loadRecordDefaults(techniqueName);
+  return presetDate ? { ...defaults, date: presetDate } : defaults;
+}
+
+// 홈 띠의 요일 칸에서 들어오면 그 날짜로 쓴다. 형식이 틀리거나 앞으로 올 날짜면 무시한다 (기록은 오늘까지만).
+function validPresetDate(value: string | null) {
+  return value && /^\d{4}-\d{2}-\d{2}$/.test(value) && value <= localIsoDate() ? value : undefined;
 }
 
 // "무엇을 적을지 모르겠다"는 수련생이 많아, 누르면 3줄 틀을 넣어 준다. 메모 글자 그대로 저장돼 예전 기록·백업과 호환된다.
@@ -156,7 +163,7 @@ function NoteField({ form }: { form: UseFormReturn<RecordInput> }) {
   );
 }
 
-function RecordForm({ editId, techniqueName }: { editId?: number; techniqueName?: string }) {
+function RecordForm({ editId, techniqueName, presetDate }: { editId?: number; techniqueName?: string; presetDate?: string }) {
   const router = useRouter();
   const title = editId ? "기록 수정" : "기록 작성";
   const [saveError, setSaveError] = useState("");
@@ -167,12 +174,13 @@ function RecordForm({ editId, techniqueName }: { editId?: number; techniqueName?
   const form = useForm<RecordInput>({
     resolver: zodResolver(recordSchema),
     defaultValues: async () => {
-      initial.current = await loadInitialValues(editId, techniqueName);
+      initial.current = await loadInitialValues(editId, techniqueName, presetDate);
       // 기술 화면의 "이 기술로 기록"으로 들어오면 그 기술로 새로 쓴다 (임시 저장을 덮어쓰지 않게 불러오지도 않음)
       const draft = techniqueName ? null : readDraft(key);
       if (!draft) return initial.current;
       setRestored(true);
-      return { ...draft, techniqueIds: await existingIds(draft.techniqueIds) };
+      // 쓰다 만 기록을 불러와도, 요일 칸에서 고른 날짜는 지킨다
+      return { ...draft, ...(presetDate && { date: presetDate }), techniqueIds: await existingIds(draft.techniqueIds) };
     },
   });
   const { handleSubmit, watch, setValue, reset, formState: { isLoading, isSubmitting } } = form;
@@ -259,7 +267,8 @@ function RecordFormByQuery() {
   const params = useSearchParams();
   const editId = Number(params.get("id")) || undefined;
   const techniqueName = params.get("technique") ?? undefined;
-  return <RecordForm key={editId ?? `new-${techniqueName ?? ""}`} editId={editId} techniqueName={techniqueName} />;
+  const presetDate = editId ? undefined : validPresetDate(params.get("date"));
+  return <RecordForm key={editId ?? `new-${techniqueName ?? ""}-${presetDate ?? ""}`} editId={editId} techniqueName={techniqueName} presetDate={presetDate} />;
 }
 
 export default function RecordPage() {
