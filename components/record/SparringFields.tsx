@@ -23,11 +23,14 @@ export function SparringFields({ form, techniques }: { form: UseFormReturn<Recor
   // 예전 기록에서 고른 기술은 서브미션이 아니어도 남겨, 기록을 고칠 때 값이 사라지지 않게 한다.
   const chosen = new Set(watch("sparring").map((s) => s.techniqueId));
   const submissions = techniques.filter((t) => !NON_SUBMISSIONS.has(t.nameKo) || chosen.has(t.id ?? 0));
+  // 오늘 체크한 기술로 끝나는 경우가 많아 맨 위에 모은다 (가나다순 55개를 한 손으로 내리지 않게).
+  const checked = new Set(watch("techniqueIds") ?? []);
+  const today = submissions.filter((t) => checked.has(t.id ?? 0));
 
   function addRow() {
     const prev = getValues("sparring").at(-1);
     const next: SparringInput = prev
-      ? { ...prev, roundNo: prev.roundNo + 1, techniqueId: 0 }
+      ? { ...prev, roundNo: prev.roundNo + 1 }
       : { roundNo: 1, partnerBelt: "white", result: "tapped", techniqueId: 0 };
     append(next);
   }
@@ -61,7 +64,12 @@ export function SparringFields({ form, techniques }: { form: UseFormReturn<Recor
           <select aria-label="서브미션 기술" className={`${SELECT_CLASS} col-span-3`}
             {...register(`sparring.${index}.techniqueId`, { valueAsNumber: true })}>
             <option value={0}>기술 선택</option>
-            {submissions.map((t) => <option key={t.id} value={t.id}>{t.nameKo}</option>)}
+            {today.length > 0 ? (
+              <>
+                <optgroup label="오늘 체크한 기술">{today.map((t) => <option key={t.id} value={t.id}>{t.nameKo}</option>)}</optgroup>
+                <optgroup label="전체 기술">{submissions.filter((t) => !checked.has(t.id ?? 0)).map((t) => <option key={t.id} value={t.id}>{t.nameKo}</option>)}</optgroup>
+              </>
+            ) : submissions.map((t) => <option key={t.id} value={t.id}>{t.nameKo}</option>)}
           </select>
           {message && <p className="col-span-3 text-sm text-destructive">{message}</p>}
           <Button type="button" variant="ghost" size="sm" className="col-span-3 -mb-1 justify-self-end text-muted-foreground" aria-label={`${index + 1}번째 스파링 결과 삭제`} onClick={() => remove(index)}>삭제</Button>

@@ -8,12 +8,12 @@ import { cn, isMainReady } from "@/lib/utils";
 import { BodyPortal } from "@/components/BodyPortal";
 import { noteScreenVisit } from "@/lib/navHistory";
 
-// ☰ 메뉴: 자주 가는 4곳은 아래 탭바에도 있다. 검색은 위쪽 돋보기 버튼이 항상 있어 메뉴에서 뺐다.
+// ☰ 메뉴: 자주 가는 4곳은 아래 탭바에도 있다 (같은 순서로 — 손이 헷갈리지 않게). 검색은 위쪽 돋보기 버튼이 항상 있어 메뉴에서 뺐다.
 const MENU_ITEMS = [
   { href: "/", label: "홈" },
   { href: "/records/", label: "기록" },
-  { href: "/insights/", label: "인사이트" },
   { href: "/learn/", label: "배우기" },
+  { href: "/insights/", label: "인사이트" },
   { href: "/competitions/", label: "대회 일정" },
   { href: "/dojos/", label: "도장 찾기" },
   { href: "/community/", label: "커뮤니티" },

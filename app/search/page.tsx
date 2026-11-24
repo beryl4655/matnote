@@ -11,6 +11,7 @@ import { COMPETITIONS } from "@/lib/competitionData";
 import { formatDateRange, upcomingCompetitions } from "@/lib/competitions";
 import { SESSION_TYPE_LABELS } from "@/lib/constants";
 import { koreanDate, localIsoDate } from "@/lib/date";
+import { GLOSSARY } from "@/lib/glossary";
 import { PageShell } from "@/components/PageShell";
 import { Input } from "@/components/ui/input";
 
@@ -51,6 +52,8 @@ function sessionText(s: Mine["sessions"][number], names: Mine["names"]) {
 
 function search(query: string, mine: Mine, today: string) {
   return {
+    // "스윕이 뭐지?"처럼 낯선 말을 찾는 흰띠가 많다 — 기술 목록보다 뜻을 먼저 보여 준다.
+    terms: GLOSSARY.filter((t) => [t.term, ...(t.aliases ?? [])].some((w) => matchesText(w, query))),
     techniques: rankByMatch(TECHNIQUE_INDEX, (t) => [t.nameKo, t.nameEn], query),
     competitions: upcomingCompetitions(COMPETITIONS, today).filter((c) =>
       [c.name, c.city, c.venue, c.organizer, c.format, c.divisions].some((f) => !!f && matchesText(f, query))),
@@ -63,11 +66,19 @@ function Results({ query }: { query: string }) {
   const mine = useLiveQuery(loadMine);
   if (!mine) return <div className="min-h-40" />;
   const r = search(query, mine, localIsoDate());
-  if (r.techniques.length + r.competitions.length + r.notes.length + r.sessions.length === 0) {
-    return <p className="py-8 text-center text-sm text-muted-foreground">&lsquo;{query}&rsquo;에 맞는 기술·대회·기록이 없어요. 띄어쓰기 없이, 또는 초성(ㅇㅂ)으로도 찾아보세요.</p>;
+  if (r.terms.length + r.techniques.length + r.competitions.length + r.notes.length + r.sessions.length === 0) {
+    return (
+      <div className="py-8 text-center text-sm text-muted-foreground">
+        <p>&lsquo;{query}&rsquo;에 맞는 기술·대회·기록이 없어요. 한 단어로 짧게, 또는 초성(ㅇㅂ)으로도 찾아보세요.</p>
+        <Link href="/learn/terms/" className="mt-2 inline-flex min-h-11 items-center font-medium text-foreground">처음 듣는 말은 용어 풀이에서 ›</Link>
+      </div>
+    );
   }
   return (
     <div className="space-y-5">
+      <Group title="용어 뜻" items={r.terms} render={(t) => (
+        <li key={t.term}><Link href="/learn/terms/" className={ROW}><span className="font-medium">{t.term}</span><span className="text-sm text-muted-foreground">{t.meaning}</span></Link></li>
+      )} />
       <Group title="기술 교본" items={r.techniques} render={(t) => (
         <li key={t.nameKo}><Link href={techniqueHref(t.nameKo)} className={ROW}><span>{t.nameKo}&nbsp;›</span><span className="text-xs text-muted-foreground">{[...new Set([t.position, t.type, t.level])].join(" · ")}</span></Link></li>
       )} />

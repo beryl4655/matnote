@@ -75,7 +75,8 @@ export function TrainingCard({ settings, today, dates }: { settings: Settings; t
       <CardContent>
         <Headline count={count} />
         <p className="mt-1 text-sm text-muted-foreground">
-          {BELT_LABELS[settings.belt]}{settings.stripes > 0 && ` ${settings.stripes}그랄`}
+          {/* 처음엔 모두 흰띠로 시작해, 띠가 다른 사람이 바꾸는 곳을 바로 찾게 띠 글자를 설정 링크로 둔다 */}
+          <Link href="/settings/" className="-my-3 inline-flex min-h-11 items-center underline-offset-2 active:underline">{BELT_LABELS[settings.belt]}{settings.stripes > 0 && ` ${settings.stripes}그랄`}<span aria-hidden>&nbsp;{promotedAt ? "›" : "· 띠 바꾸기 ›"}</span><span className="sr-only">, 띠 바꾸기</span></Link>
           {promotedAt && ` · 승급 후 ${elapsedLabel(promotedAt, today)} (${sincePromotion}회 수련)`}
         </p>
         <BeltWeek belt={settings.belt} stripes={settings.stripes} week={thisWeek} trainedDays={trainedDays} todayIndex={weekdayIndex(today)} />

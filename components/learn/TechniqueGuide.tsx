@@ -191,7 +191,13 @@ export function TechniqueGuide() {
           groups.map(({ position, items }) => <PositionGroup key={position} position={position} items={items} marks={marks} open={s.openPositions.includes(position)} onToggle={(o) => s.togglePosition(position, o)} showLevel={!level} />)
         )}
       </div>
-      {groups.length === 0 && <p className="py-8 text-center text-sm text-muted-foreground">{emptyMessage({ ...filters, favoriteCount: favorites.length, noteCount: notedNames.size, query: s.query })}</p>}
+      {groups.length === 0 && (
+        <div className="py-8 text-center text-sm text-muted-foreground">
+          <p>{emptyMessage({ ...filters, favoriteCount: favorites.length, noteCount: notedNames.size, query: s.query })}</p>
+          {/* "스윕이 뭐"처럼 뜻을 찾는 검색은 기술 이름에 없다 — 용어 풀이로 이어 준다 */}
+          {searching && <Link href="/learn/terms/" className="mt-2 inline-flex min-h-11 items-center font-medium text-foreground">처음 듣는 말은 용어 풀이에서 ›</Link>}
+        </div>
+      )}
       {belt !== "white" && <Link href="/learn/basics/" className="flex min-h-11 items-center pb-4 text-sm text-muted-foreground">흰띠 첫걸음 (몸풀기·기본기)&nbsp;›</Link>}
       <TechniqueViewSheet open={sheetOpen} onClose={() => setSheetOpen(false)} favoriteCount={favorites.length} noteCount={notedNames.size} filters={filters}
         onChange={(f) => { s.setLevel(f.level); s.setFlags({ onlyFavorites: f.onlyFavorites, onlyNew: f.onlyNew, onlyNoted: f.onlyNoted }); }} />

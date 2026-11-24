@@ -8,28 +8,14 @@ import { localIsoDate } from "@/lib/date";
 import { PageShell } from "@/components/PageShell";
 import { CompetitionDays } from "@/components/competitions/CompetitionDays";
 import { CompetitionSheet } from "@/components/competitions/CompetitionSheet";
+import { SegmentTabs } from "@/components/SegmentTabs";
 import { useFavorites } from "@/components/FavoriteButton";
 import { cn } from "@/lib/utils";
 import { readHash, writeHash } from "@/lib/hashState";
 
-const FILTERS: { value: FormatFilter; label: string }[] = [
-  { value: "", label: "전체" },
-  { value: "도복", label: "도복" },
-  { value: "노기", label: "노기" },
-];
-
-function FormatTabs({ value, onChange }: { value: FormatFilter; onChange: (v: FormatFilter) => void }) {
-  return (
-    <div role="tablist" className="-mx-4 flex gap-5 border-b px-4">
-      {FILTERS.map((f) => (
-        <button key={f.label} type="button" role="tab" aria-selected={value === f.value} onClick={() => onChange(f.value)}
-          className={cn("-mb-px min-h-11 min-w-11 border-b-2 text-[15px]", value === f.value ? "border-foreground font-semibold" : "border-transparent text-muted-foreground")}>
-          {f.label}
-        </button>
-      ))}
-    </div>
-  );
-}
+// 다른 화면(배우기·인사이트)과 같은 알약 탭. 탭 key는 빈 값을 못 써서 "전체"만 "all"로 두고 바꿔 읽는다.
+const FORMAT_TABS = [{ key: "all", label: "전체" }, { key: "도복", label: "도복" }, { key: "노기", label: "노기" }] as const;
+const toFormat = (key: string): FormatFilter => (key === "도복" || key === "노기" ? key : "");
 
 type Filters = { onlyStarred: boolean; region: string };
 
@@ -131,7 +117,7 @@ export default function CompetitionsPage() {
   return (
     <PageShell title="대회 일정" action={<FilterButton open={filterOpen} active={active} onClick={() => setFilterOpen((v) => !v)} />}>
       {filterOpen && <FilterPanel filters={filters} onChange={setFilters} regions={regions} starredCount={starred.length} />}
-      <FormatTabs value={format} onChange={setFormat} />
+      <SegmentTabs tabs={FORMAT_TABS} active={format || "all"} onSelect={(key) => setFormat(toFormat(key))} />
       <CompetitionDays list={open} today={today} starred={starred} onOpen={setSelected} />
       {open.length === 0 && <p className="py-8 text-center text-sm text-muted-foreground">{shown.length ? "지금 접수 중인 대회가 없어요." : emptyText(filters)}</p>}
       <ClosedSection list={shown.filter(isClosed)} today={today} starred={starred} onOpen={setSelected} />
