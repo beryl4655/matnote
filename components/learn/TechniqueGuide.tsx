@@ -22,7 +22,7 @@ const levelFromHash = (v: string): LevelFilter | null => (v === ALL_LEVELS ? "" 
 const levelOf = (nameKo: string) => TECHNIQUE_INDEX.find((g) => g.nameKo === nameKo)?.level;
 
 // 자세 묶음마다 대표 시작 자세를 직접 정한다 (첫 번째가 묶음 그림). 데이터에서 자동으로 뽑으면 레그락에 터틀·스탠딩처럼 엉뚱한 자세가 섞인다.
-// 이스케이프(아래에서 빠져나오기)·직접 만든 자세는 맞는 그림·자세 화면이 없어 아이콘만 둔다.
+// 이스케이프(아래에서 빠져나오기)·직접 만든 자세는 자세 화면이 없다 (그림은 Thumb 참고).
 const POSITION_PAGES: Partial<Record<string, StartPosition[]>> = {
   스탠딩: ["standing"], 가드: ["closed-guard", "open-guard", "butterfly-guard", "dlr-guard"], 하프가드: ["half-guard"],
   패스: ["guard-top"], 사이드: ["side-control", "knee-on-belly", "north-south"], 마운트: ["mount"], 백: ["back-control"],
@@ -30,10 +30,16 @@ const POSITION_PAGES: Partial<Record<string, StartPosition[]>> = {
 };
 const THUMB = "h-11 w-[66px] shrink-0 rounded-lg";
 
+// 이스케이프는 시작 자세 그림이 없어 "브릿지 앤 롤" 기술 그림(파란 도복=나가 아래에서 뒤집으며 빠져나옴)을 대표로 쓴다.
+// 빈 칸·아이콘은 그림이 깨진 것처럼 보였다. 오프라인에서도 보이게 자세 그림과 함께 미리 받는 폴더에 복사해 둠.
+const ESCAPE_IMAGE = "/positions/escape.webp";
+
 function Thumb({ position }: { position: string }) {
   const key = POSITION_PAGES[position]?.[0];
-  if (!key) return <span aria-hidden className={cn(THUMB, "flex items-center justify-center bg-muted text-xl text-muted-foreground")}>↩</span>;
-  return <Image src={positionImage(key)} alt="" width={66} height={44} className={cn(THUMB, "bg-[#f1f3f6] object-cover")} />;
+  const src = key ? positionImage(key) : position === "이스케이프" ? ESCAPE_IMAGE : null;
+  // 직접 만든 자세는 그림이 없어 이름 첫 글자로 채운다 (빈 회색 칸이 깨진 그림처럼 보이지 않게)
+  if (!src) return <span aria-hidden className={cn(THUMB, "flex items-center justify-center bg-muted font-semibold text-muted-foreground")}>{position.slice(0, 1)}</span>;
+  return <Image src={src} alt="" width={66} height={44} className={cn(THUMB, "bg-[#f1f3f6] object-cover")} />;
 }
 
 type Marks = { isPracticed: (t: Technique) => boolean; notedNames: Set<string> };
