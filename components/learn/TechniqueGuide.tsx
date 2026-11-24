@@ -21,15 +21,17 @@ const ALL_LEVELS = "all"; // 주소에 "전체 띠"를 적는 값
 const levelFromHash = (v: string): LevelFilter | null => (v === ALL_LEVELS ? "" : (LEVEL_FILTERS as readonly string[]).includes(v) && v ? (v as LevelFilter) : null);
 const levelOf = (nameKo: string) => TECHNIQUE_INDEX.find((g) => g.nameKo === nameKo)?.level;
 
-// 자세 묶음마다 앱에 들어 있는 자세 그림을 붙인다. 이스케이프(아래에서 빠져나오기)·직접 만든 자세는 맞는 그림이 없어 아이콘으로.
-const POSITION_IMAGES: Partial<Record<string, StartPosition>> = {
-  스탠딩: "standing", 가드: "closed-guard", 하프가드: "half-guard", 패스: "guard-top", 사이드: "side-control",
-  마운트: "mount", 백: "back-control", 터틀: "turtle", 레그락: "leg-entanglement",
+// 자세 묶음마다 대표 시작 자세를 직접 정한다 (첫 번째가 묶음 그림). 데이터에서 자동으로 뽑으면 레그락에 터틀·스탠딩처럼 엉뚱한 자세가 섞인다.
+// 이스케이프(아래에서 빠져나오기)·직접 만든 자세는 맞는 그림·자세 화면이 없어 아이콘만 둔다.
+const POSITION_PAGES: Partial<Record<string, StartPosition[]>> = {
+  스탠딩: ["standing"], 가드: ["closed-guard", "open-guard", "butterfly-guard", "dlr-guard"], 하프가드: ["half-guard"],
+  패스: ["guard-top"], 사이드: ["side-control", "knee-on-belly", "north-south"], 마운트: ["mount"], 백: ["back-control"],
+  터틀: ["turtle"], 레그락: ["leg-entanglement"],
 };
 const THUMB = "h-11 w-[66px] shrink-0 rounded-lg";
 
 function Thumb({ position }: { position: string }) {
-  const key = POSITION_IMAGES[position];
+  const key = POSITION_PAGES[position]?.[0];
   if (!key) return <span aria-hidden className={cn(THUMB, "flex items-center justify-center bg-muted text-xl text-muted-foreground")}>↩</span>;
   return <Image src={positionImage(key)} alt="" width={66} height={44} className={cn(THUMB, "bg-[#f1f3f6] object-cover")} />;
 }
@@ -40,18 +42,18 @@ function Row({ technique: t, marks, trailing }: { technique: Technique; marks: M
   return <TechniqueRow nameKo={t.nameKo} practiced={marks.isPracticed(t)} noted={marks.notedNames.has(t.nameKo)} trailing={trailing} />;
 }
 
-// 펼친 묶음 위에 그 묶음의 시작 자세(가드 → 클로즈드·오픈·버터플라이…)로 가는 칩. 자세 화면은 여기와 기술 화면에서 들어간다.
-// 이스케이프는 상대가 잡은 자세가 9가지로 흩어져 있어 칩을 두지 않는다.
-function PositionChips({ position }: { position: string }) {
-  if (position === "이스케이프") return null;
-  const keys = [...new Set(TECHNIQUE_INDEX.filter((t) => t.position === position).map((t) => t.startPosition))];
-  if (keys.length === 0) return null;
+// 펼친 묶음 맨 아래: 기술을 다 훑은 뒤 그 자세의 그림·설명(자세 화면)으로 이어 본다. 자세 화면은 여기와 기술 화면에서 들어간다.
+// 자세가 하나면 한 줄 링크로 (묶음 이름을 칩으로 또 보여 주면 같은 말이 반복돼 어색하다).
+const LINK = "flex min-h-11 items-center text-muted-foreground active:text-foreground";
+
+function PositionLinks({ position }: { position: string }) {
+  const keys = POSITION_PAGES[position];
+  if (!keys) return null;
+  if (keys.length === 1) return <Link href={positionHref(keys[0])} className={cn(LINK, "mx-4 mb-2 text-sm")}>{START_POSITIONS[keys[0]].label} 자세 그림·설명 보기&nbsp;›</Link>;
   return (
-    <div className="px-4 pb-2 pt-1">
-      <p className="text-xs text-muted-foreground">자세 알아보기</p>
-      <div className="-mx-4 mt-1.5 flex gap-1.5 overflow-x-auto px-4 [scrollbar-width:none]">
-        {keys.map((k) => <Link key={k} href={positionHref(k)} className="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border bg-background px-3.5 text-sm active:bg-muted">{START_POSITIONS[k].label}&nbsp;›</Link>)}
-      </div>
+    <div className="mx-4 mb-2 flex flex-wrap items-center gap-x-4 text-sm">
+      <span className="w-full pt-1 text-xs text-muted-foreground">자세 그림·설명 보기</span>
+      {keys.map((k) => <Link key={k} href={positionHref(k)} className={LINK}>{START_POSITIONS[k].label}&nbsp;›</Link>)}
     </div>
   );
 }
@@ -71,10 +73,10 @@ function PositionGroup({ position, items, marks, open, onToggle, showLevel }: { 
         </span>
         <span aria-hidden className="text-xs text-muted-foreground">{open ? "▴" : "▾"}</span>
       </summary>
-      <PositionChips position={position} />
-      <ul className="pb-2">
+      <ul className="pb-1">
         {items.map((t) => <Row key={t.id ?? t.nameKo} technique={t} marks={marks} trailing={showLevel && levelOf(t.nameKo) ? `${typeOf(t)} · ${levelLabel(levelOf(t.nameKo)!)}` : typeOf(t)} />)}
       </ul>
+      <PositionLinks position={position} />
     </details>
   );
 }
