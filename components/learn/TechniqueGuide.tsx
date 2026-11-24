@@ -90,7 +90,8 @@ function PositionGroup({ position, items, marks, open, onToggle, showLevel }: { 
 function emptyMessage(f: ViewFilters & { favoriteCount: number; noteCount: number; query: string }) {
   if (f.onlyFavorites && f.favoriteCount === 0) return "아직 즐겨찾기한 기술이 없어요. 기술 화면의 ☆를 누르면 여기에 모여요.";
   if (f.onlyNoted && f.noteCount === 0) return "아직 메모한 기술이 없어요. 기술 화면 아래 \"내 메모\"에 적으면 여기에 모여요.";
-  if (f.onlyNew && !f.query) return "이 띠의 기술을 모두 연습했어요!";
+  // 즐겨찾기·메모 필터와 함께면 "겹치는 게 없다"일 뿐, 다 연습했다는 뜻이 아니다.
+  if (f.onlyNew && !f.query && !f.onlyFavorites && !f.onlyNoted) return "이 띠의 기술을 모두 연습했어요!";
   return "찾는 기술이 없어요.";
 }
 

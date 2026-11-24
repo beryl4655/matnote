@@ -135,8 +135,11 @@ async function loadInitialValues(editId?: number, techniqueName?: string, preset
 }
 
 // 홈 띠의 요일 칸에서 들어오면 그 날짜로 쓴다. 형식이 틀리거나 앞으로 올 날짜면 무시한다 (기록은 오늘까지만).
+// 형식만 보면 2025-02-31도 통과한다 — 날짜로 바꿨다 되돌려 같은지까지 본다 (없는 날은 다음 달로 넘어가 달라진다).
 function validPresetDate(value: string | null) {
-  return value && /^\d{4}-\d{2}-\d{2}$/.test(value) && value <= localIsoDate() ? value : undefined;
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value > localIsoDate()) return undefined;
+  const date = new Date(`${value}T00:00:00`);
+  return !Number.isNaN(date.getTime()) && localIsoDate(date) === value ? value : undefined;
 }
 
 // "무엇을 적을지 모르겠다"는 수련생이 많아, 누르면 3줄 틀을 넣어 준다. 메모 글자 그대로 저장돼 예전 기록·백업과 호환된다.

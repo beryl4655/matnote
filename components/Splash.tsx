@@ -35,11 +35,17 @@ export function Splash() {
       setPhase("gone");
       return;
     }
+    // 스크립트가 늦게 떠서 CSS 안전장치(5초)가 이미 숨겼다면 그대로 끝낸다 — 안전장치를 끄면 숨김이 풀려 다시 보인다.
+    const el = document.getElementById("splash");
+    if (!el || getComputedStyle(el).visibility === "hidden") {
+      setPhase("gone");
+      return;
+    }
     // 스크립트가 살아 있으니 CSS 안전장치(5초에 툭 사라짐) 대신 여기서 걷는다.
-    document.getElementById("splash")?.style.setProperty("animation", "none");
-    const start = Date.now();
+    el.style.setProperty("animation", "none");
     const timer = setInterval(() => {
-      const waited = Date.now() - start;
+      // 페이지를 연 순간부터 잰다 — 스크립트가 늦게 떠도 전체 노출이 MAX_WAIT_MS를 넘지 않게.
+      const waited = performance.now();
       if ((waited >= SHOW_MS && homePainted()) || waited >= MAX_WAIT_MS) {
         clearInterval(timer);
         setPhase((p) => (p === "show" ? "fading" : p));
