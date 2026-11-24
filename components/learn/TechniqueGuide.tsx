@@ -8,10 +8,11 @@ import { readHash, writeHash } from "@/lib/hashState";
 import { db, type Technique } from "@/lib/db";
 import { loadSettings } from "@/lib/settings";
 import { groupTechniques } from "@/lib/techniques";
-import { TECHNIQUE_INDEX, techniqueHref } from "@/lib/techniqueIndex";
-import type { StartPosition } from "@/lib/techniqueGuide";
+import { TECHNIQUE_INDEX } from "@/lib/techniqueIndex";
+import { START_POSITIONS, type StartPosition } from "@/lib/techniqueGuide";
 import { useTechniqueMarks } from "@/components/learn/TechniqueMarks";
-import { positionImage } from "@/components/learn/PositionCard";
+import { positionHref, positionImage } from "@/components/learn/PositionCard";
+import { TechniqueRow } from "@/components/learn/TechniqueRow";
 import { LEVEL_FILTERS, type LevelFilter, type ViewFilters, TechniqueViewSheet, levelLabel } from "@/components/learn/TechniqueViewSheet";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -35,21 +36,23 @@ function Thumb({ position }: { position: string }) {
 
 type Marks = { isPracticed: (t: Technique) => boolean; notedNames: Set<string> };
 
-// 왼쪽 원은 표시만 한다 — 수련 기록에 체크한 기술이면 자동으로 채워진다. 줄을 누르면 기술 화면으로.
-function TechniqueRow({ technique: t, marks, trailing }: { technique: Technique; marks: Marks; trailing: string }) {
-  const practiced = marks.isPracticed(t);
+function Row({ technique: t, marks, trailing }: { technique: Technique; marks: Marks; trailing: string }) {
+  return <TechniqueRow nameKo={t.nameKo} practiced={marks.isPracticed(t)} noted={marks.notedNames.has(t.nameKo)} trailing={trailing} />;
+}
+
+// 펼친 묶음 위에 그 묶음의 시작 자세(가드 → 클로즈드·오픈·버터플라이…)로 가는 칩. 자세 화면은 여기와 기술 화면에서 들어간다.
+// 이스케이프는 상대가 잡은 자세가 9가지로 흩어져 있어 칩을 두지 않는다.
+function PositionChips({ position }: { position: string }) {
+  if (position === "이스케이프") return null;
+  const keys = [...new Set(TECHNIQUE_INDEX.filter((t) => t.position === position).map((t) => t.startPosition))];
+  if (keys.length === 0) return null;
   return (
-    <li>
-      <Link href={techniqueHref(t.nameKo)} className="flex min-h-12 items-center gap-3 px-4 py-1.5 active:bg-muted">
-        <span aria-hidden className={cn("flex size-5 shrink-0 items-center justify-center rounded-full border-[1.5px] text-xs font-bold", practiced ? "border-emerald-600 bg-emerald-600 text-white" : "border-muted-foreground/30")}>{practiced && "✓"}</span>
-        <span className="min-w-0 flex-1 truncate text-[15px]">
-          {t.nameKo}
-          {practiced && <span className="sr-only"> (연습함)</span>}
-          {marks.notedNames.has(t.nameKo) && <span className="ml-1.5 text-xs text-sky-700 dark:text-sky-400">📝<span className="sr-only">메모 있음</span></span>}
-        </span>
-        <span className="shrink-0 text-xs text-muted-foreground">{trailing}</span>
-      </Link>
-    </li>
+    <div className="px-4 pb-2 pt-1">
+      <p className="text-xs text-muted-foreground">자세 알아보기</p>
+      <div className="-mx-4 mt-1.5 flex gap-1.5 overflow-x-auto px-4 [scrollbar-width:none]">
+        {keys.map((k) => <Link key={k} href={positionHref(k)} className="flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border bg-background px-3.5 text-sm active:bg-muted">{START_POSITIONS[k].label}&nbsp;›</Link>)}
+      </div>
+    </div>
   );
 }
 
@@ -68,8 +71,9 @@ function PositionGroup({ position, items, marks, open, onToggle, showLevel }: { 
         </span>
         <span aria-hidden className="text-xs text-muted-foreground">{open ? "▴" : "▾"}</span>
       </summary>
+      <PositionChips position={position} />
       <ul className="pb-2">
-        {items.map((t) => <TechniqueRow key={t.id ?? t.nameKo} technique={t} marks={marks} trailing={showLevel && levelOf(t.nameKo) ? `${typeOf(t)} · ${levelLabel(levelOf(t.nameKo)!)}` : typeOf(t)} />)}
+        {items.map((t) => <Row key={t.id ?? t.nameKo} technique={t} marks={marks} trailing={showLevel && levelOf(t.nameKo) ? `${typeOf(t)} · ${levelLabel(levelOf(t.nameKo)!)}` : typeOf(t)} />)}
       </ul>
     </details>
   );
@@ -172,7 +176,7 @@ export function TechniqueGuide() {
       <div className="-mx-4 border-t">
         {flat ? (
           <ul className="divide-y">
-            {groups.flatMap((g) => g.items).map((t) => <TechniqueRow key={t.id ?? t.nameKo} technique={t} marks={marks} trailing={`${levelOf(t.nameKo) ? levelLabel(levelOf(t.nameKo)!) : "직접 추가"} · ${t.position}`} />)}
+            {groups.flatMap((g) => g.items).map((t) => <Row key={t.id ?? t.nameKo} technique={t} marks={marks} trailing={`${levelOf(t.nameKo) ? levelLabel(levelOf(t.nameKo)!) : "직접 추가"} · ${t.position}`} />)}
           </ul>
         ) : (
           groups.map(({ position, items }) => <PositionGroup key={position} position={position} items={items} marks={marks} open={s.openPositions.includes(position)} onToggle={(o) => s.togglePosition(position, o)} showLevel={!level} />)

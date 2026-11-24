@@ -4,14 +4,12 @@ import { Suspense } from "react";
 import { LEARN_SOURCE_NOTE } from "@/lib/learn";
 import { PageShell } from "@/components/PageShell";
 import { BeltGuide } from "@/components/learn/BeltGuide";
-import { PositionGuide } from "@/components/learn/PositionGuide";
 import { RulesGuide } from "@/components/learn/RulesGuide";
 import { TechniqueGuide } from "@/components/learn/TechniqueGuide";
 import { SegmentTabs, useActiveTab } from "@/components/SegmentTabs";
 
 const SECTIONS = [
   { key: "techniques", label: "기술 사전", Body: TechniqueGuide, sourced: false },
-  { key: "positions", label: "자세별", Body: PositionGuide, sourced: false },
   { key: "belts", label: "띠·승급", Body: BeltGuide, sourced: true },
   { key: "rules", label: "경기 규칙", Body: RulesGuide, sourced: true },
 ] as const;

@@ -1,4 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
+import { TECHNIQUE_INDEX } from "@/lib/techniqueIndex";
+import { cn } from "@/lib/utils";
 import { START_POSITIONS, type StartPosition } from "@/lib/techniqueGuide";
 
 interface PositionDetail { me: string; opp: string; key: string }
@@ -35,20 +38,38 @@ const IMAGE_WIDTH = 960;
 const IMAGE_HEIGHT = 640;
 export const positionImage = (position: StartPosition) => `/positions/${position}.webp`;
 
-export function PositionCard({ position }: { position: StartPosition }) {
-  const d = DETAILS[position];
+export const positionHref = (key: StartPosition) => `/learn/position/?key=${key}`;
+
+export function PositionImage({ position, className }: { position: StartPosition; className?: string }) {
   const label = START_POSITIONS[position].label;
+  return <Image src={positionImage(position)} alt={`${label} 자세 그림: 파란 도복이 나, 흰 도복이 상대`} width={IMAGE_WIDTH} height={IMAGE_HEIGHT} className={cn("h-auto w-full bg-[#f1f3f6]", className)} />;
+}
+
+export function PositionDetails({ position }: { position: StartPosition }) {
+  const d = DETAILS[position];
+  return (
+    <dl className="mt-1 divide-y">
+      <Row label="나" text={d.me} accent />
+      <Row label="상대" text={d.opp} />
+      <Row label="핵심" text={d.key} />
+    </dl>
+  );
+}
+
+// 기술 화면의 시작 자세 카드. 아래 줄로 같은 자세에서 할 수 있는 다른 기술(자세 화면)로 이어 본다.
+export function PositionCard({ position }: { position: StartPosition }) {
+  const label = START_POSITIONS[position].label;
+  const count = TECHNIQUE_INDEX.filter((t) => t.startPosition === position).length;
   return (
     <section className="overflow-hidden rounded-lg border bg-muted/40 text-sm">
-      <Image src={positionImage(position)} alt={`${label} 자세 그림: 파란 도복이 나, 흰 도복이 상대`} width={IMAGE_WIDTH} height={IMAGE_HEIGHT} className="h-auto w-full bg-[#f1f3f6]" />
+      <PositionImage position={position} />
       <div className="p-3">
         <h2 className="text-sm font-semibold">시작 자세 · {label} <span className="whitespace-nowrap font-normal text-muted-foreground">(파란 도복 = 나)</span></h2>
-        <dl className="mt-1 divide-y">
-          <Row label="나" text={d.me} accent />
-          <Row label="상대" text={d.opp} />
-          <Row label="핵심" text={d.key} />
-        </dl>
+        <PositionDetails position={position} />
       </div>
+      <Link href={positionHref(position)} className="flex min-h-12 items-center justify-between gap-2 border-t bg-background px-3 font-semibold active:bg-muted">
+        {label}에서 할 수 있는 기술 {count}개 <span aria-hidden>›</span>
+      </Link>
     </section>
   );
 }
