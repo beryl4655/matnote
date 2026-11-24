@@ -14,6 +14,7 @@ import { MonthCalendar } from "@/components/records/MonthCalendar";
 import { RecordCard } from "@/components/records/RecordCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { showToast } from "@/components/Toast";
 
 function shiftMonth(month: string, delta: number) {
   const [year, monthNo] = month.split("-").map(Number);
@@ -50,7 +51,9 @@ function useSearchResults(query: string, names: Map<number, string>) {
 }
 
 async function confirmAndDelete(id: number) {
-  if (window.confirm("이 기록을 삭제할까요? 스파링 기록도 함께 지워지며 되돌릴 수 없어요.")) await deleteRecord(id);
+  if (!window.confirm("이 기록을 삭제할까요? 스파링 기록도 함께 지워지며 되돌릴 수 없어요.")) return;
+  await deleteRecord(id);
+  showToast("기록을 지웠어요");
 }
 
 function RecordList({ sessions, events, names, empty }: { sessions?: TrainingSession[]; events: SparringEvent[]; names: Map<number, string>; empty: React.ReactNode }) {

@@ -1,11 +1,41 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { HASH_WRITE_EVENT } from "@/lib/hashState";
+
+const SHEET_STATE_KEY = "matnoteSheet";
+
+// 뒤로 가기(안드로이드 제스처·브라우저 버튼)가 화면을 떠나지 않고 시트만 닫게, 열 때 같은 주소로 한 칸 쌓는다.
+// 다른 방법(바깥 누르기·Esc·닫기)으로 닫으면 쌓은 칸을 되돌린다. 시트 안 링크는 replace로 이동해 이 칸을 덮어쓴다.
+// 시트를 연 동안 바뀐 화면 상태(# 필터)는 되돌아간 칸에도 옮겨 적는다.
+function useBackToClose(open: boolean, onClose: () => void) {
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+  useEffect(() => {
+    if (!open) return;
+    let latest = window.location.href;
+    let popped = false;
+    const track = () => { latest = window.location.href; };
+    const carryOver = () => { if (window.location.href !== latest) window.history.replaceState(window.history.state, "", latest); };
+    const onPop = () => { popped = true; carryOver(); onCloseRef.current(); };
+    window.history.pushState({ ...window.history.state, [SHEET_STATE_KEY]: true }, "");
+    window.addEventListener("popstate", onPop);
+    window.addEventListener(HASH_WRITE_EVENT, track);
+    return () => {
+      window.removeEventListener("popstate", onPop);
+      window.removeEventListener(HASH_WRITE_EVENT, track);
+      if (popped || !window.history.state?.[SHEET_STATE_KEY]) return;
+      window.addEventListener("popstate", carryOver, { once: true });
+      window.history.back();
+    };
+  }, [open]);
+}
 
 // 아래에서 올라오는 시트. 브라우저 기본 <dialog>라 바깥 누르기·Esc·포커스 가두기가 그대로 된다.
 // 열릴 때 첫 버튼에 포커스 테두리가 생기지 않게, 안쪽 제목에 tabIndex={-1} autoFocus 를 달아 쓴다.
 export function BottomSheet({ open, onClose, label, children }: { open: boolean; onClose: () => void; label?: string; children: React.ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
+  useBackToClose(open, onClose);
   useEffect(() => {
     const dialog = ref.current;
     if (open && dialog && !dialog.open) dialog.showModal();

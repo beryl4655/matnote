@@ -27,7 +27,7 @@ function groupByDay(list: Competition[]) {
 
 // 같은 날 열리는 대회는 날짜 하나 아래로 묶는다 (주말에 몰려서 날짜가 반복되면 숫자만 많아 보인다).
 // dim: 접수가 끝난 대회 (구경·응원용으로 흐리게).
-export function CompetitionDays({ list, today, dim = false, onOpen }: { list: Competition[]; today: string; dim?: boolean; onOpen: (c: Competition) => void }) {
+export function CompetitionDays({ list, today, dim = false, starred, onOpen }: { list: Competition[]; today: string; dim?: boolean; starred: string[]; onOpen: (c: Competition) => void }) {
   let month = "";
   return (
     <div>
@@ -46,7 +46,10 @@ export function CompetitionDays({ list, today, dim = false, onOpen }: { list: Co
                 {items.map((c) => (
                   <li key={c.id} id={c.id} className="scroll-mt-24">
                     <button type="button" onClick={() => onOpen(c)} className="block min-h-14 w-full py-2 text-left active:bg-muted/60">
-                      <span className={cn("block truncate text-[15px] font-medium", dim && "text-muted-foreground")}>{c.name}</span>
+                      {/* 이름이 길어 비슷한 대회끼리 구분이 안 돼 두 줄까지 보여 준다 */}
+                      <span className={cn("line-clamp-2 block text-[15px] font-medium leading-snug", dim && "text-muted-foreground")}>
+                        {starred.includes(c.id) && <span aria-label="관심 대회" className="mr-1 text-amber-600 dark:text-amber-400">★</span>}{c.name}
+                      </span>
                       <SubLine c={c} today={today} dim={dim} />
                     </button>
                   </li>

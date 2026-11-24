@@ -7,6 +7,7 @@ import { localIsoDate } from "@/lib/date";
 import { downloadIcsFile } from "@/lib/download";
 import { cn } from "@/lib/utils";
 import { FavoriteButton } from "@/components/FavoriteButton";
+import { showToast } from "@/components/Toast";
 
 // 접수 마감이 일주일 안이면 목록·상세 모두 주황으로 알린다.
 export const URGENT_DEADLINE_DAYS = 7;
@@ -45,7 +46,8 @@ function Details({ c, today }: { c: Competition; today: string }) {
       <Row label="규정">
         {c.rules ?? "요강에 적혀 있지 않아요"}
         {c.rulesNote && <span className="mt-0.5 block text-[13px] text-muted-foreground">{c.rulesNote}</span>}
-        <Link href="/learn/?tab=rules#domestic-rules" className="mt-0.5 block text-[13px] text-muted-foreground underline underline-offset-2">대회 규정 차이 알아보기 ›</Link>
+        {/* replace: 시트가 쌓은 뒤로 가기 칸을 덮어써, 규정 화면에서 뒤로 오면 대회 목록으로 온다 */}
+        <Link replace href="/learn/?tab=rules#domestic-rules" className="flex min-h-11 items-center text-[13px] text-muted-foreground underline underline-offset-2">대회 규정 차이 알아보기 ›</Link>
       </Row>
       {c.organizer && <Row label="주최">{c.organizer}</Row>}
     </dl>
@@ -58,7 +60,11 @@ function Actions({ c }: { c: Competition }) {
   return (
     <div className="mt-5 flex items-center gap-2">
       <span className="rounded-xl border"><FavoriteButton kind="favoriteCompetitions" value={c.id} label={`${c.name} 관심 대회`} /></span>
-      <button type="button" className={action} onClick={() => downloadIcsFile(buildIcs(c, new Date().toISOString(), localIsoDate()), `${c.id}.ics`)}>캘린더에 추가</button>
+      <button type="button" className={action} onClick={() => {
+        downloadIcsFile(buildIcs(c, new Date().toISOString(), localIsoDate()), `${c.id}.ics`);
+        // 파일만 조용히 받아지면 캘린더에 들어간 줄 안다 — 한 번 더 열어야 한다고 알려 준다.
+        showToast("일정 파일을 받았어요. 파일을 열면 캘린더에 들어가요.");
+      }}>캘린더에 추가</button>
       {c.url && <a href={c.url} target="_blank" rel="noopener noreferrer" className={cn(action, "border-foreground bg-foreground text-background")}>공식 페이지</a>}
     </div>
   );

@@ -10,7 +10,7 @@ export function TechniqueRow({ nameKo, practiced, noted, trailing }: { nameKo: s
       <Link href={techniqueHref(nameKo)} onPointerDown={() => preloadGuide(nameKo)} className="flex min-h-12 items-center gap-3 px-4 py-1.5 active:bg-muted">
         <span className="min-w-0 flex-1 truncate text-[15px]">
           {nameKo}
-          {practiced && <span className="ml-1.5 text-sm font-semibold text-emerald-600 dark:text-emerald-400">✓<span className="sr-only">연습함</span></span>}
+          {practiced && <span className="ml-1.5 text-sm font-semibold text-emerald-700 dark:text-emerald-400">✓<span className="sr-only">연습함</span></span>}
           {noted && <span className="ml-1.5 text-xs text-sky-700 dark:text-sky-400">📝<span className="sr-only">메모 있음</span></span>}
         </span>
         <span className="shrink-0 text-xs text-muted-foreground">{trailing}</span>

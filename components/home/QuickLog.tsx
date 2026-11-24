@@ -7,6 +7,7 @@ import { SESSION_TYPE_LABELS } from "@/lib/constants";
 import { addTechniqueToRecord, deleteRecord, saveRecord } from "@/lib/recordStore";
 import { localIsoDate } from "@/lib/date";
 import { Button } from "@/components/ui/button";
+import { showToast } from "@/components/Toast";
 
 export type QuickTechnique = { id: number; nameKo: string };
 
@@ -71,6 +72,7 @@ export function QuickLog({ defaults, todayCount, quick }: { defaults: RecordInpu
     if (savedId === null) return;
     await deleteRecord(savedId);
     setSavedId(null);
+    showToast("방금 기록을 취소했어요");
   }
 
   if (savedId !== null) return <SavedPanel savedId={savedId} quick={quick} onUndo={undo} onDone={() => setSavedId(null)} />;

@@ -39,7 +39,7 @@ function Thumb({ position }: { position: string }) {
   const src = key ? positionImage(key) : position === "이스케이프" ? ESCAPE_IMAGE : null;
   // 직접 만든 자세는 그림이 없어 이름 첫 글자로 채운다 (빈 회색 칸이 깨진 그림처럼 보이지 않게)
   if (!src) return <span aria-hidden className={cn(THUMB, "flex items-center justify-center bg-muted font-semibold text-muted-foreground")}>{position.slice(0, 1)}</span>;
-  return <Image src={src} alt="" width={66} height={44} className={cn(THUMB, "bg-[#f1f3f6] object-cover")} />;
+  return <Image src={src} alt="" width={66} height={44} className={cn(THUMB, "bg-[#f1f3f6] dark:bg-muted object-cover")} />;
 }
 
 type Marks = { isPracticed: (t: Technique) => boolean; notedNames: Set<string> };

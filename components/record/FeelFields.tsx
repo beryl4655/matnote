@@ -53,7 +53,7 @@ function Satisfaction({ form }: { form: UseFormReturn<RecordInput> }) {
   const score = watch("satisfaction");
   return (
     <div className="space-y-1">
-      <div className="flex gap-1.5" role="group" aria-label="오늘 수련 만족도">
+      <div className="flex gap-2" role="group" aria-label="오늘 수련 만족도">
         {SCORES.map((n) => (
           <button key={n} type="button" aria-pressed={score === n} aria-label={`만족도 ${n}점`}
             onClick={() => setValue("satisfaction", score === n ? undefined : n, { shouldDirty: true })}

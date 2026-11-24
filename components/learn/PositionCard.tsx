@@ -42,7 +42,7 @@ export const positionHref = (key: StartPosition) => `/learn/position/?key=${key}
 
 export function PositionImage({ position, className }: { position: StartPosition; className?: string }) {
   const label = START_POSITIONS[position].label;
-  return <Image src={positionImage(position)} alt={`${label} 자세 그림: 파란 도복이 나, 흰 도복이 상대`} width={IMAGE_WIDTH} height={IMAGE_HEIGHT} className={cn("h-auto w-full bg-[#f1f3f6]", className)} />;
+  return <Image src={positionImage(position)} alt={`${label} 자세 그림: 파란 도복이 나, 흰 도복이 상대`} width={IMAGE_WIDTH} height={IMAGE_HEIGHT} className={cn("h-auto w-full bg-[#f1f3f6] dark:bg-muted", className)} />;
 }
 
 export function PositionDetails({ position }: { position: StartPosition }) {

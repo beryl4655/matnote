@@ -176,6 +176,8 @@ input[type="date"]::-webkit-date-and-time-value, input[type="time"]::-webkit-dat
     @apply bg-background text-foreground;
     /* 한글은 단어 중간에서 줄바꿈하지 않는다. 아주 긴 단어(주소 등)는 넘치지 않게 끊는다. */
     word-break: keep-all;
+    /* 문단 끝 줄에 한 단어만 남지 않게 줄바꿈을 고른다 (지원 안 하는 브라우저는 그대로) */
+    text-wrap: pretty;
     overflow-wrap: anywhere;
   }
   html {

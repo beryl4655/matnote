@@ -16,7 +16,7 @@ function Switch({ on, onChange, label, count }: { on: boolean; onChange: (v: boo
     <button type="button" role="switch" aria-checked={on} onClick={() => onChange(!on)} className="flex min-h-12 w-full items-center gap-2 border-b text-[15px]">
       <span className="flex-1 text-left">{label}</span>
       {count !== undefined && <span className="text-sm text-muted-foreground">{count}</span>}
-      <span aria-hidden className={cn("relative h-6 w-10 shrink-0 rounded-full transition-colors", on ? "bg-emerald-600" : "bg-muted-foreground/25")}>
+      <span aria-hidden className={cn("relative h-6 w-10 shrink-0 rounded-full transition-colors", on ? "bg-emerald-600" : "bg-muted-foreground/45")}>
         <span className={cn("absolute top-0.5 size-5 rounded-full bg-white shadow transition-[left]", on ? "left-[18px]" : "left-0.5")} />
       </span>
     </button>

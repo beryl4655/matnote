@@ -39,7 +39,7 @@ const QUICK_DURATIONS = [60, 90, 120];
 function DurationChips({ form }: { form: UseFormReturn<RecordInput> }) {
   const current = form.watch("durationMin");
   return (
-    <div className="mt-2 flex items-center gap-1.5">
+    <div className="mt-2 flex items-center gap-2">
       <span className="text-xs text-muted-foreground">빠른 선택</span>
       {QUICK_DURATIONS.map((m) => (
         <button key={m} type="button" aria-pressed={current === m}
@@ -74,7 +74,7 @@ function DateFieldWithChips({ form }: { form: UseFormReturn<RecordInput> }) {
         <DateBox ariaLabel="수련 날짜" name="date" value={value ?? ""} onChange={set} max={today} format={recordDateLabel} clearable={false} />
         {form.formState.errors.date?.message && <span className="block text-sm text-destructive">{form.formState.errors.date.message}</span>}
       </div>
-      <div className="flex items-center gap-1.5">
+      <div className="flex items-center gap-2">
         <span className="text-xs text-muted-foreground">빠른 선택</span>
         {QUICK_DAYS.map(({ label, delta }) => {
           const day = shiftDays(today, delta);

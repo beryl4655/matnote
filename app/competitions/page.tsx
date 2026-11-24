@@ -10,6 +10,7 @@ import { CompetitionDays } from "@/components/competitions/CompetitionDays";
 import { CompetitionSheet } from "@/components/competitions/CompetitionSheet";
 import { useFavorites } from "@/components/FavoriteButton";
 import { cn } from "@/lib/utils";
+import { readHash, writeHash } from "@/lib/hashState";
 
 const FILTERS: { value: FormatFilter; label: string }[] = [
   { value: "", label: "전체" },
@@ -58,7 +59,7 @@ function FilterButton({ open, active, onClick }: { open: boolean; active: number
 }
 
 // 접수가 끝난 대회는 맨 아래에 접어 둔다 — 신청할 대회를 찾는 사람에게 먼저 보이지 않게, 구경·응원할 사람은 펼쳐 보게.
-function ClosedSection({ list, today, onOpen }: { list: Competition[]; today: string; onOpen: (c: Competition) => void }) {
+function ClosedSection({ list, today, starred, onOpen }: { list: Competition[]; today: string; starred: string[]; onOpen: (c: Competition) => void }) {
   const [open, setOpen] = useState(false);
   if (list.length === 0) return null;
   return (
@@ -66,7 +67,7 @@ function ClosedSection({ list, today, onOpen }: { list: Competition[]; today: st
       <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="flex min-h-12 w-full items-center justify-between text-sm text-muted-foreground">
         접수 끝난 대회 {list.length}개 <span aria-hidden>{open ? "▴" : "▾"}</span>
       </button>
-      {open && <CompetitionDays list={list} today={today} dim onOpen={onOpen} />}
+      {open && <CompetitionDays list={list} today={today} dim starred={starred} onOpen={onOpen} />}
     </div>
   );
 }
@@ -78,22 +79,43 @@ function emptyText({ onlyStarred, region }: Filters) {
 }
 
 // 검색 결과에서 /competitions/#대회id 로 오면 그 대회 상세를 바로 연다.
+// 주소의 #대회id는 바로 지운다 — 남아 있으면 뒤로 돌아올 때 시트가 다시 열리고, 아래 필터 상태(#)와 섞인다.
 function useHashCompetition(onFound: (c: Competition) => void) {
   useEffect(() => {
     const found = COMPETITIONS.find((c) => c.id === decodeURIComponent(window.location.hash.slice(1)));
-    if (found) onFound(found);
+    if (!found) return;
+    window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+    onFound(found);
   }, [onFound]);
+}
+
+const FORMAT_VALUES: FormatFilter[] = ["도복", "노기"];
+type View = { format: FormatFilter; filters: Filters };
+
+// 고른 탭·필터를 주소 # 뒤에 둔다: 대회 시트에서 규정 화면에 다녀오거나 새로고침해도 그대로 (기술 사전과 같은 방식).
+// 정적 화면과 첫 그림이 같아야 해서, 주소는 화면이 뜬 뒤에 읽고 그 전엔 빈 자리만 둔다.
+function useCompetitionView() {
+  const [view, setView] = useState<View | null>(null);
+  useEffect(() => {
+    const format = FORMAT_VALUES.find((v) => v === readHash("format")) ?? "";
+    setView({ format, filters: { onlyStarred: readHash("fav") === "1", region: readHash("region") } });
+  }, []);
+  useEffect(() => {
+    if (view) writeHash({ format: view.format, fav: view.filters.onlyStarred ? "1" : "", region: view.filters.region });
+  }, [view]);
+  return { view, setFormat: (format: FormatFilter) => setView((v) => v && { ...v, format }), setFilters: (filters: Filters) => setView((v) => v && { ...v, filters }) };
 }
 
 const lastVerified = () => COMPETITIONS.map((c) => c.verifiedAt).sort().at(-1);
 const verifiedLabel = (iso?: string) => (iso ? `${Number(iso.slice(5, 7))}월 ${Number(iso.slice(8))}일` : "-");
 
 export default function CompetitionsPage() {
-  const [format, setFormat] = useState<FormatFilter>("");
-  const [filters, setFilters] = useState<Filters>({ onlyStarred: false, region: "" });
-  const [filterOpen, setFilterOpen] = useState(false);
   const [selected, setSelected] = useState<Competition | null>(null);
   useHashCompetition(setSelected);
+  const { view, setFormat, setFilters } = useCompetitionView();
+  const format = view?.format ?? "";
+  const filters = view?.filters ?? { onlyStarred: false, region: "" };
+  const [filterOpen, setFilterOpen] = useState(false);
   const starred = useFavorites("favoriteCompetitions") ?? [];
   const today = localIsoDate();
   const all = upcomingCompetitions(COMPETITIONS, today, format);
@@ -103,19 +125,16 @@ export default function CompetitionsPage() {
   const isClosed = (c: Competition) => (deadlineDays(c, today) ?? 0) < 0;
   const open = shown.filter((c) => !isClosed(c));
   const active = Number(filters.onlyStarred) + Number(Boolean(filters.region));
-  // 검색에서 온 #대회id 를 닫을 때 지운다 — 남아 있으면 뒤로 돌아올 때 시트가 다시 열린다.
-  function closeSheet() {
-    setSelected(null);
-    if (window.location.hash) window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
-  }
+  const closeSheet = () => setSelected(null);
+  if (!view) return <div className="min-h-screen" role="status" data-loading><span className="sr-only">불러오는 중</span></div>;
 
   return (
     <PageShell title="대회 일정" action={<FilterButton open={filterOpen} active={active} onClick={() => setFilterOpen((v) => !v)} />}>
       {filterOpen && <FilterPanel filters={filters} onChange={setFilters} regions={regions} starredCount={starred.length} />}
       <FormatTabs value={format} onChange={setFormat} />
-      <CompetitionDays list={open} today={today} onOpen={setSelected} />
+      <CompetitionDays list={open} today={today} starred={starred} onOpen={setSelected} />
       {open.length === 0 && <p className="py-8 text-center text-sm text-muted-foreground">{shown.length ? "지금 접수 중인 대회가 없어요." : emptyText(filters)}</p>}
-      <ClosedSection list={shown.filter(isClosed)} today={today} onOpen={setSelected} />
+      <ClosedSection list={shown.filter(isClosed)} today={today} starred={starred} onOpen={setSelected} />
       <p className="pb-6 pt-4 text-xs text-muted-foreground">{verifiedLabel(lastVerified())}에 공식 페이지에서 확인한 일정이에요. 신청 전에 공식 페이지를 꼭 확인하세요.</p>
       <CompetitionSheet competition={selected} today={today} onClose={closeSheet} />
     </PageShell>

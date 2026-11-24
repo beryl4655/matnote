@@ -38,10 +38,11 @@ function OpenMatFields({ days, time, onDays, onTime }: { days: number[]; time: s
   return (
     <fieldset className="space-y-1 text-sm">
       <legend className="font-medium">오픈매트 요일 (선택)</legend>
-      <div className="flex flex-wrap gap-1.5">
+      {/* 7칸을 한 줄에 나눠 담는다 — 넘치면 "토"만 다음 줄에 혼자 남는다 */}
+      <div className="grid grid-cols-7 gap-1">
         {WEEKDAY_LABELS.map((label, d) => (
           <button key={label} type="button" aria-pressed={days.includes(d)} onClick={() => toggle(d)}
-            className={cn("min-h-11 min-w-11 rounded-full border text-sm", days.includes(d) ? "border-foreground bg-foreground text-background" : "text-muted-foreground")}>
+            className={cn("min-h-11 min-w-0 rounded-full border text-sm", days.includes(d) ? "border-foreground bg-foreground text-background" : "text-muted-foreground")}>
             {label}
           </button>
         ))}

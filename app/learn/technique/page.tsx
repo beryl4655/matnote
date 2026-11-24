@@ -82,7 +82,7 @@ const KEY_IMAGE_HEIGHT = 640;
 function KeyMoment({ guide }: { guide: TechniqueGuide }) {
   return (
     <figure className="mb-4 overflow-hidden rounded-lg border">
-      <Image src={`/techniques/${guide.image}.webp`} alt={`${guide.nameKo} 핵심 장면: 파란 도복이 나, 흰 도복이 상대`} width={KEY_IMAGE_WIDTH} height={KEY_IMAGE_HEIGHT} className="h-auto w-full bg-[#f1f3f6]" />
+      <Image src={`/techniques/${guide.image}.webp`} alt={`${guide.nameKo} 핵심 장면: 파란 도복이 나, 흰 도복이 상대`} width={KEY_IMAGE_WIDTH} height={KEY_IMAGE_HEIGHT} className="h-auto w-full bg-[#f1f3f6] dark:bg-muted" />
       <figcaption className="border-t px-3 py-2 text-xs text-muted-foreground">핵심 장면 · 파란 도복 = 나</figcaption>
     </figure>
   );

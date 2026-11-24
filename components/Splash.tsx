@@ -6,7 +6,8 @@ import { cn, isMainReady } from "@/lib/utils";
 import { SplashMark } from "@/components/SplashMark";
 
 const SHOW_MS = 1400;
-const FADE_MS = 250; // 로고 화면이 걷히며 홈이 드러나는 시간
+const LOGO_OUT_MS = 120; // 로고가 먼저 사라지는 시간
+const FADE_MS = 250; // 그다음 배경이 걷히며 홈이 드러나는 시간
 const MAX_WAIT_MS = 4000; // 첫 화면 준비가 늦어도 이 시간 뒤엔 넘어간다
 const POLL_MS = 50;
 
@@ -14,7 +15,9 @@ const POLL_MS = 50;
 // 반쯤 그려진 홈이나 빈 하얀 화면이 드러나면 번쩍여 보인다.
 const homePainted = () => isMainReady() && !document.querySelector(".page-wait:not(.page-shown):not(.page-instant)");
 
-type Phase = "show" | "fading" | "gone";
+// 로고와 배경을 동시에 지우면 걷히는 중인 배경 너머로 홈이 비쳐, 반투명 로고가 홈 글자 위에 겹쳐 보인다.
+// 그래서 로고를 다 지운 뒤에 배경을 걷는다.
+type Phase = "show" | "logoOut" | "fading" | "gone";
 
 // 앱 진입 화면: 앱을 열 때 로고·이름을 잠깐(2초 미만) 보여 주고 저절로 홈으로 넘어간다. 화면을 누르면 바로 넘어간다.
 // 아이폰 시작 이미지와 같은 모습으로 이어지다가, 다 그려진 홈 위에서 부드럽게 걷힌다 — 장면이 툭 바뀌지 않게.
@@ -48,27 +51,26 @@ export function Splash() {
       const waited = performance.now();
       if ((waited >= SHOW_MS && homePainted()) || waited >= MAX_WAIT_MS) {
         clearInterval(timer);
-        setPhase((p) => (p === "show" ? "fading" : p));
+        setPhase((p) => (p === "show" ? "logoOut" : p));
       }
     }, POLL_MS);
     return () => clearInterval(timer);
   }, []);
 
   useEffect(() => {
-    if (phase !== "fading") return;
-    const done = setTimeout(() => setPhase("gone"), FADE_MS);
-    return () => clearTimeout(done);
+    if (phase !== "logoOut" && phase !== "fading") return;
+    const next = setTimeout(() => setPhase(phase === "logoOut" ? "fading" : "gone"), phase === "logoOut" ? LOGO_OUT_MS : FADE_MS);
+    return () => clearTimeout(next);
   }, [phase]);
 
   if (phase === "gone") return null;
   return (
-    <div id="splash" aria-hidden onClick={() => setPhase((p) => (p === "show" ? "fading" : p))}
+    <div id="splash" aria-hidden onClick={() => setPhase((p) => (p === "show" ? "logoOut" : p))}
       className={cn("fixed inset-0 z-[60] flex items-center justify-center bg-background text-foreground transition-opacity duration-[250ms] ease-out", phase === "fading" && "pointer-events-none opacity-0")}>
       {/* 로고와 글자는 글꼴 없이 그려지는 그림(SplashMark)이라, 아이폰이 앱을 열 때 먼저 띄우는 시작 이미지(public/startup/)와 픽셀까지 같다.
           그래서 나타나기 효과 없이 처음부터 그대로 둔다 — 시작 이미지에서 이 화면으로 바뀌는 순간이 보이지 않게.
           --splash-shift: 홈 화면 앱에선 화면이 상태 표시줄 아래에서 시작해, 화면 전체 기준인 시작 이미지와 같은 자리에 오도록 그 절반만큼 올린다 (<head> 스크립트가 계산). */}
-      {/* 로고는 배경보다 빨리 지운다 — 함께 지우면 드러나는 홈 위에 로고가 반투명하게 겹쳐 보인다 */}
-      <div className={cn("transition-opacity duration-150", phase === "fading" && "opacity-0")} style={{ transform: "translateY(calc(-1 * var(--splash-shift, 0px)))" }}>
+      <div className={cn("transition-opacity duration-[120ms] ease-out", phase !== "show" && "opacity-0")} style={{ transform: "translateY(calc(-1 * var(--splash-shift, 0px)))" }}>
         <SplashMark />
       </div>
     </div>

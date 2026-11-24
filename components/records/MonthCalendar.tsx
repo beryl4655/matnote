@@ -32,7 +32,7 @@ export function MonthCalendar({ month, activeDates, selectedDate, onSelect }: Mo
           <button key={date} type="button" disabled={!active} aria-pressed={selected} aria-current={isToday ? "date" : undefined}
             aria-label={`${Number(date.slice(8))}일${isToday ? " 오늘" : ""}${active ? " 수련" : ""}`}
             onClick={() => onSelect(selected ? null : date)}
-            className={`aspect-square min-h-11 min-w-0 rounded-md ${selected ? "bg-primary text-primary-foreground" : active ? "bg-muted font-bold" : "text-muted-foreground"} ${isToday ? "ring-1 ring-foreground/40" : ""}`}>
+            className={`aspect-square min-h-11 min-w-0 rounded-md ${selected ? "bg-primary text-primary-foreground" : active ? "bg-emerald-600/15 font-bold text-emerald-800 dark:bg-emerald-400/20 dark:text-emerald-200" : "text-muted-foreground"} ${isToday ? "ring-1 ring-foreground/40" : ""} ${date > today ? "opacity-40" : ""}`}>
             {Number(date.slice(8))}
           </button>
         );
