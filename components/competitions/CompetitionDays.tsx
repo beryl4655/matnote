@@ -47,7 +47,7 @@ export function CompetitionDays({ list, today, dim = false, starred, onOpen }: {
                   <li key={c.id} id={c.id} className="scroll-mt-24">
                     <button type="button" onClick={() => onOpen(c)} className="block min-h-14 w-full py-2 text-left active:bg-muted/60">
                       {/* 이름이 길어 비슷한 대회끼리 구분이 안 돼 두 줄까지 보여 준다 */}
-                      <span className={cn("line-clamp-2 block text-[15px] font-medium leading-snug", dim && "text-muted-foreground")}>
+                      <span className={cn("line-clamp-2 text-[15px] font-medium leading-snug", dim && "text-muted-foreground")}>
                         {starred.includes(c.id) && <span aria-label="관심 대회" className="mr-1 text-amber-600 dark:text-amber-400">★</span>}{c.name}
                       </span>
                       <SubLine c={c} today={today} dim={dim} />

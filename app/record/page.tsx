@@ -22,6 +22,7 @@ import { koreanDate, localIsoDate } from "@/lib/date";
 import { shiftDays } from "@/lib/insights";
 import { canonical, clearDraft, draftKey, readDraft, writeDraft } from "@/lib/recordDraft";
 import { queueToast } from "@/components/Toast";
+import { canGoBackInApp } from "@/lib/navHistory";
 
 function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
   return (
@@ -142,14 +143,6 @@ function validPresetDate(value: string | null) {
   return !Number.isNaN(date.getTime()) && localIsoDate(date) === value ? value : undefined;
 }
 
-// 이 화면을 앱 안에서 눌러 왔는지 (주소로 바로 열었으면 문서가 이 주소로 처음 열렸다). 앱 안에서 왔으면 뒤로 가기로 돌아갈 화면이 있다.
-function cameFromInsideApp() {
-  const entry = performance.getEntriesByType("navigation")[0];
-  if (!entry) return false;
-  const first = new URL(entry.name);
-  return first.pathname + first.search !== window.location.pathname + window.location.search;
-}
-
 // "무엇을 적을지 모르겠다"는 수련생이 많아, 누르면 3줄 틀을 넣어 준다. 메모 글자 그대로 저장돼 예전 기록·백업과 호환된다.
 const NOTE_TEMPLATE = "배운 것: \n막힌 장면: \n다음에 해 볼 것: ";
 const NOTE_TEMPLATE_MARK = "막힌 장면:";
@@ -227,7 +220,7 @@ function RecordForm({ editId, techniqueName, presetDate }: { editId?: number; te
       clearDraft(key);
       queueToast(editId ? "기록을 고쳤어요" : "기록을 저장했어요");
       // 고친 경우: 출발한 화면(홈·기록 목록·검색)으로 돌아간다 — 보던 위치·필터까지 그대로.
-      if (editId && cameFromInsideApp()) return router.back();
+      if (editId && canGoBackInApp()) return router.back();
       // 작성 화면을 방문 기록에서 바꿔 치운다: 뒤로 가기로 빈 작성 화면에 돌아와 같은 기록을 또 남기지 않게
       router.replace(editId ? "/records/" : "/");
     } catch {

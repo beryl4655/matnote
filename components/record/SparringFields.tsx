@@ -1,6 +1,6 @@
 "use client";
 
-import { useFieldArray, type UseFormReturn } from "react-hook-form";
+import { Controller, useFieldArray, type UseFormReturn } from "react-hook-form";
 import { BELTS, SPARRING_RESULTS, type Technique } from "@/lib/db";
 import { BELT_LABELS, RESULT_LABELS, type RecordInput, type SparringInput } from "@/lib/record";
 import { Button } from "@/components/ui/button";
@@ -61,16 +61,19 @@ export function SparringFields({ form, techniques }: { form: UseFormReturn<Recor
             {SPARRING_RESULTS.map((r) => <option key={r} value={r}>{RESULT_LABELS[r]}</option>)}
           </select>
           {/* 기술 이름이 길어(최대 19자) 한 줄을 다 쓴다. 고른 뒤에도 이름이 끝까지 보여야 맞게 골랐는지 안다 */}
-          <select aria-label="서브미션 기술" className={`${SELECT_CLASS} col-span-3`}
-            {...register(`sparring.${index}.techniqueId`, { valueAsNumber: true })}>
-            <option value={0}>기술 선택</option>
-            {today.length > 0 ? (
-              <>
-                <optgroup label="오늘 체크한 기술">{today.map((t) => <option key={t.id} value={t.id}>{t.nameKo}</option>)}</optgroup>
-                <optgroup label="전체 기술">{submissions.filter((t) => !checked.has(t.id ?? 0)).map((t) => <option key={t.id} value={t.id}>{t.nameKo}</option>)}</optgroup>
-              </>
-            ) : submissions.map((t) => <option key={t.id} value={t.id}>{t.nameKo}</option>)}
-          </select>
+          {/* 위에서 기술을 체크하면 목록 묶음이 바뀌어 칸이 다시 그려진다 — 값을 폼이 쥐고 있어야 화면과 저장값이 어긋나지 않는다 */}
+          <Controller control={control} name={`sparring.${index}.techniqueId`} render={({ field: { value, onChange, onBlur, name, ref } }) => (
+            <select aria-label="서브미션 기술" className={`${SELECT_CLASS} col-span-3`} name={name} ref={ref} onBlur={onBlur}
+              value={value} onChange={(e) => onChange(Number(e.target.value))}>
+              <option value={0}>기술 선택</option>
+              {today.length > 0 ? (
+                <>
+                  <optgroup label="오늘 체크한 기술">{today.map((t) => <option key={t.id} value={t.id}>{t.nameKo}</option>)}</optgroup>
+                  <optgroup label="전체 기술">{submissions.filter((t) => !checked.has(t.id ?? 0)).map((t) => <option key={t.id} value={t.id}>{t.nameKo}</option>)}</optgroup>
+                </>
+              ) : submissions.map((t) => <option key={t.id} value={t.id}>{t.nameKo}</option>)}
+            </select>
+          )} />
           {message && <p className="col-span-3 text-sm text-destructive">{message}</p>}
           <Button type="button" variant="ghost" size="sm" className="col-span-3 -mb-1 justify-self-end text-muted-foreground" aria-label={`${index + 1}번째 스파링 결과 삭제`} onClick={() => remove(index)}>삭제</Button>
         </div>
