@@ -11,18 +11,37 @@ export const hasGuide = (nameKo: string) => FILE_NUMBER.has(nameKo);
 type Loaded = { nameKo: string; guide?: TechniqueGuide; failed?: boolean };
 export type GuideState = { status: "missing" | "loading" | "failed" } | { status: "ready"; guide: TechniqueGuide };
 
+// 한 번 받은 교본은 앱을 켜 둔 동안 기억한다 — 다시 열면 기다림 없이 바로 그린다.
+const fetched = new Map<string, Promise<TechniqueGuide>>();
+const ready = new Map<string, TechniqueGuide>();
+
+function loadGuide(nameKo: string, n: number) {
+  let p = fetched.get(nameKo);
+  if (!p) {
+    p = fetch(`/guides/${n}.json`).then((r) => {
+      if (!r.ok) throw new Error(String(r.status));
+      return r.json() as Promise<TechniqueGuide>;
+    });
+    p.then((g) => ready.set(nameKo, g), () => fetched.delete(nameKo)); // 실패하면 다음에 다시 받는다
+    fetched.set(nameKo, p);
+  }
+  return p;
+}
+
+// 목록에서 기술을 누르는 순간 미리 받기 시작한다.
+export function preloadGuide(nameKo: string) {
+  const n = FILE_NUMBER.get(nameKo);
+  if (n !== undefined) loadGuide(nameKo, n).catch(() => {});
+}
+
 export function useGuide(nameKo: string): GuideState {
-  const [loaded, setLoaded] = useState<Loaded | null>(null);
+  const [loaded, setLoaded] = useState<Loaded | null>(() => (ready.has(nameKo) ? { nameKo, guide: ready.get(nameKo) } : null));
 
   useEffect(() => {
     const n = FILE_NUMBER.get(nameKo);
     if (n === undefined) return;
     let cancelled = false;
-    fetch(`/guides/${n}.json`)
-      .then((r) => {
-        if (!r.ok) throw new Error(String(r.status));
-        return r.json() as Promise<TechniqueGuide>;
-      })
+    loadGuide(nameKo, n)
       .then((guide) => !cancelled && setLoaded({ nameKo, guide }))
       .catch(() => !cancelled && setLoaded({ nameKo, failed: true }));
     return () => {

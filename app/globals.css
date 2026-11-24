@@ -144,6 +144,7 @@ html.splash-seen #splash { display: none; }
 @keyframes page-failsafe { to { opacity: 1; } }
 .page-wait { opacity: 0; animation: page-failsafe 0s 1.5s forwards; }
 .page-wait.page-shown { opacity: 1; animation: page-enter 0.2s ease-out; }
+.page-wait.page-instant { opacity: 1; animation: none; }
 .menu-slide { animation: menu-slide 0.22s cubic-bezier(0.32, 0.72, 0, 1); }
 .fade-in-only { animation: fade-in-only 0.2s ease-out; }
 .menu-slide-out { animation: menu-slide-out 0.2s ease-in forwards; }

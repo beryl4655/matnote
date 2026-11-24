@@ -6,6 +6,9 @@ import { isMainReady } from "@/lib/utils";
 
 // 내용이 늦게 와도 이 시간 뒤엔 보여 준다 (그때부터 "불러오는 중…"이 보인다).
 const REVEAL_MAX_MS = 1000;
+// 이 안에 준비되면 서서히 말고 바로 보인다. 빈 화면에서 0.2초 동안 떠오르는 모습이 "번쩍"으로 보여서.
+// 오래 기다린 경우에만 서서히 보여 준다 (그땐 빈 화면이 이미 보였으니 툭 붙는 것보다 낫다).
+const INSTANT_MS = 250;
 
 // 화면을 옮길 때마다 새로 만들어지는 감싸개.
 // 새 화면은 내용(기기 저장소에서 읽은 기록·목록)이 다 그려진 뒤에 서서히 나타난다.
@@ -18,7 +21,8 @@ function PageReveal({ children }: { children: React.ReactNode }) {
     const started = performance.now();
     let frame = 0;
     const check = () => {
-      if (isMainReady() || performance.now() - started > REVEAL_MAX_MS) el.classList.add("page-shown");
+      const waited = performance.now() - started;
+      if (isMainReady() || waited > REVEAL_MAX_MS) el.classList.add(waited < INSTANT_MS ? "page-instant" : "page-shown");
       else frame = requestAnimationFrame(check);
     };
     check();
