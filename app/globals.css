@@ -120,11 +120,7 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
-/* 앱 진입 화면: 로고 띠가 가운데에서 펼쳐진다. 이미 본 탭(splash-seen)은 처음부터 숨긴다. */
-@keyframes splash-belt {
-  from { transform: scaleX(0.2); opacity: 0; }
-  to { transform: scaleX(1); opacity: 1; }
-}
+/* 앱 진입 화면: 이미 본 탭(splash-seen)은 처음부터 숨긴다. */
 html.splash-seen #splash { display: none; }
 /* 안전장치: 앱 스크립트가 실패해도(오프라인에서 파일 누락 등) 5초 뒤 진입 화면이 저절로 사라져 앱을 가리지 않는다. */
 @keyframes splash-failsafe { to { visibility: hidden; pointer-events: none; opacity: 0; } }

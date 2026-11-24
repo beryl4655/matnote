@@ -22,7 +22,9 @@ function PageReveal({ children }: { children: React.ReactNode }) {
     let frame = 0;
     const check = () => {
       const waited = performance.now() - started;
-      if (isMainReady() || waited > REVEAL_MAX_MS) el.classList.add(waited < INSTANT_MS ? "page-instant" : "page-shown");
+      // 진입 화면이 가리고 있는 동안엔 서서히 할 필요가 없다 — 진입 화면이 걷힐 때 홈이 반쯤 투명하면 번쩍인다.
+      const instant = waited < INSTANT_MS || document.getElementById("splash") !== null;
+      if (isMainReady() || waited > REVEAL_MAX_MS) el.classList.add(instant ? "page-instant" : "page-shown");
       else frame = requestAnimationFrame(check);
     };
     check();
