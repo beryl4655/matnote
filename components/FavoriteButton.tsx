@@ -24,9 +24,9 @@ export function FavoriteButton({ kind, value, label }: { kind: FavoriteKind; val
       type="button"
       aria-pressed={on}
       aria-label={on ? `${label} 즐겨찾기 해제` : `${label} 즐겨찾기`}
-      onClick={() => {
-        void toggleFavoriteItem(kind, value);
-        showToast(on ? `${TOAST_PLACE[kind]}에서 뺐어요` : `${TOAST_PLACE[kind]}에 넣었어요`);
+      onClick={async () => {
+        const nowOn = await toggleFavoriteItem(kind, value);
+        showToast(nowOn ? `${TOAST_PLACE[kind]}에 넣었어요` : `${TOAST_PLACE[kind]}에서 뺐어요`);
       }}
       className={cn("flex size-11 shrink-0 items-center justify-center rounded-full text-2xl", on ? "text-amber-600 dark:text-amber-400" : "text-muted-foreground")}
     >

@@ -71,13 +71,16 @@ export async function toggleRestWeek(week: string) {
 export type FavoriteKind = "favoriteTechniques" | "favoriteDojos" | "favoriteCompetitions";
 
 // 즐겨찾기는 이 기기에만 저장되고 백업 파일에 함께 들어간다. 프로필(벨트)을 아직 안 정했으면 저장할 곳이 없어 무시한다.
-export async function toggleFavoriteItem(kind: FavoriteKind, value: string) {
+// 바뀐 뒤 켜져 있으면 true (빠르게 두 번 눌러도 안내 문구가 실제 상태와 맞게)
+export async function toggleFavoriteItem(kind: FavoriteKind, value: string): Promise<boolean> {
   // 홈을 거치지 않고 대회·기술 화면으로 바로 온 첫 사용자는 설정 행이 없다 — 먼저 만들어야 ★가 저장된다.
   await ensureSettings();
   // 읽고 쓰기를 한 트랜잭션으로: ★를 빠르게 두 번 눌러도, 다른 설정 저장과 겹쳐도 값을 덮어쓰지 않는다.
-  await db.transaction("rw", db.settings, async () => {
+  return db.transaction("rw", db.settings, async () => {
     const existing = await loadSettings();
-    if (!existing) return;
-    await db.settings.put({ ...existing, [kind]: toggleFavorite(existing[kind], value) });
+    if (!existing) return false;
+    const next = toggleFavorite(existing[kind], value);
+    await db.settings.put({ ...existing, [kind]: next });
+    return next.includes(value);
   });
 }

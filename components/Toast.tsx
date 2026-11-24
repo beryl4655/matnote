@@ -60,9 +60,15 @@ export function Toast() {
   }, [toast.seq, toast.message]);
 
   if (!toast.message) return null;
+  // 열린 시트(<dialog>)는 브라우저 맨 위 층에 떠서 일반 요소는 z-index로 이길 수 없다 — 시트에서 누른 ☆·캘린더 안내가 가려졌다.
+  // 토스트도 popover로 맨 위 층에 올린다 (나중에 올린 것이 위). 요소가 붙는 순간 올린다 — BodyPortal은 한 박자 늦게 붙는다.
+  // popover를 지원 안 하는 브라우저는 속성을 무시해 예전처럼 보인다.
+  const raise = (el: HTMLParagraphElement | null) => {
+    if (el && "showPopover" in el && !el.matches(":popover-open")) el.showPopover();
+  };
   return (
     <BodyPortal>
-      <p key={toast.seq} role="status" onAnimationEnd={() => toast.leaving && setToast((t) => ({ ...t, message: "" }))} className={`${toast.leaving ? "toast-out" : "toast-in"} pointer-events-none fixed inset-x-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-sm rounded-2xl bg-foreground px-4 py-3 text-center text-sm font-medium text-background shadow-lg`}>
+      <p key={toast.seq} ref={raise} popover="manual" role="status" onAnimationEnd={() => toast.leaving && setToast((t) => ({ ...t, message: "" }))} className={`${toast.leaving ? "toast-out" : "toast-in"} pointer-events-none fixed inset-x-4 top-auto bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-50 mx-auto my-0 w-auto max-w-sm overflow-visible border-0 rounded-2xl bg-foreground px-4 py-3 text-center text-sm font-medium text-background shadow-lg`}>
         {toast.message}
       </p>
     </BodyPortal>
