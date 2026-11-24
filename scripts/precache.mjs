@@ -18,6 +18,8 @@ const files = readdirSync(OUT_DIR, { recursive: true, withFileTypes: true })
   .filter((path) => relative(OUT_DIR, path) !== "_headers")
   // 설치 화면용 앱 미리보기·링크 미리보기 그림은 앱 안에서 쓰지 않으므로 오프라인으로 미리 받지 않는다.
   .filter((path) => !relative(OUT_DIR, path).startsWith(`screenshots${sep}`) && relative(OUT_DIR, path) !== "og-image.png")
+  // 아이폰 시작 이미지는 아이폰이 홈 화면에 추가할 때 직접 받아 간다. 앱 안에서 쓰지 않으니 미리 받지 않는다.
+  .filter((path) => !relative(OUT_DIR, path).startsWith(`startup${sep}`))
   .sort();
 
 // out/record/index.html → /record/ (trailingSlash 설정과 같은 주소로 캐시해야 화면 이동 요청과 맞는다)

@@ -31,12 +31,23 @@ const SHARE_PREVIEW = {
   images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "매트노트 — 배운 기술을 잊지 않게, 다시 보는 노트" }],
 };
 
+// 아이폰 시작 이미지: 홈 화면 앱을 열 때 아이폰이 하얀 화면 대신 바로 띄운다. 진입 화면(Splash)과 같은 그림이라 이어서 보인다.
+// 기종(화면 크기·배율)마다 맞는 크기가 있어야 쓰인다. 그림은 진입 화면을 그대로 찍어 만든다 (public/startup/).
+const STARTUP_SCREENS = [
+  [320, 568, 2], [375, 667, 2], [414, 736, 3], [375, 812, 3], [360, 780, 3], [414, 896, 2], [414, 896, 3],
+  [390, 844, 3], [428, 926, 3], [393, 852, 3], [430, 932, 3], [402, 874, 3], [440, 956, 3], [420, 912, 3],
+] as const;
+const startupImages = STARTUP_SCREENS.map(([w, h, ratio]) => ({
+  url: `/startup/${w}x${h}@${ratio}.png`,
+  media: `(device-width: ${w}px) and (device-height: ${h}px) and (-webkit-device-pixel-ratio: ${ratio}) and (orientation: portrait)`,
+}));
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "매트노트",
   description: APP_DESCRIPTION,
   manifest: "/manifest.webmanifest",
-  appleWebApp: { capable: true, title: "매트노트" },
+  appleWebApp: { capable: true, title: "매트노트", startupImage: startupImages },
   icons: { icon: "/icon.svg", apple: "/apple-touch-icon.png" },
   openGraph: { ...SHARE_PREVIEW, type: "website", siteName: "매트노트", locale: "ko_KR", url: SITE_URL },
   twitter: { card: "summary_large_image", ...SHARE_PREVIEW },
