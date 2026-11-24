@@ -81,10 +81,8 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Next의 JS·CSS(/_next/static/)는 이름에 내용 해시가 붙어 절대 바뀌지 않으므로 저장본을 먼저 쓴다.
-  if (new URL(request.url).pathname.startsWith("/_next/static/")) {
-    event.respondWith(caches.match(request).then((cached) => cached ?? networkFirst(event)));
-    return;
-  }
-  event.respondWith(networkFirst(event));
+  // 설치 때 받아 둔 이번 빌드 파일(화면 HTML·JS·CSS·교본·자세 그림)은 저장본을 먼저 쓴다.
+  // 앱을 열 때마다 인터넷 응답(최대 3초)을 기다리면 그동안 아이폰이 하얀 화면만 보여 줘 번쩍인다.
+  // 저장소가 빌드마다 따로라 HTML과 JS가 서로 어긋나지 않는다. 새 배포는 뒤에서 받아 두고 다음 실행부터 적용된다.
+  event.respondWith(caches.match(request, { ignoreSearch: true, cacheName: CACHE }).then((cached) => cached ?? networkFirst(event)));
 });
