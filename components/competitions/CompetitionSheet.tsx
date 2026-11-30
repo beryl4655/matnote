@@ -58,7 +58,8 @@ function Details({ c, today }: { c: Competition; today: string }) {
 function Actions({ c }: { c: Competition }) {
   const action = "flex min-h-12 flex-1 items-center justify-center rounded-xl border text-sm font-semibold active:bg-muted";
   return (
-    <div className="mt-5 flex items-center gap-2">
+    // 좁은 폰에선 시트를 끝까지 내려야 버튼이 보였다 — 시트 바닥에 붙여 늘 보이게. 시트 아래 여백은 이 줄이 대신 채운다(이중 여백 방지).
+    <div className="sticky bottom-0 -mx-5 -mb-[calc(1.5rem+env(safe-area-inset-bottom))] mt-2 flex items-center gap-2 bg-background px-5 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-3">
       <span className="rounded-xl border"><FavoriteButton kind="favoriteCompetitions" value={c.id} label={`${c.name} 관심 대회`} /></span>
       <button type="button" className={action} onClick={() => {
         downloadIcsFile(buildIcs(c, new Date().toISOString(), localIsoDate()), `${c.id}.ics`);

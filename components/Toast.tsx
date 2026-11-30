@@ -40,9 +40,11 @@ export function Toast() {
   const [toast, setToast] = useState({ message: "", seq: 0, leaving: false });
   const show = (message: string) => setToast((t) => ({ message, seq: t.seq + 1, leaving: false }));
 
+  // 화면을 옮기면 이전 화면의 안내는 바로 지운다 (다음 화면 내용을 가리지 않게). 옮기며 예약한 안내가 있으면 그걸 보여 준다.
   useEffect(() => {
     const next = takeToast();
     if (next) show(next);
+    else setToast((t) => (t.message ? { ...t, message: "" } : t));
   }, [pathname]);
 
   useEffect(() => {

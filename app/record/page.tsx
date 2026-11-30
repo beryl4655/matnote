@@ -21,7 +21,7 @@ import { DateBox } from "@/components/ui/date-box";
 import { koreanDate, localIsoDate } from "@/lib/date";
 import { shiftDays } from "@/lib/insights";
 import { canonical, clearDraft, draftKey, readDraft, writeDraft } from "@/lib/recordDraft";
-import { queueToast } from "@/components/Toast";
+import { queueToast, showToast } from "@/components/Toast";
 import { canGoBackInApp } from "@/lib/navHistory";
 
 function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
@@ -167,6 +167,18 @@ function NoteField({ form }: { form: UseFormReturn<RecordInput> }) {
   );
 }
 
+const LEAVE_NOTICE = "저장하지 않았어요. 다시 열면 이어서 쓸 수 있어요.";
+
+// 저장하지 않고 화면을 떠나면 임시 저장이 남았다고 알려 준다 (말없이 나가면 쓴 게 사라진 줄 안다).
+// 저장 성공·"새로 쓰기"는 임시 저장을 지우므로 알리지 않는다. 다른 화면으로 가면 그 화면에서, 같은 기록 화면(다른 기록)이면 바로 띄운다.
+function useLeaveNotice(key: string, skip: boolean) {
+  useEffect(() => () => {
+    if (skip || !readDraft(key)) return;
+    if (/^\/record\/?$/.test(window.location.pathname)) showToast(LEAVE_NOTICE);
+    else queueToast(LEAVE_NOTICE);
+  }, [key, skip]);
+}
+
 function RecordForm({ editId, techniqueName, presetDate }: { editId?: number; techniqueName?: string; presetDate?: string }) {
   const router = useRouter();
   const title = editId ? "기록 수정" : "기록 작성";
@@ -199,6 +211,8 @@ function RecordForm({ editId, techniqueName, presetDate }: { editId?: number; te
     });
     return () => sub.unsubscribe();
   }, [watch, key, techniqueName]);
+
+  useLeaveNotice(key, Boolean(techniqueName));
 
   function startOver() {
     clearDraft(key);

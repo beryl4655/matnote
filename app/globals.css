@@ -93,7 +93,8 @@
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
+  /* 주 버튼(+ 작성·저장)과 글자색 채움 버튼(공식 페이지 등)이 같은 흰색으로 보이게 foreground와 맞춘다 */
+  --primary: oklch(0.985 0 0);
   --primary-foreground: oklch(0.205 0 0);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
@@ -150,6 +151,17 @@ html.splash-seen #splash { display: none; }
 @keyframes toast-out { to { opacity: 0; transform: translateY(8px); } }
 .toast-in { animation: toast-in 0.25s ease-out; }
 .toast-out { animation: toast-out 0.3s ease-in forwards; }
+/* 시트가 열려 있으면 토스트를 위쪽에 띄운다 — 아래에 뜨면 시트 안 마감 경고 글을 가린다. 위에서는 위에서 내려오며 나타난다. (:has 미지원 브라우저는 그대로 아래) */
+@keyframes toast-in-top { from { opacity: 0; transform: translateY(-8px); } }
+@keyframes toast-out-top { to { opacity: 0; transform: translateY(-8px); } }
+body:has(dialog[open]) p[role="status"][popover] { top: calc(env(safe-area-inset-top) + 1rem); bottom: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  body:has(dialog[open]) p[role="status"][popover].toast-in { animation-name: toast-in-top; }
+  body:has(dialog[open]) p[role="status"][popover].toast-out { animation-name: toast-out-top; }
+}
+/* 검색에서 눌러 온 용어 줄을 잠깐 은은하게 칠한다 */
+@keyframes term-hit { from, 60% { background-color: color-mix(in oklch, var(--foreground) 8%, transparent); } }
+.term-row:target, .term-row[data-hit] { animation: term-hit 2.5s ease-out; }
 /* 아래에서 올라오는 상세 시트 (<dialog class="sheet">) */
 @keyframes sheet-up { from { transform: translateY(100%); } }
 @keyframes backdrop-in { from { opacity: 0; } }
@@ -166,6 +178,8 @@ select { -webkit-appearance: none; appearance: none; background-image: url("data
 /* 숫자 칸의 위아래 화살표(스핀 버튼)는 폰에선 누르기 어렵고 자리만 차지해 숨긴다 — 숫자 키패드로 입력 */
 input[type="number"] { -webkit-appearance: none; appearance: none; -moz-appearance: textfield; }
 input[type="number"]::-webkit-inner-spin-button, input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+/* 검색칸 지우기 ✕: 크롬 기본 파란색 대신 앱처럼 무채색 */
+input[type="search"]::-webkit-search-cancel-button { filter: grayscale(1); }
 input[type="date"]::-webkit-date-and-time-value, input[type="time"]::-webkit-date-and-time-value { text-align: left; }
 
 @layer base {

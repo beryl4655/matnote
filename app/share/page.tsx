@@ -57,7 +57,7 @@ function ProfileOptions({ showBelt, onShowBelt, dojo, onDojo }: { showBelt: bool
         내 띠 보여 주기
       </label>
       <label className="block space-y-1">
-        <span>도장 이름 (넣고 싶을 때만, 저장되지 않아요)</span>
+        <span>도장 이름<span className="block text-xs text-muted-foreground">넣고 싶을 때만, 저장되지 않아요</span></span>
         <Input value={dojo} maxLength={MY_DOJO_NAME_MAX} onChange={(e) => onDojo(e.target.value)} placeholder="예: 우리동네 주짓수" />
       </label>
     </fieldset>

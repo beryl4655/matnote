@@ -77,7 +77,7 @@ function Results({ query }: { query: string }) {
   return (
     <div className="space-y-5">
       <Group title="용어 뜻" items={r.terms} render={(t) => (
-        <li key={t.term}><Link href="/learn/terms/" className={ROW}><span className="font-medium">{t.term}</span><span className="text-sm text-muted-foreground">{t.meaning}</span></Link></li>
+        <li key={t.term}><Link href={`/learn/terms/#${encodeURIComponent(t.term)}`} className={ROW}><span className="font-medium">{t.term}&nbsp;›</span><span className="text-sm text-muted-foreground">{t.meaning}</span></Link></li>
       )} />
       <Group title="기술 교본" items={r.techniques} render={(t) => (
         <li key={t.nameKo}><Link href={techniqueHref(t.nameKo)} className={ROW}><span>{t.nameKo}&nbsp;›</span><span className="text-xs text-muted-foreground">{[...new Set([t.position, t.type, t.level])].join(" · ")}</span></Link></li>

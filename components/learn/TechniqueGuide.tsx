@@ -195,7 +195,13 @@ export function TechniqueGuide() {
         <div className="py-8 text-center text-sm text-muted-foreground">
           <p>{emptyMessage({ ...filters, favoriteCount: favorites.length, noteCount: notedNames.size, query: s.query })}</p>
           {/* "스윕이 뭐"처럼 뜻을 찾는 검색은 기술 이름에 없다 — 용어 풀이로 이어 준다 */}
-          {searching && <Link href="/learn/terms/" className="mt-2 inline-flex min-h-11 items-center font-medium text-foreground">처음 듣는 말은 용어 풀이에서 ›</Link>}
+          {searching && (
+            <div className="mt-2 flex flex-col items-center">
+              {/* 기술 이름에 없어도 대회·내 메모·기록에는 있을 수 있다 */}
+              <Link href={`/search/#q=${encodeURIComponent(s.query.trim())}`} className="inline-flex min-h-11 items-center font-medium text-foreground">&lsquo;{s.query.trim()}&rsquo; 통합 검색에서 찾기 ›</Link>
+              <Link href="/learn/terms/" className="inline-flex min-h-11 items-center font-medium text-foreground">처음 듣는 말은 용어 풀이에서 ›</Link>
+            </div>
+          )}
         </div>
       )}
       {belt !== "white" && <Link href="/learn/basics/" className="flex min-h-11 items-center pb-4 text-sm text-muted-foreground">흰띠 첫걸음 (몸풀기·기본기)&nbsp;›</Link>}

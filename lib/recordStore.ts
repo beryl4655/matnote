@@ -8,10 +8,11 @@ export const QUICK_TECHNIQUE_COUNT = 8;
 const DEFAULT_DURATION_MIN = 60;
 const RECENT_SESSION_WINDOW = 30;
 
-// F-02: 날짜는 오늘, 유형·시간은 직전 기록을 그대로 이어받는다.
+// F-02: 날짜는 오늘, 유형·시간은 직전 기록(날짜가 가장 최근, 같은 날이면 나중에 만든 것)을 그대로 이어받는다.
+// 만든 순서로 고르면 지난 날짜를 나중에 채워 넣었을 때 그 기록 값이 나온다.
 // 기술 화면의 "이 기술로 기록하기"에서 오면 그 기술을 미리 골라 둔다.
 export async function loadRecordDefaults(techniqueName?: string): Promise<RecordInput> {
-  const last = await db.sessions.orderBy("id").last();
+  const last = await db.sessions.orderBy("date").last(); // 같은 날짜끼리는 번호(만든 순) 순으로 정렬돼 있다
   const preset = techniqueName ? await db.techniques.where("nameKo").equals(techniqueName).first() : undefined;
   return {
     date: localIsoDate(),

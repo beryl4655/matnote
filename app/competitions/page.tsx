@@ -38,7 +38,7 @@ function FilterPanel({ filters, onChange, regions, starredCount }: { filters: Fi
 function FilterButton({ open, active, onClick }: { open: boolean; active: number; onClick: () => void }) {
   return (
     <button type="button" aria-expanded={open} onClick={onClick}
-      className={cn("min-h-11 rounded-full border px-4 text-sm", active ? "border-foreground font-semibold" : "text-muted-foreground")}>
+      className={cn("min-h-11 rounded-full border px-4 text-sm text-foreground", active && "border-foreground font-semibold")}>
       필터{active > 0 && ` ${active}`}
     </button>
   );
@@ -80,14 +80,38 @@ type View = { format: FormatFilter; filters: Filters };
 
 // 고른 탭·필터를 주소 # 뒤에 둔다: 대회 시트에서 규정 화면에 다녀오거나 새로고침해도 그대로 (기술 사전과 같은 방식).
 // 정적 화면과 첫 그림이 같아야 해서, 주소는 화면이 뜬 뒤에 읽고 그 전엔 빈 자리만 둔다.
+// ☰ 메뉴·홈 카드로 다시 들어오면 주소에 #가 없어 필터가 풀리므로, 같은 탭 동안은 마지막 값을 따로 기억해 둔다.
+const VIEW_STORE_KEY = "matnote.competitionView";
+const VIEW_KEYS = ["format", "fav", "region"] as const;
+
+// 주소 #에 탭·필터 값이 하나라도 있으면 그걸, 없으면(검색에서 온 #대회id 포함) 기억해 둔 값을 쓴다.
+function initialViewParams() {
+  if (VIEW_KEYS.some((k) => readHash(k))) return new URLSearchParams(window.location.hash.slice(1));
+  try {
+    return new URLSearchParams(sessionStorage.getItem(VIEW_STORE_KEY) ?? "");
+  } catch {
+    return new URLSearchParams();
+  }
+}
+
+function saveView(values: Record<(typeof VIEW_KEYS)[number], string>) {
+  writeHash(values);
+  try {
+    sessionStorage.setItem(VIEW_STORE_KEY, new URLSearchParams(values).toString());
+  } catch {
+    // 저장소가 막히면 주소 #로만 기억한다.
+  }
+}
+
 function useCompetitionView() {
   const [view, setView] = useState<View | null>(null);
   useEffect(() => {
-    const format = FORMAT_VALUES.find((v) => v === readHash("format")) ?? "";
-    setView({ format, filters: { onlyStarred: readHash("fav") === "1", region: readHash("region") } });
+    const params = initialViewParams();
+    const format = FORMAT_VALUES.find((v) => v === params.get("format")) ?? "";
+    setView({ format, filters: { onlyStarred: params.get("fav") === "1", region: params.get("region") ?? "" } });
   }, []);
   useEffect(() => {
-    if (view) writeHash({ format: view.format, fav: view.filters.onlyStarred ? "1" : "", region: view.filters.region });
+    if (view) saveView({ format: view.format, fav: view.filters.onlyStarred ? "1" : "", region: view.filters.region });
   }, [view]);
   return { view, setFormat: (format: FormatFilter) => setView((v) => v && { ...v, format }), setFilters: (filters: Filters) => setView((v) => v && { ...v, filters }) };
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import { Controller, useFieldArray, type UseFormReturn } from "react-hook-form";
 import { BELTS, SPARRING_RESULTS, type Technique } from "@/lib/db";
 import { BELT_LABELS, RESULT_LABELS, type RecordInput, type SparringInput } from "@/lib/record";
@@ -20,12 +21,14 @@ const ROW_GRID = "grid grid-cols-[2.75rem_minmax(0,1fr)_minmax(0,1.25fr)] gap-2"
 export function SparringFields({ form, techniques }: { form: UseFormReturn<RecordInput>; techniques: Technique[] }) {
   const { control, register, getValues, watch, formState } = form;
   const { fields, append, remove } = useFieldArray({ control, name: "sparring" });
+  const rows = watch("sparring");
   // 예전 기록에서 고른 기술은 서브미션이 아니어도 남겨, 기록을 고칠 때 값이 사라지지 않게 한다.
-  const chosen = new Set(watch("sparring").map((s) => s.techniqueId));
+  const chosen = new Set(rows.map((s) => s.techniqueId));
   const submissions = techniques.filter((t) => !NON_SUBMISSIONS.has(t.nameKo) || chosen.has(t.id ?? 0));
   // 오늘 체크한 기술로 끝나는 경우가 많아 맨 위에 모은다 (가나다순 55개를 한 손으로 내리지 않게).
   const checked = new Set(watch("techniqueIds") ?? []);
   const today = submissions.filter((t) => checked.has(t.id ?? 0));
+  const listRef = useRef<HTMLDivElement>(null);
 
   function addRow() {
     const prev = getValues("sparring").at(-1);
@@ -33,10 +36,15 @@ export function SparringFields({ form, techniques }: { form: UseFormReturn<Recor
       ? { ...prev, roundNo: prev.roundNo + 1 }
       : { roundNo: 1, partnerBelt: "white", result: "tapped", techniqueId: 0 };
     append(next);
+    // 새 줄이 하단 고정 저장 버튼에 가려지지 않게 화면 가운데로 올린다 (그려진 다음 칸에서).
+    requestAnimationFrame(() => {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      [...(listRef.current?.querySelectorAll("[data-sparring-row]") ?? [])].at(-1)?.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+    });
   }
 
   return (
-    <div className="space-y-3">
+    <div ref={listRef} className="space-y-3">
       {/* 칸 안에는 값만 보여서 "1"이 무엇인지 모르므로, 줄 위에 칸 이름을 한 번 적는다 (화면 낭독기는 각 칸의 aria-label을 읽는다) */}
       {fields.length > 0 && (
         <>
@@ -51,7 +59,7 @@ export function SparringFields({ form, techniques }: { form: UseFormReturn<Recor
         const rowError = formState.errors.sparring?.[index];
         const message = rowError?.techniqueId?.message ?? rowError?.roundNo?.message;
         return (
-        <div key={field.id} className={`${ROW_GRID} rounded-lg border p-3`}>
+        <div key={field.id} data-sparring-row className={`${ROW_GRID} rounded-lg border p-3`}>
           <input type="number" min={1} inputMode="numeric" aria-label="라운드" className={`${SELECT_CLASS} text-center`}
             {...register(`sparring.${index}.roundNo`, { valueAsNumber: true })} />
           <select aria-label="상대 벨트" className={SELECT_CLASS} {...register(`sparring.${index}.partnerBelt`)}>
@@ -74,6 +82,10 @@ export function SparringFields({ form, techniques }: { form: UseFormReturn<Recor
               ) : submissions.map((t) => <option key={t.id} value={t.id}>{t.nameKo}</option>)}
             </select>
           )} />
+          {/* "+ 추가"는 앞 줄 기술까지 복사한다 — 바꾸는 걸 잊고 같은 기술로 저장하지 않게 알려 준다 */}
+          {index > 0 && rows[index]?.techniqueId > 0 && rows[index].techniqueId === rows[index - 1]?.techniqueId && (
+            <p className="col-span-3 text-xs text-muted-foreground">앞 줄과 같은 기술이에요. 다르면 바꿔 주세요</p>
+          )}
           {message && <p className="col-span-3 text-sm text-destructive">{message}</p>}
           <Button type="button" variant="ghost" size="sm" className="col-span-3 -mb-1 justify-self-end text-muted-foreground" aria-label={`${index + 1}번째 스파링 결과 삭제`} onClick={() => remove(index)}>삭제</Button>
         </div>

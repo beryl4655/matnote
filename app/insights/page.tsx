@@ -120,7 +120,7 @@ function BeltResults({ events }: { events: Parameters<typeof resultsByBelt>[0] }
         {rows.map((r) => (
           <li key={r.belt} className="rounded-md bg-muted px-3 py-2 text-sm">
             <div className="flex justify-between"><span>{BELT_LABELS[r.belt]}</span><span>성공 <b>{r.won}</b> · 당함 <b>{r.lost}</b></span></div>
-            <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-background" aria-hidden>
+            <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-foreground/10" aria-hidden>
               <div className="h-full rounded-full bg-emerald-600" style={{ width: `${Math.round((r.won / (r.won + r.lost)) * 100)}%` }} />
             </div>
           </li>
